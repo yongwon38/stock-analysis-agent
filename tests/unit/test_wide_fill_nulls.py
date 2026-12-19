@@ -128,7 +128,7 @@ def test_backfill_fred_fill_nulls_end_to_end(tmp_path, monkeypatch):
     assert rows["2020-01-06"][0] == 1.6  # empty filled
     assert rows["2020-01-07"][0] == 1.7
     assert "2020-01-03" in rows and rows["2020-01-03"] == (None, None)  # "." skipped, no pair
-    assert rows["2020-01-02"][1] == pytest.approx(2.0 - 1.5)  # computed from fetched value, fill-only kept 2Y cell
+    assert rows["2020-01-02"][1] == pytest.approx(2.0 - 9.9)  # from STORED 10Y and 2Y values
     assert rows["2020-01-06"][1] == pytest.approx(2.5 - 1.6)
     assert rows["2020-01-07"][1] is None  # no 10y that day
 
@@ -154,6 +154,18 @@ def test_fred_empty_recorded_as_missing(tmp_path, monkeypatch):
 def test_fred_http_error_recorded_as_missing(tmp_path, monkeypatch):
     path = tmp_path / "e.sqlite"
     monkeypatch.setattr(fred_wide_provider.httpx, "get", MagicMock(side_effect=httpx.ConnectError("boom")))
+    backfill_wide_market_data(
+        start_date=date(2020, 1, 1), end_date=date(2020, 1, 31), scope="rates",
+        provider_name="fred", sqlite_path=path,
+    )
+    assert ("rate_us_2y_fred", "api_error", "fred") in _missing(path)
+
+
+def test_fred_parse_error_recorded_as_missing(tmp_path, monkeypatch):
+    path = tmp_path / "p.sqlite"
+    resp = MagicMock(text="DATE,DGS2\n2020-01-02,abc\n")
+    resp.raise_for_status = MagicMock()
+    monkeypatch.setattr(fred_wide_provider.httpx, "get", MagicMock(return_value=resp))
     backfill_wide_market_data(
         start_date=date(2020, 1, 1), end_date=date(2020, 1, 31), scope="rates",
         provider_name="fred", sqlite_path=path,

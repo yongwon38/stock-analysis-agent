@@ -84,10 +84,18 @@ def backfill_wide_market_data(
     db.record_run(run)
     try:
         if provider_name == "fred":
-            points, missing = _fetch_fred(provider, db, columns, start_date, end_date)
+            points, missing = _fetch_fred(provider, columns, start_date, end_date)
         else:
             points, missing = provider.fetch(columns, start_date, end_date)
         point_count = db.upsert_points(points, fill_nulls_only=fill_nulls_only)
+        if provider_name == "fred" and any(c.column_name == SPREAD_COLUMN for c in columns):
+            # Derive from STORED values (after the 2Y write) so the row stays consistent
+            # even when fill_nulls_only kept a pre-existing 2Y cell.
+            ten = db.read_column("rate_us_10y", start_date, end_date)
+            two = db.read_column("rate_us_2y_fred", start_date, end_date)
+            spread = compute_spread_points(ten, two)
+            point_count += db.upsert_points(spread, fill_nulls_only=fill_nulls_only)
+            points = [*points, *spread]
         missing_count = db.record_missing(missing)
         run.status = "success" if point_count else "partial_success"
         if not point_count and missing_count:
@@ -125,7 +133,7 @@ def compute_spread_points(
     ]
 
 
-def _fetch_fred(provider, db, columns, start_date: date, end_date: date):
+def _fetch_fred(provider, columns, start_date: date, end_date: date):
     points: list[MarketDataPoint] = []
     missing: list[MarketDataMissing] = []
     for column in columns:
@@ -133,7 +141,7 @@ def _fetch_fred(provider, db, columns, start_date: date, end_date: date):
             continue
         try:
             fetched = provider.fetch([column], start_date, end_date)
-        except httpx.HTTPError as exc:
+        except (httpx.HTTPError, ValueError) as exc:  # network error or bad CSV date/float
             missing.append(
                 MarketDataMissing(
                     trade_date=start_date,
@@ -155,10 +163,6 @@ def _fetch_fred(provider, db, columns, start_date: date, end_date: date):
                 )
             )
         points.extend(fetched)
-    if any(c.column_name == SPREAD_COLUMN for c in columns):
-        two = {p.trade_date: p.value for p in points if p.column_name == "rate_us_2y_fred"}
-        ten = db.read_column("rate_us_10y", start_date, end_date)
-        points = [*points, *compute_spread_points(ten, two)]
     return points, missing
 
 
