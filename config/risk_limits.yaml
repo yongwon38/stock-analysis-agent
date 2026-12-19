@@ -1,0 +1,7 @@
+# S2 시작 전 사용자가 입력. 값이 null이면 매매 모듈은 주문을 거부해야 한다
+max_daily_loss_pct: null       # 일일 최대 손실 한도(%) — 도달 시 당일 신규 주문 중단
+max_position_weight_pct: null  # 종목당 최대 비중(%)
+max_order_value_krw: null      # 주문 1건 최대 금액(원)
+max_orders_per_day: null       # 하루 최대 주문 건수
+allowed_symbols: null          # 주문 허용 종목 코드 목록
+s3_capital_krw: null           # S3(실계좌 소액) 단계 투입 자본(원)

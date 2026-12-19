@@ -47,3 +47,10 @@ htmlcov/
 
 .vercel
 .env*
+
+# Trading / experiments local state
+config/KILL_SWITCH
+*.pt
+*.ckpt
+experiments/**/artifacts/
+data/local/last_pipeline_run.json

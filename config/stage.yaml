@@ -1,0 +1,5 @@
+# 사용자만 수정 (Claude 수정은 hook으로 차단)
+# 단계: S0 연구 | S1 백테스트 | S2 모의투자 | S3 실계좌 소액 | S4 실계좌 운영
+stage: S0
+updated_at: 2026-12-19
+updated_by: user

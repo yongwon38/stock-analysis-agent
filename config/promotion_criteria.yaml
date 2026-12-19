@@ -1,0 +1,18 @@
+# 해당 단계 시험 시작 전에 사용자가 입력. 시험 후 변경 시 그 시험은 무효
+S0_to_S1:
+  primary_metric: null        # 승급 판정에 쓰는 주 지표 이름
+  min_oos_improvement: null   # baseline 대비 최소 OOS 개선폭
+  ci_level: null              # 개선폭 신뢰구간 수준 (예: 0.95)
+  baseline_models: null       # 비교 대상 baseline 모델 목록
+S1_to_S2:
+  min_sharpe: null            # 백테스트 최소 샤프 비율
+  max_drawdown_pct: null      # 백테스트 최대 낙폭 허용치(%)
+  min_trades: null            # 백테스트 최소 거래 횟수
+  backtest_period: null       # 백테스트 기간
+S2_to_S3:
+  paper_trading_weeks: null   # 모의투자 최소 운영 기간(주)
+  max_paper_drawdown_pct: null  # 모의투자 최대 낙폭 허용치(%)
+  max_ops_incidents: null     # 모의투자 기간 허용 운영 사고 건수
+S3_to_S4:
+  live_small_weeks: null      # 실계좌 소액 최소 운영 기간(주)
+  max_live_drawdown_pct: null # 실계좌 소액 최대 낙폭 허용치(%)
