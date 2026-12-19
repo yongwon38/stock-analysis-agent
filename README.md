@@ -13,8 +13,8 @@
 pip install anthropic pydantic pydantic-settings python-dotenv yfinance httpx finance-datareader pykrx requests pandas numpy ta jinja2 markdown typer rich fastapi "uvicorn[standard]"
 
 # 2. PYTHONPATH 설정 (Korean path workaround — pip install -e . 사용 금지)
-$env:PYTHONPATH = "C:\Users\elcax\OneDrive\바탕 화면\최용원\자격증 및 증명\개인 포트폴리오\26년\stock-analysis-agent\stock-analysis-agent"
-Set-Location $env:PYTHONPATH
+# 프로젝트 루트(이 README가 있는 폴더)에서 실행
+$env:PYTHONPATH = (Get-Location).Path
 
 # 3. 실행 — 가상 데이터로 Markdown 리포트 출력
 python -m apps.cli.main AAPL --market US --mock

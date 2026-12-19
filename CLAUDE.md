@@ -9,6 +9,11 @@ site-packages that contains the project path. Because this project lives under a
 directory, Python's `cp949` codec cannot read it back, crashing the site module. Do NOT run
 `pip install -e .` for this project.
 
+The same applies to `uv`: plain `uv sync` / `uv run` install the project in editable mode and
+write the same `.pth` file. Locally use `uv sync --all-extras --no-install-project`, then run
+`.\.venv\Scripts\python.exe` directly. If `.venv/Lib/site-packages/_editable_impl_stock_analysis_agent.pth`
+appears, delete it.
+
 Instead, install dependencies only and use `PYTHONPATH`:
 
 ```powershell
@@ -17,8 +22,8 @@ pip install anthropic pydantic pydantic-settings python-dotenv yfinance httpx fi
 pip install pytest pytest-asyncio pytest-cov respx responses mypy ruff
 
 # Set PYTHONPATH before any python/pytest command
-$env:PYTHONPATH = "C:\Users\elcax\OneDrive\바탕 화면\최용원\자격증 및 증명\개인 포트폴리오\26년\stock-analysis-agent\stock-analysis-agent"
-Set-Location $env:PYTHONPATH
+# Run from the repository root (the folder containing this file)
+$env:PYTHONPATH = (Get-Location).Path
 ```
 
 **NumPy version note**: The Anaconda base environment has NumPy 2.5 but older pandas/yfinance

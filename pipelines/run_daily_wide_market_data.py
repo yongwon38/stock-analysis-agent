@@ -6,6 +6,8 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from dotenv import load_dotenv
+
 from services.data_gateway.market_data_lake.daily_market_schemas import MarketDataIngestionRun
 
 
@@ -21,6 +23,15 @@ DAILY_WIDE_TASKS: tuple[tuple[str, str], ...] = (
     ("risk", "yfinance"),
     ("kr_stocks", "pykrx"),
 )
+
+
+def configured_daily_wide_tasks() -> tuple[tuple[str, str], ...]:
+    load_dotenv(override=False)
+    load_dotenv(".env.local", override=False)
+    has_kis_credentials = bool(os.getenv("KIS_APP_KEY") and os.getenv("KIS_APP_SECRET"))
+    if has_kis_credentials:
+        return (*DAILY_WIDE_TASKS, ("futures", "kis_night_futures"))
+    return DAILY_WIDE_TASKS
 
 
 @dataclass(frozen=True)
@@ -60,18 +71,19 @@ def run_daily_wide_market_data(
     database_url: str | None = None,
     sqlite_path: str | Path = "data/local/market_data.sqlite",
     dry_run: bool = False,
-    tasks: tuple[tuple[str, str], ...] = DAILY_WIDE_TASKS,
+    tasks: tuple[tuple[str, str], ...] | None = None,
 ) -> DailyWideMarketDataResult:
     from pipelines.backfill_wide_market_data import backfill_wide_market_data, init_wide_market_db
 
     start_date, end_date = calculate_daily_window(days=days, run_date=run_date)
+    selected_tasks = tasks if tasks is not None else configured_daily_wide_tasks()
     runs: list[MarketDataIngestionRun] = []
     failures: list[str] = []
 
     if not dry_run:
         init_wide_market_db(database_url=database_url, sqlite_path=sqlite_path)
 
-    for scope, provider in tasks:
+    for scope, provider in selected_tasks:
         try:
             run = backfill_wide_market_data(
                 start_date=start_date,

@@ -13,6 +13,12 @@ build/
 .venv/
 venv/
 
+# Node / Vercel
+node_modules/
+.next/
+.vercel/
+out/
+
 # Data (gitignored — fetched at runtime)
 data/raw/
 data/clean/
@@ -38,3 +44,6 @@ htmlcov/
 .vscode/
 .idea/
 .DS_Store
+
+.vercel
+.env*

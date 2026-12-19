@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     cache_dir: Path = Path("data/raw")
     cache_ttl_seconds: int = 3600
 
+    # ML market data pipeline
+    local_market_db_path: Path = Path("data/local/market_data.sqlite")
+    database_url: Optional[str] = None
+
     # Report output
     report_output_dir: Path = Path("data/reports")
     report_format: Literal["markdown", "html"] = "markdown"

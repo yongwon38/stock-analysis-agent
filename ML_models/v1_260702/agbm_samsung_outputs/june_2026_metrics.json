@@ -1,0 +1,27 @@
+{
+  "prediction_rows": 23,
+  "price_eval_rows": 21,
+  "direction_eval_rows": 21,
+  "close_r_square": -0.08168048992835542,
+  "close_rmse": 20831.262921714686,
+  "close_mae": 17552.247087665826,
+  "close_mape": 0.05336829678193238,
+  "return_r_square": -0.014677986978910873,
+  "close_directional_accuracy_reference": 0.5238095238095238,
+  "close_up_recall": 0.45454545454545453,
+  "close_down_recall": 0.6,
+  "close_up_precision": 0.5555555555555556,
+  "close_down_precision": 0.5,
+  "correct_direction_days": 11,
+  "actual_up_days": 11,
+  "actual_down_days": 10,
+  "predicted_up_days": 9,
+  "predicted_down_days": 12,
+  "true_up_predicted_up": 5,
+  "true_down_predicted_down": 6,
+  "missing_actual_close_dates": [
+    "2026-06-03",
+    "2026-06-28"
+  ],
+  "flat_or_zero_actual_return_dates": []
+}

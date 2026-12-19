@@ -21,6 +21,9 @@ dependencies = [
     "finance-datareader>=0.9.0",
     "pykrx>=1.0.45",
     "requests>=2.31.0",
+    "setuptools>=70.0.0,<81.0.0",
+    # Supabase/Postgres
+    "psycopg[binary]>=3.2.0",
     # Numerical / data processing
     "pandas>=2.2.0",
     "numpy>=1.26.0",
@@ -62,6 +65,7 @@ markers = [
     "unit: pure unit tests, no I/O",
     "integration: uses fixture data, no live APIs",
     "e2e: full pipeline with mocked external services",
+    "external_api: calls real APIs, skipped by default in CI",
     "live: calls real APIs, skipped in CI",
 ]
 
