@@ -1,0 +1,91 @@
+# Per-column availability contract (design §5). Changing a rule requires a new snapshot version.
+# REQ: SPEC-§1.2-01, SPEC-§1.2-02, SPEC-§1.2-03, PAPER-§2.2-01, PAPER-§2.2-02
+# Cutoff tau_t = just after the KRX close of trading day t (SPEC-§1-01). Rules: see
+# src/tchin/data/point_in_time.py.
+# Deliberately NO rule (never enters features): investor-flow columns (*_net_buy, excluded in S0,
+# DEVIATIONS SPEC-§1.1-01), *_fred, rate_us_2y (mislabeled ^IRX), rate_us_2y_10y_spread (derived from
+# it), risk_vix_close (duplicate of index_vix_close), and the excluded autos/telecom/internet tickers.
+columns:
+  # Korean stocks and indexes: final after the KRX close.
+  kr_005930_open: KR_SAME_DAY
+  kr_005930_high: KR_SAME_DAY
+  kr_005930_low: KR_SAME_DAY
+  kr_005930_close: KR_SAME_DAY
+  kr_005930_volume: KR_SAME_DAY
+  kr_000660_close: KR_SAME_DAY
+  kr_000660_volume: KR_SAME_DAY
+  index_kospi_close: KR_SAME_DAY
+  index_kosdaq_close: KR_SAME_DAY
+  index_kospi200_close: KR_SAME_DAY
+
+  # US stocks, ETFs, indexes, VIX, US rates, fear-greed: latest US session strictly before t.
+  us_nvda_close: US_PREV_SESSION
+  us_nvda_volume: US_PREV_SESSION
+  us_tsm_close: US_PREV_SESSION
+  us_tsm_volume: US_PREV_SESSION
+  us_asml_close: US_PREV_SESSION
+  us_asml_volume: US_PREV_SESSION
+  us_aapl_close: US_PREV_SESSION
+  us_aapl_volume: US_PREV_SESSION
+  us_mu_close: US_PREV_SESSION
+  us_mu_volume: US_PREV_SESSION
+  us_amd_close: US_PREV_SESSION
+  us_amd_volume: US_PREV_SESSION
+  us_soxx_close: US_PREV_SESSION
+  us_soxx_volume: US_PREV_SESSION
+  us_smh_close: US_PREV_SESSION
+  us_smh_volume: US_PREV_SESSION
+  us_soxl_close: US_PREV_SESSION
+  us_soxl_volume: US_PREV_SESSION
+  us_spy_close: US_PREV_SESSION
+  us_spy_volume: US_PREV_SESSION
+  us_qqq_close: US_PREV_SESSION
+  us_qqq_volume: US_PREV_SESSION
+  index_sp500_close: US_PREV_SESSION
+  index_nasdaq100_close: US_PREV_SESSION
+  index_dow_close: US_PREV_SESSION
+  index_sox_close: US_PREV_SESSION
+  index_vix_close: US_PREV_SESSION
+  rate_us_10y: US_PREV_SESSION
+  rate_us_30y: US_PREV_SESSION
+  sentiment_fear_greed_index: US_PREV_SESSION
+
+  # Treasury daily par yield table (official table, published with a delay): d <= t - 2 calendar days.
+  rate_us_2y_ust: UST_LAG2
+  rate_us_10y_ust: UST_LAG2
+  rate_us_2y_10y_spread_ust: UST_LAG2
+
+  # KOSPI200 night futures: the session ends the next morning, so row t uses the t-1 night session.
+  futures_kospi200_night_open: KR_NIGHT_PREV
+  futures_kospi200_night_high: KR_NIGHT_PREV
+  futures_kospi200_night_low: KR_NIGHT_PREV
+  futures_kospi200_night_close: KR_NIGHT_PREV
+  futures_kospi200_night_volume: KR_NIGHT_PREV
+
+  # FX, commodities, DXY (yfinance daily bars, close times differ by market): d <= previous KRX day.
+  fx_usd_krw_close: GLOBAL_LAG1
+  fx_dxy_close: GLOBAL_LAG1
+  fx_jpy_krw_close: GLOBAL_LAG1
+  fx_usd_jpy_close: GLOBAL_LAG1
+  fx_eur_usd_close: GLOBAL_LAG1
+  fx_cny_krw_close: GLOBAL_LAG1
+  commodity_wti_close: GLOBAL_LAG1
+  commodity_brent_close: GLOBAL_LAG1
+  commodity_gold_close: GLOBAL_LAG1
+  commodity_copper_close: GLOBAL_LAG1
+  commodity_natural_gas_close: GLOBAL_LAG1
+
+  # Korean rates: final after the KRX close.
+  rate_kr_3y: KR_SAME_DAY
+  rate_kr_5y: KR_SAME_DAY
+  rate_kr_10y: KR_SAME_DAY
+  rate_kr_3y_10y_spread: KR_SAME_DAY
+
+  # Derived volatility risk columns take the rule of their underlying series.
+  risk_usd_krw_volatility_20d: GLOBAL_LAG1   # from fx_usd_krw_close
+  risk_kospi_volatility_20d: KR_SAME_DAY     # from index_kospi_close
+  risk_sp500_volatility_20d: US_PREV_SESSION # from index_sp500_close
+
+# Optional per-column max age overrides (KRX trading days); the align_point_in_time `max_age`
+# argument is the default for columns not listed here. Empty in S0: the default applies to all.
+max_age: {}
