@@ -1,8 +1,9 @@
 """Shared helpers for Claude Code hooks (Python 3.8, stdlib only)."""
 import json
 import os
+import re
 import sys
-from typing import Optional
+from typing import List, Optional
 
 DENY_EXACT = (
     "config/stage.yaml",
@@ -25,43 +26,62 @@ def read_event() -> dict:
 
 
 def project_root(event: dict) -> str:
-    return os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or ""
+    return os.environ.get("CLAUDE_PROJECT_DIR") or event.get("cwd") or os.getcwd()
 
 
-def _norm(path: str) -> str:
-    p = path.replace("\\", "/").lower()
-    while "//" in p:
-        p = p.replace("//", "/")
+def _prefix(p: str) -> str:
+    p = p.replace("\\", "/").lower()
+    for pre in ("//?/", "//./"):
+        if p.startswith(pre):
+            p = p[len(pre):]
+            break
     return p
+
+
+def _gitbash_to_drive(p: str) -> str:
+    m = re.match(r"^/([a-z])(/.*)?$", p)
+    if m:
+        return m.group(1) + ":" + (m.group(2) or "/")
+    return p
+
+
+def _segments(p: str) -> List[str]:
+    parts = []  # type: List[str]
+    for seg in p.split("/"):
+        if seg not in (".", ".."):
+            seg = seg.rstrip(" .")
+        if seg == "" or seg == ".":
+            continue
+        if seg == "..":
+            if parts:
+                parts.pop()
+        else:
+            parts.append(seg)
+    return parts
 
 
 def rel_path(path: str, root: str) -> Optional[str]:
     if not path or not root:
         return None
-    r = _norm(root).rstrip("/")
-    p = _norm(path)
-    is_abs = p.startswith("/") or (len(p) > 1 and p[1] == ":")
-    if not is_abs:
+    r = _prefix(root)
+    if re.match(r"^/[a-z](/|$)", r):
+        r = _gitbash_to_drive(r)
+    p = _prefix(path)
+    r_drive = r[0] if re.match(r"^[a-z]:", r) else ""
+    if r_drive and re.match(r"^/[a-z](/|$)", p):
+        p = _gitbash_to_drive(p)
+    m = re.match(r"^([a-z]):([^/].*)?$", p)
+    if m:  # drive-relative: resolve against root when drive matches
+        if m.group(1) != r_drive:
+            return None
+        p = r + "/" + (m.group(2) or "")
+    elif not (p.startswith("/") or re.match(r"^[a-z]:/", p)):
         p = r + "/" + p
-    parts = []
-    for seg in p.split("/"):
-        if seg == "..":
-            if parts:
-                parts.pop()
-        elif seg != ".":
-            parts.append(seg)
-    p = "/".join(parts)
-    r_parts = []
-    for seg in r.split("/"):
-        if seg == "..":
-            if r_parts:
-                r_parts.pop()
-        elif seg != ".":
-            r_parts.append(seg)
-    r = "/".join(r_parts)
-    if p == r or not p.startswith(r + "/"):
+    pp = _segments(p)
+    rp = _segments(r)
+    if pp[:len(rp)] != rp or len(pp) <= len(rp):
         return None
-    return p[len(r) + 1:]
+    return "/".join(pp[len(rp):])
 
 
 def protection_level(rel: str) -> Optional[str]:
