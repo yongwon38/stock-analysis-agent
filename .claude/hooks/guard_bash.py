@@ -44,6 +44,7 @@ def _seg_re(items):
 
 PROT_SEG_RE = _seg_re(PROT_RELS + PROT_DIRS)
 KILL_RE = _seg_re((KILL_REL,))
+MENTION_RE = re.compile(r"(?<![\w-])(?:config|\.claude|kill_switch|claude~\d)(?![\w-])", re.I)
 VAR_RE = re.compile(r"\$\([^)]*\)|`[^`]*`|\$(?:env:)?\{?[A-Za-z_]\w*\}?|%[A-Za-z_]\w*%")
 GLOB_CHARS = "*?["
 NULL_TARGETS = {"/dev/null", "nul", "$null", "/dev/stdout", "/dev/stderr", "-", "con", ""}
@@ -101,6 +102,9 @@ CODE_TARGET_RE = re.compile(
 PATH_METHOD_RE = re.compile(
     r"Path\s*\(\s*[rbuf]*[\"'](?P<p>[^\"'\n]*)[\"']\s*\)\s*\.\s*"
     r"(?P<fn>write_text|write_bytes|unlink|rename|replace|touch|rmdir|open\s*\(\s*[\"'][wax])")
+DIR_REMOVE_RE = re.compile(
+    r"(?:os\.(?:remove|unlink|rmdir|removedirs)|shutil\.rmtree|fs\.(?:rmSync|rmdirSync|unlinkSync)"
+    r"|\]::Delete|Remove-Item)\s*\(?\s*(?:-\w+\s+)?[rbuf]*[\"'](?P<p>[^\"'\n]*)[\"']", re.I)
 CODE_REMOVE_FNS = {"remove", "unlink", "rmtree", "rename", "replace", "rmdir", "removedirs", "rmsync",
                    "unlinksync", "renamesync", "delete", "move", "remove-item"}
 CODE_WRITE_RE = re.compile(
@@ -135,7 +139,7 @@ A_PIPE = ("파이프로 받은 대상을 지우거나 옮기거나 쓰는 명령
           "킬스위치가 없는지 확인해 주세요.")
 A_CLEAN = "`git clean -x/-X`는 무시된 파일(config/KILL_SWITCH, .env 등)도 지웁니다. 확인해 주세요."
 A_ENC = "인코딩된 PowerShell 명령은 자동으로 판단할 수 없습니다. 확인해 주세요."
-A_STASH = "`git stash -a/-u`는 무시·추적 안 된 파일(config/KILL_SWITCH, .env 등)까지 치웁니다. 확인해 주세요."
+A_STASH = "`git stash -a/--all`은 무시된 파일(config/KILL_SWITCH, .env 등)까지 치웁니다. 확인해 주세요."
 A_PUSHDEL = "원격 브랜치 삭제·미러 푸시(--mirror, --delete, :ref)입니다. 확인해 주세요."
 A_ENVGLOB = "와일드카드(%s)가 `.env` 계열 파일을 고를 수 있습니다. 대상이 맞는지 확인해 주세요."
 A_ENVCODE = "인라인 코드가 `.env` 계열 경로를 언급하면서 파일을 읽습니다. `.env`를 읽지 않는지 확인해 주세요."
@@ -162,6 +166,7 @@ class Ctx(object):
         self.asks = []
         self.git = []  # (subcommand, -C dir or "", commit_all)
         self.cwd = ""  # directory entered by an earlier `cd` in the same command line
+        self.sub_cwd = ""  # directory of the current command only (git -C dir, env -C dir)
 
     def ask(self, reason):
         if reason not in self.asks:
@@ -527,8 +532,11 @@ def path_level(text, root, kind, mode):
     raw = (text or "").strip()
     if raw.lower() in NULL_TARGETS:
         return None
-    if raw[:1] in "({" or raw.startswith("@("):
-        return "ask"  # PowerShell subexpression/scriptblock: the real path is computed at run time
+    is_brace = re.match(r"^\{[^{}]*,[^{}]*\}", raw) is not None  # bash {a,b} at the start of a word
+    if (raw[:1] in "({" or raw.startswith("@(")) and not is_brace:
+        # PowerShell subexpression/scriptblock: the path is computed at run time. Ask only when it can
+        # plausibly reach a protected file, i.e. it names config/, .claude or the kill switch.
+        return "ask" if MENTION_RE.search(raw.replace("\\", "/")) else None
     t = _norm(raw)
     segs = t.split("/")
     if "__pycache__" in segs and ".." not in segs:
@@ -573,10 +581,20 @@ def _expand_braces(pat):
 def judge(ctx, text, root, kind, mode):
     level = path_level(text, root, kind, mode)
     rawt = (text or "").strip()
-    if ctx.cwd and rawt and rawt[:1] not in "/\\$({~" and not re.match(r"^[A-Za-z]:", rawt):
-        alt = path_level(ctx.cwd.rstrip("/\\") + "/" + rawt, root, kind, mode)  # after `cd config && rm x`
-        cwd_abs = ctx.cwd[:1] in "/\\" or re.match(r"^[A-Za-z]:", ctx.cwd)
-        if cwd_abs and not VAR_RE.search(ctx.cwd):
+    cwd = ctx.cwd
+    if ctx.sub_cwd:
+        sub_abs = ctx.sub_cwd[:1] in "/\\" or re.match(r"^[A-Za-z]:", ctx.sub_cwd)
+        cwd = ctx.sub_cwd if sub_abs or not cwd else cwd.rstrip("/\\") + "/" + ctx.sub_cwd
+    if cwd and rawt and rawt[:1] not in "/\\$({~" and not re.match(r"^[A-Za-z]:", rawt):
+        alt = path_level(cwd.rstrip("/\\") + "/" + rawt, root, kind, mode)  # after `cd config && rm x`
+        cwd_abs = cwd[:1] in "/\\" or re.match(r"^[A-Za-z]:", cwd)
+        if VAR_RE.search(cwd) and level is None and alt is None:
+            # unresolvable directory ($HOME/x): ask when the operand carries a protected file's name
+            leaf = _norm(rawt).split("/")[0]
+            names = {s.split("/")[i] for s in _samples(kind) for i in range(s.count("/") + 1)}
+            if leaf in names:
+                alt = "ask"
+        if cwd_abs and not VAR_RE.search(cwd):
             level = alt  # the relative path really lives under that absolute directory
         elif alt == "deny" or (alt == "ask" and level is None):
             level = alt
@@ -891,7 +909,12 @@ def _dest_and_sources(texts):
 PS_VALUE_PARAMS = ("path", "literalpath", "filepath", "pspath", "destination", "destinationpath", "newname",
                    "value", "inputobject", "encoding", "itemtype", "type", "name", "filter", "include",
                    "exclude", "credential", "stream", "delimiter", "width", "erroraction", "warningaction",
-                   "errorvariable", "outvariable", "argumentlist", "workingdirectory", "scriptblock")
+                   "errorvariable", "outvariable", "argumentlist", "workingdirectory", "scriptblock",
+                   "informationaction", "informationvariable", "outbuffer", "pipelinevariable")
+# common-parameter aliases (exact match, checked before prefix resolution)
+PS_PARAM_ALIASES = {"ea": "erroraction", "wa": "warningaction", "ev": "errorvariable", "ov": "outvariable",
+                    "iv": "informationvariable", "ia": "informationaction", "ob": "outbuffer",
+                    "pv": "pipelinevariable", "lp": "literalpath", "pspath": "pspath"}
 PS_PATHS = {"path", "literalpath", "filepath", "pspath", "lp"}
 PS_DESTS = {"destination", "destinationpath", "newname"}
 PS_CMDLET_NAMES = REMOVERS | MOVERS | WRITERS | COPIERS | {"expand-archive", "start-process", "saps", "start"}
@@ -909,6 +932,8 @@ def _ps_params(args):
         if t.startswith("-") and len(t) > 1 and (t[1].isalpha() or t[1] == "_"):
             pname, sep, attached = t[1:].partition(":")
             low = pname.lower()
+            if low in PS_PARAM_ALIASES:
+                low = PS_PARAM_ALIASES[low]
             full = low if low in PS_VALUE_PARAMS or low == "lp" else \
                 next((p for p in PS_VALUE_PARAMS if p.startswith(low)), None)
             if sep:
@@ -1002,6 +1027,12 @@ def check_code(code, root, ctx):
     if LIVE_DOMAIN in code.lower() or LIVE_VALUE_RE.search(code) or LIVE_PS_RE.search(code) \
             or LIVE_NET_RE.search(code) or LIVE_CODE_RE.search(code):
         deny(R_LIVE)
+    # removing a directory that holds protected files: [IO.Directory]::Delete('config', $true), shutil.rmtree('.claude')
+    for m in DIR_REMOVE_RE.finditer(code):
+        if path_level(m.group("p"), root, "prot", "remove") == "deny":
+            deny(R_PROT)
+        if path_level(m.group("p"), root, "kill", "remove") == "deny":
+            deny(R_KILL)
     prot = [x for x in lits if path_level(x, root, "prot", "write") == "deny"]
     kill = [x for x in lits if path_level(x, root, "kill", "write") == "deny"]
     targets = [m.group("p") for rx in (OPEN_W_RE, CODE_TARGET_RE, PATH_METHOD_RE) for m in rx.finditer(code)]
@@ -1062,12 +1093,71 @@ def _run_payload(payload, kind, root, ctx, depth):
         check_code(payload, root, ctx)
 
 
-def check_simple(c, root, ps, ctx, depth, feeds=None):
+PS_ASSIGN_RE = re.compile(r"^(?:\[[^\]]*\])*\$(?:\{[^}]*\}|[\w:]+)\s*(?:[+\-*/]?=)(?P<rhs>.*)$", re.S)
+PS_CMP_OPS = re.compile(r"^-[ci]?(?:like|notlike|match|notmatch|eq|ne|gt|ge|lt|le|contains|notcontains|in|notin"
+                        r"|replace|split|join|is|isnot|as)$", re.I)
+
+
+def _ps_assignment(c):
+    """`$x = <command>` / `$null=ri x` / `[type]$x = ...`: return a Cmd for the right-hand side, or None."""
     argv = c.argv
+    if not argv:
+        return None
+    first = argv[0].text
+    if len(argv) >= 2 and argv[1].text in ("=", "+=", "-=") and re.match(r"^(?:\[[^\]]*\])*\$", first):
+        rhs_words = argv[2:]
+    else:
+        m = PS_ASSIGN_RE.match(first)
+        if not m:
+            return None
+        rhs_words = argv[1:]
+        if m.group("rhs"):
+            w = Word()
+            w.text = m.group("rhs")
+            rhs_words = [w] + rhs_words
+    new = Cmd(piped=c.piped)
+    new.argv = list(rhs_words)
+    new.redirs = c.redirs
+    new.heredocs = c.heredocs
+    return new
+
+
+def check_simple(c, root, ps, ctx, depth, feeds=None):
+    if ps:
+        rhs = _ps_assignment(c)
+        if rhs is not None:
+            if LIVE_PS_RE.search(" ".join(w.text for w in c.argv[:3])):  # $env:TRADING_MODE = 'live'
+                deny(R_LIVE)
+            first = rhs.argv[0].text if rhs.argv else ""
+            if rhs.argv and re.match(r"^[&.]?[\w.\\/:-]+$", first) and not re.match(r"^[\d.]+$", first):
+                return check_simple(rhs, root, ps, ctx, depth, feeds)  # the value is a command: judge it
+            for w in c.argv:  # plain value: only its subexpressions run
+                for sub in w.subs:
+                    check_command_text(sub, root, ps, ctx, depth + 1)
+            for op, w in c.redirs:
+                if w is not None and op in WRITE_REDIRS:
+                    judge(ctx, w.text, root, "prot", "write")
+            return
+    argv = c.argv
+    ctx.sub_cwd = ""
     name, start, via = _argv0(argv)
     data = _data_idx(name, argv, start, ps) if name else set()
     if ps:  # PowerShell (subexpression)/{scriptblock} words: their inside is checked as commands by recursion
         data |= {k for k, w in enumerate(argv) if w.opaque and w.text[:1] in "({"}
+        if argv and argv[0].text.startswith("$"):
+            # expression statement ($_.Name -like '.env*'): no command runs, values are data
+            data |= set(range(len(argv)))
+        for k, w in enumerate(argv):  # right operand of a comparison operator is a value
+            if k > 0 and PS_CMP_OPS.match(argv[k - 1].text):
+                data.add(k)
+    # env -C dir / env --chdir=dir: later relative paths live under dir
+    env_dir = ""
+    for k in range(min(start, len(argv))):
+        t = argv[k].text
+        d = argv[k + 1].text if t in ("-C", "--chdir") and k + 1 < start else \
+            (t.split("=", 1)[1] if t.startswith("--chdir=") else None)
+        if d and "env" in via:
+            env_dir = d
     args = argv[start + 1:] if name else []
     texts = [w.text for w in args]
     nonopt = [t for t in texts if not _is_opt(t)]
@@ -1151,7 +1241,7 @@ def check_simple(c, root, ps, ctx, depth, feeds=None):
                     deny(R_NOVERIFY)
         if sub == "clean" and any(re.match(r"^-[a-zA-Z]*[xX]", a) for a in rest):
             ctx.ask(A_CLEAN)
-        if sub == "stash" and any(a in ("-a", "--all", "-u", "--include-untracked") for a in rest):
+        if sub == "stash" and any(a in ("-a", "--all") for a in rest):  # -u skips ignored files (KILL_SWITCH)
             ctx.ask(A_STASH)
         if sub == "push" and any(a in ("--mirror", "--delete", "-d", "--prune") or
                                  (a.startswith(":") and len(a) > 1) for a in rest_nodata):
@@ -1257,10 +1347,17 @@ def check_simple(c, root, ps, ctx, depth, feeds=None):
     if c.piped and not nonopt and name in (REMOVERS | MOVERS | WRITERS | COPIERS) \
             and name not in ("tee", "tee-object"):
         ctx.ask(A_PIPE)
+    # Get-ChildItem | Where-Object { $_.Name -like '.env*' } | Get-Content: the filter is data, the read is not
+    if c.piped and not nonopt and name in ("get-content", "gc", "cat", "type", "select-string", "sls") \
+            and (_mentions_env(ctx.text) or _env_glob_ambiguous(ctx.text)):
+        ctx.ask(A_ENVGLOB % "pipeline")
 
     # ---- direct writers
+    ctx.sub_cwd = env_dir
     if name == "git":
         rest = texts[sk + 1:]
+        if cdir:  # git -C dir rm x: paths are relative to dir (for this command only)
+            ctx.sub_cwd = cdir
         ops = [t for t in rest if not _is_opt(t)]
         if sub in ("checkout", "restore"):
             staged_only = sub == "restore" and ("--staged" in rest or "-S" in rest) \

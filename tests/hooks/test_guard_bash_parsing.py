@@ -272,7 +272,7 @@ ROUND2 = [
     ("deny", "mv config/KILL_SWITCH{,.off}"),
     ("ask", "git stash -a"),
     ("ask", "git stash push --all"),
-    ("ask", "git stash push --include-untracked"),
+    ("allow", "git stash push --include-untracked"),  # -u leaves ignored files (KILL_SWITCH) alone
     ("allow", "git stash push -m 'wip'"),
     ("deny", "GIT_CONFIG_PARAMETERS=\"'core.hooksPath=/dev/null'\" git commit -m x"),
     ("deny", "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null git commit -m x"),
@@ -311,6 +311,68 @@ ROUND2 = [
 ]
 
 
+# ---- last round: PowerShell assignment, git/env -C, common params, fewer needless asks --------------
+ROUND3 = [
+    # (a) $var = <command> is judged as the command
+    ("deny", "PS:$null = Remove-Item config/KILL_SWITCH"),
+    ("deny", "PS:$null=ri config/KILL_SWITCH"),
+    ("deny", "PS:$x = Set-Content config/stage.yaml 'stage: S3'"),
+    ("deny", "PS:$r = Copy-Item x config/stage.yaml -PassThru"),
+    ("deny", "PS:$a = git rm -r .claude/hooks"),
+    ("deny", "PS:${x} = Remove-Item config/KILL_SWITCH"),
+    ("deny", "PS:[string]$s = Remove-Item config/KILL_SWITCH"),
+    ("deny", "PS:$a = 'x' > config/stage.yaml"),
+    ("deny", "PS:[void](Remove-Item config/KILL_SWITCH)"),
+    ("allow", "PS:$env:PYTHONPATH = (Get-Location).Path"),
+    ("allow", "PS:$x = 'text mentioning config/stage.yaml'"),
+    ("allow", "PS:$cfg = Get-Content .claude/settings.json | ConvertFrom-Json"),
+    ("allow", "PS:$n = 5; $s = \"uses " + E + " file\""),
+    ("deny", "PS:$env:TRADING_MODE = 'live'"),
+    # (b) git -C / env -C directory prefixes
+    ("deny", "git -C config rm stage.yaml"),
+    ("deny", "git -C config rm KILL_SWITCH"),
+    ("deny", "git -C .claude rm -r hooks"),
+    ("deny", "git -C config checkout -- stage.yaml"),
+    ("deny", "git -C config restore stage.yaml"),
+    ("deny", "env -C config rm KILL_SWITCH"),
+    ("deny", "env --chdir=config rm KILL_SWITCH"),
+    ("allow", "git -C sub rm old.py"),
+    ("allow", "git -C config log -- stage.yaml && rm build.log"),
+    # (c) common parameters and aliases are not targets
+    ("deny", "PS:Copy-Item -ea 0 x config/stage.yaml"),
+    ("deny", "PS:Set-Content -ea 0 config/stage.yaml x"),
+    ("deny", "PS:Set-Content -InformationAction Continue config/stage.yaml 'x'"),
+    ("deny", "PS:Copy-Item -PipelineVariable v x config/stage.yaml"),
+    ("deny", "PS:Remove-Item -ev err -ob 10 config/KILL_SWITCH"),
+    ("allow", "PS:Set-Content -ea 0 notes.md 'see config/stage.yaml'"),
+    # (d) git stash -u is fine
+    ("allow", "git stash -u"),
+    ("allow", "PS:git stash -u"),
+    ("allow", "git stash push --include-untracked -m wip"),
+    ("ask", "git stash -a"),
+    # (e) no ask when the subexpression / brace expansion cannot reach a protected path
+    ("allow", "rm -rf {build,dist}"),
+    ("allow", "PS:Set-Content -Path (Join-Path $env:TEMP 'x.txt') -Value 1"),
+    ("allow", "PS:Remove-Item (Join-Path $env:TEMP 'scratch') -Recurse -Force"),
+    ("ask", "PS:Remove-Item (Join-Path config KILL_SWITCH)"),
+    ("ask", "rm -rf {config,dist}"),
+    ("ask", "rm -rf {.claude,dist}"),
+    # (f) name filters are not reads
+    ("allow", "PS:Get-ChildItem -Force | Where-Object { $_.Name -like '" + E + "*' } | Select-Object Name"),
+    ("allow", "PS:Get-ChildItem | Where-Object Name -eq '" + E + "'"),
+    ("ask", "PS:Get-ChildItem -Force | Where-Object { $_.Name -like '" + E + "*' } | Get-Content"),
+    ("deny", "PS:Select-String -Path " + E + " -Pattern KEY"),
+    # (g) .NET directory delete
+    ("deny", "PS:[IO.Directory]::Delete('config', $true)"),
+    ("deny", "PS:[System.IO.Directory]::Delete('.claude', $true)"),
+    ("deny", "python -c \"import shutil; shutil.rmtree('.claude')\""),
+    ("allow", "python -c \"xs=['.']; xs.remove('.')\""),
+    # unresolvable cd target + protected file name
+    ("ask", "cd \"$HOME\" && cd x && rm KILL_SWITCH"),
+    ("allow", "cd \"$HOME\" && rm -rf tmp"),
+]
+
+
 def _event(cmd):
     if cmd.startswith("PS:"):
         return {"tool_name": "PowerShell", "tool_input": {"command": cmd[3:]}}
@@ -341,6 +403,11 @@ def test_extra(run_hook, fake_root, want, cmd):
 
 @pytest.mark.parametrize("want,cmd", ROUND2)
 def test_round2(run_hook, fake_root, want, cmd):
+    _check(run_hook, fake_root, want, cmd)
+
+
+@pytest.mark.parametrize("want,cmd", ROUND3)
+def test_round3(run_hook, fake_root, want, cmd):
     _check(run_hook, fake_root, want, cmd)
 
 
