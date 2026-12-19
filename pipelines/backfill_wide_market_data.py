@@ -4,16 +4,14 @@ import uuid
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-import httpx
 from dotenv import load_dotenv
 
 from services.data_gateway.market_data_lake.daily_market_schemas import (
     MarketDataIngestionRun,
-    MarketDataMissing,
     MarketDataPoint,
 )
-from services.data_gateway.market_data_lake.providers.fred_wide_provider import (
-    FredWideProvider,
+from services.data_gateway.market_data_lake.providers.treasury_wide_provider import (
+    TreasuryWideProvider,
 )
 from services.data_gateway.market_data_lake.market_data_catalog import columns_for_scope
 from services.data_gateway.market_data_lake.providers.mock_wide_provider import (
@@ -34,7 +32,7 @@ from services.data_gateway.market_data_lake.wide_market_database import (
 
 
 SCOPES = ["all", "kr_stocks", "us_stocks", "indexes", "futures", "fx", "commodities", "rates", "sentiment", "risk"]
-PROVIDERS = ["mock", "pykrx", "yfinance", "kis_night_futures", "fred"]
+PROVIDERS = ["mock", "pykrx", "yfinance", "kis_night_futures", "treasury"]
 
 
 def init_wide_market_db(
@@ -84,16 +82,13 @@ def backfill_wide_market_data(
     db.initialize_schema(columns_for_scope("all"))
     db.record_run(run)
     try:
-        if provider_name == "fred":
-            points, missing = _fetch_fred(provider, columns, start_date, end_date)
-        else:
-            points, missing = provider.fetch(columns, start_date, end_date)
+        points, missing = provider.fetch(columns, start_date, end_date)
         point_count = db.upsert_points(points, fill_nulls_only=fill_nulls_only)
-        if provider_name == "fred" and any(c.column_name == SPREAD_COLUMN for c in columns):
-            # Derive from STORED values (after the 2Y write) so the row stays consistent
-            # even when fill_nulls_only kept a pre-existing 2Y cell.
-            ten = db.read_column("rate_us_10y", start_date, end_date)
-            two = db.read_column("rate_us_2y_fred", start_date, end_date)
+        if provider_name == "treasury" and any(c.column_name == SPREAD_COLUMN for c in columns):
+            # Derive from STORED values (after the 2Y/10Y write) so the row stays consistent
+            # even when fill_nulls_only kept a pre-existing cell.
+            ten = db.read_column("rate_us_10y_ust", start_date, end_date)
+            two = db.read_column("rate_us_2y_ust", start_date, end_date)
             spread = compute_spread_points(ten, two)
             point_count += db.upsert_points(spread, fill_nulls_only=fill_nulls_only)
             points = [*points, *spread]
@@ -116,55 +111,25 @@ def backfill_wide_market_data(
         raise
 
 
-SPREAD_COLUMN = "rate_us_2y_10y_spread_fred"
+SPREAD_COLUMN = "rate_us_2y_10y_spread_ust"
 
 
 def compute_spread_points(
-    ten_year: dict[date, float], two_year: dict[date, float]
+    ten_year: dict[date, float],
+    two_year: dict[date, float],
+    spread_column: str = SPREAD_COLUMN,
 ) -> list[MarketDataPoint]:
-    """rate_us_10y - rate_us_2y_fred, only on dates where both exist (no forward fill)."""
+    """10Y - 2Y, only on dates where both exist (no forward fill)."""
     return [
         MarketDataPoint(
             trade_date=d,
-            column_name=SPREAD_COLUMN,
+            column_name=spread_column,
             value=ten_year[d] - two_year[d],
             source="derived",
         )
         for d in sorted(set(ten_year) & set(two_year))
     ]
 
-
-def _fetch_fred(provider, columns, start_date: date, end_date: date):
-    points: list[MarketDataPoint] = []
-    missing: list[MarketDataMissing] = []
-    for column in columns:
-        if column.primary_provider != "fred" or not column.provider_symbol:
-            continue
-        try:
-            fetched = provider.fetch([column], start_date, end_date)
-        except (httpx.HTTPError, ValueError) as exc:  # network error or bad CSV date/float
-            missing.append(
-                MarketDataMissing(
-                    trade_date=start_date,
-                    column_name=column.column_name,
-                    reason="api_error",
-                    provider="fred",
-                    message=str(exc),
-                )
-            )
-            continue
-        if not fetched:
-            missing.append(
-                MarketDataMissing(
-                    trade_date=start_date,
-                    column_name=column.column_name,
-                    reason="provider_empty",
-                    provider="fred",
-                    message=f"No FRED rows in range for {column.provider_symbol}.",
-                )
-            )
-        points.extend(fetched)
-    return points, missing
 
 
 def _provider(provider_name: str):
@@ -176,8 +141,8 @@ def _provider(provider_name: str):
         return YFinanceWideMarketDataProvider()
     if provider_name == "kis_night_futures":
         return KISNightFuturesProvider()
-    if provider_name == "fred":
-        return FredWideProvider()
+    if provider_name == "treasury":
+        return TreasuryWideProvider()
     raise ValueError(f"Unsupported provider: {provider_name}")
 
 

@@ -28,6 +28,13 @@ US_STOCKS = [
     ("US_MU", "MU", "Micron", "Micron Technology"),
     ("US_VZ", "VZ", "Verizon", "Verizon"),
     ("US_T", "T", "AT&T", "AT&T"),
+    # SPEC-§1.1 / PAPER-§2.1 source-mandated inputs restored in Task 3a (AMD and ETFs).
+    ("US_AMD", "AMD", "AMD", "Advanced Micro Devices"),
+    ("US_SOXX", "SOXX", "SOXX ETF", "iShares Semiconductor ETF"),
+    ("US_SMH", "SMH", "SMH ETF", "VanEck Semiconductor ETF"),
+    ("US_SOXL", "SOXL", "SOXL ETF", "Direxion Daily Semiconductor Bull 3X ETF"),
+    ("US_SPY", "SPY", "SPY ETF", "SPDR S&P 500 ETF"),
+    ("US_QQQ", "QQQ", "QQQ ETF", "Invesco QQQ ETF"),
 ]
 
 
@@ -82,11 +89,12 @@ def market_data_columns() -> list[MarketDataColumn]:
             _column("commodity_copper_close", "구리 가격", "Copper close", "commodity", "COMMODITY_COPPER", "HG=F", "GLOBAL", "close", "HG=F", "yfinance"),
             _column("commodity_natural_gas_close", "천연가스 가격", "Natural gas close", "commodity", "COMMODITY_NATURAL_GAS", "NG=F", "GLOBAL", "close", "NG=F", "yfinance"),
             _column("rate_us_2y", "미국 13주 단기채 금리(^IRX)", "US 13-week T-bill yield (^IRX)", "rate", "RATE_US_2Y", "^IRX", "US", "yield", "^IRX", "fallback"),
-            _column("rate_us_2y_fred", "미국채 2년 금리(FRED DGS2)", "US 2Y yield (FRED DGS2)", "rate", "RATE_US_2Y_FRED", "DGS2", "US", "yield", "DGS2", "fred"),
+            _column("rate_us_2y_ust", "미국채 2년 금리(재무부 Par Yield)", "US 2Y yield (Treasury par yield curve)", "rate", "RATE_US_2Y_UST", "2 Yr", "US", "yield", "2 Yr", "treasury"),
+            _column("rate_us_10y_ust", "미국채 10년 금리(재무부 Par Yield)", "US 10Y yield (Treasury par yield curve)", "rate", "RATE_US_10Y_UST", "10 Yr", "US", "yield", "10 Yr", "treasury"),
             _column("rate_us_10y", "미국채 10년 금리", "US 10Y yield", "rate", "RATE_US_10Y", "^TNX", "US", "yield", "^TNX", "yfinance"),
             _column("rate_us_30y", "미국채 30년 금리", "US 30Y yield", "rate", "RATE_US_30Y", "^TYX", "US", "yield", "^TYX", "yfinance"),
             _column("rate_us_2y_10y_spread", "미국 2년-10년 금리차", "US 2Y-10Y spread", "rate", "RATE_US_2Y_10Y_SPREAD", None, "US", "spread", None, "derived"),
-            _column("rate_us_2y_10y_spread_fred", "미국 2년(FRED)-10년 금리차", "US 2Y(FRED)-10Y spread", "rate", "RATE_US_2Y_10Y_SPREAD_FRED", None, "US", "spread", None, "derived"),
+            _column("rate_us_2y_10y_spread_ust", "미국 2년-10년 금리차(재무부)", "US 2Y-10Y spread (Treasury)", "rate", "RATE_US_2Y_10Y_SPREAD_UST", None, "US", "spread", None, "derived"),
             _column("rate_kr_3y", "한국 국고채 3년 금리", "KR 3Y yield", "rate", "RATE_KR_3Y", None, "KR", "yield", None, "fallback"),
             _column("rate_kr_5y", "한국 국고채 5년 금리", "KR 5Y yield", "rate", "RATE_KR_5Y", None, "KR", "yield", None, "fallback"),
             _column("rate_kr_10y", "한국 국고채 10년 금리", "KR 10Y yield", "rate", "RATE_KR_10Y", None, "KR", "yield", None, "fallback"),

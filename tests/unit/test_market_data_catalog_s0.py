@@ -7,8 +7,12 @@ NEW_COLUMNS = [
     "us_mu_close",
     "us_mu_volume",
     "fx_dxy_close",
-    "rate_us_2y_fred",
-    "rate_us_2y_10y_spread_fred",
+    "rate_us_2y_ust",
+    "rate_us_10y_ust",
+    "rate_us_2y_10y_spread_ust",
+    "us_amd_close",
+    "us_amd_volume",
+    *[f"us_{t}_{f}" for t in ("soxx", "smh", "soxl", "spy", "qqq") for f in ("close", "volume")],
 ]
 
 
@@ -21,9 +25,27 @@ def test_new_columns_registered():
 def test_new_column_sources():
     cols = {c.column_name: c for c in market_data_columns()}
     assert cols["fx_dxy_close"].provider_symbol == "DX-Y.NYB"
-    assert cols["rate_us_2y_fred"].provider_symbol == "DGS2"
-    assert cols["rate_us_2y_fred"].primary_provider == "fred"
-    assert cols["rate_us_2y_10y_spread_fred"].primary_provider == "derived"
+    assert cols["rate_us_2y_ust"].provider_symbol == "2 Yr"
+    assert cols["rate_us_10y_ust"].provider_symbol == "10 Yr"
+    assert cols["rate_us_2y_ust"].primary_provider == "treasury"
+    assert cols["rate_us_2y_10y_spread_ust"].primary_provider == "derived"
+    assert cols["us_spy_close"].provider_symbol == "SPY"
+    assert cols["us_amd_volume"].primary_provider == "yfinance"
+
+
+def test_fred_columns_removed():
+    names = {c.column_name for c in market_data_columns()}
+    assert "rate_us_2y_fred" not in names
+    assert "rate_us_2y_10y_spread_fred" not in names
+
+
+def test_new_columns_count_and_scopes():
+    from services.data_gateway.market_data_lake.market_data_catalog import columns_for_scope
+
+    us = {c.column_name for c in columns_for_scope("us_stocks")}
+    assert {"us_amd_close", "us_soxl_volume", "us_qqq_close"} <= us
+    rates = {c.column_name for c in columns_for_scope("rates")}
+    assert {"rate_us_2y_ust", "rate_us_10y_ust", "rate_us_2y_10y_spread_ust"} <= rates
 
 
 def test_rate_us_2y_relabelled():
