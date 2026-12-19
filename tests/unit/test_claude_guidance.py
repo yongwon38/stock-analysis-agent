@@ -194,3 +194,26 @@ def test_agents_citations():
     # spec-fidelity-reviewer는 특정 요구사항이 아니라 REQUIREMENTS.md 전체를 기준으로 삼으므로 ID 인용이 없다.
     for name in AGENTS[:4]:
         check_citations(f".claude/agents/{name}.md")
+
+
+GUIDANCE_FILES = (["CLAUDE.md", "src/tchin/CLAUDE.md", "trading/CLAUDE.md", "app/CLAUDE.md",
+                   "services/report_service/CLAUDE.md"]
+                  + [f".claude/skills/{name}/SKILL.md" for name in SKILLS]
+                  + [f".claude/agents/{name}.md" for name in AGENTS])
+BLOCK_START_RE = re.compile(r"^\s*(?:[-*+]\s|\d+[.)]\s|#|```)")
+
+
+def lazy_continuations(text):
+    """'>' 인용줄 바로 다음의 일반 문장 줄(빈 줄·인용줄·목록·제목·코드 펜스가 아닌 줄)은 렌더링 때 인용에
+    합쳐진다(markdown lazy continuation). 그런 줄의 번호 목록."""
+    lines = text.splitlines()
+    return [i + 1 for i in range(1, len(lines))
+            if lines[i - 1].lstrip().startswith(">") and lines[i].strip()
+            and not lines[i].lstrip().startswith(">") and not BLOCK_START_RE.match(lines[i])]
+
+
+def test_no_lazy_continuation_after_quotes():
+    assert lazy_continuations("> 원문\n설명\n") == [2]
+    assert lazy_continuations("> 원문\n\n설명\n- 항목\n> 원문\n- 항목\n") == []
+    bad = {path: lazy_continuations(read(path)) for path in GUIDANCE_FILES}
+    assert not any(bad.values()), {p: n for p, n in bad.items() if n}

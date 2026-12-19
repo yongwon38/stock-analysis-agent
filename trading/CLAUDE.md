@@ -43,7 +43,7 @@ ID도 합집합으로 적용한다(REQUIREMENTS.md 참조).
 - 주문 전 사전검사(pre-trade check: 3중 조건, 한도, 허용 종목, 잔고)를 통과한 주문만 보낸다.
 - 주문 후 주문·체결·거부 사유·모델 버전·reference version(PAPER-§8.2-04의 "model/reference version")·예측
   시점을 DB에 기록한다. 거부된 주문도 기록한다.
-- 이상 징후(데이터 결측, drift, 한도 초과, 예측 실패) 시 기본 동작은 매매 정지 또는 baseline fallback이다.
+- 이상 징후(데이터 결측, drift, 한도 초과, 예측 실패) 시 기본 동작은 매매 정지 또는 검증된 baseline fallback이다.
   baseline fallback·운영 감시 관련 원문(매매 정지는 프로젝트 운영 규칙):
   - **SPEC-§9-10**
 > 운영: daily batch inference, 데이터 지연·missing/stale rate·drift·실현 레이블 도착 후 calibration/GPU runtime 모니터링; failure 시 검증된 baseline fallback.

@@ -247,7 +247,7 @@ r_{t,h}=-\partial_{\mu}\ell_{t,h}=\frac{(\nu_h+1)(y_{t,h}-\mu_{t,h})}{\nu_h\sigm
 ```
 
 - 전사 확신: 높음
-- 명세 대응: A_{m,h} 부분은 명세 §4의 식과 동일(논문 이미지의 ε 글꼴을 `\varepsilon`으로 전사, 명세는 `\epsilon`). φ_m 정의는 명세 §4 본문 "각 후보 atom φ_m = ∏_{j∈S_m}ũ_{t,j,r_j} (또는 지역 window)"(SPEC-§4-02)에 있다. 명세 원문:
+- 명세 대응: A_{m,h} 부분은 명세 §4의 식과 같은 형태. 표기 차이: 논문 이미지의 ε 글꼴을 `\varepsilon`으로 전사했고, 명세는 `\epsilon`으로 쓴다. φ_m 정의는 명세 §4 본문 "각 후보 atom φ_m = ∏_{j∈S_m}ũ_{t,j,r_j} (또는 지역 window)"(SPEC-§4-02)에 있다. 명세 원문:
 
 ```latex
 A_{m,h}=\frac{|\sum_t\omega_t r_{t,h}\phi_m(X_t)|}{\sqrt{\sum_t\omega_t\phi_m(X_t)^2+\epsilon}}.

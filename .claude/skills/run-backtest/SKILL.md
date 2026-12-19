@@ -69,7 +69,7 @@ config 위치는 프로젝트 운영 규칙(`trading/CLAUDE.md` 4절)이다. 인
 > 날짜 블록 bootstrap/HAC 및 종목-일 의존성 고려.
   - **SPEC-§8.1-08**
 > 비중첩 horizon 평가도 보조 보고; block length 민감도 평가.
-      LLM이 수치를 추정하지 않는다.
+  - LLM이 수치를 추정하지 않는다.
 - [ ] **backtest-validator 호출.** `backtest-validator` 에이전트에 config, 결과, 사용 모델 manifest를 넘겨
       검토받는다(체결 가정, 비용 반영, 생존자 편향, 학습 구간 중복, 지나치게 좋은 결과의 원인).
 - [ ] **결과 보고.** 비용·슬리피지 포함 여부와 기간을 명시하고, 원문대로 투자 수익 보장이 아님을 함께
