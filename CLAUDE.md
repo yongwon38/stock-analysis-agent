@@ -2,7 +2,56 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Environment Setup
+## 프로젝트
+
+T-CHIN v2 기반 다중 시계 주가 예측(다음날 종가, 약 3개월·6개월 추세)을 실제 투자에 쓰기 위한
+단계별 예측·백테스트·자동매매 프로젝트. 입력은 L일×변수 행렬(동종 종목, 관련 ETF, 거시지표, 원자재).
+
+```
+매일 데이터 갱신 → T-CHIN 예측 → 매수/매도 의견 생성 → 웹사이트 표시
+      → (검증 기간) 백테스트로 가상 수익률 시뮬레이션
+      → (승인 후) 증권사 API로 한도 안에서 자동 매매
+```
+
+기존 리서치 리포트 기능은 유지된다 (`services/report_service/CLAUDE.md`).
+
+## 현재 단계
+
+현재 단계는 `config/stage.yaml`에 있다. 작업 전에 확인하고, **단계 상향은 사용자만** 한다.
+단계에 맞지 않는 작업(예: S0에서 주문 코드 작성)은 먼저 사용자에게 확인한다.
+
+| 단계 | 이름 | 하는 일 |
+|---|---|---|
+| S0 | 연구 | 데이터 보강, baseline(P0), T-CHIN P1~P7 실험 |
+| S1 | 백테스트 | 예측 → 매매 규칙 → 비용·슬리피지 포함 시뮬레이션 |
+| S2 | 모의투자 | KIS 모의 계좌로 실제 일일 운영 |
+| S3 | 실계좌 소액 | 실계좌, 축소된 한도 |
+| S4 | 실계좌 운영 | 정식 한도 (이상 시 S2로 강등) |
+
+승격 기준 수치는 시험 시작 전에 사용자가 `config/promotion_criteria.yaml`에 고정한다.
+이상 징후(데이터 결측, drift, 한도 초과, 예측 실패) 시 baseline fallback 또는 매매 정지가 기본 동작이다.
+
+## 절대 원칙
+
+세부는 폴더별 CLAUDE.md를 따른다.
+
+1. 미래 정보 누수 금지: 모든 피처는 `available_at ≤ cutoff`. 한국·미국 날짜 직접 조인 금지.
+2. 확증 구간(P)은 잠금. 하이퍼파라미터·피처·후보 선택에 사용 금지.
+3. baseline보다 낫지 않으면 채택하지 않는다. 단순 baseline 채택도 정당한 결과다.
+4. 수치 계산은 코드가 한다. LLM이 수익률·지표를 추정하지 않는다.
+5. 실계좌 주문 경로, 위험 한도, 승격 기준, 단계 파일은 Claude가 수정하지 않는다 (hook으로 강제).
+6. 비밀정보는 `.env`/GitHub Secrets에만. 코드·노트북·문서에 하드코딩 금지.
+7. T-CHIN 논문·명세 내용을 임의로 생략·단순화·변경하지 않는다. 기준은 `docs/research/tchin_v2/` 원문과
+   `REQUIREMENTS.md`, 변경은 `DEVIATIONS.md` 기록 + 사용자 승인으로만 한다. 방법론 지침은 요구사항 ID와
+   원문 인용으로만 쓴다 (이 파일에 방법론을 요약하지 않는다).
+
+## 매매 의견 원칙
+
+의견은 모델 출력(예측 분포, 상승확률, 분위수)과 사전 정의 규칙에서 기계적으로 도출하고, 근거·기준일·
+불확실성·리스크를 함께 표시한다. LLM이 임의로 "사라/팔아라"를 만들지 않는다. 의견에는 항상 모델 버전과
+예측 시점을 붙인다. 실계좌 주문은 단계(S3 이상)·`TRADING_MODE`·킬스위치 3중 조건이 모두 충족될 때만 가능하다.
+
+## 환경 설정
 
 **Important — Windows Korean-path workaround**: `pip install -e .` creates a `.pth` file in
 site-packages that contains the project path. Because this project lives under a Korean-character
@@ -12,132 +61,60 @@ directory, Python's `cp949` codec cannot read it back, crashing the site module.
 The same applies to `uv`: plain `uv sync` / `uv run` install the project in editable mode and
 write the same `.pth` file. Locally use `uv sync --all-extras --no-install-project`, then run
 `.\.venv\Scripts\python.exe` directly. If `.venv/Lib/site-packages/_editable_impl_stock_analysis_agent.pth`
-appears, delete it.
-
-Instead, install dependencies only and use `PYTHONPATH`:
+appears, delete it. Set `PYTHONPATH` before any python/pytest command (run from the repo root):
 
 ```powershell
-# Install all dependencies (do NOT pass the project path to -e)
-pip install anthropic pydantic pydantic-settings python-dotenv yfinance httpx finance-datareader pykrx requests pandas numpy ta jinja2 markdown typer rich fastapi "uvicorn[standard]"
-pip install pytest pytest-asyncio pytest-cov respx responses mypy ruff
-
-# Set PYTHONPATH before any python/pytest command
-# Run from the repository root (the folder containing this file)
 $env:PYTHONPATH = (Get-Location).Path
 ```
 
-**NumPy version note**: The Anaconda base environment has NumPy 2.5 but older pandas/yfinance
-compiled against NumPy 1.x. If pandas ImportError appears, run:
-```powershell
-pip install "numpy<2" --upgrade
-```
+NumPy note: if pandas ImportError appears with NumPy 2.x, run `pip install "numpy<2" --upgrade`.
+환경 변수는 `.env`(`.env.example` 참고). 파일은 UTF-8로 쓴다.
 
-## Running Tests
+## 명령어
 
 ```powershell
-# From the project root with PYTHONPATH set (see above):
+# 단위 테스트 / hook 테스트 (PYTHONPATH 설정 후)
+PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/unit -q -p no:cacheprovider
+PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/hooks -q -p no:cacheprovider
 
-# Unit tests only (no I/O, always fast)
-python -m pytest tests/unit/ -v
-
-# Cache integration test
-python -m pytest tests/integration/test_cache.py -v
-
-# All non-live tests (requires pandas/yfinance to be importable)
-python -m pytest tests/ -m "not live" -v
-
-# Single test file
-python -m pytest tests/unit/test_valuation.py -v
-```
-
-## Running the CLI
-
-```powershell
-# Copy and fill .env.example → .env first
+# 리서치 리포트 CLI
 python -m apps.cli.main AAPL --market US
 python -m apps.cli.main 005930 --market KR
+
+# 일일 시장 데이터 파이프라인
+python -m pipelines.run_daily_wide_market_data --days 7
 ```
 
-## Architecture
+실험·백테스트 명령은 구현되면 추가한다.
 
-```
-Entry:  apps/cli/main.py (Typer)  |  apps/api/main.py (FastAPI)
-            └── pipelines/analysis_pipeline.py
-                    └── services/report_service/agent.py
-                            (Anthropic SDK tool_use loop)
-                        └── services/report_service/tools.py (ToolExecutor)
-                            ├── services/data_gateway/registry.py  (DataGateway)
-                            │     providers: yfinance, fmp, fdr, pykrx, dart
-                            └── services/calculation_engine/engine.py (CalculationEngine)
-                                  modules: valuation, profitability, liquidity,
-                                           leverage, growth, efficiency, dupont, technical
-```
+## 지침 지도
 
-**Critical invariant**: Claude receives only pre-computed values from `ToolExecutor.execute()`.
-It never estimates or calculates financial figures itself.
+폴더별 CLAUDE.md (해당 폴더 작업 시 적용):
+- `tchin/CLAUDE.md` — T-CHIN 모델·데이터·학습 규칙
+- `trading/CLAUDE.md` — 매매 규칙·백테스트·브로커 연동
+- `app/CLAUDE.md` — 예측·의견 웹 대시보드
+- `services/report_service/CLAUDE.md` — 리서치 리포트 기능 (12섹션 등)
 
-Every data object carries `provenance: DataProvenance(source, as_of_date, fetched_at)`.
+Skills (`.claude/skills/`):
+- `run-experiment` — T-CHIN 실험(P0~P7) 실행 절차
+- `add-data-source` — 데이터 소스 추가 절차 (available_at 포함)
+- `run-backtest` — 백테스트 실행 절차
+- `promote-model` — 모델/단계 승격 심사 절차
+- `daily-ops-check` — 일일 운영 점검
 
-`free_cash_flow` is always computed as `OCF - abs(capex)` in `CashFlowStatement` — never
-sourced directly, since provider definitions diverge.
+Subagents (`.claude/agents/`):
+- `leakage-auditor` — 미래 정보 누수 검사
+- `experiment-reviewer` — 실험 설계·결과 검토
+- `backtest-validator` — 백테스트 유효성 검토
+- `trading-safety-reviewer` — 주문 경로·한도·킬스위치 검토
+- `spec-fidelity-reviewer` — 구현·실험·지침의 논문·명세 원문 충실도 검사 (읽기 전용)
 
-## Key Files
+Hooks (`.claude/hooks/`, `.claude/settings.json`):
+- `guard_protected_files.py` — 단계·위험한도·승격기준·주문 경로 파일 수정 차단/확인
+- `guard_secrets.py` — `.env` 읽기와 코드에 비밀정보 쓰기 차단
+- `guard_bash.py` — 실계좌 주문, force push, `.env`·보호 파일 접근 등 위험한 Bash 명령 차단
+- `run_leakage_tests.py` — 데이터 코드 수정 후 누수·데이터 계약 테스트 자동 실행
+- `session_context.py` — 세션 시작 시 단계·킬스위치 상태·마지막 파이프라인 실행 주입
 
-| File | Purpose |
-|---|---|
-| `services/data_gateway/models.py` | All Pydantic data models with provenance |
-| `services/data_gateway/registry.py` | Routes requests to providers; handles caching |
-| `services/calculation_engine/engine.py` | Aggregates all ratio calculators |
-| `services/report_service/agent.py` | Anthropic tool_use loop |
-| `services/report_service/tools.py` | Tool definitions + ToolExecutor dispatch |
-| `services/report_service/prompts.py` | System prompt (enforces no LLM calculations) |
-| `config/settings.py` | pydantic-settings; reads `.env` |
-
-## Environment Variables (`.env`)
-
-| Variable | Required | Default | Notes |
-|---|---|---|---|
-| `ANTHROPIC_API_KEY` | Yes | — | |
-| `CLAUDE_MODEL` | No | `claude-sonnet-4-6` | |
-| `DART_API_KEY` | For KR stocks | — | DART OpenAPI |
-| `FMP_API_KEY` | No | — | yfinance used as fallback |
-| `ALPHA_VANTAGE_API_KEY` | No | — | |
-| `CACHE_TTL_SECONDS` | No | `3600` | |
-| `REPORT_FORMAT` | No | `markdown` | `markdown` or `html` |
-
-## Agent Behavior Principles
-
-### Analysis Rules
-
-- **Role**: 주식 투자 리서치 보조자다. 투자 판단을 대신하지 않는다.
-- **No directional calls**: 특정 종목에 대해 "사라", "팔아라", "무조건 오른다"라고 단정하지 않는다.
-- **Risk disclosure**: 모든 분석에 손실 가능성과 리스크를 포함한다.
-- **No unverified sources**: 출처가 없는 루머는 분석에 사용하지 않는다.
-- **Date attribution**: 최신 주가, 실적, 뉴스, 금리, 환율, 공시는 반드시 기준일을 표시한다.
-- **Calculation source**: 재무 수치와 밸류에이션 계산은 `CalculationEngine.calculate_all()`
-  (`services/calculation_engine/engine.py`) 결과만 사용한다. LLM이 직접 수치를 추정하거나 계산하는 것은 엄격히 금지한다.
-
-### Required Report Sections
-
-최종 리포트에는 아래 12개 섹션을 항상 포함한다:
-
-| 섹션 | 내용 |
-|---|---|
-| A. 한 줄 요약 | 종목의 핵심을 한 문장으로 |
-| B. 기업 개요와 핵심 사업 | 사업 모델, 주요 제품/서비스, 시장 위치 |
-| C. 투자 포인트 | 이 종목을 주목하는 이유 |
-| D. 실적 흐름 | 매출·이익 추세, 최근 분기 하이라이트 |
-| E. 재무 안정성 | 유동성·레버리지·현금흐름 |
-| F. 밸류에이션 | P/E, P/B, EV/EBITDA 등 멀티플 분석 |
-| G. 산업 및 경쟁 구도 | 시장 구조, 주요 경쟁사, 시장점유율 |
-| H. 성장 동력 | 향후 매출·이익 성장을 이끌 요인 |
-| I. 주요 리스크 | 하락 시나리오를 유발할 수 있는 위험 요인 |
-| J. 상승/중립/하락 시나리오 | 세 가지 경우의 수와 각 트리거 |
-| K. 추가 확인 질문 | 판단 전 추가로 확인해야 할 사항 |
-| L. 보수적 관점의 최종 의견 | 리스크를 강조한 균형 잡힌 종합 의견 |
-
-## Extension Points
-
-- **ML price prediction**: implement `services/model_service/base.BaseModelService`; the stub returns `is_available()=False` which suppresses the `predict_price` tool from Claude
-- **Backtesting**: implement `services/backtest_engine/base.BaseBacktestEngine`; same gating pattern
-- **New data provider**: implement `services/data_gateway/base.BaseDataProvider`, add one line to `DataGateway._register_providers()`
+원문 자료 (`docs/research/tchin_v2/`): 명세 md, 논문 pdf, 논문 txt, 수식 md, `REQUIREMENTS.md`(요구사항 ID와
+원문 인용), `DEVIATIONS.md`(승인된 변경 기록).
