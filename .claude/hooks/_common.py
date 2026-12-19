@@ -113,3 +113,49 @@ def emit_post_block(reason: str) -> None:
 def emit_session_context(text: str) -> None:
     _write({"hookSpecificOutput": {"hookEventName": "SessionStart",
                                    "additionalContext": text}})
+
+
+# ---- secrets ---------------------------------------------------------------
+
+def is_env_file(path: str) -> bool:
+    if not isinstance(path, str) or not path:
+        return False
+    base = path.replace("\\", "/").rstrip("/").split("/")[-1].rstrip(" .").lower()
+    if base == ".env.example":
+        return False
+    return base == ".env" or base.startswith(".env.") or base.endswith(".env")
+
+
+_PG_RE = re.compile(r"postgres(?:ql)?(?:\+\w+)?://[^:\s/@]+:([^@\s]+)@([^\s/:'\"]+)")
+_PG_PLACEHOLDER_PW = ("your_password", "pass", "password", "***", "<")
+_PG_PLACEHOLDER_HOST = ("example.com", "localhost", "127.0.0.1", "your_host")
+
+_SECRET_PATTERNS = (
+    ("anthropic_key", re.compile(r"sk-ant-[A-Za-z0-9_-]{20,}")),
+    ("aws_key", re.compile(r"AKIA[0-9A-Z]{16}")),
+    ("private_key", re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----")),
+    ("jwt", re.compile(r"eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.")),
+    ("kis_app_credential",
+     re.compile(r"(?i)app_?(?:key|secret)[\"']?\s*[=:]\s*[\"']?[A-Za-z0-9+/=]{30,}")),
+)
+
+
+def _has_real_postgres_url(text: str) -> bool:
+    for m in _PG_RE.finditer(text):
+        pw, host = m.group(1).lower(), m.group(2).lower()
+        if pw.startswith(_PG_PLACEHOLDER_PW) or host in _PG_PLACEHOLDER_HOST:
+            continue
+        return True
+    return False
+
+
+def find_secrets(text: str) -> List[str]:
+    found = []  # type: List[str]
+    if not isinstance(text, str) or not text:
+        return found
+    if _has_real_postgres_url(text):
+        found.append("postgres_url_with_password")
+    for name, rx in _SECRET_PATTERNS:
+        if rx.search(text):
+            found.append(name)
+    return found
