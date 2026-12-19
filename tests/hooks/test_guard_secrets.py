@@ -49,3 +49,14 @@ def test_multiedit_and_env_variants(run_hook, fake_root):
 def test_malformed_input_allowed(run_hook, fake_root):
     assert run_hook("guard_secrets", {"tool_name": "Write", "tool_input": "x"}, fake_root) is None
     assert run_hook("guard_secrets", {"tool_name": "Write"}, fake_root) is None
+
+def test_pass_prefixed_real_passwords_denied(run_hook, fake_root):
+    for url in ("postgresql://postgres.abc:passw0rd123@db.supabase.com:6543/postgres",
+                "postgresql://u:password1@db.example.org:5432/x"):
+        ev = {"tool_name": "Write", "tool_input": {"file_path": str(fake_root / "a.py"), "content": url}}
+        assert decision(run_hook("guard_secrets", ev, fake_root)) == "deny", url
+
+def test_angle_bracket_password_allowed(run_hook, fake_root):
+    ev = {"tool_name": "Write", "tool_input": {"file_path": str(fake_root / "a.py"),
+          "content": "postgresql://u:<password>@db.supabase.com:5432/x"}}
+    assert run_hook("guard_secrets", ev, fake_root) is None

@@ -127,7 +127,7 @@ def is_env_file(path: str) -> bool:
 
 
 _PG_RE = re.compile(r"postgres(?:ql)?(?:\+\w+)?://[^:\s/@]+:([^@\s]+)@([^\s/:'\"]+)")
-_PG_PLACEHOLDER_PW = ("your_password", "pass", "password", "***", "<")
+_PG_PLACEHOLDER_PW = ("your_password", "pass", "password", "***")
 _PG_PLACEHOLDER_HOST = ("example.com", "localhost", "127.0.0.1", "your_host")
 
 _SECRET_PATTERNS = (
@@ -143,7 +143,7 @@ _SECRET_PATTERNS = (
 def _has_real_postgres_url(text: str) -> bool:
     for m in _PG_RE.finditer(text):
         pw, host = m.group(1).lower(), m.group(2).lower()
-        if pw.startswith(_PG_PLACEHOLDER_PW) or host in _PG_PLACEHOLDER_HOST:
+        if pw in _PG_PLACEHOLDER_PW or pw.startswith("<") or host in _PG_PLACEHOLDER_HOST:
             continue
         return True
     return False
