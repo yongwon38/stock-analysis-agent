@@ -5,6 +5,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 
 import httpx
+from dotenv import load_dotenv
 
 from services.data_gateway.market_data_lake.daily_market_schemas import (
     MarketDataIngestionRun,
@@ -181,6 +182,7 @@ def _provider(provider_name: str):
 
 
 def main(argv: list[str] | None = None) -> None:
+    load_dotenv(override=False)
     parser = argparse.ArgumentParser(description="Wide-format market data backfill.")
     parser.add_argument("--start", required=True, type=date.fromisoformat)
     parser.add_argument("--end", required=True, type=date.fromisoformat)
