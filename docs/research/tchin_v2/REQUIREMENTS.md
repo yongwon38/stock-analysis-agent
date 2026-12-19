@@ -449,8 +449,8 @@
 ### SPEC-§3.2-01
 - 출처: 명세 §3.2
 - 영역: model
-- 출처 차이: 논문 p.5 수식은 Y_{t,h}, μ_{t,h}, σ_{t,h}(자산 첨자 a 없음)로 표기하고 Var(Y
-- 수식: `T-CHIN_v2_논문_수식.md` — 𝓕_t)=σ_h²ν_h/(ν_h−2)를 추가
+- 출처 차이: 논문 p.5 수식은 Y_{t,h}, μ_{t,h}, σ_{t,h}(자산 첨자 a 없음)로 표기하고 Var(Y|𝓕_t)=σ_h²ν_h/(ν_h−2)를 추가
+- 수식: `T-CHIN_v2_논문_수식.md` — p.5 — Student-t 분포 수식 / p.5 — ν_h, Var 수식
 > Y_{a,t,h}|\mathcal F_t\sim t_{\nu_h}(\mu_{a,t,h},\sigma_{a,t,h}),\quad
 > \mu=\eta_{\mu,h},\quad \sigma=\exp(\eta_{s,h}),\quad \nu_h=2+\operatorname{softplus}(d_h).
 

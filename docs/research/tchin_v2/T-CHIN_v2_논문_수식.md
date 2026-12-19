@@ -307,7 +307,14 @@ D_{S,t,h}=F_{S,h}(X_S)-F_{S,h,0},\qquad \mathrm{TLIC}_{S,t,h}=D_{S,t,h}
 ## p.7 — log-scale head에도 별도 기여도를 계산한다. 기본 항과 context의 차이를 모두 포함해야 완전성이 성립한다. (§6.2 제목 아래 둘째 식)
 - 식 이름: H^FD 수식
 - 관련 요구사항: PAPER-§6.2-01, SPEC-§6.2-04
-- (a) 명세 §6.2의 식과 동일. 명세 원문:
+- (b) 전사:
+
+```latex
+H^{\mathrm{FD}}_{jk}=\frac{f_{++}-f_{+-}-f_{-+}+f_{--}}{4\delta_j\delta_k}
+```
+
+- 전사 확신: 높음
+- 명세 대응: 명세 §6.2의 식과 같은 형태. 표기 차이: 논문 이미지는 위첨자 FD를 정체(upright, `\mathrm{FD}`)로 쓰고, 명세는 이탤릭 `H^{FD}`로 쓴다. 명세 원문:
 
 ```latex
 H^{FD}_{jk}=\frac{f_{++}-f_{+-}-f_{-+}+f_{--}}{4\delta_j\delta_k}.
@@ -316,14 +323,19 @@ H^{FD}_{jk}=\frac{f_{++}-f_{+-}-f_{-+}+f_{--}}{4\delta_j\delta_k}.
 ## p.7 — 명시적 basis와 달리 pooled TCN의 gradient는 정확한 lag contribution이 아니다. (§6.3 제목 아래)
 - 식 이름: D_S^price 수식
 - 관련 요구사항: PAPER-§6.3-01, SPEC-§6.3-01
-- (a) 명세 §6.3의 식(첫 부분)과 동일. 논문 이미지는 `\exp(\mu)-\exp(\mu_0)`처럼 괄호를 쓰고, 명세의 둘째 부분 `\widehat P_{t+h}^{(.5)}=P_t e^{\mu_0}+\sum_S D_S^{price}+D_{context}^{price}`는 논문에 없다. 명세 원문:
+- (b) 전사:
+
+```latex
+D_S^{\mathrm{price}}=P_t\frac{\exp(\mu)-\exp(\mu_0)}{\mu-\mu_0}D_S
+```
+
+- 전사 확신: 높음
+- 명세 대응: 명세 §6.3 식의 첫 부분과 같은 형태. 표기 차이: 논문 이미지는 `\exp(\mu)-\exp(\mu_0)`처럼 괄호를 쓰고(명세는 `\exp\mu-\exp\mu_0`), 위첨자 price를 정체로 쓴다. 명세의 둘째 부분 `\widehat P_{t+h}^{(.5)}=P_t e^{\mu_0}+\sum_S D_S^{price}+D_{context}^{price}`는 논문에 없다. 명세 원문:
 
 ```latex
 D_S^{price}=P_t\frac{\exp\mu-\exp\mu_0}{\mu-\mu_0}D_S,
 \qquad \widehat P_{t+h}^{(.5)}=P_t e^{\mu_0}+\sum_S D_S^{price}+D_{context}^{price}.
 ```
-
-- 논문 이미지 전사(참고): `D_S^{\mathrm{price}}=P_t\frac{\exp(\mu)-\exp(\mu_0)}{\mu-\mu_0}D_S` — 전사 확신: 높음
 
 ## p.8 — 시간순 OOF 교사 예측을 이용한 증류 모델과 기본 예측을 T-CHIN으로 보정하는 Hybrid를 별도 실험한다.
 - 식 이름: Hybrid 수식
@@ -352,7 +364,14 @@ R^2_{\mathrm{OOS},h}=1-\frac{\sum_t\left(y_{t,h}-\widehat y_{t,h}\right)^2}{\sum
 ## p.9 — 투자 수익을 보장하거나 실제 높은 R²를 전제하지 않는다. (p.8 마지막 문장, p.9 §8.1 제목 바로 아래 "공통 시장 요인, 자기상관, …" 앞)
 - 식 이름: 합성 DGP 수식
 - 관련 요구사항: PAPER-§8.1-01, SPEC-§8.3-02
-- (a) 명세 §8.3의 식과 동일. 명세 원문:
+- (b) 전사:
+
+```latex
+y_{t,h}^*=\beta_h^\top z_t+\sum_r a_{r,h}(R_t)u_{j,t-\ell_r}u_{k,t-m_r}+\delta_h\prod_{j\in S}v_{j,t-\ell_j}+\varepsilon_{t,h}
+```
+
+- 전사 확신: 높음
+- 명세 대응: 명세 §8.3의 식과 같은 형태. 표기 차이: 논문 이미지의 ε 글꼴을 `\varepsilon`으로 전사했고(φ_m, A_{m,h} 수식 항목과 같은 처리), 명세는 `\epsilon`으로 쓴다. 명세 원문:
 
 ```latex
 y_{t,h}^*=\beta_h^\top z_t+\sum_r a_{r,h}(R_t)u_{j,t-\ell_r}u_{k,t-m_r}
