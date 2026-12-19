@@ -19,7 +19,7 @@ ID까지 읽고(합집합 적용) 그 문장과 config·manifest·평가 코드�
 - [ ] baseline 강도 — SPEC-§8.2-01, PAPER-§7.1-08, SPEC-§7-14, PAPER-§7.1-06, SPEC-§9-07
 - [ ] 통계적 불확실성(block bootstrap/CI) — SPEC-§8.1-06, SPEC-§8.1-07, SPEC-§8.1-08, PAPER-§7.2-04, SPEC-§8.2-11, SPEC-§9-07
 - [ ] 지표 기록 — SPEC-§8.1-09, SPEC-§8.1-10, PAPER-§7.2-05
-- [ ] 과적합 신호 — SPEC-§4.2-04, SPEC-§8.2-10
+- [ ] 과적합 신호 — SPEC-§4.2-04, PAPER-§5.1-08, SPEC-§8.2-06
 - [ ] 재현성 기록 — SPEC-§9-06, PAPER-§재현성-03, PAPER-§재현성-04
 
 수치는 manifest·평가 산출물에 코드로 계산되어 저장된 값만 인용한다. 원문과 다른 점이 보이면 `DEVIATIONS.md`에

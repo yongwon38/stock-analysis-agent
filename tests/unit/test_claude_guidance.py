@@ -114,6 +114,9 @@ AGENTS = ("leakage-auditor", "experiment-reviewer", "backtest-validator", "tradi
 def test_spec_fidelity_reviewer_scope():
     text = read(".claude/agents/spec-fidelity-reviewer.md")
     assert "REQUIREMENTS.md" in text and "DEVIATIONS.md" in text and "사용자 승인" in text
+    assert "## 입력/범위" in text and "# REQ:" in text and "출처 차이:" in text
+    for src in ("T-CHIN_v2_개발및실험명세.md", "T-CHIN_v2_논문초안.txt", "T-CHIN_v2_논문_수식.md"):
+        assert src in text, src
 
 
 def test_agents_are_read_only():
@@ -124,6 +127,7 @@ def test_agents_are_read_only():
         tools = {t.strip() for t in fm["tools"].split(",")}
         assert tools == {"Read", "Grep", "Glob", "Bash"}, name
         assert "통과" in text and "조건부" in text and "실패" in text and "파일:줄" in text
+        assert "파일 수정·git 쓰기" in text and ".env" in text, name
 
 
 def test_agents_citations():
