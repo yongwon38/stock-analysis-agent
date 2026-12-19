@@ -91,6 +91,11 @@ def test_grep_glob_env_denied(run_hook, fake_root, glob):
     assert decision(run_hook("guard_secrets", grep(glob), fake_root)) == "deny", glob
 
 
+@pytest.mark.parametrize("glob", [".e*", ".[e]nv", "**/.e*"])
+def test_grep_dot_glob_asks(run_hook, fake_root, glob):
+    assert decision(run_hook("guard_secrets", grep(glob), fake_root)) == "ask", glob
+
+
 @pytest.mark.parametrize("glob", ["*.py", "*", "**/*.md", E + ".example", "*" + E + ".example", None, ""])
 def test_grep_glob_allowed(run_hook, fake_root, glob):
     assert run_hook("guard_secrets", grep(glob), fake_root) is None, glob

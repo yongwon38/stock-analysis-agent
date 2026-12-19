@@ -26,7 +26,9 @@ MAX_DEPTH = 4
 # ---- live trading ------------------------------------------------------------------------------
 LIVE_DOMAIN = "openapi.koreainvestment.com"
 LIVE_VALUE_RE = re.compile(r"TRADING_MODE\s*=\s*[\"']?live\b", re.I)
-LIVE_PS_RE = re.compile(r"\$env:TRADING_MODE\s*=\s*[\"']?live\b", re.I)
+LIVE_PS_RE = re.compile(r"\$\{?env:TRADING_MODE\}?\s*=\s*[\"']?live\b", re.I)
+PS_ENV_TM_RE = re.compile(r"^(?:-\w+:)?env:[\\/]?trading_mode$", re.I)
+HOOKSPATH_ENV_RE = re.compile(r"^GIT_CONFIG_(?:PARAMETERS|KEY_\d+)=.*core\.hookspath", re.I)
 LIVE_NET_RE = re.compile(r"SetEnvironmentVariable\s*\(\s*[\"']TRADING_MODE[\"']\s*,\s*[\"']live", re.I)
 LIVE_CODE_RE = re.compile(r"[\"']TRADING_MODE[\"']\s*(?:\]\s*=|,|:)\s*[\"']live", re.I)
 
@@ -53,7 +55,19 @@ SEP_OPS = {"&&", "||", ";;", "|&", ";", "&", "|", "(", ")", "\n"}
 WRITE_REDIRS = {">", ">>", ">|", "&>", "&>>", "<>", "*>", "*>>", ">&"}
 KEYWORDS = {"{", "}", "!", "if", "then", "else", "elif", "fi", "do", "done", "while", "until", "coproc"}
 WRAPPERS = {"sudo", "doas", "env", "command", "builtin", "nohup", "time", "exec", "nice", "ionice",
-            "timeout", "xargs", "stdbuf", "chronic"}
+            "timeout", "xargs", "stdbuf", "chronic", "watch", "parallel", "busybox"}
+WRAPPER_VALUE_OPTS = {
+    "xargs": {"-a", "-I", "-n", "-P", "-d", "-E", "-L", "-s", "--arg-file", "--delimiter", "--max-args",
+              "--max-procs", "--replace", "--eof", "--max-lines", "--max-chars"},
+    "watch": {"-n", "--interval", "-d"},
+    "sudo": {"-u", "-g", "-C", "-D"},
+    "nice": {"-n", "--adjustment"},
+    "ionice": {"-c", "-n", "-p"},
+    "env": {"-u", "--unset", "-C", "--chdir", "-S"},
+    "timeout": {"-s", "-k", "--signal", "--kill-after"},
+    "parallel": {"-j", "--jobs", "-S", "--sshlogin"},
+    "stdbuf": {"-i", "-o", "-e"},
+}
 RUNNERS = {"uv", "poetry", "pipenv", "conda", "pdm", "hatch", "rye"}
 SHELLS = {"bash", "sh", "zsh", "dash", "ksh"}
 PWSH = {"pwsh", "powershell"}
@@ -121,6 +135,10 @@ A_PIPE = ("파이프로 받은 대상을 지우거나 옮기거나 쓰는 명령
           "킬스위치가 없는지 확인해 주세요.")
 A_CLEAN = "`git clean -x/-X`는 무시된 파일(config/KILL_SWITCH, .env 등)도 지웁니다. 확인해 주세요."
 A_ENC = "인코딩된 PowerShell 명령은 자동으로 판단할 수 없습니다. 확인해 주세요."
+A_STASH = "`git stash -a/-u`는 무시·추적 안 된 파일(config/KILL_SWITCH, .env 등)까지 치웁니다. 확인해 주세요."
+A_PUSHDEL = "원격 브랜치 삭제·미러 푸시(--mirror, --delete, :ref)입니다. 확인해 주세요."
+A_ENVGLOB = "와일드카드(%s)가 `.env` 계열 파일을 고를 수 있습니다. 대상이 맞는지 확인해 주세요."
+A_ENVCODE = "인라인 코드가 `.env` 계열 경로를 언급하면서 파일을 읽습니다. `.env`를 읽지 않는지 확인해 주세요."
 A_FIND = "find가 보호 파일·킬스위치를 포함할 수 있는 범위(%s)에서 삭제·실행합니다. 확인해 주세요."
 
 
@@ -143,6 +161,7 @@ class Ctx(object):
         self.text = text
         self.asks = []
         self.git = []  # (subcommand, -C dir or "", commit_all)
+        self.cwd = ""  # directory entered by an earlier `cd` in the same command line
 
     def ask(self, reason):
         if reason not in self.asks:
@@ -150,11 +169,12 @@ class Ctx(object):
 
 
 class Word(object):
-    __slots__ = ("text", "subs")
+    __slots__ = ("text", "subs", "opaque")
 
     def __init__(self):
         self.text = ""
         self.subs = []  # command substitutions found outside single quotes
+        self.opaque = False  # value comes from a subexpression / scriptblock the hook cannot resolve
 
     def __repr__(self):
         return "W(%r)" % self.text
@@ -179,6 +199,11 @@ def _read_subst(s, i, opener):
         if j < 0:
             raise LexError("백틱이 닫히지 않음")
         return s[i:j], j + 1
+    return _read_balanced(s, i, "(", ")")
+
+
+def _read_balanced(s, i, open_ch, close_ch):
+    """s[i] is just after open_ch. Return (inner, index after the matching close_ch)."""
     depth, j, quote = 1, i, None
     while j < len(s):
         c = s[j]
@@ -187,14 +212,14 @@ def _read_subst(s, i, opener):
                 quote = None
         elif c in "'\"":
             quote = c
-        elif c == "(":
+        elif c == open_ch:
             depth += 1
-        elif c == ")":
+        elif c == close_ch:
             depth -= 1
             if depth == 0:
                 return s[i:j], j + 1
         j += 1
-    raise LexError("$( 가 닫히지 않음")
+    raise LexError("%s 가 닫히지 않음" % open_ch)
 
 
 def _find_subs(text):
@@ -286,6 +311,20 @@ def lex(s, ps=False):
                 toks.append(w)
                 i = end + 3
                 continue
+        if ps and c in "({":
+            # PowerShell (subexpression) and {scriptblock}: one opaque word whose inside is checked as commands.
+            close = ")" if c == "(" else "}"
+            inner, j = _read_balanced(s, i + 1, c, close)
+            if cur is None:
+                cur = Word()
+            if c == "{" and cur.text.endswith("$"):  # ${env:NAME} variable syntax, not a block
+                cur.text += "{" + inner + "}"
+            else:
+                cur.text += c + inner + close
+                cur.subs.append(re.sub(r"([\"'])\s*\+\s*\1", "", inner))  # ('.e'+'nv') -> ('.env')
+                cur.opaque = True
+            i = j
+            continue
         op = None
         for o in OPS:
             if s.startswith(o, i):
@@ -381,6 +420,7 @@ def lex(s, ps=False):
             inner, i = _read_subst(s, i + 2, "$(")
             cur.subs.append(inner)
             cur.text += "$(" + inner + ")"
+            cur.opaque = True
         elif c == "`" and not ps:
             inner, i = _read_subst(s, i + 1, "`")
             cur.subs.append(inner)
@@ -487,15 +527,26 @@ def path_level(text, root, kind, mode):
     raw = (text or "").strip()
     if raw.lower() in NULL_TARGETS:
         return None
+    if raw[:1] in "({" or raw.startswith("@("):
+        return "ask"  # PowerShell subexpression/scriptblock: the real path is computed at run time
     t = _norm(raw)
     segs = t.split("/")
     if "__pycache__" in segs and ".." not in segs:
         return None
+    seg_re = PROT_SEG_RE if kind == "prot" else KILL_RE
+    if re.search(r"\{[^{}]*,[^{}]*\}", t):  # bash brace expansion: config/{stage,x}.yaml
+        if seg_re.search(t):
+            return "deny"
+        levels = [path_level(x, root, kind, mode) for x in _expand_braces(t)]
+        return "ask" if any(levels) else None
+    if re.search(r"~\d", t):  # 8.3 short name (STAGE~1.YAM, CLAUDE~1): compare by stem
+        t83 = "/".join("*" + re.sub(r"~\d.*$", "", s) + "*" if re.search(r"~\d", s) else s for s in segs)
+        return "ask" if _glob_hits(t83, root, kind) else None
     if VAR_RE.search(t) or any(ch in t for ch in GLOB_CHARS):
         return "ask" if _glob_hits(_norm(VAR_RE.sub("*", t)), root, kind) else None
     exact = PROT_RELS if kind == "prot" else (KILL_REL,)
     dirs = PROT_DIRS if kind == "prot" else ()
-    if (PROT_SEG_RE if kind == "prot" else KILL_RE).search(t):
+    if seg_re.search(t):
         return "deny"
     rel = _common.rel_path(t, root)
     if rel is not None:
@@ -509,12 +560,30 @@ def path_level(text, root, kind, mode):
     return None
 
 
+def _expand_braces(pat):
+    m = re.search(r"\{([^{}]*)\}", pat)
+    if not m or "," not in m.group(1):
+        return [pat]
+    out = []
+    for alt in m.group(1).split(","):
+        out.extend(_expand_braces(pat[:m.start()] + alt + pat[m.end():]))
+    return out[:64]
+
+
 def judge(ctx, text, root, kind, mode):
     level = path_level(text, root, kind, mode)
+    rawt = (text or "").strip()
+    if ctx.cwd and rawt and rawt[:1] not in "/\\$({~" and not re.match(r"^[A-Za-z]:", rawt):
+        alt = path_level(ctx.cwd.rstrip("/\\") + "/" + rawt, root, kind, mode)  # after `cd config && rm x`
+        cwd_abs = ctx.cwd[:1] in "/\\" or re.match(r"^[A-Za-z]:", ctx.cwd)
+        if cwd_abs and not VAR_RE.search(ctx.cwd):
+            level = alt  # the relative path really lives under that absolute directory
+        elif alt == "deny" or (alt == "ask" and level is None):
+            level = alt
     if level == "deny":
         deny(R_KILL if kind == "kill" else R_PROT)
     if level == "ask":
-        wild = VAR_RE.search(text) or any(ch in text for ch in GLOB_CHARS)
+        wild = VAR_RE.search(text) or any(ch in text for ch in GLOB_CHARS + "{(~")
         ctx.ask((A_WILD if wild else A_DIR) % text)
 
 
@@ -548,8 +617,9 @@ def _argv0(argv):
         if name in WRAPPERS and k + 1 < len(argv):
             via.append(name)
             k += 1
+            value_opts = WRAPPER_VALUE_OPTS.get(name, ())
             while k < len(argv) and _is_opt(argv[k].text):
-                k += 1
+                k += 2 if argv[k].text in value_opts else 1
             if name == "timeout" and k < len(argv) and re.match(r"^[\d.]+[smhd]?$", argv[k].text):
                 k += 1
             continue
@@ -613,13 +683,30 @@ GH_DATA_OPTS = {"-t", "--title", "-b", "--body", "-n", "--notes", "--subject", "
                 "-f", "--raw-field", "-q", "--jq", "--search", "-S"}
 
 
-def _data_idx(name, argv, start):
-    """Indexes of argv words that are inert data (messages, search patterns, echo text)."""
+def _data_idx(name, argv, start, ps=False):
+    """Indexes of argv words that are inert data (messages, search patterns, echo text, -Value)."""
     base = start + 1
     args = argv[base:]
     if name in DATA_CMDS:
         return set(range(base, len(argv)))
+    if _ps_style(name, ps) and name in (WRITERS | REMOVERS | MOVERS | COPIERS):
+        return {base + i for i in _ps_roles(name, args)[2]}
     idx = set()
+    # inline code / nested command words are judged by check_code or recursion, not by raw text
+    texts = [w.text for w in args]
+    flags = INTERP_CODE_FLAGS.get(name, set())
+    for j, t in enumerate(texts):
+        if j + 1 >= len(texts):
+            break
+        lt = t.lower()
+        if t in flags or (name in ("perl", "ruby") and re.match(r"^-[a-zA-Z]*[eE]$", t)) \
+                or (name in SHELLS and re.match(r"^-[a-z]*c[a-z]*$", t)):
+            idx.add(base + j + 1)
+        elif (name in PWSH and _ps_command_flag(lt)) or (name == "cmd" and lt in ("/c", "/k", "/r")):
+            idx |= set(range(base + j + 1, len(argv)))
+            break
+    if name in ("eval", "iex", "invoke-expression"):
+        idx |= set(range(base, len(argv)))
     if name == "git":
         sub, sk, _ = _git_sub(args)
         rb = base + sk + 1
@@ -668,6 +755,29 @@ def _mentions_env(text):
     return False
 
 
+ENV_SAMPLES = (".env", ".env.local", "x.env", ".envrc")
+
+
+def _env_glob_ambiguous(text):
+    """A dot-glob without the word env that still selects env files: `.e*`, `.[e]nv`, `.??v`."""
+    for tok in _subtokens(text):
+        if not any(ch in tok for ch in GLOB_CHARS) or "env" in tok.lower():
+            continue
+        base = tok.replace("\\", "/").rstrip("/").split("/")[-1].lower()
+        if base.startswith(".") and any(fnmatch.fnmatchcase(s, base) for s in ENV_SAMPLES):
+            return True
+    return False
+
+
+READ_FNS = {"open", "read_text", "read_bytes", "readfilesync", "readfile", "createreadstream", "readalltext",
+            "readalllines", "readallbytes", "path", "file", "copy", "copyfile", "copy2", "copyfilesync",
+            "dotenv_values", "load_dotenv", "safe_load", "load", "fopen", "file_get_contents", "get-content",
+            "gc", "cat", "source", "readlines", "loadtxt", "read_csv"}
+CALL_LIT_RE = re.compile(r"(?P<fn>[\w.$-]+)\s*\(\s*(?:\w+\s*=\s*)?[rbuf]*[\"'](?P<p>[^\"'\n]*)[\"']")
+READ_API_RE = re.compile(r"\bopen\s*\(|read_text|read_bytes|readFile|ReadAll|Get-Content|file_get_contents|fopen"
+                         r"|\.read\s*\(|readlines|copyfile|shutil\.", re.I)
+
+
 def _commit_flags(rest):
     """Parse `git commit` options getopt-style. Return (no_verify, commit_all)."""
     no_verify = commit_all = False
@@ -682,7 +792,7 @@ def _commit_flags(rest):
             break
         if a.startswith("--"):
             name = a.split("=", 1)[0]
-            if len(name) >= len("--no-veri") and "--no-verify".startswith(name):
+            if _is_no_verify_flag(name):
                 no_verify = True
             elif name == "--all":
                 commit_all = True
@@ -731,7 +841,20 @@ def _push_forced(rest):
 
 def _is_no_verify_flag(a):
     name = a.split("=", 1)[0]
-    return len(name) >= len("--no-veri") and "--no-verify".startswith(name)
+    return len(name) >= len("--no-v") and "--no-verify".startswith(name)
+
+
+def _alias_bad(value):
+    """A git alias body that bypasses hooks or force-pushes."""
+    toks = value.replace("'", " ").replace('"', " ").split()
+    low = [t.lower() for t in toks]
+    if any(_is_no_verify_flag(t) or "core.hookspath" in t for t in low):
+        return True
+    if "commit" in low and _commit_flags(toks[low.index("commit") + 1:])[0]:
+        return True
+    if "push" in low and _push_forced(toks[low.index("push") + 1:]):
+        return True
+    return False
 
 
 def _ps_encoded_flag(lt):
@@ -764,20 +887,78 @@ def _dest_and_sources(texts):
     return srcs, dest
 
 
-def _ps_targets(texts):
-    """Write targets of a PowerShell writer cmdlet: -Path/-LiteralPath/-FilePath values (+ -Name)."""
-    paths, names = [], []
-    for k, t in enumerate(texts):
-        low = t.lower()
-        if low in PS_PATH_PARAMS and k + 1 < len(texts):
-            paths.append(texts[k + 1])
-        elif re.match(r"^-(?:path|literalpath|filepath):", low):
-            paths.append(t.split(":", 1)[1])
-        elif low == "-name" and k + 1 < len(texts):
-            names.append(texts[k + 1])
-    if names:
-        return [(p.rstrip("/\\") + "/" + n) for p in (paths or ["."]) for n in names]
-    return paths
+# PowerShell parameters that take a value (resolved by unambiguous-prefix, first match wins: -Pa -> path)
+PS_VALUE_PARAMS = ("path", "literalpath", "filepath", "pspath", "destination", "destinationpath", "newname",
+                   "value", "inputobject", "encoding", "itemtype", "type", "name", "filter", "include",
+                   "exclude", "credential", "stream", "delimiter", "width", "erroraction", "warningaction",
+                   "errorvariable", "outvariable", "argumentlist", "workingdirectory", "scriptblock")
+PS_PATHS = {"path", "literalpath", "filepath", "pspath", "lp"}
+PS_DESTS = {"destination", "destinationpath", "newname"}
+PS_CMDLET_NAMES = REMOVERS | MOVERS | WRITERS | COPIERS | {"expand-archive", "start-process", "saps", "start"}
+
+
+def _ps_params(args):
+    """Parse PowerShell-style arguments (Word list).
+
+    Return (named, positional): named is a list of (param, value_index or None, value_text); positional is
+    a list of (index, text). `-Param:value` and prefix abbreviations are understood; unknown params are switches.
+    """
+    named, pos, k = [], [], 0
+    while k < len(args):
+        t = args[k].text
+        if t.startswith("-") and len(t) > 1 and (t[1].isalpha() or t[1] == "_"):
+            pname, sep, attached = t[1:].partition(":")
+            low = pname.lower()
+            full = low if low in PS_VALUE_PARAMS or low == "lp" else \
+                next((p for p in PS_VALUE_PARAMS if p.startswith(low)), None)
+            if sep:
+                named.append((full or low, k, attached))
+            elif full is not None and k + 1 < len(args):
+                named.append((full, k + 1, args[k + 1].text))
+                k += 1
+            else:
+                named.append((full or low, None, None))
+        else:
+            pos.append((k, t))
+        k += 1
+    return named, pos
+
+
+def _ps_roles(name, args):
+    """For a PowerShell file cmdlet return (targets, dest, data_indexes) with indexes relative to args.
+
+    targets: paths acted on (removed / moved away / written); dest: destination path or None.
+    Everything else (-Value, -InputObject, second positional of a writer, switches) is data.
+    """
+    named, pos = _ps_params(args)
+    paths = [(i, v) for p, i, v in named if p in PS_PATHS and v is not None]
+    dests = [(i, v) for p, i, v in named if p in PS_DESTS and v is not None]
+    names = [v for p, i, v in named if p == "name" and v is not None]
+    targets, dest = [], None
+    if name in WRITERS:
+        targets = paths or pos[:1]
+        if name in ("new-item", "ni") and names:
+            base = [v for _i, v in targets] or ["."]
+            targets = [(None, b.rstrip("/\\") + "/" + nm) for b in base for nm in names]
+    elif name in REMOVERS:
+        targets = paths + pos
+    else:  # movers, copiers, expand-archive
+        targets = paths or pos[:1]
+        rest = pos if paths else pos[1:]
+        if dests:
+            dest = dests[0][1]
+        elif rest:
+            dest = rest[0][1]
+    keep = {i for i, _v in targets if i is not None}
+    keep |= {i for i, _v in dests}
+    if dest is not None:
+        keep |= {i for i, v in pos if v == dest}
+    data = {i for i in range(len(args)) if i not in keep}
+    return [v for _i, v in targets], dest, data
+
+
+def _ps_style(name, ps):
+    return name in PS_CMDLET_NAMES and (ps or "-" in name)
 
 
 def _script_files(texts, script_flags):
@@ -807,12 +988,17 @@ def _script_files(texts, script_flags):
 
 def check_code(code, root, ctx):
     """Inline interpreter code (python -c, node -e, interpreter heredoc bodies, piped scripts)."""
+    code = re.sub(r"([\"'])\s*\+\s*\1", "", code)  # join 'config/' + 'stage.yaml' and '.e' + 'nv'
     lits = [a or b for a, b in re.findall(r"\"([^\"\n]*)\"|'([^'\n]*)'", code)]
-    for lit in lits:
-        if _mentions_env(lit):
-            deny(R_ENV)
     if DOTENV_RE.search(code):
         deny(R_ENV)
+    if any(_mentions_env(x) for x in lits):
+        # a mention (print('.env is loaded ...')) is fine; opening/reading an env path is not
+        for m in CALL_LIT_RE.finditer(code):
+            if m.group("fn").split(".")[-1].lower() in READ_FNS and _mentions_env(m.group("p")):
+                deny(R_ENV)
+        if READ_API_RE.search(code):
+            ctx.ask(A_ENVCODE)
     if LIVE_DOMAIN in code.lower() or LIVE_VALUE_RE.search(code) or LIVE_PS_RE.search(code) \
             or LIVE_NET_RE.search(code) or LIVE_CODE_RE.search(code):
         deny(R_LIVE)
@@ -879,7 +1065,9 @@ def _run_payload(payload, kind, root, ctx, depth):
 def check_simple(c, root, ps, ctx, depth, feeds=None):
     argv = c.argv
     name, start, via = _argv0(argv)
-    data = _data_idx(name, argv, start) if name else set()
+    data = _data_idx(name, argv, start, ps) if name else set()
+    if ps:  # PowerShell (subexpression)/{scriptblock} words: their inside is checked as commands by recursion
+        data |= {k for k, w in enumerate(argv) if w.opaque and w.text[:1] in "({"}
     args = argv[start + 1:] if name else []
     texts = [w.text for w in args]
     nonopt = [t for t in texts if not _is_opt(t)]
@@ -922,9 +1110,14 @@ def check_simple(c, root, ps, ctx, depth, feeds=None):
         if LIVE_PS_RE.search(joined) or LIVE_NET_RE.search(joined):
             deny(R_LIVE)
         low = [t.lower() for t in texts]
-        if name in ("set-item", "si", "new-item", "ni", "set-content", "sc") \
-                and any("env:trading_mode" in t for t in low) and "live" in low:
+        if name in ("set-item", "si", "new-item", "ni", "set-content", "sc", "add-content", "ac") \
+                and any(PS_ENV_TM_RE.match(t) for t in low) \
+                and any(t in ("live", "-value:live") for t in low):
             deny(R_LIVE)
+    # git hook bypass through the environment: GIT_CONFIG_PARAMETERS / GIT_CONFIG_KEY_n=core.hooksPath
+    for k, w in enumerate(argv):
+        if (k < start or name in ("export", "set", "setx", "env") or not name) and HOOKSPATH_ENV_RE.match(w.text):
+            deny(R_NOVERIFY)
 
     # ---- git: hook bypass, force push, bookkeeping for the secret scan
     sub = ""
@@ -948,8 +1141,21 @@ def check_simple(c, root, ps, ctx, depth, feeds=None):
             deny(R_NOVERIFY)
         if sub == "push" and _push_forced(rest_nodata):
             deny(R_FORCE)
+        for j, g in enumerate(globals_):  # git -c alias.x='commit --no-verify'
+            val = globals_[j + 1] if g == "-c" and j + 1 < len(globals_) else (g[2:] if g.startswith("-c") else "")
+            if val.lower().startswith("alias.") and _alias_bad(val.split("=", 1)[1] if "=" in val else ""):
+                deny(R_NOVERIFY)
+        if sub == "config":
+            for j, a in enumerate(rest):
+                if a.lower().startswith("alias.") and j + 1 < len(rest) and _alias_bad(" ".join(rest[j + 1:])):
+                    deny(R_NOVERIFY)
         if sub == "clean" and any(re.match(r"^-[a-zA-Z]*[xX]", a) for a in rest):
             ctx.ask(A_CLEAN)
+        if sub == "stash" and any(a in ("-a", "--all", "-u", "--include-untracked") for a in rest):
+            ctx.ask(A_STASH)
+        if sub == "push" and any(a in ("--mirror", "--delete", "-d", "--prune") or
+                                 (a.startswith(":") and len(a) > 1) for a in rest_nodata):
+            ctx.ask(A_PUSHDEL)
         ctx.git.append((sub, cdir, commit_all))
 
     # ---- env files
@@ -959,6 +1165,8 @@ def check_simple(c, root, ps, ctx, depth, feeds=None):
         for k, w in enumerate(argv):
             if k not in data and _mentions_env(w.text):
                 deny(R_ENV)
+            if k not in data and _env_glob_ambiguous(w.text):
+                ctx.ask(A_ENVGLOB % w.text)
     for _op, w in c.redirs:
         if w is not None and _mentions_env(w.text):
             deny(R_ENV)
@@ -993,6 +1201,11 @@ def check_simple(c, root, ps, ctx, depth, feeds=None):
                 check_code(w.text, root, ctx)
 
     if not name:
+        return
+    if name in ("cd", "pushd", "chdir", "set-location", "sl", "push-location") and nonopt:
+        dest = nonopt[0]
+        absolute = dest[:1] in "/\\~" or re.match(r"^[A-Za-z]:", dest)
+        ctx.cwd = dest if absolute or not ctx.cwd else ctx.cwd.rstrip("/\\") + "/" + dest
         return
 
     # ---- inline code for interpreters and nested shells
@@ -1031,6 +1244,12 @@ def check_simple(c, root, ps, ctx, depth, feeds=None):
         _run_payload(" ".join(texts), "pwsh" if ps else "shell", root, ctx, depth)
     if name in ("iex", "invoke-expression") and texts:
         _run_payload(" ".join(t for t in texts if t.lower() != "-command"), "pwsh", root, ctx, depth)
+    if name in ("start-process", "saps") or (name == "start" and ps):
+        _start_process(args, root, ctx, depth)
+    # .NET file methods on pipeline objects: Get-ChildItem config | % { $_.Delete() }
+    if ps and any(re.search(r"\.(?:Delete|MoveTo|Replace|Encrypt)\s*\(", w.text, re.I) for w in argv) \
+            and _names_protected(ctx.text, root):
+        ctx.ask(A_PIPE)
 
     # ---- destructive commands whose targets come from a pipe
     if "xargs" in via and (name in DESTRUCTIVE or any(_cmd_name(t) in DESTRUCTIVE for t in texts)):
@@ -1061,6 +1280,19 @@ def check_simple(c, root, ps, ctx, depth, feeds=None):
             if dest:
                 judge(ctx, dest, root, "prot", "write")
         return
+    if _ps_style(name, ps) and name in (REMOVERS | MOVERS | WRITERS | COPIERS):
+        targets, dest, _d = _ps_roles(name, args)
+        for t in targets:
+            if name in REMOVERS or name in MOVERS:
+                judge(ctx, t, root, "prot", "remove")
+                judge(ctx, t, root, "kill", "remove")
+            elif name in WRITERS:
+                judge(ctx, t, root, "prot", "write")
+        if dest:
+            judge(ctx, dest, root, "prot", "write")
+        return
+    if name == "expand-archive" or (name == "unzip") or (name in ("tar", "bsdtar")):
+        _check_extract(name, args, texts, root, ctx)
     if name in REMOVERS:
         for t in nonopt:
             judge(ctx, t, root, "prot", "remove")
@@ -1074,12 +1306,9 @@ def check_simple(c, root, ps, ctx, depth, feeds=None):
             judge(ctx, t, root, "kill", "remove")
         if dest:
             judge(ctx, dest, root, "prot", "write")
-    if name in WRITERS:
-        targets = _ps_targets(texts) or nonopt
-        for t in targets:
+    if name in WRITERS:  # bash writers (tee, touch, truncate, patch): every operand is a file
+        for t in nonopt:
             judge(ctx, t, root, "prot", "write")
-        if name in ("clear-content", "clc", "truncate", "shred"):
-            pass  # the kill switch keeps working while the file exists
     if name in COPIERS:
         srcs, dest = _dest_and_sources(texts)
         if name == "robocopy" and len(nonopt) >= 2:
@@ -1105,6 +1334,63 @@ def check_simple(c, root, ps, ctx, depth, feeds=None):
                 judge(ctx, t[3:], root, "prot", "write")
     if name == "find":
         _check_find(texts, root, ctx)
+
+
+def _check_extract(name, args, texts, root, ctx):
+    """Archive extraction into a directory that holds protected files (tar -C, unzip -d, Expand-Archive)."""
+    dest = None
+    if name == "expand-archive":
+        named, pos = _ps_params(args)
+        dests = [v for p, _i, v in named if p in PS_DESTS and v is not None]
+        dest = dests[0] if dests else (pos[1][1] if len(pos) > 1 else None)
+    else:
+        flag = "-C" if name != "unzip" else "-d"
+        for k, t in enumerate(texts):
+            if t == flag and k + 1 < len(texts):
+                dest = texts[k + 1]
+            elif t.startswith("--directory="):
+                dest = t.split("=", 1)[1]
+    if dest:
+        judge(ctx, dest, root, "prot", "write")
+
+
+def _start_process(args, root, ctx, depth):
+    """Start-Process <shell> -ArgumentList '-c','...': check the nested command."""
+    named, pos = _ps_params(args)
+    pos_texts = [v for _i, v in pos]
+    named_files = [v for p, _i, v in named if p in PS_PATHS and v is not None]
+    files = named_files or pos_texts[:1]
+    if not files:
+        return
+    prog = _cmd_name(files[0])
+    lists = [v for p, _i, v in named if p == "argumentlist" and v is not None]
+    if not lists:
+        lists = pos_texts if named_files else pos_texts[1:]
+    if prog not in PWSH | SHELLS | {"cmd"} or not lists:
+        return
+    parts = [p.strip() for p in ",".join(lists).split(",") if p.strip()]
+    for k, p in enumerate(parts):
+        lp = p.lower()
+        if (prog in PWSH and (_ps_command_flag(lp) or _ps_encoded_flag(lp))) or \
+                (prog in SHELLS and re.match(r"^-[a-z]*c[a-z]*$", p)) or (prog == "cmd" and lp in ("/c", "/k")):
+            if prog in PWSH and _ps_encoded_flag(lp):
+                ctx.ask(A_ENC)
+                return
+            _run_payload(" ".join(parts[k + 1:]), "shell" if prog in SHELLS else "pwsh", root, ctx, depth)
+            return
+    if prog in PWSH:
+        _run_payload(" ".join(parts), "pwsh", root, ctx, depth)
+
+
+def _names_protected(text, root):
+    """True when a pipeline text names a protected path, the kill switch, or a directory holding them."""
+    for piece in re.split(r"[\s\"'|;(){}=,]+", text):
+        if not piece or "$" in piece or piece.startswith("-"):
+            continue
+        for kind in ("prot", "kill"):
+            if path_level(piece, root, kind, "remove") in ("deny", "ask"):
+                return True
+    return False
 
 
 def _check_find(texts, root, ctx):

@@ -3,7 +3,7 @@ import fnmatch
 import os
 import re
 import sys
-from typing import List
+from typing import List, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _common  # noqa: E402
@@ -23,19 +23,23 @@ def _expand_braces(pat: str) -> List[str]:
     return out[:64]
 
 
-def _glob_targets_env(glob) -> bool:
-    """True when a Grep glob would select real env files (`.env`, `.env.local`, `x.env`)."""
+def _glob_targets_env(glob) -> Optional[str]:
+    """'deny' when a Grep glob names env files (`.env*`, `*.env`), 'ask' for a dot-glob that could select
+    them without saying env (`.e*`), None otherwise (`*`, `*.py`, `.env.example`)."""
     if not isinstance(glob, str) or not glob.strip():
-        return False
+        return None
+    verdict = None
     for part in re.split(r"[\s,]+", glob.strip()) if "{" not in glob else [glob.strip()]:
         for pat in _expand_braces(part):
             pat = pat.replace("\\", "/").lower().lstrip("!")
-            if "env" not in pat:
-                continue  # `*`, `*.py`: ripgrep never selects dotfiles/env files by name here
             base = pat.rstrip("/").split("/")[-1]
-            if any(fnmatch.fnmatchcase(s, base) for s in ENV_SAMPLES):
-                return True
-    return False
+            if not any(fnmatch.fnmatchcase(s, base) for s in ENV_SAMPLES):
+                continue
+            if "env" in pat:
+                return "deny"
+            if base.startswith("."):
+                verdict = "ask"  # `*` alone stays allowed: ripgrep skips dotfiles unless asked
+    return verdict
 
 
 def _written_text(tool_input: dict) -> str:
@@ -61,8 +65,13 @@ def main() -> int:
     if tool in READ_TOOLS:
         path = tool_input.get(READ_TOOLS[tool])
         hit = isinstance(path, str) and _common.is_env_file(path)
-        if tool == "Grep" and _glob_targets_env(tool_input.get("glob")):
+        glob_verdict = _glob_targets_env(tool_input.get("glob")) if tool == "Grep" else None
+        if glob_verdict == "deny":
             hit = True
+        if not hit and glob_verdict == "ask":
+            _common.emit_pre("ask", "glob `%s`가 `.env` 계열 파일을 고를 수 있습니다. 대상이 맞는지 확인해 주세요."
+                             % tool_input.get("glob"))
+            return 0
         if hit:
             _common.emit_pre("deny", "`.env` 계열 파일은 비밀정보라 읽을 수 없습니다. 변수 이름은 `.env.example`을 보세요. "
                              "다른 파일 검색(glob `*.py`, `*` 등)은 허용됩니다.")

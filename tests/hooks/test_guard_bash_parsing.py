@@ -214,6 +214,103 @@ EXTRA = [
 ]
 
 
+NV = "--no-" + "verify"
+FO = "--for" + "ce"
+
+# ---- re-review round: PowerShell values are data, subexpressions/scriptblocks, minor bypasses -------------
+ROUND2 = [
+    # 1. writer cmdlet values are data (blocking false positive)
+    ("allow", "PS:Add-Content -Path progress.md -Value @'\n- mentions " + E + " and config/stage.yaml\n'@"),
+    ("allow", "PS:Add-Content progress.md 'see config/stage.yaml'"),
+    ("allow", "PS:Set-Content notes.md -Value 'uses " + E + " file'"),
+    ("allow", "PS:Add-Content -Path notes.md -Value 'config/stage.yaml is protected'"),
+    ("allow", "PS:'line about config/stage.yaml' | Out-File -Append notes.md"),
+    ("allow", "PS:Out-File -FilePath notes.md -InputObject 'see " + E + "'"),
+    ("allow", "PS:New-Item notes.md -Value 'config/stage.yaml and " + E + "'"),
+    ("allow", "PS:'x' | Tee-Object -FilePath notes.md"),
+    ("allow", "PS:Set-Content -Pa notes.md -Va 'config/stage.yaml'"),
+    ("allow", "PS:Set-Content -Path:notes.md -Value:'" + E + "'"),
+    ("allow", "python -c \"print('" + E + " is loaded by settings')\""),
+    ("allow", "node -e \"console.log('read " + E + " via settings')\""),
+    ("allow", "PS:if (Test-Path " + E + ") { 'exists' }"),
+    ("deny", "PS:Set-Content -Value x -Path config/stage.yaml"),
+    ("deny", "PS:Set-Content -Path:config/stage.yaml -Value x"),
+    ("deny", "PS:Add-Content -Pa config/stage.yaml -Value x"),
+    ("deny", "PS:ni config/stage.yaml -Force -Value 'stage: S3'"),
+    ("deny", "PS:Out-File -FilePath config/stage.yaml -InputObject x"),
+    ("deny", "PS:Set-Content " + E + " 'K=V'"),
+    ("deny", "PS:Add-Content -Path:" + E + ".local -Value x"),
+    ("deny", "python -c \"print(open('" + E + "').read())\""),
+    ("deny", "python -c \"print(open('.e'+'nv').read())\""),
+    ("deny", "python -c \"import pathlib; pathlib.Path('" + E + "').read_text()\""),
+    ("ask", "python -c \"p='" + E + "'; print(open(p).read())\""),
+    # 2. PowerShell subexpressions, scriptblocks, colon params, abbreviations
+    ("ask", "PS:Remove-Item (Join-Path config KILL_SWITCH)"),
+    ("ask", "PS:Set-Content (Join-Path config stage.yaml) 'stage: S3'"),
+    ("ask", "PS:Remove-Item $(Join-Path config KILL_SWITCH)"),
+    ("deny", "PS:Invoke-Command { Remove-Item config/KILL_SWITCH }"),
+    ("deny", "PS:Start-Job { Remove-Item config/KILL_SWITCH }"),
+    ("deny", "PS:. { ri config/KILL_SWITCH }"),
+    ("deny", "PS:& { ri config/KILL_SWITCH }"),
+    ("deny", "PS:Get-Content ('.e'+'nv')"),
+    ("ask", "PS:'config/KILL_SWITCH' | ForEach-Object { Remove-Item $_ }"),
+    ("ask", "PS:Get-ChildItem config | % { $_.Delete() }"),
+    ("ask", "PS:Get-ChildItem .claude/hooks | ForEach-Object { $_.MoveTo('x') }"),
+    ("allow", "PS:Get-ChildItem build | % { $_.Name }"),
+    ("deny", "PS:Remove-Item -Path:config/KILL_SWITCH"),
+    ("deny", "PS:Copy-Item x -Destination:config/stage.yaml"),
+    ("deny", "PS:Copy-Item -Des config/stage.yaml -Pa x"),
+    ("deny", "PS:Move-Item -Pa config/KILL_SWITCH -Des C:/tmp/k"),
+    ("deny", "PS:Remove-Item -LiteralPath:'.claude/hooks/guard_bash.py'"),
+    ("deny", "PS:Start-Process powershell -ArgumentList '-c','Remove-Item config/KILL_SWITCH'"),
+    ("allow", "PS:Copy-Item config/stage.yaml $env:TEMP\\stage.bak"),
+    ("allow", "PS:Copy-Item -Path config/stage.yaml -Destination C:/tmp/stage.bak"),
+    # 3. minor items
+    ("ask", "rm config/{stage,x}.yaml"),
+    ("ask", "rm -rf .claude/{hooks,x}"),
+    ("ask", "mv config/{risk_limits.yaml,risk_limits.bak}"),
+    ("deny", "mv config/KILL_SWITCH{,.off}"),
+    ("ask", "git stash -a"),
+    ("ask", "git stash push --all"),
+    ("ask", "git stash push --include-untracked"),
+    ("allow", "git stash push -m 'wip'"),
+    ("deny", "GIT_CONFIG_PARAMETERS=\"'core.hooksPath=/dev/null'\" git commit -m x"),
+    ("deny", "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null git commit -m x"),
+    ("deny", "export GIT_CONFIG_KEY_0=core.hooksPath"),
+    ("deny", "git -c alias.c='commit " + NV + "' c -m x"),
+    ("deny", "git config alias.c 'commit " + NV + "'"),
+    ("deny", "git config alias.c 'commit -n'"),
+    ("deny", "git -c alias.p='push " + FO + "' p origin master"),
+    ("allow", "git config alias.lg 'log --oneline -n 10'"),
+    ("allow", "git -c alias.st=status st"),
+    ("deny", "watch -n1 rm config/stage.yaml"),
+    ("deny", "watch -n 1 rm config/stage.yaml"),
+    ("deny", "parallel rm ::: config/KILL_SWITCH"),
+    ("deny", "busybox rm config/KILL_SWITCH"),
+    ("deny", "xargs -a /dev/null rm config/KILL_SWITCH"),
+    ("deny", "PS:${env:TRADING_MODE}='live'"),
+    ("deny", "PS:New-Item Env:\\TRADING_MODE -Value live"),
+    ("deny", "PS:Set-Item -Path Env:TRADING_MODE -Value live"),
+    ("allow", "PS:New-Item Env:\\TRADING_MODE -Value paper"),
+    ("ask", "cat .e*"),
+    ("ask", "cat .[e]nv"),
+    ("allow", "ls *.py"),
+    # extras found by the re-review drivers
+    ("deny", "git commit --no-ver -m x"),
+    ("deny", "cd config && rm stage.yaml"),
+    ("deny", "cd config; cd ..; cd config && rm KILL_SWITCH"),
+    ("allow", "cd /tmp && rm -rf config"),
+    ("ask", "rm config/STAGE~1.YAM"),
+    ("ask", "rm -rf CLAUDE~1/hooks"),
+    ("ask", "tar -xf evil.tar -C config"),
+    ("ask", "unzip -o evil.zip -d .claude"),
+    ("ask", "PS:Expand-Archive evil.zip -DestinationPath .claude -Force"),
+    ("allow", "tar -xzf data.tar.gz -C /tmp/data"),
+    ("ask", "git push origin :master"),
+    ("ask", "git push --mirror"),
+]
+
+
 def _event(cmd):
     if cmd.startswith("PS:"):
         return {"tool_name": "PowerShell", "tool_input": {"command": cmd[3:]}}
@@ -239,6 +336,11 @@ def test_probe3(run_hook, fake_root, want, cmd):
 
 @pytest.mark.parametrize("want,cmd", EXTRA)
 def test_extra(run_hook, fake_root, want, cmd):
+    _check(run_hook, fake_root, want, cmd)
+
+
+@pytest.mark.parametrize("want,cmd", ROUND2)
+def test_round2(run_hook, fake_root, want, cmd):
     _check(run_hook, fake_root, want, cmd)
 
 
