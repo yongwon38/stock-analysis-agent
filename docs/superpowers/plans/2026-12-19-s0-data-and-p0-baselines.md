@@ -148,6 +148,38 @@ step_days: 250
 
 ---
 
+### Task 3a: 원문 입력 그룹 보완 (2026-12-20 사용자 승인)
+
+배경: Task 3 백필 뒤 원문 입력 그룹(SPEC-§1.1-01 ~ SPEC-§1.1-07, PAPER-§2.1-08 ~ PAPER-§2.1-11)과 대조한 결과,
+설계에서 AMD, SOXX, SMH, SOXL, SPY, QQQ가 빠져 있었다. 또 FRED CSV가 403을 돌려줘 2년물을 받지 못했다.
+받을 수 없는 항목(수급, VKOSPI, 펀더멘털/산업)은 `DEVIATIONS.md`에 기록했다.
+
+**Files:**
+- Modify: `services/data_gateway/market_data_lake/market_data_catalog.py`
+- Create: `services/data_gateway/market_data_lake/providers/treasury_wide_provider.py`
+- Modify: `pipelines/backfill_wide_market_data.py` (`treasury` provider 추가, FRED 분기 정리)
+- Modify: `scripts/s0_backfill.ps1`, `docs/research/s0/backfill_log.md` (추가 실행 기록)
+- Test: `tests/unit/test_market_data_catalog_s0.py`, `tests/unit/test_treasury_wide_provider.py`, `tests/unit/test_wide_fill_nulls.py`
+
+**Interfaces:**
+- Produces:
+  - 카탈로그 새 컬럼(yfinance): `us_amd_close`, `us_amd_volume`. ETF 6종 `soxx`, `smh`, `soxl`, `spy`, `qqq`의 `_close`, `_volume`. 이름은 기존 접두사 관례를 따르고, 구현자가 정해 보고한다.
+  - 카탈로그 새 컬럼(treasury): `rate_us_2y_ust`("2 Yr"), `rate_us_10y_ust`("10 Yr"), `rate_us_2y_10y_spread_ust`(파생: DB에 저장된 `rate_us_10y_ust − rate_us_2y_ust`, 같은 날짜 쌍만, ffill 없음)
+  - 카탈로그에서 `rate_us_2y_fred`, `rate_us_2y_10y_spread_fred`를 뺀다. DB의 빈 컬럼은 지우지 않는다(DROP 금지).
+  - `TreasuryWideProvider.fetch(columns, start: date, end: date) -> tuple[list[MarketDataPoint], list[missing]]`. 원천은 미국 재무부 Daily Treasury Par Yield Curve Rates 연도별 CSV이다(`https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/<YEAR>/all?type=daily_treasury_yield_curve&field_tdr_date_value=<YEAR>&page&_format=csv`). 날짜 형식은 MM/DD/YYYY이고, 빈 칸은 건너뛴다. 연도별 실패는 missing으로 기록하고, 다른 연도는 계속 받는다.
+
+- [ ] **Step 1: 테스트를 작성한다.**
+  - 카탈로그: 새 컬럼 11개가 있고, `*_fred` 두 컬럼은 없다.
+  - provider: fixture CSV(MM/DD/YYYY, "2 Yr"·"10 Yr" 열, 빈 칸 1개 포함)를 파싱하면 float 값이 나오고, 빈 칸은 빠지고, 범위 밖 날짜는 걸러진다. `httpx`는 mock으로 대체한다.
+  - 백필 e2e(SQLite, `fill_nulls_only=True`): 기존 2Y 칸은 유지되고, spread는 저장된 값으로 계산된다. Task 2의 FRED 테스트와 같은 형태다.
+  - 한 연도에서 오류가 나도 다른 연도는 저장되고, 오류가 난 연도는 missing에 기록된다.
+- [ ] **Step 2: 실패 확인, 구현, 통과 확인.** `tests/unit`, `tests/hooks`, `tests/integration`이 PASS여야 한다.
+- [ ] **Step 3: 커밋한다.** 메시지: `Catalog: add AMD and semiconductor/market ETFs, Treasury 2y/10y`
+- [ ] **Step 4: 실데이터 백필(`--fill-nulls-only`, 2000-01-01부터 오늘까지)을 한다.** 순서는 yfinance(새 컬럼이 속한 scope)를 먼저, treasury를 다음으로 한다. 실행 전후에 Task 3과 같은 방식으로 기존 non-null 칸 200개 표본이 바뀌지 않았는지 검증하고, 결과를 로그에 추가한다.
+- [ ] **Step 5: 커밋한다.** 메시지: `S0 backfill run log: ETFs, AMD, Treasury rates`
+
+---
+
 ### Task 4: KRX 달력과 시점 정렬 규칙
 
 **Files:**
@@ -157,7 +189,7 @@ step_days: 250
 **Interfaces:**
 - Produces:
   - `krx_trading_days(raw: pd.DataFrame) -> pd.DatetimeIndex`: `kr_005930_close`가 non-null인 날짜를 거래일로 본다.
-  - `AvailabilityRule` enum: `KR_SAME_DAY`, `US_PREV_SESSION`, `GLOBAL_LAG1`, `KR_NIGHT_PREV`, `FRED_LAG2`
+  - `AvailabilityRule` enum: `KR_SAME_DAY`, `US_PREV_SESSION`, `GLOBAL_LAG1`, `KR_NIGHT_PREV`, `UST_LAG2`
   - `load_contract(path="configs/data_contract.yaml") -> dict[str, AvailabilityRule]`: 컬럼별 규칙과 최대 age(거래일 수)를 읽는다.
   - `align_point_in_time(raw: pd.DataFrame, contract, *, max_age: int) -> pd.DataFrame`
     - 인덱스는 KRX 거래일 t다.
@@ -169,8 +201,9 @@ step_days: 250
 - `US_PREV_SESSION`: 미국 주식·지수·VIX·미국 금리·공포탐욕지수. 미국 날짜 d < t인 가장 최근 값을 넣는다. 원천 테이블의 같은 날짜 d=t 값은 쓰지 않는다.
 - `GLOBAL_LAG1`: 환율·원자재·DXY. d ≤ t−1(KRX 직전 거래일 이하)인 가장 최근 값을 넣는다.
 - `KR_NIGHT_PREV`: 야간선물. KRX 직전 거래일 t−1의 값을 넣는다.
-- `FRED_LAG2`: `rate_us_2y_fred`. 미국 날짜 d ≤ t−2 달력일인 가장 최근 값을 넣는다.
-- 수급(pykrx): 기본은 `KR_SAME_DAY`다. 구현자는 pykrx 투자자별 매매동향의 공개 시각을 조사한다. 장 마감 직후(τ) 이후에 공개되면 `KR_NIGHT_PREV`와 같은 t−1 규칙으로 바꾸고, 근거를 계약 파일 주석에 남긴다.
+- `UST_LAG2`: `rate_us_2y_ust`, `rate_us_10y_ust`, `rate_us_2y_10y_spread_ust`(미국 재무부 일별 금리표). 미국 날짜 d ≤ t−2 달력일인 가장 최근 값을 넣는다.
+- 수급(pykrx): S0에서는 입력에서 뺀다(자료 확보 불가, `DEVIATIONS.md` SPEC-§1.1-01, 2026-12-20 승인). 계약 파일에 넣지 않는다.
+- 새 ETF·AMD(`us_amd_*`, SOXX·SMH·SOXL·SPY·QQQ 컬럼): `US_PREV_SESSION`.
 
 - [ ] **Step 1: 테스트를 작성한다** (`tests/test_leakage.py`, fixture DataFrame 사용).
   - `test_us_same_date_value_not_used`: 원천의 2021-03-03 행에 `us_nvda_close`=999가 있고, 2021-03-02에 100이 있으면, 정렬 결과 행 2021-03-03의 값은 100이다.
@@ -178,7 +211,7 @@ step_days: 250
   - `test_kr_holiday_rows_absent`: 한국 휴장일 날짜는 결과 인덱스에 없다.
   - `test_global_lag1`: 행 t의 `fx_usd_krw_close`는 원천 t−1의 값이다.
   - `test_night_futures_prev_day`
-  - `test_fred_lag2`
+  - `test_ust_lag2`
   - `test_late_start_series_masked`: 2019년에 시작하는 시계열은 2018년 행에서 mask=1이고 값은 NaN이다. 행 개수는 줄지 않는다.
   - `test_age_cap_no_unlimited_ffill`: `max_age=5`이면 6거래일째부터 NaN과 mask=1이 된다.
   - `test_every_column_has_rule`: 피처로 쓰는 모든 컬럼에 계약 규칙이 있다. 없으면 `KeyError`가 난다.
