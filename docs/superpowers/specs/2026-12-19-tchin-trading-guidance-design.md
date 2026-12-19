@@ -105,7 +105,7 @@ config/
   promotion_criteria.yaml         ★ 승격 기준 틀 (수치는 사용자 입력, 빈칸/TODO)
   risk_limits.yaml                ★ 위험 한도 틀 (수치는 사용자 입력)
 docs/
-  research/tchin_v2/              ★ T-CHIN 명세·논문 PDF 복사본 (Downloads에서)
+  research/tchin_v2/              ★ T-CHIN 명세·논문 PDF (프로젝트 루트에서 이동)
   superpowers/specs/              이 문서
 tchin/                            T-CHIN 패키지 (명세 §9 모듈 구성)
   CLAUDE.md                       ★
@@ -237,7 +237,7 @@ Claude가 스스로 해제하지 못하게 한다.
 
 ### 7.8 기타 변경
 
-- `docs/research/tchin_v2/`에 `Downloads`의 명세 md·논문 PDF 복사.
+- 프로젝트 루트의 명세 md·논문 PDF를 `docs/research/tchin_v2/`로 이동.
 - `README.md`: "자동매매·주문 API·매수매도 추천 기능은 없습니다" → 단계 관문 기반 예측·자동매매 프로젝트로
   소개 갱신.
 - `.gitignore`: `experiments/**/artifacts/`, 모델 체크포인트(`*.pt`, `*.ckpt`), 킬스위치 로컬 파일 추가.

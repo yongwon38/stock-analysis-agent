@@ -46,7 +46,7 @@
 ### Task 1: 연구 문서 복사 + 단계·한도 설정 파일
 
 **Files:**
-- Create: `docs/research/tchin_v2/T-CHIN_v2_개발및실험명세.md`, `docs/research/tchin_v2/T-CHIN_v2_논문초안.pdf` (복사: `C:\Users\elcax\Downloads\` 의 동명 파일)
+- Move: 프로젝트 루트의 `T-CHIN_v2_개발및실험명세.md`, `T-CHIN_v2_논문초안.pdf` → `docs/research/tchin_v2/` (사용자가 루트에 넣어 둠, 미추적 파일이므로 `mv` 후 `git add`)
 - Create: `config/stage.yaml`, `config/promotion_criteria.yaml`, `config/risk_limits.yaml`
 - Modify: `.gitignore` (끝에 추가), `pyproject.toml` (dev deps에 `"pyyaml>=6.0"`)
 - Test: `tests/unit/test_project_config.py`
@@ -95,7 +95,7 @@ def test_gitignore_covers_local_state():
 - [ ] **Step 2: 실패 확인** — `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/unit/test_project_config.py -q -p no:cacheprovider` → FAIL (FileNotFoundError)
 
 - [ ] **Step 3: 파일 작성**
-  - 연구 문서 2개 복사.
+  - 연구 문서 2개를 루트에서 `docs/research/tchin_v2/`로 이동.
   - `config/stage.yaml`: 키 `stage: S0`, `updated_at: 2026-12-19`, `updated_by: user`. 맨 위 주석: "사용자만 수정 (Claude 수정은 hook으로 차단)", 단계 목록 `S0 연구 | S1 백테스트 | S2 모의투자 | S3 실계좌 소액 | S4 실계좌 운영`.
   - `config/promotion_criteria.yaml`: 키 `S0_to_S1`(`primary_metric`, `min_oos_improvement`, `ci_level`, `baseline_models`), `S1_to_S2`(`min_sharpe`, `max_drawdown_pct`, `min_trades`, `backtest_period`), `S2_to_S3`(`paper_trading_weeks`, `max_paper_drawdown_pct`, `max_ops_incidents`), `S3_to_S4`(`live_small_weeks`, `max_live_drawdown_pct`). 값은 모두 `null`, 각 키에 한 줄 한국어 주석. 맨 위 주석: "해당 단계 시험 시작 전에 사용자가 입력. 시험 후 변경 시 그 시험은 무효".
   - `config/risk_limits.yaml`: 키 `max_daily_loss_pct`, `max_position_weight_pct`, `max_order_value_krw`, `max_orders_per_day`, `allowed_symbols`, `s3_capital_krw` 모두 `null` + 주석. 맨 위 주석: "S2 시작 전 사용자가 입력. 값이 null이면 매매 모듈은 주문을 거부해야 한다".
