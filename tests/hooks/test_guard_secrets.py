@@ -73,3 +73,14 @@ def test_percent_encoded_real_password_denied(run_hook, fake_root):
     ev = {"tool_name": "Write", "tool_input": {"file_path": str(fake_root / "a.py"),
           "content": "postgresql://u:%40realpw@db.supabase.com/x"}}
     assert decision(run_hook("guard_secrets", ev, fake_root)) == "deny"
+
+def test_partial_template_real_passwords_denied(run_hook, fake_root):
+    for pw in ("$ecretPw", "$ecret", "%sSecret123", "{Pw2026}x", "<pw"):
+        ev = {"tool_name": "Write", "tool_input": {"file_path": str(fake_root / "a.py"),
+              "content": "postgresql://u:%s@db.supabase.com/x" % pw}}
+        assert decision(run_hook("guard_secrets", ev, fake_root)) == "deny", pw
+
+def test_shell_var_password_allowed(run_hook, fake_root):
+    ev = {"tool_name": "Write", "tool_input": {"file_path": str(fake_root / "a.py"),
+          "content": "postgresql://u:$DB_PW@db.supabase.com/x"}}
+    assert run_hook("guard_secrets", ev, fake_root) is None
