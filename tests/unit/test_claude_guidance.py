@@ -105,3 +105,28 @@ def test_skills():
 def test_skills_citations():
     for name in SKILLS:
         check_citations(f".claude/skills/{name}/SKILL.md")
+
+
+AGENTS = ("leakage-auditor", "experiment-reviewer", "backtest-validator", "trading-safety-reviewer",
+          "spec-fidelity-reviewer")
+
+
+def test_spec_fidelity_reviewer_scope():
+    text = read(".claude/agents/spec-fidelity-reviewer.md")
+    assert "REQUIREMENTS.md" in text and "DEVIATIONS.md" in text and "사용자 승인" in text
+
+
+def test_agents_are_read_only():
+    for name in AGENTS:
+        text = read(f".claude/agents/{name}.md")
+        fm = frontmatter(text)
+        assert fm["name"] == name and fm["description"]
+        tools = {t.strip() for t in fm["tools"].split(",")}
+        assert tools == {"Read", "Grep", "Glob", "Bash"}, name
+        assert "통과" in text and "조건부" in text and "실패" in text and "파일:줄" in text
+
+
+def test_agents_citations():
+    # spec-fidelity-reviewer는 특정 요구사항이 아니라 REQUIREMENTS.md 전체를 기준으로 삼으므로 ID 인용이 없다.
+    for name in AGENTS[:4]:
+        check_citations(f".claude/agents/{name}.md")
