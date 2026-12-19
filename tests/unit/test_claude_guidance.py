@@ -40,7 +40,7 @@ def squash(text):
     return re.sub(r"\s+", "", text)
 
 
-RANGE_RE = re.compile(r"(" + CITE_RE.pattern + r")\s*~\s*(?:((?:SPEC|PAPER)-§[^\s-]+)-)?([0-9]{2})\b")
+RANGE_RE = re.compile(r"(" + CITE_RE.pattern + r")\s*~\s*(?:((?:SPEC|PAPER)-§[^\s-]+)-)?([0-9]{2})(?!\d)")
 
 
 def cited_ids(text):
