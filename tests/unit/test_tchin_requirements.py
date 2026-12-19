@@ -53,8 +53,23 @@ def test_paper_specific_items_present():
                    "혼용하지않는다", "동시에성립하는경로구간"):
         assert phrase in text, phrase
 
-def test_deviations_empty_with_header():
+def test_deviations_header_and_rows_valid():
     text = (DOCS / "DEVIATIONS.md").read_text(encoding="utf-8")
-    assert "| 요구사항 ID | 원문 | 변경 내용 | 이유 | 사용자 승인 일자 |" in text
-    rows = [l for l in text.splitlines() if l.startswith("|") and "---" not in l]
-    assert len(rows) == 1  # 머리줄만
+    header = "| 요구사항 ID | 원문 | 변경 내용 | 이유 | 사용자 승인 일자 |"
+    assert header in text
+    rows = [l for l in text.splitlines() if l.startswith("|") and l != header and not l.startswith("|---")]
+    req_text = REQ.read_text(encoding="utf-8")
+    quotes = {}
+    for b in re.split(r"(?=^### (?:SPEC|PAPER)-§)", req_text, flags=re.M):
+        first = b.splitlines()[0] if b.strip() else ""
+        if ID_RE.match(first):
+            quotes[first[4:]] = "\n".join(l[2:] for l in b.splitlines() if l.startswith("> "))
+    plain = lambda s: squash(s.replace("<br>", " ").replace("`", ""))  # noqa: E731
+    for row in rows:
+        cells = [c.strip() for c in row.strip().strip("|").split(" | ")]
+        assert len(cells) == 5, row[:80]
+        rid, original, change, reason, approved = cells
+        assert rid in quotes, rid
+        assert plain(original) == plain(quotes[rid]), "원문 열은 REQUIREMENTS.md 인용과 글자 그대로여야 한다: " + rid
+        assert change and reason
+        assert approved == "(사용자 승인 대기)" or re.fullmatch(r"\d{4}-\d{2}-\d{2}", approved), approved

@@ -112,7 +112,9 @@ Subagents (`.claude/agents/`):
 Hooks (`.claude/hooks/`, `.claude/settings.json`):
 - `guard_protected_files.py` — 단계·위험한도·승격기준·주문 경로 파일 수정 차단/확인
 - `guard_secrets.py` — `.env` 읽기와 코드에 비밀정보 쓰기 차단
-- `guard_bash.py` — 실계좌 주문, force push, `.env`·보호 파일 접근 등 위험한 Bash 명령 차단
+- `guard_bash.py` — 실계좌 주문, force push, `.env` 접근, 보호 파일 수정 등 위험한 Bash·PowerShell 명령
+  차단 (보호 파일 읽기·git add/diff/log, 커밋 메시지·grep 패턴 속 언급은 허용)
+- hook 원칙: 판정이 모호하면 차단 대신 확인(ask)
 - `run_leakage_tests.py` — 데이터 코드 수정 후 누수·데이터 계약 테스트 자동 실행
 - `session_context.py` — 세션 시작 시 단계·킬스위치 상태·마지막 파이프라인 실행 주입
 

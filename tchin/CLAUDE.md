@@ -121,8 +121,10 @@ T-CHIN v2 모델 패키지(데이터·모델·학습·XAI·평가·서빙) 작�
 > RTX 4070 Ti 12GB 환경에서 L=60/120/250, rank=4/8/16, lag basis=4/8/16, 초기 20~40 그룹, batch 32~128의 경량 후보부터 프로파일링한다.
   - **PAPER-§8.2-03**
 > 이는 초기 제안값이며 측정된 리소스 사용량은 아니다.
-- 패키지 위치: 명세 §9의 `src/tchin/` 대신 이 저장소는 최상위 `tchin/`을 쓴다(프로젝트 설계 결정,
-  설계 문서 §6). 실험 config·결과 manifest는 `experiments/`에 둔다.
+- 패키지 위치: 명세 §9(**SPEC-§9-01**)의 `src/tchin/`·`configs/` 대신 이 저장소는 최상위 `tchin/`과
+  `experiments/`(실험 config·결과 manifest)를 쓴다(프로젝트 설계 결정, 설계 문서 §6). 이 변경은
+  `DEVIATIONS.md`에 기록되어 있으며 **사용자 승인 전까지는 승인 대기(pending) 상태**다. 승인 전에는 새
+  위치를 확정된 것으로 취급하지 말고, 위치에 의존하는 작업은 사용자에게 먼저 확인한다.
 - 한글 경로: 저장소가 한글 경로 아래에 있다. `pip install -e .`, 일반 `uv sync`/`uv run` 금지
   (루트 CLAUDE.md "환경 설정" 참조). 파일은 UTF-8로 읽고 쓰며, 경로는 항상 따옴표로 감싼다.
 - 테스트: `PYTHONPATH=. .venv/Scripts/python.exe -m pytest <경로> -q -p no:cacheprovider`.

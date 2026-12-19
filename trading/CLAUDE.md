@@ -14,9 +14,10 @@ T-CHIN 원문 요구사항은 4절에 ID + 원문 그대로 인용한다.
   - `PaperBroker`: KIS 모의투자 도메인 `openapivts.koreainvestment.com:29443`
   - `LiveBroker`: KIS 실전 도메인 `openapi.koreainvestment.com:9443`
 - 실전 도메인 문자열은 `LiveBroker` 한 곳에만 둔다. 다른 모듈·설정 기본값·테스트에 쓰지 않는다.
-- 주의: 기존 시세 수집 코드 `services/data_gateway/market_data_lake/providers/kis_wide_provider.py`는
-  `KIS_BASE_URL`이 없으면 실전 도메인을 기본값으로 쓴다. 주문 코드는 이 기본값·클라이언트를 재사용하지
-  않는다. 주문 경로의 기본값은 언제나 paper다.
+- 주의: 기존 시세 수집 코드 `services/data_gateway/market_data_lake/providers/kis_wide_provider.py`와
+  `services/data_gateway/market_data_lake/providers/kis_night_futures_provider.py`는 `KIS_BASE_URL`이 없으면
+  실전 도메인을 기본값으로 쓴다. 주문 코드는 이 기본값·클라이언트를 재사용하지 않는다. 주문 경로의
+  기본값은 언제나 paper다.
 
 ## 2. 실계좌 주문의 3중 조건 (코드로 강제)
 

@@ -65,5 +65,6 @@ description: Use when adding a new explanatory variable or data source (peer sto
 - 출처·라이선스·이용 가능 시각 조사 결과가 기록되어 있다.
 - 모든 새 행에 `available_at`이 채워지고, 한국·미국 날짜를 직접 조인하는 코드가 없다(SPEC-§1.2-03).
 - provider, asset registry, feature manifest가 갱신되고 provider 단위 테스트가 실 API 없이 통과한다.
-- 품질검사와 누수·데이터 계약 테스트가 통과한다.
+- 품질검사와 누수·데이터 계약 테스트가 통과한다. 누수 테스트 파일이 없으면 통과로 쓰지 않고 공백(gap)으로
+  보고한다.
 - `leakage-auditor` 판정이 통과(또는 조건부 항목 해결)이다.
