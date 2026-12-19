@@ -17,6 +17,9 @@ def test_root_claude_md_is_short_and_has_sections():
     assert "config/stage.yaml" in text and "--no-install-project" in text
     assert "임의로 생략·단순화·변경" in text and "DEVIATIONS.md" in text and "REQUIREMENTS.md" in text
     assert "spec-fidelity-reviewer" in text
+    # 방법론 원칙(1~3)·horizon은 ID + 원문 인용으로만 쓴다.
+    ids = check_citations("CLAUDE.md")
+    assert {"SPEC-§1-02", "SPEC-§1.2-03", "SPEC-§8.1-04", "SPEC-§9-07", "SPEC-§9-10"} <= ids
 
 
 def test_report_rules_moved():
@@ -37,22 +40,79 @@ def squash(text):
     return re.sub(r"\s+", "", text)
 
 
+RANGE_RE = re.compile(r"(" + CITE_RE.pattern + r")\s*~\s*(?:((?:SPEC|PAPER)-§[^\s-]+)-)?([0-9]{2})\b")
+
+
 def cited_ids(text):
-    return set(CITE_RE.findall(text))
+    """본문에 나온 ID. `A-01 ~ A-05`·`A-01~05` 범위는 구성원 ID 전체로 펼친다."""
+    ids = set(CITE_RE.findall(text))
+    for start, prefix, end in RANGE_RE.findall(text):
+        head, first = start.rsplit("-", 1)
+        if prefix and prefix != head:
+            raise AssertionError(f"범위의 두 끝 절이 다름: {start} ~ {prefix}-{end}")
+        assert int(first) <= int(end), f"잘못된 범위 {start}~{end}"
+        ids |= {f"{head}-{n:02d}" for n in range(int(first), int(end) + 1)}
+    return ids
+
+
+def requirement_quotes():
+    """{ID: 그 항목의 '> ' 인용줄을 이어 붙인 문자열(공백 제거)}"""
+    quotes, cur = {}, None
+    for line in read(f"{DOCS}/REQUIREMENTS.md").splitlines():
+        m = re.match(r"^### (" + CITE_RE.pattern + r")\s*$", line)
+        if m:
+            cur = m.group(1)
+            quotes[cur] = ""
+        elif cur and line.startswith("> "):
+            quotes[cur] += squash(line[2:])
+    return quotes
 
 
 def check_citations(path):
-    """인용한 ID가 REQUIREMENTS.md에 있고, '> ' 인용줄이 원문 그대로인지."""
+    """(1) 인용한 ID(범위 구성원 포함)가 REQUIREMENTS.md 항목으로 있고, (2) '> ' 인용줄이 원문(명세·논문
+    추출본·논문 수식 md) 그대로이며, (3) 그 인용줄이 바로 앞 ID 줄이 가리키는 항목의 인용 안에 있는지.
+    앞 ID 줄에 ID가 여럿이면 그중 하나의 인용에 들어 있으면 된다."""
     text = read(path)
-    req = read(f"{DOCS}/REQUIREMENTS.md")
+    quotes = requirement_quotes()
     ids = cited_ids(text)
     assert ids, path
-    assert ids <= {f"{a}" for a in CITE_RE.findall(req)}, ids - set(CITE_RE.findall(req))
-    sources = squash(read(f"{DOCS}/T-CHIN_v2_개발및실험명세.md")) + squash(read(f"{DOCS}/T-CHIN_v2_논문초안.txt"))
+    assert ids <= set(quotes), f"{path}: REQUIREMENTS.md에 없는 ID {sorted(ids - set(quotes))}"
+    sources = "".join(squash(read(f"{DOCS}/{name}")) for name in (
+        "T-CHIN_v2_개발및실험명세.md", "T-CHIN_v2_논문초안.txt", "T-CHIN_v2_논문_수식.md"))
+    owners = None
     for line in text.splitlines():
         if line.startswith("> "):
-            assert squash(line[2:]) in sources, f"{path}: 원문에 없는 인용 {line[:60]}"
+            body = squash(line[2:])
+            assert body in sources, f"{path}: 원문에 없는 인용 {line[:60]}"
+            assert owners, f"{path}: 앞에 ID가 없는 인용 {line[:60]}"
+            assert any(body in quotes[i] for i in owners), \
+                f"{path}: 인용이 앞 ID {sorted(owners)}의 항목 인용과 다름 {line[:60]}"
+        elif CITE_RE.search(line):
+            owners = cited_ids(line)
     return ids
+
+
+def test_check_citations_catches_wrong_owner(tmp_path):
+    good = tmp_path / "good.md"
+    good.write_text("- **SPEC-§1.2-02**\n> 예측 cutoff τ 이하에서만 as-of join.\n"
+                    "- SPEC-§1.2-01 ~ SPEC-§1.2-03, PAPER-§2.1-08~11\n", encoding="utf-8")
+    assert {"SPEC-§1.2-02", "SPEC-§1.2-03", "PAPER-§2.1-10"} <= check_citations(good)
+    bad = tmp_path / "bad.md"
+    bad.write_text("- **SPEC-§1.2-03**\n> 예측 cutoff τ 이하에서만 as-of join.\n", encoding="utf-8")
+    try:
+        check_citations(bad)
+    except AssertionError as e:
+        assert "항목 인용과 다름" in str(e)
+    else:
+        raise AssertionError("다른 ID 밑의 인용을 잡지 못함")
+    missing = tmp_path / "missing.md"
+    missing.write_text("- SPEC-§1.2-01 ~ SPEC-§1.2-99\n", encoding="utf-8")
+    try:
+        check_citations(missing)
+    except AssertionError as e:
+        assert "없는 ID" in str(e)
+    else:
+        raise AssertionError("범위의 없는 ID를 잡지 못함")
 
 
 def test_tchin_guidance():
