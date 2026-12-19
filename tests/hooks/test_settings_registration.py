@@ -13,5 +13,9 @@ def test_all_hooks_registered_and_exist():
     for n in names:
         assert (REPO / ".claude" / "hooks" / f"{n}.py").exists()
     assert all("PYTHONUTF8=1" in c and "$CLAUDE_PROJECT_DIR" in c for c in commands)
-    bash = [m for m in cfg["hooks"]["PreToolUse"] if m["matcher"] == "Bash"]
-    assert bash and "guard_bash" in bash[0]["hooks"][0]["command"]
+    shell = [m for m in cfg["hooks"]["PreToolUse"] if "guard_bash" in m["hooks"][0]["command"]]
+    assert len(shell) == 1
+    assert set(shell[0]["matcher"].split("|")) == {"Bash", "PowerShell"}  # PowerShell tool is guarded too
+    for m in cfg["hooks"]["PreToolUse"] + cfg["hooks"]["PostToolUse"]:
+        if "Edit" in m.get("matcher", "").split("|"):
+            assert "MultiEdit" in m["matcher"].split("|")

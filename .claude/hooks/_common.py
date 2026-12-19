@@ -3,13 +3,14 @@ import json
 import os
 import re
 import sys
-from typing import List, Optional
+from typing import List, Optional, Tuple
 
 DENY_EXACT = (
     "config/stage.yaml",
     "config/risk_limits.yaml",
     "config/promotion_criteria.yaml",
     ".claude/settings.json",
+    ".claude/settings.local.json",
 )
 DENY_PREFIX = (".claude/hooks/",)
 ASK_PREFIX = ("trading/risk/",)
@@ -47,7 +48,9 @@ def _gitbash_to_drive(p: str) -> str:
 
 def _segments(p: str) -> List[str]:
     parts = []  # type: List[str]
-    for seg in p.split("/"):
+    for i, seg in enumerate(p.split("/")):
+        if ":" in seg and not (i == 0 and re.match(r"^[a-z]:$", seg)):
+            seg = seg.split(":", 1)[0]  # NTFS alternate data stream: stage.yaml::$DATA, stage.yaml:x
         if seg not in (".", ".."):
             seg = seg.rstrip(" .")
         if seg == "" or seg == ".":
@@ -60,7 +63,8 @@ def _segments(p: str) -> List[str]:
     return parts
 
 
-def rel_path(path: str, root: str) -> Optional[str]:
+def _resolve(path: str, root: str) -> Optional[Tuple[List[str], List[str]]]:
+    """Return (path segments, root segments), both absolute and normalized, or None."""
     if not path or not root:
         return None
     r = _prefix(root)
@@ -77,11 +81,26 @@ def rel_path(path: str, root: str) -> Optional[str]:
         p = r + "/" + (m.group(2) or "")
     elif not (p.startswith("/") or re.match(r"^[a-z]:/", p)):
         p = r + "/" + p
-    pp = _segments(p)
-    rp = _segments(r)
+    return _segments(p), _segments(r)
+
+
+def rel_path(path: str, root: str) -> Optional[str]:
+    res = _resolve(path, root)
+    if res is None:
+        return None
+    pp, rp = res
     if pp[:len(rp)] != rp or len(pp) <= len(rp):
         return None
     return "/".join(pp[len(rp):])
+
+
+def covers_root(path: str, root: str) -> bool:
+    """True when path resolves to the project root itself or one of its ancestors."""
+    res = _resolve(path, root)
+    if res is None:
+        return False
+    pp, rp = res
+    return len(pp) <= len(rp) and rp[:len(pp)] == pp
 
 
 def protection_level(rel: str) -> Optional[str]:
@@ -117,16 +136,24 @@ def emit_session_context(text: str) -> None:
 
 # ---- secrets ---------------------------------------------------------------
 
+# committed templates that hold variable names only (never secrets)
+ENV_TEMPLATES = (".env.example", ".env.sample", ".env.template", ".env.dist")
+
+
 def is_env_file(path: str) -> bool:
     if not isinstance(path, str) or not path:
         return False
-    base = path.replace("\\", "/").rstrip("/").split("/")[-1].rstrip(" .").lower()
-    if base == ".env.example":
+    base = path.replace("\\", "/").rstrip("/").split("/")[-1]
+    if re.match(r"^[A-Za-z]:", base):  # drive-relative form c:.env
+        base = base[2:]
+    base = base.split(":", 1)[0] if ":" in base else base  # NTFS stream suffix (.env::$DATA)
+    base = base.rstrip(" .").lower()
+    if base in ENV_TEMPLATES:
         return False
-    return base == ".env" or base.startswith(".env.") or base.endswith(".env")
+    return base in (".env", ".envrc") or base.startswith(".env.") or base.endswith(".env")
 
 
-_PG_RE = re.compile(r"postgres(?:ql)?(?:\+\w+)?://[^:\s/@]+:([^@\s]+)@([^\s/:'\"]+)")
+_PG_RE = re.compile(r"postgres(?:ql)?(?:\+\w+)?://[^:\s/@]+:([^@\s]+)@([^\s/:'\"]+)", re.I)
 _PG_PLACEHOLDER_PW = ("your_password", "pass", "password", "***")
 # templated passwords: ${PW} $PW {password} {} %s %(pw)s <password>
 _PG_TEMPLATE_PW = re.compile(

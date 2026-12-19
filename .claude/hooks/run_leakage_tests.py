@@ -9,7 +9,7 @@ import _common  # noqa: E402
 TRIGGER_PREFIXES = ("tchin/data/", "tchin/train/walk_forward", "services/data_gateway/", "pipelines/")
 LEAKAGE_TESTS = ("tests/tchin/test_leakage.py", "tests/integration/test_market_data_quality.py")
 TIMEOUT_SEC = 180
-TOOLS = ("Edit", "Write", "NotebookEdit")
+TOOLS = ("Edit", "Write", "MultiEdit", "NotebookEdit")
 
 
 def _python(root: str) -> str:
