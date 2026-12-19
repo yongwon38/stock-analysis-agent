@@ -25,6 +25,7 @@ description: Use when checking the daily operational state of the data pipeline,
       정지로 간주한다(`trading/CLAUDE.md` 2절). 상태를 보고에 적는다.
 - [ ] **파이프라인 실행 결과.** 마지막 실행 기록(`data/local/last_pipeline_run.json`의 `finished_at`,
       `status`)과 `pipelines.run_daily_wide_market_data` 로그를 확인한다. 실패·미실행이면 이상으로 기록한다.
+      `data/local/last_pipeline_run.json`이 없으면 미실행으로 기록한다(이상).
 - [ ] **데이터 결측·지연.** 자산·변수별 최신 `available_at`, 결측·stale 비율, 예정 대비 지연을 확인한다
       (`services/data_gateway/market_data_lake/data_quality.py` 검사 결과, `tests/integration/test_market_data_quality.py`).
       원문 항목 SPEC-§9-10, PAPER-§8.2-04, SPEC-§1.2-04, SPEC-§1.2-05를 그대로 적용한다.
@@ -40,6 +41,9 @@ description: Use when checking the daily operational state of the data pipeline,
       (단계 S3 이상, `TRADING_MODE=live`, 킬스위치 해제)이 의도대로인지 확인한다. 주문 API는 호출하지 않는다.
 - [ ] **누수 hook 테스트 (전날 데이터 코드 변경이 있었으면).**
       `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/tchin/test_leakage.py tests/integration/test_market_data_quality.py -q -p no:cacheprovider`
+      `tests/tchin/test_leakage.py`(`tests/tchin/`)는 아직 없으며 만들 대상이다. 생기기 전에는 있는 테스트
+      (`tests/integration/test_market_data_quality.py`)만 실행하고, 누수 테스트 부재는 통과가 아니라 공백(gap)으로
+      보고한다.
 - [ ] **이상 시 정지/fallback 권고.** 이상 항목마다 권고를 정한다.
   - 데이터 결측·지연, 예측 실패, drift: 검증된 baseline fallback(SPEC-§9-10, PAPER-§8.2-04) 또는 매매 정지
   - 한도 초과, 주문 이상, 킬스위치·DB 상태 불명: 매매 정지

@@ -52,7 +52,11 @@ description: Use when adding a new explanatory variable or data source (peer sto
     통과하는지 확인하고, 필요한 검사를 추가한다.
   - 테스트 실행 (hook과 같은 대상):
     `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/tchin/test_leakage.py tests/integration/test_market_data_quality.py -q -p no:cacheprovider`
-    와 `tests/unit` 전체. 누수 테스트 범위는 SPEC-§9-05, PAPER-§8.2-05 항목을 그대로 적용한다.
+    와 `tests/unit` 전체.
+    `tests/tchin/test_leakage.py`(`tests/tchin/`)는 아직 없으며 만들 대상이다. 생기기 전에는 있는 테스트
+    (`tests/integration/test_market_data_quality.py`)만 실행하고, 누수 테스트 부재는 통과가 아니라 공백(gap)으로
+    보고한다.
+    누수 테스트 범위는 SPEC-§9-05, PAPER-§8.2-05 항목을 그대로 적용한다.
 - [ ] **leakage-auditor 호출.** `leakage-auditor` 에이전트에 provider, `available_at` 정의, registry·manifest
       변경, 테스트 결과를 넘겨 감사받는다(통과/조건부/실패).
 

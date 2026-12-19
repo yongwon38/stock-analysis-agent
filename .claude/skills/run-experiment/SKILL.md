@@ -40,7 +40,8 @@ T-CHIN 실험(P0~P7) 실행 절차. `tchin/CLAUDE.md`를 함께 적용한다.
   - 테스트 범위: SPEC-§9-05, PAPER-§8.2-05, SPEC-§9-01(테스트 파일 목록) 항목을 그대로 적용
   - point-in-time·한미 날짜·fold 내 적합: SPEC-§1.2-01 ~ SPEC-§1.2-08, PAPER-§2.2-01 ~ PAPER-§2.2-05 항목을 그대로 적용
   - 실행: `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/tchin/test_leakage.py tests/integration/test_market_data_quality.py -q -p no:cacheprovider`
-    (아직 없는 파일은 만들 대상이다. 없다는 이유로 이 단계를 건너뛰지 않는다.)
+    (아직 없는 파일은 만들 대상이다. 없다는 이유로 이 단계를 건너뛰지 않는다. 생기기 전에는 있는 테스트만
+    실행하고, 누수 테스트 부재는 통과가 아니라 공백(gap)으로 보고한다.)
 - [ ] **학습.** 학습·후보 선택은 위 분할 항목(SPEC-§8.1-01, PAPER-§7.2-02)대로 하고, P는 잠근 채
       둔다(SPEC-§8.1-04, SPEC-§4.1-06). GPU 프로파일링·예산 관련 항목
       SPEC-§8.2-12, SPEC-§7-07, PAPER-§8.2-01, PAPER-§8.2-02, PAPER-§8.2-03을 그대로 적용한다.
