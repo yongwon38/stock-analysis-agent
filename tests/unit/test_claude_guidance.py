@@ -1,6 +1,8 @@
 import re
 from pathlib import Path
 
+import yaml
+
 
 def read(path):
     return Path(path).read_text(encoding="utf-8")
@@ -76,3 +78,30 @@ def test_app_guidance():
         assert must in text, must
     ids = check_citations("app/CLAUDE.md")
     assert any(i.startswith("PAPER-§6.3") for i in ids) and any(i.startswith("PAPER-§4.3") for i in ids)
+
+
+SKILLS = {"run-experiment": "experiment-reviewer", "add-data-source": "leakage-auditor",
+          "run-backtest": "backtest-validator", "promote-model": "promotion_criteria.yaml",
+          "daily-ops-check": "fallback"}
+
+
+def frontmatter(text):
+    m = re.match(r"^---\n(.*?)\n---\n", text, re.S)
+    assert m, "frontmatter missing"
+    return yaml.safe_load(m.group(1))
+
+
+def test_skills():
+    for name, must in SKILLS.items():
+        text = read(f".claude/skills/{name}/SKILL.md")
+        fm = frontmatter(text)
+        assert fm["name"] == name and fm["description"].startswith("Use when")
+        assert "## 절차" in text and "## 완료 조건" in text and must in text, name
+    for name in ("run-experiment", "promote-model"):
+        text = read(f".claude/skills/{name}/SKILL.md")
+        assert "spec-fidelity-reviewer" in text and "REQUIREMENTS.md" in text, name
+
+
+def test_skills_citations():
+    for name in SKILLS:
+        check_citations(f".claude/skills/{name}/SKILL.md")
