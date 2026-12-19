@@ -12,12 +12,18 @@ description: Use when reviewing whether to replace the production model or to ra
 단계 상향·모델 교체의 실행은 사용자가 한다. 이 skill의 산출물은 대조표와 승인 요청문뿐이다.
 
 **방법론 기준:** S0→S1(모델 채택) 판단의 T-CHIN 원문 요구사항은 `docs/research/tchin_v2/REQUIREMENTS.md`의
-아래 ID 항목(원문 인용)을 그대로 적용한다. 이 skill은 그 내용을 요약하지 않는다.
+아래 ID 항목(원문 인용)을 그대로 적용한다. 이 skill은 그 내용을 요약하지 않는다. 인용된 ID에 `출처 차이:`
+상대 ID가 있으면 그 상대 ID도 합집합으로 적용한다.
 
 - **SPEC-§9-07**
 > 성능 우위: 사전 정의 baseline 대비 독립 P에서 horizon별 개선 및 CI; 없으면 채택 보류.
 - **SPEC-§7-14**
 > 단순 baseline이 더 좋으면 baseline을 채택하는 것도 정당한 결과.
+- **PAPER-§초록-17**
+> 예측 성능
+> 독립 미래 기간의 성능을 우선하며 단순 기준 모형의 승리도 허용
+- **PAPER-§5.3-04**
+> Full의 표현력 이득과 Lite 비열등성, 실제 end-to-end 학습 및 탐색 비용을 각각 측정한다.
 - 그 밖에 적용: PAPER-§7.1-06, SPEC-§0-03, SPEC-§5-20, SPEC-§9-08, PAPER-§7.2-07, SPEC-§8.1-04,
   PAPER-§7.2-02, SPEC-§4.1-06
 
@@ -58,3 +64,17 @@ description: Use when reviewing whether to replace the production model or to ra
 - 기준 키별 대조표가 코드 계산 결과와 출처 파일로 작성되어 있다.
 - 해당 검토 agent와 `spec-fidelity-reviewer` 판정이 첨부되어 있다.
 - 사용자에게 승인 요청만 했고, `config/` 보호 파일과 모델 배포 상태는 바뀌지 않았다(`git status`로 확인).
+
+## 출처 차이 상대 항목 (합집합 적용, ID + 원문 그대로)
+
+위에서 인용·언급한 ID의 `출처 차이:` 상대 ID 가운데 위에 없는 항목이다(상대의 상대 포함). 위 항목과
+합집합으로 모두 적용한다.
+
+- **SPEC-§4.1-02**
+> 탐색 구간의 사전 관측 OOF 의사잔차에서 후보 atom을 chunk 단위 생성 및 점수화. 훈련 데이터의 in-sample 잔차 방식도 대조군.
+- **SPEC-§5-19**
+> Full/T-Lite 동일 데이터·fold·seed·평가 지표 비교.
+- **SPEC-§8.1-01**
+> 시간순 expanding/rolling로 훈련 → 내부 탐색(D) → 확인(D) → 미사용 확증(P).
+- **PAPER-§5.1-06**
+> OOF 의사잔차를 구축하는 시간 블록과 후보 확인 블록을 분리하고 test를 선택에 사용하지 않는다.

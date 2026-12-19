@@ -19,7 +19,11 @@ T-CHIN 데이터·학습 경로의 미래 정보 누수를 감사한다. 판정 
 - [ ] forward-fill — SPEC-§1.2-05
 - [ ] 스케일러 적합 범위 — SPEC-§1.2-06, PAPER-§2.2-04
 - [ ] 레이블 만기 — SPEC-§1.2-08, SPEC-§8.1-02, SPEC-§8.1-03, PAPER-§7.2-03
-- [ ] fold 격리 — SPEC-§5-04, PAPER-§5.2-08, SPEC-§9-05
+- [ ] fold 격리 — SPEC-§5-04, PAPER-§5.2-08, SPEC-§9-05, 그리고 PAPER-§5.2-08의 명세 상대 항목:
+  - **SPEC-§5-01**
+> 고정 값 기저는 일자×변수×기저 차원으로 캐싱한다.
+  - **SPEC-§5-03**
+> 학습 가능한 encoder projection, gate, 미분 결과는 파라미터 변경 시 무효화.
 - [ ] 누수 테스트 존재·통과 — SPEC-§9-05, PAPER-§8.2-05
 - [ ] 권장 테스트 파일(`test_leakage` 등) 존재 — SPEC-§9-01
 
@@ -41,3 +45,25 @@ T-CHIN 데이터·학습 경로의 미래 정보 누수를 감사한다. 판정 
 ```
 
 근거는 항상 `파일:줄`로 적는다. 근거를 찾지 못한 항목은 통과로 처리하지 않는다.
+
+## 출처 차이 상대 항목 (합집합 적용, ID + 원문 그대로)
+
+위에서 인용·언급한 ID의 `출처 차이:` 상대 ID 가운데 위에 없는 항목이다(상대의 상대 포함). 위 항목과
+합집합으로 모두 적용한다.
+
+- **SPEC-§1.2-04**
+> 휴장/발표 간격은 최신 관측값과 age/mask를 사용하되, 반복된 값의 수익률을 실제 0수익률로 오인하지 않는다.
+- **SPEC-§8.2-01**
+> | P0 | Random walk, historical mean, Elastic Net, ARIMAX/VAR, GARCH-t, LGBM/XGB lag, DLinear/TCN, PatchTST/iTransformer/TimeXer | 강한 baseline, 동일 입력·cutoff·기간·horizon |
+- **SPEC-§9-09**
+> 설명 완전성: 모든 항 + baseline/context = prediction (허용 오차), reference 일치; 미저장 잔여합 유지.
+- **PAPER-§2.2-01**
+> 한국 장 마감 직후 추론을 예로 들면 같은 날짜의 미국 종가가 아직 관측되지 않을 수 있다.
+- **PAPER-§2.2-03**
+> 관측시간·발표시간·vintage, 결측 mask, stale age를 함께 저장한다.
+- **PAPER-§6.1-07**
+> 기본 항과 context의 차이를 모두 포함해야 완전성이 성립한다.
+- **PAPER-§7.1-08**
+> P0 기준
+> Random walk/역사 평균, Elastic Net, ARIMAX/VAR, GARCH-t, LGBM lag, TCN, iTransformer,
+> TimeXer

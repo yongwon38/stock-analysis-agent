@@ -9,7 +9,8 @@ description: Use when checking the daily operational state of the data pipeline,
 
 **기본 동작 (루트 CLAUDE.md):** 이상 징후(데이터 결측, drift, 한도 초과, 예측 실패) 시 baseline fallback
 또는 매매 정지가 기본 동작이다. 운영 모니터링의 T-CHIN 원문 요구사항은
-`docs/research/tchin_v2/REQUIREMENTS.md`의 아래 ID 항목(원문 인용)을 그대로 적용한다.
+`docs/research/tchin_v2/REQUIREMENTS.md`의 아래 ID 항목(원문 인용)을 그대로 적용한다. 인용된 ID에 `출처 차이:`
+상대 ID가 있으면 그 상대 ID도 합집합으로 적용한다. 매매 정지는 프로젝트 운영 규칙이다.
 
 - **SPEC-§9-10**
 > 운영: daily batch inference, 데이터 지연·missing/stale rate·drift·실현 레이블 도착 후 calibration/GPU runtime 모니터링; failure 시 검증된 baseline fallback.
@@ -28,9 +29,15 @@ description: Use when checking the daily operational state of the data pipeline,
       `data/local/last_pipeline_run.json`이 없으면 미실행으로 기록한다(이상).
 - [ ] **데이터 결측·지연.** 자산·변수별 최신 `available_at`, 결측·stale 비율, 예정 대비 지연을 확인한다
       (`services/data_gateway/market_data_lake/data_quality.py` 검사 결과, `tests/integration/test_market_data_quality.py`).
-      원문 항목 SPEC-§9-10, PAPER-§8.2-04, SPEC-§1.2-04, SPEC-§1.2-05를 그대로 적용한다.
-- [ ] **예측 생성 여부.** 오늘 예측이 모든 대상 종목·horizon에 대해 생성되었는지, 모델 버전·예측 시점·
-      데이터 기준일이 붙어 있는지 확인한다. 실패 시 이상으로 기록한다.
+      원문 항목 SPEC-§9-10, PAPER-§8.2-04, SPEC-§1.2-04, SPEC-§1.2-05와 SPEC-§1.2-04의 논문 상대 항목을
+      그대로 적용한다.
+  - **PAPER-§2.2-03**
+> 관측시간·발표시간·vintage, 결측 mask, stale age를 함께 저장한다.
+  - **SPEC-§1.2-01**
+> 각 관측치에 event_time, available_at, source_id, vintage, asset, value를 보관.
+- [ ] **예측 생성 여부.** 오늘 예측이 모든 대상 종목·horizon에 대해 생성되었는지, 모델 버전·reference
+      version(PAPER-§8.2-04의 "model/reference version")·예측 시점·데이터 기준일이 붙어 있는지 확인한다.
+      실패 시 이상으로 기록한다.
 - [ ] **drift.** 입력 데이터 drift 지표를 확인한다. 감시 대상은 SPEC-§9-10, PAPER-§8.2-04 항목을 그대로 적용한다.
 - [ ] **실현 레이블 도착분 성과.** 위 원문 SPEC-§9-11, PAPER-§8.2-04 항목대로 성과·calibration을
       확인한다. 지표는 REQUIREMENTS.md의 SPEC-§8.1-09, PAPER-§7.2-05 항목을
