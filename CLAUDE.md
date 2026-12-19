@@ -4,8 +4,13 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## 프로젝트
 
-T-CHIN v2 기반 다중 시계 주가 예측(다음날 종가, 약 3개월·6개월 추세)을 실제 투자에 쓰기 위한
-단계별 예측·백테스트·자동매매 프로젝트. 입력은 L일×변수 행렬(동종 종목, 관련 ETF, 거시지표, 원자재).
+T-CHIN v2 기반 다중 시계 주가 예측을 실제 투자에 쓰기 위한 단계별 예측·백테스트·자동매매 프로젝트
+(사용자가 정한 프로젝트 목적. 사용자 예: 삼성전자 다음날 종가와 약 3개월·6개월 추세, 입력은 동종 종목·관련
+ETF·거시지표·원자재의 L일×변수 행렬).
+모델의 horizon 집합과 입력 변수 그룹은 원문이 정하며 위 예로 줄이지 않는다: horizon은 SPEC-§1-02,
+PAPER-§2.1-01, 입력 그룹은 SPEC-§1.1-01 ~ SPEC-§1.1-07, PAPER-§2.1-08 ~ PAPER-§2.1-11 (REQUIREMENTS.md 인용).
+- **SPEC-§1-02**
+> 대상 자산 a(초기 삼성전자, 후속 다종목), 거래일 t, lookback L, 변수 그룹 수 p, forecast horizon h∈H={1,5,20,60,120}를 정의한다. 60·120거래일은 약 3·6개월의 근사다.
 
 ```
 매일 데이터 갱신 → T-CHIN 예측 → 매수/매도 의견 생성 → 웹사이트 표시
@@ -29,15 +34,33 @@ T-CHIN v2 기반 다중 시계 주가 예측(다음날 종가, 약 3개월·6개
 | S4 | 실계좌 운영 | 정식 한도 (이상 시 S2로 강등) |
 
 승격 기준 수치는 시험 시작 전에 사용자가 `config/promotion_criteria.yaml`에 고정한다.
-이상 징후(데이터 결측, drift, 한도 초과, 예측 실패) 시 baseline fallback 또는 매매 정지가 기본 동작이다.
+이상 징후(데이터 결측, drift, 한도 초과, 예측 실패) 시 baseline fallback 또는 매매 정지가 기본 동작이다
+(매매 정지는 프로젝트 운영 규칙. 모니터링·fallback의 원문은 SPEC-§9-10, PAPER-§8.2-04, SPEC-§9-11 그대로).
+- **SPEC-§9-10**
+> 운영: daily batch inference, 데이터 지연·missing/stale rate·drift·실현 레이블 도착 후 calibration/GPU runtime 모니터링; failure 시 검증된 baseline fallback.
 
 ## 절대 원칙
 
-세부는 폴더별 CLAUDE.md를 따른다.
+세부는 폴더별 CLAUDE.md를 따른다. 원칙 1~3은 아래 ID의 원문을 그대로 적용한다(요약이 아니다). 인용된 ID에
+`출처 차이:` 상대 ID가 있으면 그 상대 ID도 합집합으로 적용한다.
 
-1. 미래 정보 누수 금지: 모든 피처는 `available_at ≤ cutoff`. 한국·미국 날짜 직접 조인 금지.
-2. 확증 구간(P)은 잠금. 하이퍼파라미터·피처·후보 선택에 사용 금지.
-3. baseline보다 낫지 않으면 채택하지 않는다. 단순 baseline 채택도 정당한 결과다.
+1. 미래 정보 누수 금지 — SPEC-§1.2-02, SPEC-§1.2-03, PAPER-§2.2-02 원문 그대로 적용
+> 예측 cutoff τ 이하에서만 as-of join.
+> 한국과 미국의 날짜를 그대로 조인하지 않는다. 동일 날짜 미국 장 마감 정보는 한국 장 마감 시점에 미래일 수 있다.
+> 날짜 기준 단순 병합 대신 available_at ≤ cutoff인 자료를 사용한다.
+   상대 ID(합집합 적용): PAPER-§2.2-01, SPEC-§9-05, PAPER-§8.2-05, SPEC-§9-09, PAPER-§6.1-07
+2. 확증 구간(P) 잠금 — SPEC-§8.1-04, SPEC-§4.1-06, PAPER-§7.2-02 원문 그대로 적용
+> 하이퍼파라미터·데이터 선택 후 P 잠금.
+> 미래 확증 구간으로 후보 선택 금지.
+> Expanding/rolling dev 창에서 후보를 선택한 뒤 확증 기간을 잠근다.
+   상대 ID(합집합 적용): SPEC-§8.1-01, PAPER-§5.1-06, SPEC-§4.1-02
+3. baseline 채택 기준 — SPEC-§9-07, SPEC-§7-14, PAPER-§7.1-06, PAPER-§초록-17 원문 그대로 적용
+> 성능 우위: 사전 정의 baseline 대비 독립 P에서 horizon별 개선 및 CI; 없으면 채택 보류.
+> 단순 baseline이 더 좋으면 baseline을 채택하는 것도 정당한 결과.
+> 강한 baseline이 우수하면 해당 모델을 채택하는 것도 연구 결과다.
+> 예측 성능
+> 독립 미래 기간의 성능을 우선하며 단순 기준 모형의 승리도 허용
+   상대 ID(합집합 적용): PAPER-§7.2-07, SPEC-§0-03, SPEC-§5-20, SPEC-§9-08, SPEC-§5-19, PAPER-§5.3-04
 4. 수치 계산은 코드가 한다. LLM이 수익률·지표를 추정하지 않는다.
 5. 실계좌 주문 경로, 위험 한도, 승격 기준, 단계 파일은 Claude가 수정하지 않는다 (hook으로 강제).
 6. 비밀정보는 `.env`/GitHub Secrets에만. 코드·노트북·문서에 하드코딩 금지.
