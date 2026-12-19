@@ -21,6 +21,7 @@ WRITE_VERBS = (
 )
 LIVE_RE = re.compile(r"TRADING_MODE\s*=\s*[\"']?live", re.IGNORECASE)
 FORCE_RE = re.compile(r"git\s+push\b[^;&|\n]*?\s(--force|-f)(?=\s|$)")
+COMMIT_ALL_RE = re.compile(r"git\s+commit\b[^;&|\n]*(\s-[A-Za-z]*a[A-Za-z]*\b|\s--all\b)")
 MAX_FILE_BYTES = 1024 * 1024
 
 
@@ -40,7 +41,7 @@ def _tokens(cmd):
 
 def _git(root, args):
     try:
-        proc = subprocess.run(["git"] + args, cwd=root, capture_output=True, timeout=20)
+        proc = subprocess.run(["git", "-c", "core.quotepath=false"] + args, cwd=root, capture_output=True, timeout=20)
         if proc.returncode != 0:
             return None
         return proc.stdout.decode("utf-8", errors="replace")
@@ -64,11 +65,10 @@ def _scan_diff(text):
 
 def _scan_untracked(root):
     hits = {}
-    listing = _git(root, ["ls-files", "--others", "--exclude-standard"])
+    listing = _git(root, ["ls-files", "--others", "--exclude-standard", "-z"])
     if not listing:
         return hits
-    for name in listing.splitlines():
-        name = name.strip()
+    for name in listing.split("\0"):
         if not name:
             continue
         path = os.path.join(root, name)
@@ -89,11 +89,13 @@ def _secret_check(cmd, root):
     staged = _git(root, ["diff", "--cached", "-U0"])
     if staged:
         hits.update(_scan_diff(staged))
-    if re.search(r"git\s+add\b", cmd):
-        for src in (_git(root, ["diff", "-U0"]),):
-            if src:
-                for k, v in _scan_diff(src).items():
-                    hits.setdefault(k, set()).update(v)
+    has_add = re.search(r"git\s+add\b", cmd)
+    if has_add or COMMIT_ALL_RE.search(cmd):
+        unstaged = _git(root, ["diff", "-U0"])
+        if unstaged:
+            for k, v in _scan_diff(unstaged).items():
+                hits.setdefault(k, set()).update(v)
+    if has_add:
         for k, v in _scan_untracked(root).items():
             hits.setdefault(k, set()).update(v)
     return hits

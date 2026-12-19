@@ -64,3 +64,29 @@ def test_clean_commit_allowed(run_hook, git_root):
     (git_root / "ok.py").write_text("x = 1\n", encoding="utf-8")
     subprocess.run(["git", "add", "ok.py"], cwd=git_root, check=True)
     assert run_hook("guard_bash", bash("git commit -m x"), git_root) is None
+
+
+def _tracked_with_secret(git_root):
+    f = git_root / "t.py"
+    f.write_text("x = 1\n", encoding="utf-8")
+    subprocess.run(["git", "add", "t.py"], cwd=git_root, check=True)
+    subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=git_root, check=True)
+    f.write_text(f"x = 1\nu = '{SECRET}'\n", encoding="utf-8")
+
+
+@pytest.mark.parametrize("cmd", ["git commit -am x", "git commit --all -m x", "git commit -a -m x"])
+def test_commit_all_scans_unstaged_tracked(run_hook, git_root, cmd):
+    _tracked_with_secret(git_root)
+    assert decision(run_hook("guard_bash", bash(cmd), git_root)) == "deny"
+
+
+def test_commit_without_a_ignores_unstaged(run_hook, git_root):
+    _tracked_with_secret(git_root)
+    assert run_hook("guard_bash", bash("git commit -m x"), git_root) is None
+
+
+def test_korean_untracked_filename(run_hook, git_root):
+    (git_root / "예시_노트북.py").write_text(f"u = '{SECRET}'\n", encoding="utf-8")
+    out = run_hook("guard_bash", bash("git add -A && git commit -m x"), git_root)
+    assert decision(out) == "deny"
+    assert "예시_노트북.py" in out["hookSpecificOutput"]["permissionDecisionReason"]
