@@ -22,6 +22,7 @@
 - 의존성 설치는 `uv sync --all-extras --no-install-project` (editable 설치 금지, 한글 경로 cp949 문제).
 - 테스트 실행: `PYTHONPATH=. .venv/Scripts/python.exe -m pytest <경로> -q -p no:cacheprovider` (Linux는 `.venv/bin/python`).
 - 커밋 메시지 끝에 `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- **T-CHIN 논문·명세 내용을 임의로 생략·단순화·변경하지 않는다 (사용자 지시).** 방법론을 다루는 모든 지침은 `docs/research/tchin_v2/REQUIREMENTS.md`의 ID와 원문 그대로의 인용으로만 쓴다. 원문과 다르게 해야 하면 `DEVIATIONS.md`에 적고 사용자 승인을 받는다.
 
 **보호 경로 (spec §7.6, 모든 hook이 공유):**
 - DENY: `config/stage.yaml`, `config/risk_limits.yaml`, `config/promotion_criteria.yaml`, `.claude/settings.json`, `.claude/hooks/` 아래 전부
@@ -43,7 +44,35 @@
 
 ---
 
-### Task 1: 연구 문서 복사 + 단계·한도 설정 파일
+### Task 1: 연구 원문 보존 + 요구사항 추적표 + 단계·한도 설정 파일
+
+**원칙 (사용자 지시, 2026-12-19):** T-CHIN 논문·명세의 내용을 임의로 생략·단순화·변경하지 않는다. 이 작업의
+산출물은 원문을 **그대로** 옮기고 가리키는 것이며, 요약·의역은 금지다.
+
+**Files (원문·추적표 — 아래 설정 파일 목록에 추가):**
+- Create: `docs/research/tchin_v2/T-CHIN_v2_논문초안.txt` — PDF 전체 텍스트를 수정 없이 추출. 페이지마다 `===== PAGE N =====` 구분줄. 추출은 anaconda Python의 `pymupdf`로 1회 실행(`C:/Users/elcax/anaconda3/python.exe -I -W ignore`, 출력은 utf-8로 파일에 직접 쓰기). 추출 스크립트는 저장소에 남기지 않는다.
+- Create: `docs/research/tchin_v2/T-CHIN_v2_논문_수식.md` — PDF에 **이미지로 삽입되어 텍스트로 추출되지 않은 수식** 목록. 각 페이지를 PNG로 렌더링(작업 공간 임시 폴더, 저장소에 넣지 않음)해 Read로 직접 보고, 수식마다 `## p.N — <직전 원문 문장 일부>` 제목 + (a) 명세 md에 같은 수식이 있으면 `명세 §x.x의 식과 동일` + 그 LaTeX 원문 인용, (b) 없으면 LaTeX 전사 + `전사 확신: 높음|불확실`. 불확실 항목은 보고서에 따로 나열.
+- Create: `docs/research/tchin_v2/REQUIREMENTS.md` — 요구사항 추적표 (형식 아래)
+- Create: `docs/research/tchin_v2/DEVIATIONS.md` — 변경 기록 (형식 아래, 항목 0건)
+- Test: `tests/unit/test_tchin_requirements.py`
+
+**REQUIREMENTS.md 형식:** 맨 위에 원칙 문장과 원문 파일 3개 경로. 이후 요구사항마다:
+
+```markdown
+### SPEC-§1.2-03
+- 출처: 명세 §1.2
+- 영역: data
+- 출처 차이: —
+> 한국과 미국의 날짜를 그대로 조인하지 않는다. 동일 날짜 미국 장 마감 정보는 한국 장 마감 시점에 미래일 수 있다.
+```
+
+- ID 정규식: `^### (SPEC|PAPER)-§([0-9]+(?:\.[0-9]+)?|초록|재현성)-([0-9]{2})$`. SPEC = 명세 md, PAPER = 논문.
+- 영역: `data`, `model`, `train`, `xai`, `eval`, `serving`, `trading`, `web`, `general` 중 하나 이상(쉼표 구분).
+- 인용(`> ` 줄, 여러 줄이면 이어 붙임)은 원문 문장을 **글자 그대로** 옮긴다. 수식은 명세 md의 LaTeX 원문을 그대로 인용.
+- 범위: 명세 md와 논문의 **모든 규범적 문장**(해야 한다/하지 않는다/금지/사용한다/비교한다/검증한다/기록한다/보고한다, 표의 각 행, 수용 기준, 주의사항)을 빠짐없이. 표 행은 표 행 원문을 인용.
+- 두 문서가 같은 주제를 다르게 다루면(예: P0 baseline 목록, 평가 지표) 둘 다 각자 ID로 넣고 `출처 차이:` 줄에 상대 ID와 차이를 적는다(합집합). 명백한 모순(동시에 지킬 수 없음)은 임의로 고르지 말고 보고서의 `CONTRADICTIONS:` 절에 적는다.
+
+**DEVIATIONS.md 형식:** 원칙 문장("원문과 다르게 구현하는 유일한 경로. 사용자 승인 일자가 없는 항목은 무효") + 표 머리 `| 요구사항 ID | 원문 | 변경 내용 | 이유 | 사용자 승인 일자 |`, 항목 없음.
 
 **Files:**
 - Move: 프로젝트 루트의 `T-CHIN_v2_개발및실험명세.md`, `T-CHIN_v2_논문초안.pdf` → `docs/research/tchin_v2/` (사용자가 루트에 넣어 둠, 미추적 파일이므로 `mv` 후 `git add`)
@@ -92,19 +121,87 @@ def test_gitignore_covers_local_state():
         assert pattern in text
 ```
 
-- [ ] **Step 2: 실패 확인** — `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/unit/test_project_config.py -q -p no:cacheprovider` → FAIL (FileNotFoundError)
+그리고 `tests/unit/test_tchin_requirements.py`:
+
+```python
+import re
+from pathlib import Path
+
+DOCS = Path("docs/research/tchin_v2")
+SPEC = DOCS / "T-CHIN_v2_개발및실험명세.md"
+PAPER_TXT = DOCS / "T-CHIN_v2_논문초안.txt"
+REQ = DOCS / "REQUIREMENTS.md"
+ID_RE = re.compile(r"^### (SPEC|PAPER)-§([0-9]+(?:\.[0-9]+)?|초록|재현성)-([0-9]{2})$", re.M)
+
+def squash(text):  # 공백·줄바꿈 차이만 무시하는 비교 (PDF 추출 줄바꿈 대응)
+    return re.sub(r"\s+", "", text)
+
+def requirements():
+    """[(source, section, quote)] — 각 ID 블록의 '> ' 줄을 이어 붙인 인용문."""
+    text = REQ.read_text(encoding="utf-8")
+    blocks = re.split(r"(?=^### (?:SPEC|PAPER)-§)", text, flags=re.M)
+    out = []
+    for b in blocks:
+        m = ID_RE.match(b.splitlines()[0]) if b.strip() else None
+        if not m:
+            continue
+        quote = " ".join(l[2:] for l in b.splitlines() if l.startswith("> "))
+        out.append((m.group(1), m.group(2), quote))
+    return out
+
+def test_sources_present():
+    assert SPEC.stat().st_size > 10_000
+    assert (DOCS / "T-CHIN_v2_논문초안.pdf").stat().st_size > 100_000
+    assert "===== PAGE 10 =====" in PAPER_TXT.read_text(encoding="utf-8")
+    assert (DOCS / "T-CHIN_v2_논문_수식.md").exists()
+
+def test_ids_unique_and_quoted():
+    ids = ID_RE.findall(REQ.read_text(encoding="utf-8"))
+    assert len(ids) == len(set(ids)) and len(ids) >= 120
+    assert all(q for _, _, q in requirements())
+
+def test_every_section_covered():
+    reqs = requirements()
+    spec_secs = {s.split(".")[0] for src, s, _ in reqs if src == "SPEC"}
+    paper_secs = {s.split(".")[0] for src, s, _ in reqs if src == "PAPER"}
+    assert {str(i) for i in range(0, 11)} <= spec_secs
+    assert {str(i) for i in range(1, 9)} | {"초록", "재현성"} <= paper_secs
+
+def test_quotes_are_verbatim():
+    sources = {"SPEC": squash(SPEC.read_text(encoding="utf-8")),
+               "PAPER": squash(PAPER_TXT.read_text(encoding="utf-8"))}
+    bad = [q[:60] for src, _, q in requirements() if squash(q) not in sources[src]]
+    assert not bad, f"원문에 없는 인용(의역 의심): {bad}"
+
+def test_paper_specific_items_present():
+    text = squash(REQ.read_text(encoding="utf-8"))
+    for phrase in ("MCC", "PIT", "cacheparity", "운영추론에서실행하지않는다",
+                   "혼용하지않는다", "동시에성립하는경로구간"):
+        assert phrase in text, phrase
+
+def test_deviations_empty_with_header():
+    text = (DOCS / "DEVIATIONS.md").read_text(encoding="utf-8")
+    assert "| 요구사항 ID | 원문 | 변경 내용 | 이유 | 사용자 승인 일자 |" in text
+    rows = [l for l in text.splitlines() if l.startswith("|") and "---" not in l]
+    assert len(rows) == 1  # 머리줄만
+```
+
+- [ ] **Step 2: 실패 확인** — `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/unit/test_project_config.py tests/unit/test_tchin_requirements.py -q -p no:cacheprovider` → FAIL (FileNotFoundError)
 
 - [ ] **Step 3: 파일 작성**
   - 연구 문서 2개를 루트에서 `docs/research/tchin_v2/`로 이동.
+  - 논문 텍스트 추출본, 수식 목록, REQUIREMENTS.md, DEVIATIONS.md 작성(위 형식). REQUIREMENTS.md는 명세 md를
+    처음부터 끝까지, 논문 txt를 처음부터 끝까지 순서대로 훑으며 작성하고, 끝나면 두 원문을 다시 처음부터 대조해
+    빠진 규범적 문장이 없는지 확인한다.
   - `config/stage.yaml`: 키 `stage: S0`, `updated_at: 2026-12-19`, `updated_by: user`. 맨 위 주석: "사용자만 수정 (Claude 수정은 hook으로 차단)", 단계 목록 `S0 연구 | S1 백테스트 | S2 모의투자 | S3 실계좌 소액 | S4 실계좌 운영`.
   - `config/promotion_criteria.yaml`: 키 `S0_to_S1`(`primary_metric`, `min_oos_improvement`, `ci_level`, `baseline_models`), `S1_to_S2`(`min_sharpe`, `max_drawdown_pct`, `min_trades`, `backtest_period`), `S2_to_S3`(`paper_trading_weeks`, `max_paper_drawdown_pct`, `max_ops_incidents`), `S3_to_S4`(`live_small_weeks`, `max_live_drawdown_pct`). 값은 모두 `null`, 각 키에 한 줄 한국어 주석. 맨 위 주석: "해당 단계 시험 시작 전에 사용자가 입력. 시험 후 변경 시 그 시험은 무효".
   - `config/risk_limits.yaml`: 키 `max_daily_loss_pct`, `max_position_weight_pct`, `max_order_value_krw`, `max_orders_per_day`, `allowed_symbols`, `s3_capital_krw` 모두 `null` + 주석. 맨 위 주석: "S2 시작 전 사용자가 입력. 값이 null이면 매매 모듈은 주문을 거부해야 한다".
   - `.gitignore` 끝에 `# Trading / experiments local state` 블록: `config/KILL_SWITCH`, `*.pt`, `*.ckpt`, `experiments/**/artifacts/`, `data/local/last_pipeline_run.json`.
   - `pyproject.toml` dev deps에 `"pyyaml>=6.0",` 추가 후 `uv lock`.
 
-- [ ] **Step 4: 통과 확인** — 같은 명령 → 5 passed
+- [ ] **Step 4: 통과 확인** — 같은 명령 → 11 passed
 
-- [ ] **Step 5: 커밋** — `git add docs/research config .gitignore pyproject.toml uv.lock tests/unit/test_project_config.py && git commit -m "Add stage/limit config skeletons and T-CHIN research docs"`
+- [ ] **Step 5: 커밋** — `git add docs/research config .gitignore pyproject.toml uv.lock tests/unit/test_project_config.py tests/unit/test_tchin_requirements.py && git commit -m "Preserve T-CHIN sources, add requirements ledger and stage/limit configs"` (루트의 원본 2개는 `mv`로 옮겼으므로 루트에 남지 않아야 한다)
 
 ---
 
@@ -416,7 +513,7 @@ def test_missing_stage_file(run_hook, fake_root):
 - Produces: `tests/unit/test_claude_guidance.py` 안의 헬퍼 `read(path: str) -> str`(utf-8).
 
 루트 CLAUDE.md 구성 (spec §7.1, 순서대로 이 제목들):
-`# CLAUDE.md` → `## 프로젝트` (한 줄 정의 + 최종 흐름 다이어그램) → `## 현재 단계` (`config/stage.yaml`, S0~S4 표, 단계에 맞지 않는 작업은 먼저 확인) → `## 절대 원칙` (spec §7.1-3의 6개 항목) → `## 매매 의견 원칙` (spec §7.1-4) → `## 환경 설정` (기존 한글 경로 주의 + uv 주의, 기존 문구 유지) → `## 명령어` (테스트·CLI·일일 파이프라인: 현재 존재하는 것만) → `## 지침 지도` (폴더별 CLAUDE.md 4개, skills 5개, agents 4개, hooks 5개를 한 줄씩).
+`# CLAUDE.md` → `## 프로젝트` (한 줄 정의 + 최종 흐름 다이어그램) → `## 현재 단계` (`config/stage.yaml`, S0~S4 표, 단계에 맞지 않는 작업은 먼저 확인) → `## 절대 원칙` (spec §7.1-3의 6개 항목 + 7번째: "T-CHIN 논문·명세 내용을 임의로 생략·단순화·변경하지 않는다. 기준은 `docs/research/tchin_v2/` 원문과 `REQUIREMENTS.md`, 변경은 `DEVIATIONS.md` 기록 + 사용자 승인으로만") → `## 매매 의견 원칙` (spec §7.1-4) → `## 환경 설정` (기존 한글 경로 주의 + uv 주의, 기존 문구 유지) → `## 명령어` (테스트·CLI·일일 파이프라인: 현재 존재하는 것만) → `## 지침 지도` (폴더별 CLAUDE.md 4개, skills 5개, agents 5개, hooks 5개를 한 줄씩).
 
 - [ ] **Step 1: 실패하는 테스트 작성**
 
@@ -433,6 +530,8 @@ def test_root_claude_md_is_short_and_has_sections():
                     "## 환경 설정", "## 명령어", "## 지침 지도"):
         assert heading in text, heading
     assert "config/stage.yaml" in text and "--no-install-project" in text
+    assert "임의로 생략·단순화·변경" in text and "DEVIATIONS.md" in text and "REQUIREMENTS.md" in text
+    assert "spec-fidelity-reviewer" in text
 
 def test_report_rules_moved():
     text = read("services/report_service/CLAUDE.md")
@@ -456,27 +555,70 @@ def test_readme_no_longer_denies_trading():
 - Create: `tchin/CLAUDE.md`, `trading/CLAUDE.md`, `app/CLAUDE.md` (`tchin/`, `trading/`에는 패키지 코드를 만들지 않는다. CLAUDE.md만)
 - Test: `tests/unit/test_claude_guidance.py` (추가)
 
-내용은 spec §7.2·§7.3·§7.4 항목을 그대로 채운다. 각 파일 첫 줄은 `# <폴더> 지침`, spec 원문 경로 `docs/research/tchin_v2/T-CHIN_v2_개발및실험명세.md`를 tchin에서 참조.
+각 파일 첫 줄은 `# <폴더> 지침`.
+
+**T-CHIN 방법론은 요약하지 않는다 (사용자 지시).** 방법론에 관한 규칙은 반드시 REQUIREMENTS.md의 ID를 적고
+그 아래 `> ` 줄로 원문을 글자 그대로 인용한다. 우리 프로젝트 자체의 운영 규칙(브로커 분리, 킬스위치, 로그인 등
+spec §7.3·§7.4의 설계 결정)은 일반 문장으로 써도 된다.
+
+- `tchin/CLAUDE.md`: (1) 기준 문서 5개 경로(명세 md, 논문 pdf, 논문 txt, 수식 md, REQUIREMENTS.md)와 "원문이
+  지침보다 우선"; (2) `DEVIATIONS.md` 절차; (3) 작업 절차 — 구현 전 관련 요구사항 ID 확인 → 코드·테스트에
+  `# REQ: <ID>` 주석 → 작업 끝에 spec-fidelity-reviewer 호출; (4) 운영상 항상 의식해야 할 요구사항을 ID+원문
+  인용으로(최소: point-in-time·날짜 조인, fold 내 적합, horizon 집합, 확증 구간 잠금, baseline 채택 허용,
+  "기대 종가" 금지, 고차 탐색 훈련 전용, 정확성 테스트 목록, 재현성 기록); (5) GPU 12GB·한글 경로 등 환경 메모.
+- `trading/CLAUDE.md`: spec §7.3 설계 결정 + 논문 §7.2의 거래 시뮬레이션 관련 요구사항 ID 인용(그리고 명세
+  §8.1의 거래 시뮬레이션 문장 ID 인용).
+- `app/CLAUDE.md`: spec §7.4 설계 결정 + 논문 §6.3(설명 복원이 불안정하면 집계·불확실 안내 우선)·§4.3(기대 종가
+  아님, 시계별 주변 분위수는 경로 구간 아님) 요구사항 ID 인용.
 
 - [ ] **Step 1: 테스트 추가**
 
 ```python
+import re
+
+DOCS = "docs/research/tchin_v2"
+CITE_RE = re.compile(r"(?:SPEC|PAPER)-§(?:[0-9]+(?:\.[0-9]+)?|초록|재현성)-[0-9]{2}")
+
+def squash(text):
+    return re.sub(r"\s+", "", text)
+
+def cited_ids(text):
+    return set(CITE_RE.findall(text))
+
+def check_citations(path):
+    """인용한 ID가 REQUIREMENTS.md에 있고, '> ' 인용줄이 원문 그대로인지."""
+    text = read(path)
+    req = read(f"{DOCS}/REQUIREMENTS.md")
+    ids = cited_ids(text)
+    assert ids, path
+    assert ids <= {f"{a}" for a in CITE_RE.findall(req)}, ids - set(CITE_RE.findall(req))
+    sources = squash(read(f"{DOCS}/T-CHIN_v2_개발및실험명세.md")) + squash(read(f"{DOCS}/T-CHIN_v2_논문초안.txt"))
+    for line in text.splitlines():
+        if line.startswith("> "):
+            assert squash(line[2:]) in sources, f"{path}: 원문에 없는 인용 {line[:60]}"
+    return ids
+
 def test_tchin_guidance():
     text = read("tchin/CLAUDE.md")
-    for must in ("docs/research/tchin_v2/T-CHIN_v2_개발및실험명세.md", "available_at", "{1,5,20,60,120}",
-                 "P0", "P7", "manifest", "기대 종가", "test_leakage"):
+    for must in (f"{DOCS}/T-CHIN_v2_개발및실험명세.md", f"{DOCS}/T-CHIN_v2_논문초안.pdf",
+                 f"{DOCS}/T-CHIN_v2_논문초안.txt", f"{DOCS}/T-CHIN_v2_논문_수식.md",
+                 f"{DOCS}/REQUIREMENTS.md", "DEVIATIONS.md", "# REQ:", "spec-fidelity-reviewer"):
         assert must in text, must
+    assert len(check_citations("tchin/CLAUDE.md")) >= 9
 
 def test_trading_guidance():
     text = read("trading/CLAUDE.md")
     for must in ("PaperBroker", "LiveBroker", "TRADING_MODE=live", "config/KILL_SWITCH",
-                 "config/risk_limits.yaml", "슬리피지", "openapivts.koreainvestment.com:29443"):
+                 "config/risk_limits.yaml", "openapivts.koreainvestment.com:29443"):
         assert must in text, must
+    assert any(i.startswith("PAPER-§7.2") for i in check_citations("trading/CLAUDE.md"))
 
 def test_app_guidance():
     text = read("app/CLAUDE.md")
     for must in ("로그인", "킬스위치", "읽기 전용", "모델 버전"):
         assert must in text, must
+    ids = check_citations("app/CLAUDE.md")
+    assert any(i.startswith("PAPER-§6.3") for i in ids) and any(i.startswith("PAPER-§4.3") for i in ids)
 ```
 
 - [ ] **Step 2: 실패 확인** → FAIL
@@ -492,7 +634,7 @@ def test_app_guidance():
 - Create: `.claude/skills/{run-experiment,add-data-source,run-backtest,promote-model,daily-ops-check}/SKILL.md`
 - Test: `tests/unit/test_claude_guidance.py` (추가)
 
-각 SKILL.md: YAML frontmatter(`name`, `description` — "Use when ..."으로 시작하는 한 문장, 언제 쓰는지), 본문 `## 절차`(체크리스트 `- [ ]`), `## 완료 조건`. 절차 내용은 spec §7.5 표의 "핵심 절차"를 단계별로 풀어 쓴다. `promote-model`은 "파일을 수정하지 않고 사용자에게 승인 요청만 한다"를 명시.
+각 SKILL.md: YAML frontmatter(`name`, `description` — "Use when ..."으로 시작하는 한 문장, 언제 쓰는지), 본문 `## 절차`(체크리스트 `- [ ]`), `## 완료 조건`. 절차 내용은 spec §7.5 표의 "핵심 절차"를 단계별로 풀어 쓴다. `promote-model`은 "파일을 수정하지 않고 사용자에게 승인 요청만 한다"를 명시. `run-experiment`와 `promote-model`은 절차에 `spec-fidelity-reviewer` 호출 단계를 포함하고, 평가 지표는 요약하지 말고 `docs/research/tchin_v2/REQUIREMENTS.md`의 해당 ID(명세 §8.1, 논문 §7.2)를 가리킨다.
 
 - [ ] **Step 1: 테스트 추가**
 
@@ -514,6 +656,9 @@ def test_skills():
         fm = frontmatter(text)
         assert fm["name"] == name and fm["description"].startswith("Use when")
         assert "## 절차" in text and "## 완료 조건" in text and must in text, name
+    for name in ("run-experiment", "promote-model"):
+        text = read(f".claude/skills/{name}/SKILL.md")
+        assert "spec-fidelity-reviewer" in text and "REQUIREMENTS.md" in text, name
 ```
 
 - [ ] **Step 2: 실패 확인** → FAIL
@@ -523,10 +668,14 @@ def test_skills():
 
 ---
 
-### Task 9: Subagents 4개
+### Task 9: Subagents 5개
 
 **Files:**
-- Create: `.claude/agents/{leakage-auditor,experiment-reviewer,backtest-validator,trading-safety-reviewer}.md`
+- Create: `.claude/agents/{leakage-auditor,experiment-reviewer,backtest-validator,trading-safety-reviewer,spec-fidelity-reviewer}.md`
+
+`spec-fidelity-reviewer`: 구현·실험·지침이 `docs/research/tchin_v2/REQUIREMENTS.md`(그리고 원문 md/txt/수식 md)와
+일치하는지, `DEVIATIONS.md`에 사용자 승인 일자 없이 원문을 생략·단순화·변경한 곳이 있는지 검사. 보고에 위반마다
+요구사항 ID를 붙인다.
 - Test: `tests/unit/test_claude_guidance.py` (추가)
 
 각 파일: frontmatter `name`, `description`(언제 호출하는지), `tools: Read, Grep, Glob, Bash`. 본문: 역할, 점검 목록(spec §7.7 "주로 보는 것"을 항목별로), "파일 수정·git 쓰기 명령 금지, Bash는 테스트·조회용", 보고 형식 `판정: 통과 | 조건부 | 실패` + 근거는 `파일:줄`.
@@ -534,7 +683,12 @@ def test_skills():
 - [ ] **Step 1: 테스트 추가**
 
 ```python
-AGENTS = ("leakage-auditor", "experiment-reviewer", "backtest-validator", "trading-safety-reviewer")
+AGENTS = ("leakage-auditor", "experiment-reviewer", "backtest-validator", "trading-safety-reviewer",
+          "spec-fidelity-reviewer")
+
+def test_spec_fidelity_reviewer_scope():
+    text = read(".claude/agents/spec-fidelity-reviewer.md")
+    assert "REQUIREMENTS.md" in text and "DEVIATIONS.md" in text and "사용자 승인" in text
 
 def test_agents_are_read_only():
     for name in AGENTS:
