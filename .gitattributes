@@ -1,0 +1,2 @@
+# Keep research source PDFs byte-exact (no EOL conversion)
+*.pdf binary
