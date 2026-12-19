@@ -4,8 +4,11 @@ import uuid
 from datetime import date, datetime, timezone
 from pathlib import Path
 
+import httpx
+
 from services.data_gateway.market_data_lake.daily_market_schemas import (
     MarketDataIngestionRun,
+    MarketDataMissing,
     MarketDataPoint,
 )
 from services.data_gateway.market_data_lake.providers.fred_wide_provider import (
@@ -81,7 +84,7 @@ def backfill_wide_market_data(
     db.record_run(run)
     try:
         if provider_name == "fred":
-            points, missing = _fetch_fred(provider, db, columns, start_date, end_date), []
+            points, missing = _fetch_fred(provider, db, columns, start_date, end_date)
         else:
             points, missing = provider.fetch(columns, start_date, end_date)
         point_count = db.upsert_points(points, fill_nulls_only=fill_nulls_only)
@@ -122,13 +125,41 @@ def compute_spread_points(
     ]
 
 
-def _fetch_fred(provider, db, columns, start_date: date, end_date: date) -> list[MarketDataPoint]:
-    points = provider.fetch(columns, start_date, end_date)
+def _fetch_fred(provider, db, columns, start_date: date, end_date: date):
+    points: list[MarketDataPoint] = []
+    missing: list[MarketDataMissing] = []
+    for column in columns:
+        if column.primary_provider != "fred" or not column.provider_symbol:
+            continue
+        try:
+            fetched = provider.fetch([column], start_date, end_date)
+        except httpx.HTTPError as exc:
+            missing.append(
+                MarketDataMissing(
+                    trade_date=start_date,
+                    column_name=column.column_name,
+                    reason="api_error",
+                    provider="fred",
+                    message=str(exc),
+                )
+            )
+            continue
+        if not fetched:
+            missing.append(
+                MarketDataMissing(
+                    trade_date=start_date,
+                    column_name=column.column_name,
+                    reason="provider_empty",
+                    provider="fred",
+                    message=f"No FRED rows in range for {column.provider_symbol}.",
+                )
+            )
+        points.extend(fetched)
     if any(c.column_name == SPREAD_COLUMN for c in columns):
         two = {p.trade_date: p.value for p in points if p.column_name == "rate_us_2y_fred"}
         ten = db.read_column("rate_us_10y", start_date, end_date)
         points = [*points, *compute_spread_points(ten, two)]
-    return points
+    return points, missing
 
 
 def _provider(provider_name: str):

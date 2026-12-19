@@ -42,7 +42,7 @@ class YFinanceWideMarketDataProvider(WideMarketDataProvider):
                 column_name=column.column_name,
                 reason="provider_empty",
                 provider=self.source_name,
-                message="YFinance provider only stores configured close/volume/yield columns.",
+                message="YFinance provider only stores configured close/volume/yield/open/high/low columns.",
             )
             for column in unsupported
         ]
