@@ -1,0 +1,8 @@
+# REQ: SPEC-§8.1-01, SPEC-§8.1-04
+# 숫자는 시작값이며 실행 전에 고정한다.
+p_start: 2024-12-19
+horizons: [1, 5, 20, 60, 120]
+min_train_days: 1500
+search_days: 250
+confirm_days: 250
+step_days: 250
