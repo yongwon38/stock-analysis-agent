@@ -68,7 +68,12 @@ def test_splits_config_is_frozen():
 - [ ] **Step 2: 실패 확인.** FAIL(모듈 없음)이 나와야 한다.
 - [ ] **Step 3: 구현한다.**
   - `research` extra: `scikit-learn>=1.4`, `lightgbm>=4.3`, `xgboost>=2.0`, `statsmodels>=0.14`, `arch>=7.0`, `pyarrow>=15`, `torch>=2.2`, `neuralforecast>=1.7`
+  - torch는 CUDA 빌드로 설치한다. 이 PC의 GPU는 RTX 4070 Ti(12GB)이고 드라이버는 610.88이다.
+    - `pyproject.toml`에 `[[tool.uv.index]]`로 PyTorch CUDA 인덱스(예: `https://download.pytorch.org/whl/cu126`, `explicit = true`)를 등록한다.
+    - `[tool.uv.sources]`에서 `torch`가 `sys_platform == 'win32'`일 때만 그 인덱스를 쓰도록 marker를 단다. Linux CI는 기본 PyPI의 CPU 빌드를 쓴다.
+    - 설치 후 `torch.cuda.is_available()`이 True인지, `torch.cuda.get_device_name(0)`이 "RTX 4070 Ti"를 포함하는지 확인하고 보고서에 남긴다.
   - `uv sync --all-extras --no-install-project`를 실행한다. `.venv/Lib/site-packages/_editable_impl_stock_analysis_agent.pth`가 생기면 지운다.
+  - `uv.lock` 갱신은 이 task 커밋에 포함한다.
   - `configs/splits.yaml`에는 다음 값을 넣는다. `# REQ: SPEC-§8.1-01, SPEC-§8.1-04` 주석을 붙인다. 숫자는 시작값이며 실행 전에 고정한다.
 
 ```yaml
@@ -323,7 +328,11 @@ step_days: 250
 **Interfaces:**
 - Consumes: 스냅샷 로더, `make_folds`, `label_mask`, `assert_pre_p`, `build_baseline`, 지표 함수
 - Produces:
-  - CLI: `python -m src.tchin.train.run_p0 --snapshot s0_v1 --batch 1|2 [--models ...] [--run-id ...]`
+  - CLI: `python -m src.tchin.train.run_p0 --snapshot s0_v1 --batch 1|2 [--models ...] [--run-id ...] [--n-jobs N]`
+  - `--n-jobs` 기본값은 `os.cpu_count() - 2`이다.
+    - 1묶음은 (모형, 설정, horizon) 단위로 프로세스 병렬 실행한다(`concurrent.futures.ProcessPoolExecutor`).
+    - 결과는 병렬 여부와 관계없이 같아야 한다. 시드는 고정하고, 결과를 정렬해서 저장한다.
+    - 2묶음(GPU)은 순차 실행한다.
   - 동작은 다음 순서다. 모형 × 설정 × horizon마다 fold별로 아래를 반복한다.
     - train으로 fit하고 search에서 평가해 설정을 고른다.
     - train+search로 다시 fit한다. 이때도 label_mask를 적용한다.
@@ -339,6 +348,7 @@ step_days: 250
 
 - [ ] **Step 1: 테스트를 작성한다.**
   - `test_run_p0_end_to_end_synthetic`: 합성 스냅샷 fixture로 1묶음 중 `rw`, `hist_mean`, `elastic_net`을 2개 fold로 돌린다. 산출물 5개 파일이 모두 생기고 manifest 필드가 전부 채워져야 한다.
+  - `test_parallel_equals_serial`: `--n-jobs 1`과 `--n-jobs 4`로 돌린 metrics.csv가 같아야 한다.
   - `test_confirm_only_in_metrics`: predictions의 날짜는 모두 confirm 구간에 속한다.
   - `test_run_refuses_p_dates`: P 이후 날짜가 섞인 fixture에서는 `PLockViolation`이 난다.
   - `test_summary_numbers_match_metrics`: summary.md의 숫자가 metrics.csv의 값과 같다(파싱해서 비교).
@@ -372,6 +382,9 @@ step_days: 250
   - `build_baseline(name)`에 `dlinear`, `tcn`, `patchtst`, `itransformer`, `timexer`를 추가한다.
   - 외생변수는 같은 피처 행렬을 쓴다. 미래 외생변수는 쓰지 않고 과거 외생변수만 쓴다.
   - 조기 종료는 search 구간을 기준으로 한다. 에폭은 라이브러리 기본값 이상이다.
+  - GPU로 학습한다(`accelerator="gpu"`). CUDA를 쓸 수 없으면 CPU로 몰래 바꾸지 말고 `RuntimeError`로 멈춘다. 테스트에서만 CPU를 허용한다.
+  - 예측 기간은 모형 하나로 처리한다. 모형마다 1~120 거래일을 한 번에 출력하는 multi-output 모형(`h=120`)을 학습하고, 출력에서 1·5·20·60·120 위치를 꺼내 쓴다. 이렇게 해도 레이블 만기·purge 마스크는 horizon별로 적용한다(`# REQ: SPEC-§8.1-02, SPEC-§8.1-03`). 학습 표본은 가장 긴 horizon 기준 마스크를 통과한 것만 쓴다.
+  - 재학습은 1묶음과 같은 fold마다(`step_days`) 한다. 재학습 간격을 넓히지 않는다.
   - 예측 분포는 `ResidualT` 래퍼로 붙인다.
   - 시드 3개의 평균 예측을 쓰고, 시드별 결과는 predictions에 따로 남긴다.
 
@@ -393,6 +406,7 @@ step_days: 250
 
 - [ ] **Step 1: 테스트를 작성한다.** `test_report_requires_all_12`: 13종 중 하나라도 빠지면 `P0Incomplete`가 나고 완료 표를 만들지 않는다. 모형 이름 목록은 명세 SPEC-§8.2-01과 논문 PAPER-§7.1-08의 합집합으로 코드에 고정한다.
 - [ ] **Step 2: 구현과 통과 확인**
+- [ ] **Step 2.5: 시험 실행으로 시간을 잰다.** 딥러닝 5종을 fold 1개, 설정 1개, 시드 1개로 돌려 모형별 실제 소요 시간을 잰다. 전체 예상 시간을 계산해 `docs/research/s0/p0_complete.md`의 실행 정보에 적는다. 예상이 24시간을 넘으면 본 실행 전에 멈추고 보고한다.
 - [ ] **Step 3: 2묶음을 실행한다.** `python -m src.tchin.train.run_p0 --snapshot s0_v1 --batch 2`를 백그라운드로 돌린다. 오래 걸리는 작업이다.
 - [ ] **Step 4: `p0_report`로 완료 표를 만든다.** 내용은 다음과 같다.
   - horizon별 primary 지표 순위: 1·60·120일의 R²_OOS, NLL
