@@ -143,7 +143,7 @@ _SECRET_PATTERNS = (
 def _has_real_postgres_url(text: str) -> bool:
     for m in _PG_RE.finditer(text):
         pw, host = m.group(1).lower(), m.group(2).lower()
-        if pw in _PG_PLACEHOLDER_PW or pw.startswith("<") or host in _PG_PLACEHOLDER_HOST:
+        if pw in _PG_PLACEHOLDER_PW or pw.startswith(("<", "{", "$", "%s", "%(")) or host in _PG_PLACEHOLDER_HOST:
             continue
         return True
     return False
