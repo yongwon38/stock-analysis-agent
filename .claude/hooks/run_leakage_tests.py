@@ -6,8 +6,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _common  # noqa: E402
 
-TRIGGER_PREFIXES = ("tchin/data/", "tchin/train/walk_forward", "services/data_gateway/", "pipelines/")
-LEAKAGE_TESTS = ("tests/tchin/test_leakage.py", "tests/integration/test_market_data_quality.py")
+TRIGGER_PREFIXES = ("src/tchin/data/", "src/tchin/train/walk_forward", "services/data_gateway/", "pipelines/")
+LEAKAGE_TESTS = ("tests/test_leakage.py", "tests/integration/test_market_data_quality.py")
 TIMEOUT_SEC = 180
 TOOLS = ("Edit", "Write", "MultiEdit", "NotebookEdit")
 

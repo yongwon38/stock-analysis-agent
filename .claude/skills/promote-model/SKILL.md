@@ -31,7 +31,8 @@ description: Use when reviewing whether to replace the production model or to ra
     입력을 요청한 뒤 심사를 멈춘다. 값을 추정하거나 대신 채우지 않는다.
   - 기준이 시험 시작 뒤에 바뀌었으면(파일 git 이력과 시험 시작일 비교) 그 시험은 무효로 보고한다.
 - [ ] **증거 수집.** 기준에 대응하는 결과를 코드가 계산한 산출물에서만 가져온다.
-  - S0→S1: 실험 manifest(`experiments/`)의 확증 구간(P) 결과. 평가 지표와 불확실성은 REQUIREMENTS.md의
+  - S0→S1: 실험 config(`configs/`, SPEC-§9-01 원문 위치)로 실행한 결과 manifest(`experiments/<run_id>/`,
+    프로젝트 설계)의 확증 구간(P) 결과. 평가 지표와 불확실성은 REQUIREMENTS.md의
     SPEC-§8.1-09, SPEC-§8.1-10, PAPER-§7.2-05, SPEC-§8.1-06, SPEC-§8.1-07, SPEC-§8.1-08, PAPER-§7.2-04
     항목을 그대로 적용한 결과여야 한다. P가 선택에 쓰이지 않았는지 확인한다(SPEC-§8.1-04,
     PAPER-§7.2-02, SPEC-§4.1-06).

@@ -59,11 +59,11 @@ def test_write_kill_switch_allowed(run_hook, fake_root):
 
 # ---- M1: MultiEdit triggers the leakage tests ------------------------------------------------------
 def test_multiedit_triggers_leakage_tests(run_hook, fake_root):
-    p = fake_root / "tests" / "tchin" / "test_leakage.py"
+    p = fake_root / "tests" / "test_leakage.py"
     p.parent.mkdir(parents=True)
     p.write_text("def test_x():\n    assert 1 == 2, 'future leak'\n", encoding="utf-8")
     ev = {"hook_event_name": "PostToolUse", "tool_name": "MultiEdit",
-          "tool_input": {"file_path": str(fake_root / "tchin" / "data" / "f.py"), "edits": []}}
+          "tool_input": {"file_path": str(fake_root / "src" / "tchin" / "data" / "f.py"), "edits": []}}
     out = run_hook("run_leakage_tests", ev, fake_root)
     assert out and out["decision"] == "block"
 

@@ -56,12 +56,12 @@ def check_citations(path):
 
 
 def test_tchin_guidance():
-    text = read("tchin/CLAUDE.md")
+    text = read("src/tchin/CLAUDE.md")
     for must in (f"{DOCS}/T-CHIN_v2_개발및실험명세.md", f"{DOCS}/T-CHIN_v2_논문초안.pdf",
                  f"{DOCS}/T-CHIN_v2_논문초안.txt", f"{DOCS}/T-CHIN_v2_논문_수식.md",
                  f"{DOCS}/REQUIREMENTS.md", "DEVIATIONS.md", "# REQ:", "spec-fidelity-reviewer"):
         assert must in text, must
-    assert len(check_citations("tchin/CLAUDE.md")) >= 9
+    assert len(check_citations("src/tchin/CLAUDE.md")) >= 9
 
 
 def test_trading_guidance():

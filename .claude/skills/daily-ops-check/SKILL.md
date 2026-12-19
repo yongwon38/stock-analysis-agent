@@ -40,8 +40,8 @@ description: Use when checking the daily operational state of the data pipeline,
       `allowed_symbols`)와 대조한다. 값이 `null`이면 주문이 거부되어야 정상이다. 실주문 3중 조건
       (단계 S3 이상, `TRADING_MODE=live`, 킬스위치 해제)이 의도대로인지 확인한다. 주문 API는 호출하지 않는다.
 - [ ] **누수 hook 테스트 (전날 데이터 코드 변경이 있었으면).**
-      `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/tchin/test_leakage.py tests/integration/test_market_data_quality.py -q -p no:cacheprovider`
-      `tests/tchin/test_leakage.py`(`tests/tchin/`)는 아직 없으며 만들 대상이다. 생기기 전에는 있는 테스트
+      `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/test_leakage.py tests/integration/test_market_data_quality.py -q -p no:cacheprovider`
+      `tests/test_leakage.py`(SPEC-§9-01 원문 위치)는 아직 없으며 만들 대상이다. 생기기 전에는 있는 테스트
       (`tests/integration/test_market_data_quality.py`)만 실행하고, 누수 테스트 부재는 통과가 아니라 공백(gap)으로
       보고한다.
 - [ ] **이상 시 정지/fallback 권고.** 이상 항목마다 권고를 정한다.

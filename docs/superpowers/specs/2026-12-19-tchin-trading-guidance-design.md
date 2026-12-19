@@ -107,9 +107,12 @@ config/
 docs/
   research/tchin_v2/              ★ T-CHIN 명세·논문 PDF (프로젝트 루트에서 이동)
   superpowers/specs/              이 문서
-tchin/                            T-CHIN 패키지 (명세 §9 모듈 구성)
+src/tchin/                        T-CHIN 패키지 (명세 §9 SPEC-§9-01 모듈 구성 그대로)
   CLAUDE.md                       ★
   data/ model/ train/ xai/ evaluation/ serving/
+configs/                          실험 config (SPEC-§9-01: baseline, pure, lite, panel, hybrid .yaml)
+tests/test_*.py                   T-CHIN 테스트 (SPEC-§9-01: test_leakage, test_basis, test_ledger,
+                                  test_gradients, test_parity)
 trading/                          매매 계층
   CLAUDE.md                       ★
   signals/   (예측 → 매수/매도 의견)
@@ -118,7 +121,8 @@ trading/                          매매 계층
   broker/    (KIS 어댑터: paper / live 분리)
 app/
   CLAUDE.md                       ★ (웹: 예측·의견·백테스트·운영 상태 표시)
-experiments/                      실험별 config·결과 manifest (git 추적, 대용량 산출물 제외)
+experiments/<run_id>/             실험 결과 manifest (원문이 위치를 정하지 않음: 프로젝트 설계,
+                                  대용량 산출물 artifacts/는 git 제외)
 .claude/
   settings.json                   ★ hooks 등록
   hooks/                          ★ hook 스크립트
@@ -126,9 +130,12 @@ experiments/                      실험별 config·결과 manifest (git 추적,
   agents/                         ★ 4개
 ```
 
-**내 판단(사용자 확인 가능):** 명세는 `src/tchin/`을 제안하지만 이 저장소는 `src/` 없이 최상위 패키지를
-쓰므로 `tchin/`, `trading/`을 최상위에 둔다. `ML_models/`의 기존 AGBM 실험은 그대로 두고(이력 보존),
-새 실험은 `experiments/`로 간다.
+**2026-12-19 사용자 결정: 원문 SPEC-§9-01 배치(src/tchin/, configs/, tests/)를 따름.** 처음 설계는 최상위
+`tchin/`과 `experiments/`(config 포함)였으나 사용자가 원문 배치를 택했다. 실험 config는 `configs/`, T-CHIN
+테스트는 `tests/` 바로 아래(`tests/test_leakage.py` 등)에 둔다. 원문이 정하지 않은 실험 결과 manifest·산출물만
+프로젝트 설계로 `experiments/<run_id>/`에 둔다. 백테스트는 둘 다 둔다: `src/tchin/evaluation/backtest.py`(원문
+모듈, 모형 연구용 평가)와 `trading/backtest/`(단계 S1 매매 규칙 시뮬레이션, 프로젝트 설계).
+`ML_models/`의 기존 AGBM 실험은 그대로 둔다(이력 보존).
 
 ## 7. 지침 구성요소
 
@@ -154,7 +161,7 @@ experiments/                      실험별 config·결과 manifest (git 추적,
 8. 기존 리포트 12섹션 규칙 등 리서치 리포트 관련 내용은 `apps/`(또는 `services/report_service/`)
    하위 CLAUDE.md로 이동해 루트를 가볍게 한다.
 
-### 7.2 `tchin/CLAUDE.md` (모델)
+### 7.2 `src/tchin/CLAUDE.md` (모델)
 
 - 명세 문서 위치와 "명세가 우선"이라는 원칙. 명세와 다르게 구현할 때는 이유를 실험 manifest에 기록.
 - 데이터 계약: 입력 텐서 `B×L×d` + mask + age, 타깃 `y = log(P_{t+h}/P_t)`, h ∈ {1,5,20,60,120}.
@@ -215,7 +222,7 @@ experiments/                      실험별 config·결과 manifest (git 추적,
 | `guard_protected_files.py` | PreToolUse · Edit/Write/NotebookEdit | 두 등급으로 보호. **deny(항상 차단)**: `config/stage.yaml`, `config/risk_limits.yaml`, `config/promotion_criteria.yaml`, `.claude/settings.json`, `.claude/hooks/**` — 메시지 "사용자가 직접 수정해야 하는 파일". **ask(매번 사용자 확인)**: `trading/broker/live*.py`, `trading/risk/**` — 코드는 Claude가 작성할 수 있어야 하므로 수정마다 hook이 `permissionDecision: "ask"`로 사용자 확인 창을 띄운다(자동 모드에서도) |
 | `guard_secrets.py` | PreToolUse · Read/Grep/Bash/Edit/Write | `.env`, `.env.*`(예시 파일 제외) 읽기 차단. 편집 내용에 비밀 패턴(Postgres URL에 비밀번호, `sk-ant-`, KIS 키 형태 등) 포함 시 차단 |
 | `guard_bash.py` | PreToolUse · Bash | ① `git commit` 전 staged diff 비밀 패턴 검사 ② 실전 도메인(`openapi.koreainvestment.com`) 직접 호출, `TRADING_MODE=live` 설정 명령 차단 ③ 보호 파일을 셸로 수정하는 명령(sed/echo/rm 등) 차단 ④ `git push --force`·`--no-verify` 차단 |
-| `run_leakage_tests.py` | PostToolUse · Edit/Write (`tchin/data/**`, `services/data_gateway/**`, 피처 관련 경로) | 누수·데이터 계약 테스트를 빠르게 실행, 실패 시 결과를 Claude에게 피드백 |
+| `run_leakage_tests.py` | PostToolUse · Edit/Write (`src/tchin/data/**`, `services/data_gateway/**`, 피처 관련 경로) | 누수·데이터 계약 테스트를 빠르게 실행, 실패 시 결과를 Claude에게 피드백 |
 | `session_context.py` | SessionStart | 현재 단계, 킬스위치 상태, 마지막 파이프라인 실행 결과 한 줄 요약을 맥락에 주입 |
 
 **한계 명시:** hook은 Claude의 실수를 막는 장치이지 보안 경계가 아니다. 사람이 직접 하는 수정이나 다른

@@ -90,7 +90,7 @@ python -m pipelines.run_daily_wide_market_data --days 7
 ## 지침 지도
 
 폴더별 CLAUDE.md (해당 폴더 작업 시 적용):
-- `tchin/CLAUDE.md` — T-CHIN 모델·데이터·학습 규칙
+- `src/tchin/CLAUDE.md` — T-CHIN 모델·데이터·학습 규칙 (`src/tchin/`, `configs/`, `tests/test_*.py`)
 - `trading/CLAUDE.md` — 매매 규칙·백테스트·브로커 연동
 - `app/CLAUDE.md` — 예측·의견 웹 대시보드
 - `services/report_service/CLAUDE.md` — 리서치 리포트 기능 (12섹션 등)

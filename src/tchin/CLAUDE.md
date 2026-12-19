@@ -1,6 +1,7 @@
-# tchin 지침
+# src/tchin 지침
 
-T-CHIN v2 모델 패키지(데이터·모델·학습·XAI·평가·서빙) 작업 시 적용한다.
+T-CHIN v2 모델 패키지(`src/tchin/`: 데이터·모델·학습·XAI·평가·서빙)와 그 config(`configs/`)·테스트
+(`tests/test_*.py`) 작업 시 적용한다.
 
 ## 1. 기준 문서 (원문이 이 지침보다 우선)
 
@@ -121,10 +122,31 @@ T-CHIN v2 모델 패키지(데이터·모델·학습·XAI·평가·서빙) 작�
 > RTX 4070 Ti 12GB 환경에서 L=60/120/250, rank=4/8/16, lag basis=4/8/16, 초기 20~40 그룹, batch 32~128의 경량 후보부터 프로파일링한다.
   - **PAPER-§8.2-03**
 > 이는 초기 제안값이며 측정된 리소스 사용량은 아니다.
-- 패키지 위치: 명세 §9(**SPEC-§9-01**)의 `src/tchin/`·`configs/` 대신 이 저장소는 최상위 `tchin/`과
-  `experiments/`(실험 config·결과 manifest)를 쓴다(프로젝트 설계 결정, 설계 문서 §6). 이 변경은
-  `DEVIATIONS.md`에 기록되어 있으며 **사용자 승인 전까지는 승인 대기(pending) 상태**다. 승인 전에는 새
-  위치를 확정된 것으로 취급하지 말고, 위치에 의존하는 작업은 사용자에게 먼저 확인한다.
+- 배치 (2026-12-19 사용자 결정: 원문 SPEC-§9-01 배치(src/tchin/, configs/, tests/)를 따름). 패키지는
+  `src/tchin/`, 실험 config는 `configs/`, 테스트는 `tests/` 바로 아래에 원문 이름 그대로 둔다.
+  - **SPEC-§9-01**
+> 권장 모듈:
+> ```text
+> src/tchin/
+>   data/{calendar,point_in_time,features,dataset}.py
+>   model/{temporal_basis,encoder,interactions,regime,heads}.py
+>   train/{losses,discovery,walk_forward,racing}.py
+>   xai/{ledger,sensitivity,support,reference}.py
+>   evaluation/{forecast,calibration,bootstrap,backtest,synthetic}.py
+>   serving/{predict,registry,monitoring}.py
+> configs/{baseline,pure,lite,panel,hybrid}.yaml
+> tests/{test_leakage,test_basis,test_ledger,test_gradients,test_parity}.py
+- 실험 결과 manifest·산출물: 원문은 저장 위치를 정하지 않는다. 프로젝트 설계로 `experiments/<run_id>/`에
+  두고, 대용량 산출물은 `experiments/<run_id>/artifacts/`(git 제외)에 둔다. 원문 변경이 아니다.
+- 백테스트 두 가지 (2026-12-19 사용자 결정: 둘 다 둠). `src/tchin/evaluation/backtest.py`는 SPEC-§9-01
+  원문 모듈로, 모형 연구용 평가다(예측 성능과 거래 성과를 분리해 평가). `trading/backtest/`는 단계 S1의
+  매매 규칙 시뮬레이션으로 프로젝트 설계다(`trading/CLAUDE.md` 4절). 두 경로 모두 아래 원문을 적용한다.
+  - **SPEC-§8.1-12**
+> 포트폴리오 성과는 모델 예측 정확도와 별도로 평가.
+  - **SPEC-§8.1-13**
+> 이는 모형 연구용 검증이며 투자 수익 보장 아님.
+  - **PAPER-§7.2-06**
+> 거래비용·슬리피지·실제 체결 가능성·turnover를 반영한 경제 지표는 별도 검증한다.
 - 한글 경로: 저장소가 한글 경로 아래에 있다. `pip install -e .`, 일반 `uv sync`/`uv run` 금지
   (루트 CLAUDE.md "환경 설정" 참조). 파일은 UTF-8로 읽고 쓰며, 경로는 항상 따옴표로 감싼다.
 - 테스트: `PYTHONPATH=. .venv/Scripts/python.exe -m pytest <경로> -q -p no:cacheprovider`.

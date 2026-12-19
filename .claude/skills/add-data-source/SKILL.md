@@ -51,9 +51,9 @@ description: Use when adding a new explanatory variable or data source (peer sto
   - 품질검사: `services/data_gateway/market_data_lake/data_quality.py`(`validate_raw_rows`)에 새 소스가
     통과하는지 확인하고, 필요한 검사를 추가한다.
   - 테스트 실행 (hook과 같은 대상):
-    `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/tchin/test_leakage.py tests/integration/test_market_data_quality.py -q -p no:cacheprovider`
+    `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/test_leakage.py tests/integration/test_market_data_quality.py -q -p no:cacheprovider`
     와 `tests/unit` 전체.
-    `tests/tchin/test_leakage.py`(`tests/tchin/`)는 아직 없으며 만들 대상이다. 생기기 전에는 있는 테스트
+    `tests/test_leakage.py`(SPEC-§9-01 원문 위치)는 아직 없으며 만들 대상이다. 생기기 전에는 있는 테스트
     (`tests/integration/test_market_data_quality.py`)만 실행하고, 누수 테스트 부재는 통과가 아니라 공백(gap)으로
     보고한다.
     누수 테스트 범위는 SPEC-§9-05, PAPER-§8.2-05 항목을 그대로 적용한다.

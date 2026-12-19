@@ -5,7 +5,7 @@ description: Use when running a new T-CHIN, baseline (P0) or configuration exper
 
 # run-experiment
 
-T-CHIN 실험(P0~P7) 실행 절차. `tchin/CLAUDE.md`를 함께 적용한다.
+T-CHIN 실험(P0~P7) 실행 절차. `src/tchin/CLAUDE.md`를 함께 적용한다.
 
 **방법론 기준:** 이 skill은 방법론을 요약하지 않는다. 실험 단계 정의, 분할, horizon, baseline, 평가 지표,
 통계적 불확실성, 누수 규칙은 `docs/research/tchin_v2/REQUIREMENTS.md`의 아래 ID 항목(원문 인용)을 그대로
@@ -23,8 +23,11 @@ T-CHIN 실험(P0~P7) 실행 절차. `tchin/CLAUDE.md`를 함께 적용한다.
   - 비교 설계 관련 항목: SPEC-§7-13, SPEC-§5-19, SPEC-§8.2-09, PAPER-§7.2-01
 - [ ] **요구사항 ID 수집.** 구현·실험에 해당하는 ID를 REQUIREMENTS.md에서 모두 찾는다(영역 `data`/`model`/
       `train`/`xai`/`eval`/`serving`). 코드·config에 `# REQ: <ID>` 주석으로 남긴다.
-- [ ] **config 작성.** `experiments/` 아래에 실험 config를 만든다. 대상 자산, horizon 집합, 분할 경계,
-      seed, 데이터 snapshot을 config에 명시하고 코드에 하드코딩하지 않는다.
+- [ ] **config 작성.** 실험 config는 SPEC-§9-01 원문 위치·이름(`configs/{baseline,pure,lite,panel,hybrid}.yaml`)에
+      둔다(2026-12-19 사용자 결정: 원문 배치를 따름). 대상 자산, horizon 집합, 분할 경계, seed, 데이터
+      snapshot을 config에 명시하고 코드에 하드코딩하지 않는다.
+  - **SPEC-§9-01** (권장 모듈 중 config)
+> configs/{baseline,pure,lite,panel,hybrid}.yaml
   - horizon 집합: SPEC-§1-02, PAPER-§2.1-01, PAPER-§2.1-06 항목을 그대로 적용
   - 분할·purge: SPEC-§8.1-01, SPEC-§8.1-02, SPEC-§8.1-03, SPEC-§8.1-05, PAPER-§7.2-02, PAPER-§7.2-03 항목을 그대로 적용
   - 확증 구간(P) 잠금: 아래 원문대로 P 경계를 config에 고정하고, P를 하이퍼파라미터·피처·후보 선택에 쓰지 않는다.
@@ -39,7 +42,7 @@ T-CHIN 실험(P0~P7) 실행 절차. `tchin/CLAUDE.md`를 함께 적용한다.
 - [ ] **누수 테스트.** 학습 전에 누수·데이터 계약 테스트를 실행하고 통과를 확인한다.
   - 테스트 범위: SPEC-§9-05, PAPER-§8.2-05, SPEC-§9-01(테스트 파일 목록) 항목을 그대로 적용
   - point-in-time·한미 날짜·fold 내 적합: SPEC-§1.2-01 ~ SPEC-§1.2-08, PAPER-§2.2-01 ~ PAPER-§2.2-05 항목을 그대로 적용
-  - 실행: `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/tchin/test_leakage.py tests/integration/test_market_data_quality.py -q -p no:cacheprovider`
+  - 실행: `PYTHONPATH=. .venv/Scripts/python.exe -m pytest tests/test_leakage.py tests/integration/test_market_data_quality.py -q -p no:cacheprovider`
     (아직 없는 파일은 만들 대상이다. 없다는 이유로 이 단계를 건너뛰지 않는다. 생기기 전에는 있는 테스트만
     실행하고, 누수 테스트 부재는 통과가 아니라 공백(gap)으로 보고한다.)
 - [ ] **학습.** 학습·후보 선택은 위 분할 항목(SPEC-§8.1-01, PAPER-§7.2-02)대로 하고, P는 잠근 채
@@ -53,9 +56,10 @@ T-CHIN 실험(P0~P7) 실행 절차. `tchin/CLAUDE.md`를 함께 적용한다.
   - 수용 판단: SPEC-§9-07, SPEC-§7-14, PAPER-§7.1-06, SPEC-§0-03
   - 실험 단계별 추가 평가(XAI·합성 DGP 등)는 해당 P단계 행과 SPEC-§8.3-xx, PAPER-§8.1-xx 항목을 그대로 적용
   - 모든 수치는 코드로 계산한다. 추정치를 결과처럼 쓰지 않는다(PAPER-§재현성-04).
-- [ ] **manifest 저장.** `experiments/` 아래에 결과 manifest를 저장한다. 기록 항목은 SPEC-§9-06,
-      PAPER-§재현성-03 항목을 그대로 적용한다. 모델 체크포인트·대용량 산출물은 `experiments/**/artifacts/`에
-      두고 커밋하지 않는다.
+- [ ] **manifest 저장.** 결과 manifest는 `experiments/<run_id>/`에 저장한다. 원문은 실험 결과·manifest의
+      저장 위치를 정하지 않으므로 이 위치는 프로젝트 설계다(원문 변경 아님). 기록 항목은 SPEC-§9-06,
+      PAPER-§재현성-03 항목을 그대로 적용한다. 모델 체크포인트·대용량 산출물은
+      `experiments/<run_id>/artifacts/`(`.gitignore`의 `experiments/**/artifacts/`)에 두고 커밋하지 않는다.
 - [ ] **experiment-reviewer 호출.** `experiment-reviewer` 에이전트에 config, manifest, 평가 결과를 넘겨
       검토받는다(통과/조건부/실패).
 - [ ] **spec-fidelity-reviewer 호출.** `spec-fidelity-reviewer` 에이전트에 구현·config·평가 코드를 넘겨
@@ -65,7 +69,8 @@ T-CHIN 실험(P0~P7) 실행 절차. `tchin/CLAUDE.md`를 함께 적용한다.
 
 ## 완료 조건
 
-- 실험 config와 결과 manifest가 `experiments/`에 있고, P 경계가 config에 고정되어 있다.
+- 실험 config가 `configs/`(SPEC-§9-01 원문 이름)에, 결과 manifest가 `experiments/<run_id>/`(프로젝트 설계)에
+  있고, P 경계가 config에 고정되어 있다.
 - 누수 테스트가 통과했다.
 - REQUIREMENTS.md의 평가 항목(SPEC-§8.1-09, PAPER-§7.2-05 등) 중 빠진 것이 없거나, 빠진 것은
   `DEVIATIONS.md`에 사용자 승인과 함께 기록되어 있다.

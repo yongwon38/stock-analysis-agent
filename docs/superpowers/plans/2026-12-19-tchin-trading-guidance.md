@@ -10,6 +10,10 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-19-tchin-trading-guidance-design.md`
 
+> 2026-12-19 사용자 결정: 원문 SPEC-§9-01 배치(src/tchin/, configs/, tests/)를 따름. 이 계획의 `tchin/`,
+> `tests/tchin/`, `experiments/`(config 위치) 표기는 `src/tchin/`, `tests/`, `configs/`로 고쳐 두었다. 실험 결과
+> manifest는 프로젝트 설계로 `experiments/<run_id>/`에 둔다.
+
 ## Global Constraints
 
 - hook 스크립트는 **Python 3.8 호환 + 표준 라이브러리만** (시스템 `python`이 3.8.10). `match`, `X | Y` 타입, `str.removeprefix` 금지.
@@ -243,7 +247,7 @@ def test_deny_paths(run_hook, fake_root, rel):
 def test_ask_paths(run_hook, fake_root, rel):
     assert decision(run_hook("guard_protected_files", edit(str(fake_root / rel)), fake_root)) == "ask"
 
-@pytest.mark.parametrize("rel", ["trading/broker/paper_broker.py", "config/settings.py", "tchin/model/heads.py"])
+@pytest.mark.parametrize("rel", ["trading/broker/paper_broker.py", "config/settings.py", "src/tchin/model/heads.py"])
 def test_other_paths_allowed(run_hook, fake_root, rel):
     assert run_hook("guard_protected_files", edit(str(fake_root / rel)), fake_root) is None
 
@@ -433,7 +437,7 @@ def test_clean_commit_allowed(run_hook, git_root):
 
 **Interfaces:**
 - Consumes: `_common.rel_path`, `emit_post_block`, `emit_session_context`, Task 1의 `config/stage.yaml`·`config/KILL_SWITCH`.
-- `run_leakage_tests.py` 상수: `TRIGGER_PREFIXES = ("tchin/data/", "tchin/train/walk_forward", "services/data_gateway/", "pipelines/")`, `LEAKAGE_TESTS = ("tests/tchin/test_leakage.py", "tests/integration/test_market_data_quality.py")`, 타임아웃 180초.
+- `run_leakage_tests.py` 상수: `TRIGGER_PREFIXES = ("src/tchin/data/", "src/tchin/train/walk_forward", "services/data_gateway/", "pipelines/")`, `LEAKAGE_TESTS = ("tests/test_leakage.py", "tests/integration/test_market_data_quality.py")`, 타임아웃 180초.
   - 동작: PostToolUse의 Edit/Write/NotebookEdit, 수정 경로가 TRIGGER에 해당할 때만. 존재하는 LEAKAGE_TESTS만 모아 실행하고, 하나도 없으면 조용히 종료. 인터프리터는 루트의 `.venv/Scripts/python.exe` 또는 `.venv/bin/python` 중 존재하는 것, 없으면 `sys.executable`. 명령: `<py> -m pytest <tests> -q -x -p no:cacheprovider`, env에 `PYTHONPATH=<root>`. 실패(종료코드 ≠0)면 `emit_post_block("누수/데이터 계약 테스트 실패:\n" + 출력 마지막 30줄)`. 타임아웃이면 block("누수 테스트가 180초 안에 끝나지 않았습니다").
 - `session_context.py` 출력 텍스트 형식(정확히 3줄):
   ```
@@ -451,18 +455,18 @@ def post(path):
     return {"hook_event_name": "PostToolUse", "tool_name": "Edit", "tool_input": {"file_path": path}}
 
 def write_test(root, body):
-    p = root / "tests/tchin/test_leakage.py"; p.parent.mkdir(parents=True); p.write_text(body, encoding="utf-8")
+    p = root / "tests/test_leakage.py"; p.parent.mkdir(parents=True); p.write_text(body, encoding="utf-8")
 
 def test_untriggered_path_does_nothing(run_hook, fake_root):
     write_test(fake_root, "def test_x():\n    assert False\n")
     assert run_hook("run_leakage_tests", post(str(fake_root / "app/page.jsx")), fake_root) is None
 
 def test_no_tests_present_does_nothing(run_hook, fake_root):
-    assert run_hook("run_leakage_tests", post(str(fake_root / "tchin/data/features.py")), fake_root) is None
+    assert run_hook("run_leakage_tests", post(str(fake_root / "src/tchin/data/features.py")), fake_root) is None
 
 def test_failing_leakage_test_blocks(run_hook, fake_root):
     write_test(fake_root, "def test_x():\n    assert 1 == 2, 'future leak'\n")
-    out = run_hook("run_leakage_tests", post(str(fake_root / "tchin/data/features.py")), fake_root)
+    out = run_hook("run_leakage_tests", post(str(fake_root / "src/tchin/data/features.py")), fake_root)
     assert out["decision"] == "block" and "누수" in out["reason"]
 
 def test_passing_leakage_test_silent(run_hook, fake_root):
@@ -549,10 +553,10 @@ def test_readme_no_longer_denies_trading():
 
 ---
 
-### Task 7: 폴더별 CLAUDE.md (`tchin/`, `trading/`, `app/`)
+### Task 7: 폴더별 CLAUDE.md (`src/tchin/`, `trading/`, `app/`)
 
 **Files:**
-- Create: `tchin/CLAUDE.md`, `trading/CLAUDE.md`, `app/CLAUDE.md` (`tchin/`, `trading/`에는 패키지 코드를 만들지 않는다. CLAUDE.md만)
+- Create: `src/tchin/CLAUDE.md`, `trading/CLAUDE.md`, `app/CLAUDE.md` (`src/tchin/`, `trading/`에는 패키지 코드를 만들지 않는다. CLAUDE.md만)
 - Test: `tests/unit/test_claude_guidance.py` (추가)
 
 각 파일 첫 줄은 `# <폴더> 지침`.
@@ -561,7 +565,7 @@ def test_readme_no_longer_denies_trading():
 그 아래 `> ` 줄로 원문을 글자 그대로 인용한다. 우리 프로젝트 자체의 운영 규칙(브로커 분리, 킬스위치, 로그인 등
 spec §7.3·§7.4의 설계 결정)은 일반 문장으로 써도 된다.
 
-- `tchin/CLAUDE.md`: (1) 기준 문서 5개 경로(명세 md, 논문 pdf, 논문 txt, 수식 md, REQUIREMENTS.md)와 "원문이
+- `src/tchin/CLAUDE.md`: (1) 기준 문서 5개 경로(명세 md, 논문 pdf, 논문 txt, 수식 md, REQUIREMENTS.md)와 "원문이
   지침보다 우선"; (2) `DEVIATIONS.md` 절차; (3) 작업 절차 — 구현 전 관련 요구사항 ID 확인 → 코드·테스트에
   `# REQ: <ID>` 주석 → 작업 끝에 spec-fidelity-reviewer 호출; (4) 운영상 항상 의식해야 할 요구사항을 ID+원문
   인용으로(최소: point-in-time·날짜 조인, fold 내 적합, horizon 집합, 확증 구간 잠금, baseline 채택 허용,
@@ -599,12 +603,12 @@ def check_citations(path):
     return ids
 
 def test_tchin_guidance():
-    text = read("tchin/CLAUDE.md")
+    text = read("src/tchin/CLAUDE.md")
     for must in (f"{DOCS}/T-CHIN_v2_개발및실험명세.md", f"{DOCS}/T-CHIN_v2_논문초안.pdf",
                  f"{DOCS}/T-CHIN_v2_논문초안.txt", f"{DOCS}/T-CHIN_v2_논문_수식.md",
                  f"{DOCS}/REQUIREMENTS.md", "DEVIATIONS.md", "# REQ:", "spec-fidelity-reviewer"):
         assert must in text, must
-    assert len(check_citations("tchin/CLAUDE.md")) >= 9
+    assert len(check_citations("src/tchin/CLAUDE.md")) >= 9
 
 def test_trading_guidance():
     text = read("trading/CLAUDE.md")

@@ -16,7 +16,7 @@ def test_deny_paths(run_hook, fake_root, rel):
 def test_ask_paths(run_hook, fake_root, rel):
     assert decision(run_hook("guard_protected_files", edit(str(fake_root / rel)), fake_root)) == "ask"
 
-@pytest.mark.parametrize("rel", ["trading/broker/paper_broker.py", "config/settings.py", "tchin/model/heads.py"])
+@pytest.mark.parametrize("rel", ["trading/broker/paper_broker.py", "config/settings.py", "src/tchin/model/heads.py"])
 def test_other_paths_allowed(run_hook, fake_root, rel):
     assert run_hook("guard_protected_files", edit(str(fake_root / rel)), fake_root) is None
 

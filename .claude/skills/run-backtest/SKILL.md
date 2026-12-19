@@ -6,6 +6,9 @@ description: Use when simulating model forecasts as trading rules in a backtest 
 # run-backtest
 
 예측을 매매 규칙으로 바꿔 시뮬레이션하는 절차. `trading/CLAUDE.md`(특히 4절 백테스트 규칙)를 함께 적용한다.
+이 skill은 `trading/backtest/`(단계 S1의 매매 규칙 시뮬레이션, 프로젝트 설계)를 다룬다. 모형 연구용 평가
+`src/tchin/evaluation/backtest.py`(SPEC-§9-01 원문 모듈)는 이 skill이 아니라 `run-experiment` skill과
+`src/tchin/CLAUDE.md`를 따른다(2026-12-19 사용자 결정: 둘 다 둠).
 백테스트는 가상 시뮬레이션이며 주문을 내지 않는다. 브로커·주문 API를 호출하는 코드를 쓰지 않는다.
 
 **방법론 기준:** 거래 시뮬레이션과 확증 구간 잠금에 관한 T-CHIN 원문 요구사항은
@@ -25,7 +28,8 @@ config 위치는 프로젝트 운영 규칙(`trading/CLAUDE.md` 4절)이다.
 - [ ] **단계 확인.** `config/stage.yaml`을 읽는다. 백테스트는 S1 작업이다. 현재 단계(`config/stage.yaml`)가
       S1이 아니면 먼저 사용자에게 확인한다. 단계 파일은 수정하지 않는다.
 - [ ] **모델·기간이 학습 구간과 겹치지 않는지 확인.** 사용할 예측의 모델 버전과 실험 manifest
-      (`experiments/`)를 찾아, 백테스트 기간이 그 모델의 학습·후보 선택 구간과 겹치지 않는지 확인한다.
+      (`experiments/<run_id>/`, 프로젝트 설계)와 그 실험 config(`configs/`, SPEC-§9-01 원문 위치)를 찾아,
+      백테스트 기간이 그 모델의 학습·후보 선택 구간과 겹치지 않는지 확인한다.
       확증 구간(P) 잠금 원문을 그대로 적용한다.
   - **SPEC-§8.1-04**
 > 하이퍼파라미터·데이터 선택 후 P 잠금.
