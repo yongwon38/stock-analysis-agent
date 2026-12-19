@@ -6,6 +6,10 @@ from pathlib import Path
 
 from services.data_gateway.market_data_lake.daily_market_schemas import (
     MarketDataIngestionRun,
+    MarketDataPoint,
+)
+from services.data_gateway.market_data_lake.providers.fred_wide_provider import (
+    FredWideProvider,
 )
 from services.data_gateway.market_data_lake.market_data_catalog import columns_for_scope
 from services.data_gateway.market_data_lake.providers.mock_wide_provider import (
@@ -26,7 +30,7 @@ from services.data_gateway.market_data_lake.wide_market_database import (
 
 
 SCOPES = ["all", "kr_stocks", "us_stocks", "indexes", "futures", "fx", "commodities", "rates", "sentiment", "risk"]
-PROVIDERS = ["mock", "pykrx", "yfinance", "kis_night_futures"]
+PROVIDERS = ["mock", "pykrx", "yfinance", "kis_night_futures", "fred"]
 
 
 def init_wide_market_db(
@@ -53,6 +57,7 @@ def backfill_wide_market_data(
     database_url: str | None = None,
     sqlite_path: str | Path = "data/local/market_data.sqlite",
     dry_run: bool = False,
+    fill_nulls_only: bool = False,
 ) -> MarketDataIngestionRun:
     if provider_name not in PROVIDERS:
         raise ValueError(f"Unsupported provider: {provider_name}")
@@ -75,8 +80,11 @@ def backfill_wide_market_data(
     db.initialize_schema(columns_for_scope("all"))
     db.record_run(run)
     try:
-        points, missing = provider.fetch(columns, start_date, end_date)
-        point_count = db.upsert_points(points)
+        if provider_name == "fred":
+            points, missing = _fetch_fred(provider, db, columns, start_date, end_date), []
+        else:
+            points, missing = provider.fetch(columns, start_date, end_date)
+        point_count = db.upsert_points(points, fill_nulls_only=fill_nulls_only)
         missing_count = db.record_missing(missing)
         run.status = "success" if point_count else "partial_success"
         if not point_count and missing_count:
@@ -96,6 +104,33 @@ def backfill_wide_market_data(
         raise
 
 
+SPREAD_COLUMN = "rate_us_2y_10y_spread_fred"
+
+
+def compute_spread_points(
+    ten_year: dict[date, float], two_year: dict[date, float]
+) -> list[MarketDataPoint]:
+    """rate_us_10y - rate_us_2y_fred, only on dates where both exist (no forward fill)."""
+    return [
+        MarketDataPoint(
+            trade_date=d,
+            column_name=SPREAD_COLUMN,
+            value=ten_year[d] - two_year[d],
+            source="derived",
+        )
+        for d in sorted(set(ten_year) & set(two_year))
+    ]
+
+
+def _fetch_fred(provider, db, columns, start_date: date, end_date: date) -> list[MarketDataPoint]:
+    points = provider.fetch(columns, start_date, end_date)
+    if any(c.column_name == SPREAD_COLUMN for c in columns):
+        two = {p.trade_date: p.value for p in points if p.column_name == "rate_us_2y_fred"}
+        ten = db.read_column("rate_us_10y", start_date, end_date)
+        points = [*points, *compute_spread_points(ten, two)]
+    return points
+
+
 def _provider(provider_name: str):
     if provider_name == "mock":
         return MockWideMarketDataProvider()
@@ -105,6 +140,8 @@ def _provider(provider_name: str):
         return YFinanceWideMarketDataProvider()
     if provider_name == "kis_night_futures":
         return KISNightFuturesProvider()
+    if provider_name == "fred":
+        return FredWideProvider()
     raise ValueError(f"Unsupported provider: {provider_name}")
 
 
@@ -117,6 +154,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--database-url", default=os.getenv("SUPABASE_DB_URL") or os.getenv("DATABASE_URL"))
     parser.add_argument("--sqlite-path", default="data/local/market_data.sqlite")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--fill-nulls-only", action="store_true", help="Only write cells that are currently NULL.")
     args = parser.parse_args(argv)
 
     run = backfill_wide_market_data(
@@ -127,6 +165,7 @@ def main(argv: list[str] | None = None) -> None:
         database_url=args.database_url,
         sqlite_path=args.sqlite_path,
         dry_run=args.dry_run,
+        fill_nulls_only=args.fill_nulls_only,
     )
     print(f"{run.status}: {run.message}")
 

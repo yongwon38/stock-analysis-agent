@@ -33,7 +33,7 @@ class YFinanceWideMarketDataProvider(WideMarketDataProvider):
             for column in columns
             if column.provider_symbol
             and column.primary_provider == self.source_name
-            and column.field_name in {"close", "volume", "yield"}
+            and column.field_name in {"close", "volume", "yield", "open", "high", "low"}
         ]
         unsupported = [column for column in columns if column not in supported]
         missing = [
@@ -79,6 +79,9 @@ class YFinanceWideMarketDataProvider(WideMarketDataProvider):
         return points, missing
 
 
+_YF_FIELD = {"volume": "Volume", "open": "Open", "high": "High", "low": "Low"}
+
+
 def _frame_to_points(
     df: pd.DataFrame,
     columns: list[MarketDataColumn],
@@ -88,7 +91,7 @@ def _frame_to_points(
     for dt, row in df.iterrows():
         trade_date = dt.date() if hasattr(dt, "date") else dt
         for column in columns:
-            value = _row_value(row, "Volume" if column.field_name == "volume" else "Close")
+            value = _row_value(row, _YF_FIELD.get(column.field_name, "Close"))
             if value is None:
                 continue
             points.append(

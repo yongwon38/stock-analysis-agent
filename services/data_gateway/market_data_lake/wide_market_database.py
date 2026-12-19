@@ -27,12 +27,22 @@ class WideMarketSQLiteDatabase:
             self._upsert_column_map(conn, cols)
             self._ensure_wide_columns(conn, cols, parameter="?")
 
-    def upsert_points(self, points: Iterable[MarketDataPoint]) -> int:
+    def upsert_points(self, points: Iterable[MarketDataPoint], *, fill_nulls_only: bool = False) -> int:
         rows_by_date = pivot_points(points)
         with self._connect() as conn:
             for trade_date, values in rows_by_date.items():
-                self._upsert_wide_row(conn, trade_date, values, parameter="?")
+                self._upsert_wide_row(conn, trade_date, values, parameter="?", fill_nulls_only=fill_nulls_only)
         return sum(len(values) for values in rows_by_date.values())
+
+    def read_column(self, column_name: str, start: date, end: date) -> dict[date, float]:
+        _validate_identifier(column_name)
+        with self._connect() as conn:
+            rows = conn.execute(
+                f"SELECT trade_date, {column_name} FROM market_data_daily_wide "
+                f"WHERE trade_date BETWEEN ? AND ? AND {column_name} IS NOT NULL",
+                (start.isoformat(), end.isoformat()),
+            ).fetchall()
+        return {date.fromisoformat(str(d)[:10]): float(v) for d, v in rows}
 
     def record_missing(self, missing: Iterable[MarketDataMissing]) -> int:
         rows = list(missing)
@@ -128,13 +138,20 @@ class WideMarketSQLiteDatabase:
             if column.column_name not in existing:
                 conn.execute(f"ALTER TABLE market_data_daily_wide ADD COLUMN {column.column_name} REAL")
 
-    def _upsert_wide_row(self, conn, trade_date: date, values: dict[str, float], parameter: str) -> None:
+    def _upsert_wide_row(
+        self, conn, trade_date: date, values: dict[str, float], parameter: str, fill_nulls_only: bool = False
+    ) -> None:
         column_names = sorted(values)
         for column in column_names:
             _validate_identifier(column)
         insert_columns = ["trade_date", *column_names]
         placeholders = ", ".join(["?"] * len(insert_columns))
-        assignments = ", ".join([f"{column}=excluded.{column}" for column in column_names])
+        if fill_nulls_only:
+            assignments = ", ".join(
+                [f"{column}=COALESCE(market_data_daily_wide.{column}, excluded.{column})" for column in column_names]
+            )
+        else:
+            assignments = ", ".join([f"{column}=excluded.{column}" for column in column_names])
         sql = f"""
             INSERT INTO market_data_daily_wide ({", ".join(insert_columns)})
             VALUES ({placeholders})
@@ -161,14 +178,26 @@ class WideMarketPostgresDatabase:
                 self._ensure_wide_columns(cur, cols)
             conn.commit()
 
-    def upsert_points(self, points: Iterable[MarketDataPoint]) -> int:
+    def upsert_points(self, points: Iterable[MarketDataPoint], *, fill_nulls_only: bool = False) -> int:
         rows_by_date = pivot_points(points)
         with self._connect() as conn:
             with conn.cursor() as cur:
                 for trade_date, values in rows_by_date.items():
-                    self._upsert_wide_row(cur, trade_date, values)
+                    self._upsert_wide_row(cur, trade_date, values, fill_nulls_only=fill_nulls_only)
             conn.commit()
         return sum(len(values) for values in rows_by_date.values())
+
+    def read_column(self, column_name: str, start: date, end: date) -> dict[date, float]:
+        _validate_identifier(column_name)
+        with self._connect() as conn:
+            with conn.cursor() as cur:
+                cur.execute(
+                    f"SELECT trade_date, {column_name} FROM market_data_daily_wide "
+                    f"WHERE trade_date BETWEEN %s AND %s AND {column_name} IS NOT NULL",
+                    (start, end),
+                )
+                rows = cur.fetchall()
+        return {d: float(v) for d, v in rows}
 
     def record_missing(self, missing: Iterable[MarketDataMissing]) -> int:
         rows = list(missing)
@@ -268,13 +297,20 @@ class WideMarketPostgresDatabase:
             _validate_identifier(column.column_name)
             cur.execute(f"ALTER TABLE market_data_daily_wide ADD COLUMN IF NOT EXISTS {column.column_name} DOUBLE PRECISION")
 
-    def _upsert_wide_row(self, cur, trade_date: date, values: dict[str, float]) -> None:
+    def _upsert_wide_row(
+        self, cur, trade_date: date, values: dict[str, float], fill_nulls_only: bool = False
+    ) -> None:
         column_names = sorted(values)
         for column in column_names:
             _validate_identifier(column)
         insert_columns = ["trade_date", *column_names]
         placeholders = ", ".join(["%s"] * len(insert_columns))
-        assignments = ", ".join([f"{column}=EXCLUDED.{column}" for column in column_names])
+        if fill_nulls_only:
+            assignments = ", ".join(
+                [f"{column}=COALESCE(market_data_daily_wide.{column}, EXCLUDED.{column})" for column in column_names]
+            )
+        else:
+            assignments = ", ".join([f"{column}=EXCLUDED.{column}" for column in column_names])
         sql = f"""
             INSERT INTO market_data_daily_wide ({", ".join(insert_columns)})
             VALUES ({placeholders})

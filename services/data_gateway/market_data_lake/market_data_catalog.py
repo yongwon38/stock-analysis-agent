@@ -25,6 +25,7 @@ US_STOCKS = [
     ("US_TM", "TM", "Toyota", "Toyota"),
     ("US_TSLA", "TSLA", "Tesla", "Tesla"),
     ("US_GM", "GM", "General Motors", "General Motors"),
+    ("US_MU", "MU", "Micron", "Micron Technology"),
     ("US_VZ", "VZ", "Verizon", "Verizon"),
     ("US_T", "T", "AT&T", "AT&T"),
 ]
@@ -39,6 +40,7 @@ def market_data_columns() -> list[MarketDataColumn]:
             [
                 _column(f"{prefix}_close", f"{name_ko} 종가", f"{name_en} close", "stock_price", asset_id, ticker, "KR", "close", yahoo_symbol, "yfinance"),
                 _column(f"{prefix}_volume", f"{name_ko} 거래량", f"{name_en} volume", "stock_price", asset_id, ticker, "KR", "volume", yahoo_symbol, "yfinance"),
+                *_kr_ohl(prefix, ticker, name_ko, name_en, asset_id, yahoo_symbol),
                 _column(f"{prefix}_foreign_net_buy", f"{name_ko} 외국인 순매수", f"{name_en} foreign net buy", "stock_flow", asset_id, ticker, "KR", "foreign_net_buy", ticker, "pykrx"),
                 _column(f"{prefix}_institution_net_buy", f"{name_ko} 기관 순매수", f"{name_en} institution net buy", "stock_flow", asset_id, ticker, "KR", "institution_net_buy", ticker, "pykrx"),
                 _column(f"{prefix}_pension_net_buy", f"{name_ko} 연기금 순매수", f"{name_en} pension net buy", "stock_flow", asset_id, ticker, "KR", "pension_net_buy", ticker, "pykrx"),
@@ -69,6 +71,7 @@ def market_data_columns() -> list[MarketDataColumn]:
             _column("futures_kospi200_night_close", "코스피200 야간선물 종가", "KOSPI 200 night futures close", "future", "FUTURES_KOSPI200_NIGHT", "KOSPI200_FRONT", "KR", "close", "KOSPI200_FRONT", "kis_night_futures"),
             _column("futures_kospi200_night_volume", "코스피200 야간선물 거래량", "KOSPI 200 night futures volume", "future", "FUTURES_KOSPI200_NIGHT", "KOSPI200_FRONT", "KR", "volume", "KOSPI200_FRONT", "kis_night_futures"),
             _column("fx_usd_krw_close", "원/달러 환율", "USD/KRW close", "fx", "FX_USD_KRW", "KRW=X", "GLOBAL", "close", "KRW=X", "yfinance"),
+            _column("fx_dxy_close", "달러 인덱스", "US Dollar Index close", "fx", "FX_DXY", "DX-Y.NYB", "GLOBAL", "close", "DX-Y.NYB", "yfinance"),
             _column("fx_jpy_krw_close", "원/엔 환율", "JPY/KRW close", "fx", "FX_JPY_KRW", "JPYKRW=X", "GLOBAL", "close", "JPYKRW=X", "yfinance"),
             _column("fx_usd_jpy_close", "달러/엔 환율", "USD/JPY close", "fx", "FX_USD_JPY", "JPY=X", "GLOBAL", "close", "JPY=X", "yfinance"),
             _column("fx_eur_usd_close", "유로/달러 환율", "EUR/USD close", "fx", "FX_EUR_USD", "EURUSD=X", "GLOBAL", "close", "EURUSD=X", "yfinance"),
@@ -78,10 +81,12 @@ def market_data_columns() -> list[MarketDataColumn]:
             _column("commodity_gold_close", "금 가격", "Gold close", "commodity", "COMMODITY_GOLD", "GC=F", "GLOBAL", "close", "GC=F", "yfinance"),
             _column("commodity_copper_close", "구리 가격", "Copper close", "commodity", "COMMODITY_COPPER", "HG=F", "GLOBAL", "close", "HG=F", "yfinance"),
             _column("commodity_natural_gas_close", "천연가스 가격", "Natural gas close", "commodity", "COMMODITY_NATURAL_GAS", "NG=F", "GLOBAL", "close", "NG=F", "yfinance"),
-            _column("rate_us_2y", "미국채 2년 금리", "US 2Y yield", "rate", "RATE_US_2Y", "^IRX", "US", "yield", "^IRX", "fallback"),
+            _column("rate_us_2y", "미국 13주 단기채 금리(^IRX)", "US 13-week T-bill yield (^IRX)", "rate", "RATE_US_2Y", "^IRX", "US", "yield", "^IRX", "fallback"),
+            _column("rate_us_2y_fred", "미국채 2년 금리(FRED DGS2)", "US 2Y yield (FRED DGS2)", "rate", "RATE_US_2Y_FRED", "DGS2", "US", "yield", "DGS2", "fred"),
             _column("rate_us_10y", "미국채 10년 금리", "US 10Y yield", "rate", "RATE_US_10Y", "^TNX", "US", "yield", "^TNX", "yfinance"),
             _column("rate_us_30y", "미국채 30년 금리", "US 30Y yield", "rate", "RATE_US_30Y", "^TYX", "US", "yield", "^TYX", "yfinance"),
             _column("rate_us_2y_10y_spread", "미국 2년-10년 금리차", "US 2Y-10Y spread", "rate", "RATE_US_2Y_10Y_SPREAD", None, "US", "spread", None, "derived"),
+            _column("rate_us_2y_10y_spread_fred", "미국 2년(FRED)-10년 금리차", "US 2Y(FRED)-10Y spread", "rate", "RATE_US_2Y_10Y_SPREAD_FRED", None, "US", "spread", None, "derived"),
             _column("rate_kr_3y", "한국 국고채 3년 금리", "KR 3Y yield", "rate", "RATE_KR_3Y", None, "KR", "yield", None, "fallback"),
             _column("rate_kr_5y", "한국 국고채 5년 금리", "KR 5Y yield", "rate", "RATE_KR_5Y", None, "KR", "yield", None, "fallback"),
             _column("rate_kr_10y", "한국 국고채 10년 금리", "KR 10Y yield", "rate", "RATE_KR_10Y", None, "KR", "yield", None, "fallback"),
@@ -94,6 +99,17 @@ def market_data_columns() -> list[MarketDataColumn]:
         ]
     )
     return columns
+
+
+def _kr_ohl(prefix, ticker, name_ko, name_en, asset_id, yahoo_symbol) -> list[MarketDataColumn]:
+    # S0 adds open/high/low for the target asset only.
+    if ticker != "005930":
+        return []
+    return [
+        _column(f"{prefix}_open", f"{name_ko} 시가", f"{name_en} open", "stock_price", asset_id, ticker, "KR", "open", yahoo_symbol, "yfinance"),
+        _column(f"{prefix}_high", f"{name_ko} 고가", f"{name_en} high", "stock_price", asset_id, ticker, "KR", "high", yahoo_symbol, "yfinance"),
+        _column(f"{prefix}_low", f"{name_ko} 저가", f"{name_en} low", "stock_price", asset_id, ticker, "KR", "low", yahoo_symbol, "yfinance"),
+    ]
 
 
 def columns_for_scope(scope: str) -> list[MarketDataColumn]:
