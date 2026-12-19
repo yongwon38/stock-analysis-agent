@@ -20,7 +20,10 @@ def krx_trading_days(raw: pd.DataFrame) -> pd.DatetimeIndex:
     """
     if TARGET_CLOSE_COLUMN not in raw.columns:
         raise KeyError(f"{TARGET_CLOSE_COLUMN} is required to derive the KRX calendar")
-    index = pd.DatetimeIndex(pd.to_datetime(raw.index)).astype("datetime64[ns]")
+    index = pd.DatetimeIndex(pd.to_datetime(raw.index))
+    if index.tz is not None:
+        raise ValueError("raw index must be tz-naive calendar dates (source-market dates)")
+    index = index.astype("datetime64[ns]")
     if index.has_duplicates:
         raise ValueError("raw index has duplicate dates")
     if (index != index.normalize()).any():

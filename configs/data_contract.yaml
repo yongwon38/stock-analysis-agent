@@ -56,6 +56,7 @@ columns:
   rate_us_2y_10y_spread_ust: UST_LAG2
 
   # KOSPI200 night futures: the session ends the next morning, so row t uses the t-1 night session.
+  # KR_NIGHT_PREV stays conservative (d <= previous KRX day) until real KIS bars confirm the date labeling.
   futures_kospi200_night_open: KR_NIGHT_PREV
   futures_kospi200_night_high: KR_NIGHT_PREV
   futures_kospi200_night_low: KR_NIGHT_PREV
@@ -63,6 +64,8 @@ columns:
   futures_kospi200_night_volume: KR_NIGHT_PREV
 
   # FX, commodities, DXY (yfinance daily bars, close times differ by market): d <= previous KRX day.
+  # Deliberately stricter than "t-1 calendar": a bar dated on a KRX holiday h is not admitted by the
+  # next KRX day's row (its previous KRX day precedes h); the row uses the older bar instead.
   fx_usd_krw_close: GLOBAL_LAG1
   fx_dxy_close: GLOBAL_LAG1
   fx_jpy_krw_close: GLOBAL_LAG1

@@ -109,7 +109,7 @@ def test_ust_lag2():
     assert out.loc["2021-03-03", "rate_us_10y_ust"] == 1.0
     assert out.loc["2021-03-04", "rate_us_10y_ust"] == 1.1
     assert out.loc["2021-03-05", "rate_us_10y_ust"] == 1.2
-    assert out.loc["2021-03-04", "rate_us_10y_ust__age"] == 1
+    assert out.loc["2021-03-04", "rate_us_10y_ust__age"] == 0  # freshest allowed value: age 0 (q-bound age)
 
 
 def test_kr_same_day():
@@ -192,3 +192,117 @@ def test_unused_future_values_cannot_change_past_rows():
     # US/global/night/UST values in row t come strictly from before t (KR_SAME_DAY excluded: it may use d == t)
     for c in value_cols[1:]:
         assert out.loc[t, c] == base.loc[t, c], c
+
+
+# --- fix round 1: observation records, obs_date, per-rule perturbation ---------------------------
+
+from src.tchin.data.point_in_time import observation_records
+
+_KR_HOLIDAYS = ["2021-07-01", "2021-07-15"]
+_US_HOLIDAYS = ["2021-07-05", "2021-07-19"]
+_RULE_COL = {
+    R.KR_SAME_DAY: "index_kospi_close",
+    R.US_PREV_SESSION: "us_nvda_close",
+    R.GLOBAL_LAG1: "fx_usd_krw_close",
+    R.KR_NIGHT_PREV: "futures_kospi200_night_close",
+    R.UST_LAG2: "rate_us_10y_ust",
+}
+
+
+def _holiday_fixture() -> tuple[pd.DataFrame, dict]:
+    all_days = pd.bdate_range("2021-06-28", "2021-07-30")
+    kr_days = all_days.difference(pd.DatetimeIndex(_KR_HOLIDAYS))
+    us_days = all_days.difference(pd.DatetimeIndex(_US_HOLIDAYS))
+    rng = np.random.default_rng(1)
+    data = {"kr_005930_close": pd.Series(1.0 + rng.random(len(kr_days)), index=kr_days)}
+    data["index_kospi_close"] = pd.Series(1.0 + rng.random(len(kr_days)), index=kr_days)
+    data["us_nvda_close"] = pd.Series(1.0 + rng.random(len(us_days)), index=us_days)
+    data["fx_usd_krw_close"] = pd.Series(1.0 + rng.random(len(all_days)), index=all_days)
+    data["futures_kospi200_night_close"] = pd.Series(1.0 + rng.random(len(kr_days)), index=kr_days)
+    data["rate_us_10y_ust"] = pd.Series(1.0 + rng.random(len(us_days)), index=us_days)
+    raw = pd.DataFrame(data).sort_index()
+    contract = {"kr_005930_close": R.KR_SAME_DAY}
+    contract.update({col: rule for rule, col in _RULE_COL.items()})
+    return raw, contract
+
+
+def _bound(rule: R, t: pd.Timestamp, days: pd.DatetimeIndex) -> pd.Timestamp:
+    """Independent restatement of each rule's latest admitted source date."""
+    prev = days[days < t]
+    if rule is R.KR_SAME_DAY:
+        return t
+    if rule is R.US_PREV_SESSION:
+        return t - pd.Timedelta(days=1)
+    if rule in (R.GLOBAL_LAG1, R.KR_NIGHT_PREV):
+        return prev[-1] if len(prev) else t - pd.Timedelta(days=1)
+    return t - pd.Timedelta(days=2)
+
+
+@pytest.mark.parametrize("rule", list(_RULE_COL))
+def test_per_rule_perturbation_after_bound_leaves_row_unchanged(rule):
+    raw, contract = _holiday_fixture()
+    days = krx_trading_days(raw)
+    col = _RULE_COL[rule]
+    base = align_point_in_time(raw, contract, max_age=5)
+    for t in days:
+        pert = raw.copy()
+        pert.loc[pert.index > _bound(rule, t, days), col] = 1e9
+        out = align_point_in_time(pert, contract, max_age=5)
+        got = out.loc[t, [col, f"{col}__mask", f"{col}__age", f"{col}__obs_date"]]
+        want = base.loc[t, [col, f"{col}__mask", f"{col}__age", f"{col}__obs_date"]]
+        pd.testing.assert_series_equal(got, want, check_names=False)
+        assert out.loc[t, col] != 1e9
+
+
+def test_kr_same_day_t_plus_1_not_leaked():
+    raw = _raw({
+        "kr_005930_close": _kr_days("2021-03-02", "2021-03-03"),
+        "index_kospi_close": {"2021-03-02": 3000.0, "2021-03-03": 999.0},
+    })
+    out = align_point_in_time(raw, {"kr_005930_close": R.KR_SAME_DAY, "index_kospi_close": R.KR_SAME_DAY}, max_age=5)
+    assert out.loc["2021-03-02", "index_kospi_close"] == 3000.0
+    assert out.loc["2021-03-02", "index_kospi_close__obs_date"] == pd.Timestamp("2021-03-02")
+
+
+def test_used_observation_available_at_not_after_tau():
+    raw, contract = _holiday_fixture()
+    out = align_point_in_time(raw, contract, max_age=5)
+    ids = {c: "test" for c in contract}
+    rec = observation_records(raw, contract, source_ids=ids, assets=ids, vintage="v0")
+    assert str(rec["available_at"].dt.tz) == "Asia/Seoul"
+    lookup = rec.set_index(["column", "event_time"])["available_at"]
+    checked = 0
+    for col in contract:
+        for t, d in out[f"{col}__obs_date"].dropna().items():
+            tau = (t + pd.Timedelta(hours=18)).tz_localize("Asia/Seoul")
+            assert lookup[(col, d)] <= tau, (col, t, d)
+            checked += 1
+    assert checked > 100
+
+
+def test_available_at_is_first_admitting_day_and_nat_when_none():
+    raw = _raw({
+        "kr_005930_close": _kr_days("2021-03-02", "2021-03-03"),
+        "us_nvda_close": {"2021-03-02": 1.0, "2021-03-03": 2.0},
+    })
+    contract = {"kr_005930_close": R.KR_SAME_DAY, "us_nvda_close": R.US_PREV_SESSION}
+    ids = {c: "s" for c in contract}
+    rec = observation_records(raw, contract, source_ids=ids, assets=ids, vintage="v0")
+    us = rec[rec["column"] == "us_nvda_close"].set_index("event_time")["available_at"]
+    assert us[pd.Timestamp("2021-03-02")] == pd.Timestamp("2021-03-03 18:00", tz="Asia/Seoul")
+    assert pd.isna(us[pd.Timestamp("2021-03-03")])  # no KRX day after 03-03 admits it
+    assert set(rec.columns) >= {"event_time", "available_at", "source_id", "vintage", "asset", "column", "value"}
+
+
+def test_tz_aware_index_raises():
+    raw = _raw({"kr_005930_close": _kr_days("2021-03-02")})
+    raw.index = raw.index.tz_localize("Asia/Seoul")
+    with pytest.raises(ValueError):
+        align_point_in_time(raw, {"kr_005930_close": R.KR_SAME_DAY}, max_age=5)
+
+
+def test_duplicate_index_raises():
+    raw = _raw({"kr_005930_close": _kr_days("2021-03-02", "2021-03-03")})
+    raw = pd.concat([raw, raw.iloc[[0]]])
+    with pytest.raises(ValueError):
+        align_point_in_time(raw, {"kr_005930_close": R.KR_SAME_DAY}, max_age=5)
