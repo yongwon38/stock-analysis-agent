@@ -86,3 +86,27 @@ CNYKRW history, only 3 points; ^KS200 added just 1 cell). Weekend rows exist for
 - US stock close and volume: us_googl (464), us_meta (118), us_amzn (1626), us_tm (1626), us_tsla (118), us_gm (118),
   us_vz (1626), us_t (1626).
 - `risk_vix_close` was not touched (risk scope not run).
+
+## Task 3a additive run (2026-12-20): AMD, ETFs, Treasury rates
+Commands: `--scope us_stocks --provider yfinance --fill-nulls-only` (232312 points, 0 missing), then
+`--scope rates --provider treasury --fill-nulls-only` (20232 points, 0 missing), both 2000-01-01..2026-12-20.
+FRED was replaced by the official US Treasury Daily Par Yield Curve CSV (FRED returned 403). Catalog `*_fred`
+columns removed; the empty DB columns `rate_us_2y_fred`, `rate_us_2y_10y_spread_fred` were not dropped.
+Spread = stored `rate_us_10y_ust` - `rate_us_2y_ust`, same-date pairs only, no ffill.
+
+Before/after sample (200 existing non-null cells, drawn across the touchable columns): compared 200, **changed 0**.
+
+| column | filled | first..last |
+|---|---|---|
+| us_amd_close / volume | 6782 each | 2000-01-03..2026-12-18 |
+| us_soxx_close / volume | 6397 each | 2001-07-13..2026-12-18 |
+| us_smh_close / volume | 6676 each | 2000-06-05..2026-12-18 |
+| us_soxl_close / volume | 4221 each | 2010-03-11..2026-12-18 |
+| us_spy_close / volume | 6782 each | 2000-01-03..2026-12-18 |
+| us_qqq_close / volume | 6782 each | 2000-01-03..2026-12-18 |
+| rate_us_2y_ust | 6744 | 2000-01-03..2026-12-18 |
+| rate_us_10y_ust | 6744 | 2000-01-03..2026-12-18 |
+| rate_us_2y_10y_spread_ust | 6744 | 2000-01-03..2026-12-18 |
+
+Extra-column fills in scope: none (all other columns' non-null counts unchanged). Source limits: SOXX starts
+2001-07-13, SMH 2000-06-05, SOXL 2010-03-11 (fund inception). Nothing else was unavailable in this run.

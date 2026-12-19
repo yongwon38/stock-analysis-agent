@@ -20,13 +20,13 @@ KR2 = ["kr_005930", "kr_000660"]
 TARGETS = (
     [f"kr_005930_{f}" for f in ("open", "high", "low", "close", "volume")]
     + ["kr_000660_close", "kr_000660_volume"]
-    + [f"us_{t}_{f}" for t in ("nvda", "tsm", "asml", "aapl", "mu") for f in ("close", "volume")]
+    + [f"us_{t}_{f}" for t in ("nvda", "tsm", "asml", "aapl", "mu", "googl", "meta", "amzn", "tm", "tsla", "gm", "vz", "t") for f in ("close", "volume")]
     + [f"index_{i}_close" for i in ("kospi", "kosdaq", "kospi200", "sp500", "nasdaq100", "dow", "sox", "vix")]
     + [f"fx_{i}_close" for i in ("usd_krw", "dxy", "jpy_krw", "usd_jpy", "eur_usd", "cny_krw")]
     + [f"commodity_{i}_close" for i in ("wti", "brent", "gold", "copper", "natural_gas")]
     + ["rate_us_10y", "rate_us_30y"]
     + [f"{k}_{f}_net_buy" for k in KR2 for f in ("foreign", "institution", "pension")]
-    + ["rate_us_2y_fred", "rate_us_2y_10y_spread_fred"]
+    + ["rate_us_2y_ust", "rate_us_10y_ust", "rate_us_2y_10y_spread_ust"]
 )
 
 
