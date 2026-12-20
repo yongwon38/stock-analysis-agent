@@ -9,6 +9,7 @@ from src.tchin.models.baselines.base import (
     lag_matrix,
     load_baseline_config,
     prepare_X,
+    slice_block,
 )
 
 __all__ = [
@@ -21,4 +22,5 @@ __all__ = [
     "lag_matrix",
     "load_baseline_config",
     "prepare_X",
+    "slice_block",
 ]

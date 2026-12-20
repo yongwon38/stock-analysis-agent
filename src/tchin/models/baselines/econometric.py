@@ -264,7 +264,7 @@ class GARCHT:
         return arch_model(z, mean="Constant", vol="GARCH", p=self.p, q=self.q, dist="t", rescale=False)
 
     def fit(self, X: pd.DataFrame, y: pd.Series) -> None:
-        check_contiguous(X)
+        self.start_pos_ = int(check_contiguous(X)[0])
         self.input_columns_ = list(X.columns)
         self.h_ = resolve_horizon(self.horizon, y)
         self.mu_, self.sd_ = ret_affine(X)
@@ -283,10 +283,14 @@ class GARCHT:
     def step_variances(self, X: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
         """(daily mean, (n, h) step variances) in standardized units for each row of the contiguous block X.
 
-        The variance recursion is filtered from the block's first row (arch backcast), so pass blocks that
-        start at the fold's training start to match the fit.
+        The variance recursion is initialized by arch's backcast, which averages the block's first ~75
+        squared returns. A block starting after the training start would let later returns shape its first
+        rows' variance (future information), so the block must start at the fit block's first position.
         """
-        check_contiguous(X)
+        pos = check_contiguous(X)
+        if int(pos[0]) != self.start_pos_:
+            raise ValueError(f"GARCH-t predict block must start at the training start position "
+                             f"{self.start_pos_} (got {int(pos[0])})")
         z = X[TARGET_RET].to_numpy(dtype=float)
         fc = self._model(z).fix(self.params_).forecast(horizon=self.h_, start=0, reindex=False)
         return fc.mean.to_numpy()[:, 0], fc.variance.to_numpy()

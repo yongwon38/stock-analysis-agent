@@ -19,6 +19,7 @@ from src.tchin.models.baselines import (
     lag_matrix,
     load_baseline_config,
     prepare_X,
+    slice_block,
 )
 from src.tchin.models.baselines.base import TARGET_RET
 from src.tchin.models.baselines.econometric import VARModel
@@ -70,7 +71,7 @@ def test_all_batch1_build_and_predict(name, h):
     X, y = _train_test(h)
     params = load_baseline_config().models[name][0]
     model = build_baseline(name, params)
-    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     full = model.predict(X)  # contiguous block: earlier rows are history, one row per X row
     assert isinstance(full, Dist)
     assert full.loc.shape == (N,)
@@ -133,7 +134,7 @@ def test_same_feature_matrix_for_all():
     seen = set()
     for name in BATCH1:
         model = build_baseline(name, cfg.models[name][0])
-        model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+        model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
         seen.add(tuple(model.input_columns_))
     assert len(seen) == 1
     assert seen.pop() == tuple(X.columns)
@@ -154,21 +155,21 @@ def test_grid_budget_equal():
 def test_rw_predicts_zero():
     X, y = _train_test(5)
     model = build_baseline("rw", {})
-    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
-    assert np.all(model.predict(X.iloc[N_TRAIN:]).loc == 0.0)
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
+    assert np.all(model.predict(slice_block(X, N_TRAIN, None)).loc == 0.0)
 
 
 def test_hist_mean_train_only():
     X, y = _train_test(5)
     model = build_baseline("hist_mean", {})
-    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     expected = y.iloc[:N_TRAIN].mean()
-    assert np.allclose(model.predict(X.iloc[N_TRAIN:]).loc, expected)
+    assert np.allclose(model.predict(slice_block(X, N_TRAIN, None)).loc, expected)
     y2 = y.copy()
     y2.iloc[N_TRAIN:] = 99.0  # future labels never reach fit
     model2 = build_baseline("hist_mean", {})
-    model2.fit(X.iloc[:N_TRAIN], y2.iloc[:N_TRAIN])
-    assert np.allclose(model2.predict(X.iloc[N_TRAIN:]).loc, expected)
+    model2.fit(slice_block(X, 0, N_TRAIN), y2.iloc[:N_TRAIN])
+    assert np.allclose(model2.predict(slice_block(X, N_TRAIN, None)).loc, expected)
 
 
 def test_lag_matrix_no_future():
@@ -190,7 +191,7 @@ def test_lag_matrix_no_future():
 def test_predict_row_unaffected_by_later_rows(name):
     X, y = _train_test(5)
     model = build_baseline(name, load_baseline_config().models[name][0])
-    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     a = model.predict(X).loc[: N_TRAIN + 50]
     X2 = X.copy()
     X2.iloc[N_TRAIN + 50:] = 5.0
@@ -208,7 +209,7 @@ def test_gap_rows_are_real_history(name):
     y = df["y_h5"].copy()
     y.iloc[GAP_TRAIN - 5:] = np.nan
     model = build_baseline(name, load_baseline_config().models[name][-1])
-    model.fit(X.iloc[:GAP_TRAIN], y.iloc[:GAP_TRAIN])
+    model.fit(slice_block(X, 0, GAP_TRAIN), y.iloc[:GAP_TRAIN])
     full = model.predict(X).loc[GAP_END:]  # full contiguous block, gap rows included
     if name == "garch_t":
         z = X[TARGET_RET].to_numpy()
@@ -220,7 +221,7 @@ def test_gap_rows_are_real_history(name):
         expected = 5 * (mu + sd * fc.mean.to_numpy()[GAP_END:, 0])
     else:
         ctx = 60  # >= max lag 59 and >= VAR p - 1
-        expected = model.predict(X.iloc[GAP_END - ctx:]).loc[ctx:]  # contiguous-history path
+        expected = model.predict(slice_block(X, GAP_END - ctx, None)).loc[ctx:]  # contiguous-history path
     np.testing.assert_allclose(full, expected, rtol=1e-10, atol=1e-12)
     assert np.all(np.isfinite(full))
     # the old stored-tail shortcut (train rows glued to the post-gap block) is refused
@@ -232,8 +233,8 @@ def test_gap_rows_are_real_history(name):
 def test_lag_models_nan_without_history():
     X, y = _train_test(1)
     model = build_baseline("elastic_net", load_baseline_config().models["elastic_net"][0])
-    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
-    loc = model.predict(X.iloc[N_TRAIN:]).loc
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
+    loc = model.predict(slice_block(X, N_TRAIN, None)).loc
     assert np.all(np.isnan(loc[:59])) and np.all(np.isfinite(loc[59:]))
 
 
@@ -241,7 +242,7 @@ def test_converged_flags_closed_form_true():
     X, y = _train_test(5)
     for name in ("rw", "hist_mean", "var", "lgbm", "xgb"):
         model = build_baseline(name, load_baseline_config().models[name][0])
-        model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+        model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
         assert model.converged_ is True
         assert model.n_iter_ is not None
 
@@ -251,7 +252,7 @@ def test_arimax_non_convergence_flagged_not_raised():
     model = build_baseline("arimax", {"p": 2, "q": 2, "maxiter": 1})
     with warnings.catch_warnings():
         warnings.simplefilter("error")  # nothing may escape: the flag carries it
-        model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+        model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     assert model.converged_ is False
     assert model.n_iter_ >= 0
     assert np.all(np.isfinite(model.predict(X).loc[N_TRAIN:]))
@@ -262,11 +263,11 @@ def test_elastic_net_non_convergence_flagged_not_printed():
     model = build_baseline("elastic_net", {"alpha": 1e-4, "l1_ratio": 0.1, "max_iter": 1, "seed": 0})
     with warnings.catch_warnings():
         warnings.simplefilter("error")
-        model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+        model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     assert model.converged_ is False
     assert model.n_iter_ == 1
     good = build_baseline("elastic_net", load_baseline_config().models["elastic_net"][-1])
-    good.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    good.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     assert good.converged_ is True
 
 
@@ -277,7 +278,7 @@ def test_elastic_net_max_iter_in_config():
 def test_residual_t_external_residuals_override():
     X, y = _train_test(5)
     model = build_baseline("rw", {})
-    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     assert model.residual_source_ == "in_sample"
     in_sample = (model.scale_, model.df_)
     oos = np.random.default_rng(3).standard_t(4, 20000) * 0.05
@@ -294,7 +295,7 @@ def test_var_matches_statsmodels_forecast_sum():
     h, p = 5, 2
     X, y = _train_test(h)
     model = VARModel(p=p, horizon=h)
-    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     E = X[model.endog_columns_].to_numpy()
     sm = SMVAR(E[:N_TRAIN]).fit(p, trend="c")
     np.testing.assert_allclose(model.B_, sm.params, rtol=1e-6, atol=1e-10)
@@ -323,7 +324,7 @@ def test_var_singular_case():
     X["dup__ret"] = X[TARGET_RET]           # perfectly collinear endogenous series
     X["zero__ret"] = 0.0
     model = VARModel(p=3)
-    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN].rename("y_h5"))
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN].rename("y_h5"))
     pred = model.predict_point(X)
     assert np.all(np.isnan(pred[:2])) and np.all(np.isfinite(pred[2:]))
     assert TARGET_RET in model.endog_columns_
@@ -334,7 +335,7 @@ def test_garch_h_day_variance_is_sum_of_steps():
     h = 5
     X, y = _train_test(h)
     model = build_baseline("garch_t", {"p": 1, "q": 1})
-    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     dist = model.predict(X)
     implied_var = dist.scale**2 * dist.df / (dist.df - 2)
     # independent recomputation: arch step variances on the same z path, summed, mapped back to returns
@@ -350,8 +351,8 @@ def test_garch_h_day_variance_is_sum_of_steps():
 def test_arimax_rows_inside_training_are_not_predicted():
     X, y = _train_test(1)
     model = build_baseline("arimax", {"p": 1, "q": 0})
-    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
-    block = X.iloc[N_TRAIN - 10:]
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
+    block = slice_block(X, N_TRAIN - 10, None)
     dist = model.predict(block)
     inside = np.asarray(block.index <= y.iloc[:N_TRAIN].last_valid_index())
     assert inside.sum() == 9
@@ -423,7 +424,7 @@ def test_arimax_outer_loop_cap_flags_non_convergence():
 def test_garch_same_block_start_is_deterministic():
     X, y = _train_test(5)
     model = build_baseline("garch_t", {"p": 1, "q": 1})
-    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     a, b = model.predict(X), model.predict(X)
     np.testing.assert_array_equal(a.loc, b.loc)
     np.testing.assert_array_equal(a.scale, b.scale)
@@ -434,8 +435,58 @@ def test_elastic_net_random_selection_seeded():
     X, y = _train_test(5)
     params = load_baseline_config().models["elastic_net"][0]
     m1, m2 = build_baseline("elastic_net", params), build_baseline("elastic_net", params)
-    m1.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
-    m2.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    m1.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
+    m2.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     est = m1.model.model_
     assert est.selection == "random" and est.random_state == params["seed"]
     np.testing.assert_array_equal(m1.predict(X).loc, m2.predict(X).loc)
+
+
+# ---------------------------------------------------------------- fix round 3
+
+
+def test_glued_block_through_reset_index_is_refused():
+    X, y = _train_test(5)
+    model = build_baseline("elastic_net", load_baseline_config().models["elastic_net"][0])
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
+    glued = pd.concat([slice_block(X, 0, 150), slice_block(X, 170, None)])
+    for bad in (glued, glued.reset_index(drop=True),
+                pd.concat([X.iloc[:150], X.iloc[170:]]).reset_index(drop=True)):
+        with pytest.raises(ValueError, match="contiguous"):
+            model.predict(bad)
+
+
+def test_plain_slicing_loses_alignment_and_raises():
+    X, _ = _train_test(5)
+    from src.tchin.models.baselines.base import check_contiguous
+
+    for bad in (X.iloc[10:50], X.loc[10:49], X.iloc[::-1], X.iloc[np.r_[0:10, 20:30]].reset_index(drop=True)):
+        with pytest.raises(ValueError, match="contiguous"):
+            check_contiguous(bad)
+    blk = slice_block(X, 10, 50)
+    np.testing.assert_array_equal(check_contiguous(blk), np.arange(10, 50))
+    np.testing.assert_array_equal(check_contiguous(slice_block(blk, 5, 15)), np.arange(15, 25))
+    np.testing.assert_array_equal(check_contiguous(blk[list(X.columns[:3])].copy()), np.arange(10, 50))
+    pd.testing.assert_frame_equal(blk, X.iloc[10:50])  # same data as plain slicing
+
+
+def test_garch_later_block_start_is_refused():
+    X, y = _train_test(5)
+    model = build_baseline("garch_t", {"p": 1, "q": 1})
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
+    assert model.start_pos_ == 0
+    with pytest.raises(ValueError, match="training start"):
+        model.predict(slice_block(X, 10, None))
+    with pytest.raises(ValueError, match="training start"):
+        model.predict(slice_block(X, N_TRAIN, None))
+    model.predict(X)  # same start as the fit block: allowed
+
+
+def test_residual_t_refit_resets_external_residuals():
+    X, y = _train_test(5)
+    model = build_baseline("rw", {})
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
+    model.set_residuals(np.random.default_rng(0).normal(0, 0.05, 500))
+    assert model.residual_source_ == "external"
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])  # a refit after set_residuals discards them
+    assert model.residual_source_ == "in_sample"

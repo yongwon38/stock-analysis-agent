@@ -6,7 +6,7 @@
 Predict contract (Task 9's runner relies on it):
 - One model instance handles one horizon h (direct per-horizon models). h comes from ``params["horizon"]``
   or from the target name ``y_h{h}``.
-- ``X`` is the output of ``prepare_X`` on the full snapshot. ``prepare_X`` records each row's integer
+- ``X`` is the output of ``prepare_X`` on the full snapshot, cut only with ``slice_block``. ``prepare_X`` records each row's integer
   position in the snapshot; ``fit`` and ``predict`` raise ValueError unless X is one contiguous block of the
   master calendar in snapshot order (purge-gap rows included: their features are real, only labels masked).
 - ``fit(X, y)``: X is the contiguous block of rows available by the train cutoff. ``y`` is aligned to X; NaN
@@ -106,7 +106,9 @@ def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | No
     - NaN is filled with 0 after standardizing.
     The stats are kept in ``out.attrs["prepare_X"]`` (``mean``/``std`` dicts) so models that forecast the
     Samsung return in standardized units can map back to log returns. ``position`` maps each row label to
-    its integer position in ``df`` (pass the full snapshot), which models use to enforce contiguous blocks.
+    its integer position in ``df`` (pass the full snapshot) and ``row_positions`` holds those positions in row
+    order. pandas copies attrs unchanged on ``.iloc``/``.loc``, so slice with ``slice_block`` (plain slicing
+    leaves ``row_positions`` misaligned and models then raise).
     """
     # REQ: SPEC-§1.2-06, PAPER-§2.2-04
     if feature_columns is None:
@@ -126,8 +128,9 @@ def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | No
     out.loc[:, list(untrained[untrained].index)] = 0.0
     out = out.fillna(0.0)
     out.attrs["prepare_X"] = {
-        # plain dict (not a Series): pandas compares attrs when concatenating
+        # plain dict / tuple (not Series / ndarray): pandas compares attrs when concatenating
         "position": {label: i for i, label in enumerate(df.index.tolist())},
+        "row_positions": tuple(range(len(df))),  # aligned with row order; kept aligned by slice_block
         "mean": {c: float(mean[c]) for c in scaled},
         "std": {c: float(std[c]) for c in scaled},
         "untrained": [c for c in scaled if untrained[c]],
@@ -160,23 +163,49 @@ def lag_matrix(X: pd.DataFrame, lags: Sequence[int]) -> pd.DataFrame:
     return pd.concat(parts, axis=1).fillna(0.0)
 
 
+_CONTIGUOUS_MSG = ("X must be one contiguous block of the master calendar in snapshot order, "
+                   "taken from prepare_X output with slice_block")
+
+
 def positions(X: pd.DataFrame) -> np.ndarray:
-    """Snapshot positions of X's rows (recorded by ``prepare_X``)."""
+    """Snapshot positions of X's rows, in row order; ValueError if the row alignment was lost.
+
+    Alignment holds when the row-ordered ``row_positions`` has one entry per row and agrees with the
+    label -> position map for X's index (catches plain ``.iloc``/``.loc`` slices, reordering, gluing and
+    ``reset_index`` relabelling).
+    """
     meta = X.attrs.get("prepare_X")
-    if not meta or "position" not in meta:
-        raise ValueError("X must come from prepare_X (row positions missing)")
+    if not meta or "row_positions" not in meta or "position" not in meta:
+        raise ValueError(f"row positions missing: {_CONTIGUOUS_MSG}")
+    rp = meta["row_positions"]
+    if len(rp) != len(X):
+        raise ValueError(f"row alignment lost ({len(rp)} positions for {len(X)} rows): {_CONTIGUOUS_MSG}")
+    pos = np.asarray(rp, dtype=np.int64)
     pos_map = meta["position"]
-    return np.array([pos_map.get(label, np.nan) for label in X.index.tolist()], dtype=float)
+    by_label = np.array([pos_map.get(label, -1) for label in X.index.tolist()], dtype=np.int64)
+    if not np.array_equal(pos, by_label):
+        raise ValueError(f"row labels disagree with row positions: {_CONTIGUOUS_MSG}")
+    return pos
 
 
 def check_contiguous(X: pd.DataFrame) -> np.ndarray:
     """Positions of X's rows; ValueError unless they are one consecutive block in snapshot order."""
+    if len(X) == 0:
+        raise ValueError(f"empty X: {_CONTIGUOUS_MSG}")
     pos = positions(X)
-    if len(pos) == 0:
-        raise ValueError("empty X")
-    if np.isnan(pos).any() or (len(pos) > 1 and not np.all(np.diff(pos) == 1)):
-        raise ValueError("X must be one contiguous block of the master calendar in snapshot order")
-    return pos.astype(np.int64)
+    if len(pos) > 1 and not np.all(np.diff(pos) == 1):
+        raise ValueError(_CONTIGUOUS_MSG)
+    return pos
+
+
+def slice_block(X: pd.DataFrame, start: int | None, stop: int | None) -> pd.DataFrame:
+    """``X.iloc[start:stop]`` that keeps ``row_positions`` aligned (the only supported way to cut blocks)."""
+    positions(X)  # X itself must be aligned
+    out = X.iloc[start:stop]
+    meta = dict(X.attrs["prepare_X"])
+    meta["row_positions"] = tuple(meta["row_positions"][start:stop])
+    out.attrs = {**X.attrs, "prepare_X": meta}
+    return out
 
 
 # ---------------------------------------------------------------- residual Student-t
@@ -219,6 +248,8 @@ class ResidualT:
     scale and df are fit by MLE (location 0, df > 2.05). Default: training residuals y - ŷ_train (in-sample).
     ``set_residuals`` overrides them with externally supplied out-of-sample residuals (Task 9: the train-only
     fit's search-segment residuals). Result tables tag this ``dist_source="residual_t"`` (design §6).
+    Ordering: ``fit`` always resets to the in-sample fit, so call ``set_residuals`` after the final refit;
+    ``residual_source_`` ("in_sample" | "external") lets the runner assert "external" before scoring.
     """
 
     dist_source = "residual_t"
