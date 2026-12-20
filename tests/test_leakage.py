@@ -138,7 +138,7 @@ def test_late_start_series_masked():
 
 
 def test_age_cap_no_unlimited_ffill():
-    days = pd.bdate_range("2021-03-01", periods=12).strftime("%Y-%m-%d").tolist()
+    days = pd.bdate_range("2021-03-02", periods=12).strftime("%Y-%m-%d").tolist()
     raw = _raw({
         "kr_005930_close": _kr_days(*days),
         "index_kospi_close": {days[0]: 3000.0},  # one observation, then silence
@@ -155,7 +155,7 @@ def test_age_cap_no_unlimited_ffill():
 
 
 def test_per_column_max_age_overrides_default():
-    days = pd.bdate_range("2021-03-01", periods=8).strftime("%Y-%m-%d").tolist()
+    days = pd.bdate_range("2021-03-02", periods=8).strftime("%Y-%m-%d").tolist()
     raw = _raw({"kr_005930_close": _kr_days(*days), "index_kospi_close": {days[0]: 3000.0}})
     contract = {"kr_005930_close": R.KR_SAME_DAY, "index_kospi_close": R.KR_SAME_DAY}
     out = align_point_in_time(raw, contract, max_age=5, max_ages={"index_kospi_close": 2})

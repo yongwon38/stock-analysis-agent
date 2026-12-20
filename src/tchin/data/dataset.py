@@ -39,6 +39,7 @@ from src.tchin.data.features import (
     load_features_config,
     make_features,
     make_targets,
+    traded_rows,
     select_feature_columns,
 )
 from src.tchin.data.point_in_time import (
@@ -51,7 +52,6 @@ from src.tchin.data.point_in_time import (
 from src.tchin.data.source import SourceUnavailable, read_wide_table
 
 TARGET_CLOSE = "kr_005930_close"
-DEFAULT_VERSION = "s0_v1"
 VINTAGE_NOTE = (
     "vintage is snapshot-level (the UTC extract timestamp); the wide table has no per-cell write "
     "timestamps, so every observation carries the same vintage."
@@ -82,6 +82,8 @@ class SnapshotManifest:
     p_note: str
     vintage_note: str
     source_columns_nonnull: dict[str, int]
+    labels_masked_no_trade: dict[str, int]
+    source_columns_nonnull_before_p: dict[str, int]
     dropped_empty_columns: list[str]
     dropped_sparse_columns: list[str]
     min_source_observations: int
@@ -123,15 +125,18 @@ def _frames(
     vintage: str,
     horizons: tuple[int, ...],
     contract_path: str,
-) -> tuple[pd.DataFrame, pd.DataFrame, list[str], list[str], list[str], dict[str, int]]:
+    p_start: pd.Timestamp,
+) -> tuple[pd.DataFrame, pd.DataFrame, list[str], list[str], list[str], dict[str, int], dict[str, int], dict[str, int]]:
     contract = load_contract(contract_path)
     present = [c for c in cfg.columns if c in raw.columns]
     absent = [c for c in cfg.columns if c not in raw.columns]
     # Never silently drop a column that has data: only columns with zero non-null values are dropped.
-    dropped_empty = [c for c in present if not raw[c].notna().any()]
+    # Selection counts use rows before p_start only, so the confirmation period P never decides column choice.
+    dev = raw.loc[raw.index < pd.Timestamp(p_start)]
+    dropped_empty = [c for c in present if not dev[c].notna().any()]
     # Sparse rule: fewer than min_source_observations non-null source values -> dropped and recorded.
     dropped_sparse = [c for c in present if c not in dropped_empty
-                      and int(raw[c].notna().sum()) < cfg.min_source_observations]
+                      and int(dev[c].notna().sum()) < cfg.min_source_observations]
     usable = [c for c in present if c not in dropped_empty and c not in dropped_sparse]
     if TARGET_CLOSE not in usable:
         raise ValueError(f"{TARGET_CLOSE} is required but absent or empty in the extract")
@@ -141,9 +146,11 @@ def _frames(
     features = make_features(pit, cfg)
     if pit[TARGET_CLOSE].isna().any():
         raise ValueError("target close has gaps on KRX trading days")
-    targets = make_targets(pit[TARGET_CLOSE], horizons)
-    vol = pit["kr_005930_volume"] if "kr_005930_volume" in pit.columns else None
-    traded = (vol.notna() & (vol > 0)) if vol is not None else pd.Series(True, index=pit.index)
+    traded_or_none = traded_rows(pit, TARGET_CLOSE)
+    traded = traded_or_none if traded_or_none is not None else pd.Series(True, index=pit.index)
+    targets = make_targets(pit[TARGET_CLOSE], horizons, traded=traded)
+    unmasked = make_targets(pit[TARGET_CLOSE], horizons)
+    masked_counts = {c: int((unmasked[c].notna() & targets[c].isna()).sum()) for c in targets.columns}
     # origin_traded: False on no-trade rows (volume 0/NaN); rows are kept, later tasks decide on origins.
     data = pd.concat([features, pd.Series(traded.to_numpy(), index=pit.index, name="origin_traded"), targets],
                      axis=1)
@@ -151,14 +158,15 @@ def _frames(
     source_ids, assets = _catalog_maps(usable)
     obs = observation_records(raw[usable], contract, source_ids=source_ids, assets=assets, vintage=vintage)
     nonnull = {c: int(raw[c].notna().sum()) for c in present}
-    return data.reset_index(), obs, dropped_empty, dropped_sparse, absent, nonnull
+    nonnull_dev = {c: int(dev[c].notna().sum()) for c in present}
+    return data.reset_index(), obs, dropped_empty, dropped_sparse, absent, nonnull, masked_counts, nonnull_dev
 
 
 def build_snapshot(
     out_dir: Path,
     *,
     database_url: str,
-    version: str = DEFAULT_VERSION,
+    version: str,
     manifest_dir: Path | None = None,
     features_path: str = DEFAULT_FEATURES_PATH,
     contract_path: str = DEFAULT_CONTRACT_PATH,
@@ -177,8 +185,9 @@ def build_snapshot(
     splits = load_splits()
     raw = read_wide_table(database_url, list(cfg.columns))  # raises SourceUnavailable; nothing written yet
     vintage = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    data, obs, dropped_empty, dropped_sparse, absent, nonnull = _frames(
-        raw, cfg, vintage=vintage, horizons=splits.horizons, contract_path=contract_path
+    data, obs, dropped_empty, dropped_sparse, absent, nonnull, masked, nonnull_dev = _frames(
+        raw, cfg, vintage=vintage, horizons=splits.horizons, contract_path=contract_path,
+        p_start=pd.Timestamp(splits.p_start),
     )
 
     token = uuid.uuid4().hex[:8]
@@ -210,11 +219,13 @@ def build_snapshot(
             p_note=P_NOTE,
             vintage_note=VINTAGE_NOTE,
             source_columns_nonnull=nonnull,
+            labels_masked_no_trade=masked,
+            source_columns_nonnull_before_p=nonnull_dev,
             dropped_empty_columns=dropped_empty,
             dropped_sparse_columns=dropped_sparse,
             min_source_observations=cfg.min_source_observations,
             build_notes={
-                "max_age_default": "5 KRX trading days (configs/features.yaml); values older than this are masked, never forward-filled.",
+                "max_age_default": f"{cfg.max_age_default} KRX trading days (configs/features.yaml); values older than this are masked, never forward-filled.",
                 "database_url": "read from SUPABASE_DB_URL, falling back to DATABASE_URL (same as the pipelines); read-only SELECTs.",
                 "no_trade_rows": "KR stock rows with volume 0/NaN: price/volume change features NaN+mask; origin_traded=False; rows kept.",
             },
@@ -242,7 +253,7 @@ def build_snapshot(
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the local S0 dataset snapshot (read-only DB access).")
     parser.add_argument("--build", action="store_true", required=True)
-    parser.add_argument("--version", default=DEFAULT_VERSION)
+    parser.add_argument("--version", required=True, help="new snapshot version, e.g. s0_v3 (immutable)")
     parser.add_argument("--out-dir", default="data/clean")
     parser.add_argument("--manifest-dir", default="data/manifests")
     args = parser.parse_args(argv)

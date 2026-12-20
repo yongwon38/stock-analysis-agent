@@ -80,7 +80,15 @@ def traded_rows(pit: pd.DataFrame, column: str) -> pd.Series | None:
     for p in NO_TRADE_PREFIXES:
         if column.startswith(p + "_") and f"{p}_volume" in pit.columns:
             vol = pit[f"{p}_volume"]
-            return (vol.notna() & (vol > 0)) & (pit[f"{p}_volume__mask"] == 0)
+            traded = vol.notna() & (vol > 0) & (pit[f"{p}_volume__mask"] == 0)
+            # Duplicate source row (open/high/low/close/volume, whichever exist, all equal to the previous
+            # row's) is a padded copy, not a trade. Equal OHLC with a different volume stays real.
+            fields = [f"{p}_{x}" for x in ("open", "high", "low", "close", "volume") if f"{p}_{x}" in pit.columns]
+            dup = pd.Series(True, index=pit.index)
+            for fld in fields:
+                v = pit[fld]
+                dup &= v.notna() & (v == v.shift(1))
+            return traded & ~dup
     return None
 
 
@@ -147,10 +155,17 @@ def _add_target_asset_features(pit: pd.DataFrame, cfg: FeaturesConfig, out: dict
         # REQ: SPEC-§1.1-01 realized volatility: 20-trading-day rolling std of the Samsung log return,
         # using returns up to and including day t only (causal; no centered window, no future rows).
         w = cfg.realized_vol_window
-        # Only real returns count: no-trade rows (NaN return) are skipped, and rv carries the latest value.
+        # Only real returns count: no-trade rows (NaN return) are skipped. On such rows rv carries the last
+        # value with mask=1 and an age (rows since the last real return); beyond max_age it is NaN
+        # (no unlimited forward fill, SPEC-§1.2-05).
+        has_ret = ret.notna()
         rv = ret.dropna().rolling(w).std().reindex(ret.index).ffill()
+        grp = has_ret.cumsum()
+        age = (~has_ret).groupby(grp).cumsum().astype("float64").where(grp > 0)
+        rv = rv.where(age <= cfg.max_age_default)
         out[f"{p}__rv{w}"] = rv
-        out[f"{p}__rv{w}__mask"] = rv.isna().astype("int8")
+        out[f"{p}__rv{w}__age"] = age
+        out[f"{p}__rv{w}__mask"] = ((age > 0) | rv.isna()).astype("int8")
 
 
 def select_feature_columns(frame: pd.DataFrame) -> list[str]:
@@ -165,8 +180,18 @@ def select_feature_columns(frame: pd.DataFrame) -> list[str]:
     return chosen
 
 
-def make_targets(close: pd.Series, horizons) -> pd.DataFrame:
-    """``y_h{h} = log(P_{t+h} / P_t)`` on the row index; NaN where t+h does not exist."""
+def make_targets(close: pd.Series, horizons, traded: pd.Series | None = None) -> pd.DataFrame:
+    """``y_h{h} = log(P_{t+h} / P_t)`` on the row index; NaN where t+h does not exist.
+
+    ``traded`` (bool per row): when given, a label is NaN whenever row t or row t+h is a no-trade row,
+    because a stale carry is not the true price P (SPEC-§1-03).
+    """
     # REQ: SPEC-§1-03 (P = split-adjusted, not dividend-adjusted, close)
-    cols = {f"y_h{h}": np.log(close.shift(-h) / close) for h in horizons}
+    cols = {}
+    for h in horizons:
+        y = np.log(close.shift(-h) / close)
+        if traded is not None:
+            ok = traded.astype(bool) & traded.astype(bool).shift(-h, fill_value=False)
+            y = y.where(ok)
+        cols[f"y_h{h}"] = y
     return pd.DataFrame(cols, index=close.index)

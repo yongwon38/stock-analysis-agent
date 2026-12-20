@@ -43,8 +43,14 @@ DESIGN_COLUMNS = (
 )
 
 
+def _sessions(start, n):
+    import exchange_calendars as xcals
+    s = xcals.get_calendar("XKRX", start="2000-01-01").sessions
+    return s[s >= pd.Timestamp(start)][:n].tz_localize(None).astype("datetime64[ns]")
+
+
 def _days(n, start="2024-03-04"):
-    return pd.bdate_range(start, periods=n)
+    return _sessions(start, n)
 
 
 def _raw_frame(n=70):
@@ -301,7 +307,7 @@ def test_snapshot_contents_and_manifest_fields(tmp_path, monkeypatch):
     assert "us_amd_close" in m.absent_from_source_columns
     assert m.source_columns_nonnull["kr_005930_close"] == 70
     assert m.target_nonnull["y_h1"] == 69 and m.target_nonnull["y_h60"] == 10
-    assert m.p_start == "2024-12-19" and "never" in m.p_note.lower() or "enforced" in m.p_note.lower()
+    assert m.p_start == "2024-12-19" and "enforced" in m.p_note.lower()
     assert "snapshot" in m.vintage_note.lower()
     assert m.date_min == "2024-03-04"
     # observations: FULL extract, SPEC-§1.2-01 fields
@@ -328,7 +334,7 @@ def test_dataset_values_are_unscaled(tmp_path, monkeypatch):
 def test_cli_requires_env_url(monkeypatch, capsys):
     monkeypatch.delenv("SUPABASE_DB_URL", raising=False)
     monkeypatch.setattr(ds, "load_dotenv", lambda *a, **k: False)
-    assert ds.main(["--build"]) == 2
+    assert ds.main(["--build", "--version", "s0_v9"]) == 2
     assert "SUPABASE_DB_URL" in capsys.readouterr().err
 
 
@@ -379,13 +385,16 @@ def test_origin_traded_and_targets_use_last_traded_close(tmp_path, monkeypatch):
     raw = _raw_frame(70)
     raw.iloc[20:23, raw.columns.get_loc("kr_005930_volume")] = 0.0
     raw.iloc[20:23, raw.columns.get_loc("kr_005930_close")] = raw["kr_005930_close"].iloc[19]
-    _build(tmp_path, raw, monkeypatch)
+    m = _build(tmp_path, raw, monkeypatch)
     data = pd.read_parquet(tmp_path / "clean" / "s0_v9" / "dataset.parquet")
     assert data["origin_traded"].dtype == bool
     assert list(data["origin_traded"].iloc[19:24]) == [True, False, False, False, True]
     assert len(data) == 70  # rows kept
     c = raw["kr_005930_close"]
-    assert data["y_h1"].iloc[20] == pytest.approx(math.log(c.iloc[21] / c.iloc[20]))
+    assert data["y_h1"].iloc[19:23].isna().all()  # t or t+1 is a no-trade row
+    assert data["y_h1"].iloc[23] == pytest.approx(math.log(c.iloc[24] / c.iloc[23]))
+    assert m.labels_masked_no_trade["y_h1"] == 4  # origins 19, 20, 21, 22
+    assert m.labels_masked_no_trade["y_h5"] == 6  # t in 20..22 plus t = 15..17 (t+5 in 20..22)
     assert "origin_traded" not in select_feature_columns(data)
 
 
@@ -404,3 +413,120 @@ def test_sparse_column_rule_drops_and_records(tmp_path, monkeypatch):
     assert m.min_source_observations == 10
     assert "max_age_default" in m.build_notes and "DATABASE_URL" in m.build_notes["database_url"]
     assert load_features_config().min_source_observations == 250
+
+
+# --- fix round 2: calendar, labels, duplicates, rv age, truncation -----------
+
+def _cfg1():
+    import dataclasses
+    return dataclasses.replace(load_features_config(), min_source_observations=1)
+
+
+def _p(prefix, idx, **cols):
+    return pd.DataFrame({f"{prefix}_{k}": v for k, v in cols.items()}, index=pd.DatetimeIndex(idx, name="trade_date"))
+
+
+def test_make_targets_masked_on_no_trade_exact():
+    close = pd.Series([100.0, 110.0, 110.0, 121.0, 133.1])
+    traded = pd.Series([True, True, False, True, True])
+    y = make_targets(close, [1, 2], traded=traded)
+    nan = float("nan")
+    assert np.allclose(y["y_h1"].to_numpy(), [math.log(1.1), nan, nan, math.log(1.1), nan], equal_nan=True)
+    assert np.allclose(y["y_h2"].to_numpy(), [nan, math.log(121 / 110), nan, nan, nan], equal_nan=True)
+    plain = make_targets(close, [1, 2])
+    assert plain["y_h1"].iloc[1] == pytest.approx(0.0)  # unmasked default keeps the carry
+
+
+def test_real_session_no_trade_stays_in_calendar_labels_nan():
+    idx = _sessions("2022-02-03", 8)  # includes 2022-02-08 (real KRX session, stale Samsung)
+    assert pd.Timestamp("2022-02-08") in idx
+    vol = [1e6] * 8
+    close = [70000.0, 70500.0, 71000.0, 71000.0, 70800.0, 70900.0, 71500.0, 71600.0]
+    vol[idx.get_loc(pd.Timestamp("2022-02-08"))] = 0.0
+    close[idx.get_loc(pd.Timestamp("2022-02-08"))] = close[idx.get_loc(pd.Timestamp("2022-02-07"))]
+    raw = _p("kr_005930", idx, close=close, volume=vol)
+    data, *_ = ds._frames(raw, _cfg1(), vintage="v", horizons=(1, 2), contract_path="configs/data_contract.yaml",
+                          p_start=pd.Timestamp("2024-12-19"))
+    data = data.set_index("trade_date")
+    d8, d7 = pd.Timestamp("2022-02-08"), pd.Timestamp("2022-02-07")
+    assert len(data) == 8 and not data.loc[d8, "origin_traded"]
+    assert np.isnan(data.loc[d8, "y_h1"]) and np.isnan(data.loc[d7, "y_h1"])
+    c = dict(zip(idx, close))
+    assert data.loc[pd.Timestamp("2022-02-09"), "y_h1"] == pytest.approx(math.log(c[pd.Timestamp("2022-02-10")] / c[pd.Timestamp("2022-02-09")]))
+    assert np.isnan(data.loc[pd.Timestamp("2022-02-04"), "y_h2"])  # t+2 = 02-08 untraded
+    assert data.loc[pd.Timestamp("2022-02-03"), "y_h2"] == pytest.approx(math.log(c[d7] / c[pd.Timestamp("2022-02-03")]))
+
+
+def test_duplicate_rows_are_no_trade_but_differing_volume_is_real():
+    idx = _sessions("2006-05-17", 8)
+    n = len(idx)
+    close = [100.0, 101.0, 101.0, 102.0, 102.0, 103.0, 104.0, 105.0]
+    opn = [99.0, 100.0, 100.0, 101.0, 101.0, 102.0, 103.0, 104.0]
+    vol = [10.0, 11.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0]  # row2 duplicates row1 fully; row4 same OHLC, new volume
+    raw = _p("kr_005930", idx, open=opn, high=close, low=opn, close=close, volume=vol)
+    raw = raw.join(_p("kr_000660", idx, close=close, volume=vol))
+    pit = align_point_in_time(raw, load_contract(), max_age=5)
+    from src.tchin.data.features import traded_rows
+    t = traded_rows(pit, "kr_005930_close")
+    assert list(t) == [True, True, False, True, True, True, True, True]
+    t2 = traded_rows(pit, "kr_000660_close")
+    assert list(t2) == [True, True, False, True, True, True, True, True]
+    f = make_features(pit, load_features_config())
+    assert np.isnan(f["kr_005930_close__ret"].iloc[2]) and f["kr_005930_close__ret"].iloc[2 + 1] == pytest.approx(math.log(102 / 101))
+    assert f["kr_005930_close__ret"].iloc[4] == 0.0  # real zero: same close, different volume
+
+
+def test_rv20_masked_and_ages_on_no_trade_rows_then_nan():
+    raw = _raw_frame(70)
+    cfg = load_features_config()
+    k = 40
+    raw.iloc[k:k + 8, raw.columns.get_loc("kr_005930_volume")] = 0.0
+    raw.iloc[k:k + 8, raw.columns.get_loc("kr_005930_close")] = raw["kr_005930_close"].iloc[k - 1]
+    pit = align_point_in_time(raw, load_contract(), max_age=cfg.max_age_default)
+    f = make_features(pit, cfg)
+    assert f["kr_005930__rv20__age"].iloc[k - 1] == 0 and f["kr_005930__rv20__mask"].iloc[k - 1] == 0
+    for j in range(1, cfg.max_age_default + 1):
+        assert f["kr_005930__rv20__age"].iloc[k - 1 + j] == j
+        assert f["kr_005930__rv20__mask"].iloc[k - 1 + j] == 1
+        assert f["kr_005930__rv20"].iloc[k - 1 + j] == pytest.approx(f["kr_005930__rv20"].iloc[k - 1])
+    assert np.isnan(f["kr_005930__rv20"].iloc[k + cfg.max_age_default])
+    assert f["kr_005930__rv20__mask"].iloc[k + cfg.max_age_default] == 1
+    assert f["kr_005930__rv20__mask"].iloc[k + 8] == 0  # traded again
+
+
+def test_end_to_end_truncation_equals_full_prefix():
+    # SPEC-§9-05: features of rows <= c must not depend on data after c.
+    raw = _raw_frame(70)
+    raw["kr_000660_close"] = 100000.0 * np.exp(np.cumsum(np.random.default_rng(1).normal(0, 0.01, 70)))
+    raw["kr_000660_volume"] = 1e6
+    raw.iloc[25:28, raw.columns.get_loc("kr_005930_volume")] = 0.0
+    raw.iloc[25:28, raw.columns.get_loc("kr_005930_close")] = raw["kr_005930_close"].iloc[24]
+    cfg1 = _cfg1()
+
+    def feats(r):
+        data, *_ = ds._frames(r, cfg1, vintage="v", horizons=(1, 5), contract_path="configs/data_contract.yaml",
+                              p_start=pd.Timestamp("2024-12-19"))
+        return data.set_index("trade_date").drop(columns=["y_h1", "y_h5"])
+
+    full = feats(raw)
+    for cut in (raw.index[30], raw.index[45], raw.index[60]):
+        part = feats(raw[raw.index <= cut])
+        both = full.loc[part.index, part.columns]
+        assert both.shape == part.shape
+        pd.testing.assert_frame_equal(both.astype(float), part.astype(float), check_exact=False)
+
+
+def test_empty_sparse_rules_ignore_confirmation_period():
+    idx = _sessions("2024-11-20", 60)  # straddles p_start 2024-12-19
+    raw = _p("kr_005930", idx, close=np.linspace(100, 110, 60), volume=1e6)
+    raw["us_nvda_close"] = np.where(idx >= pd.Timestamp("2024-12-19"), 50.0, np.nan)
+    data, obs, empty, sparse, absent, nn, *_ = ds._frames(raw, _cfg1(), vintage="v", horizons=(1,),
+                                                     contract_path="configs/data_contract.yaml",
+                                                     p_start=pd.Timestamp("2024-12-19"))
+    assert "us_nvda_close" in empty  # only has data inside P -> not usable for column selection
+    assert not any(c.startswith("us_nvda_close") for c in data.columns)
+
+
+def test_cli_requires_explicit_version():
+    with pytest.raises(SystemExit):
+        ds.main(["--build"])
