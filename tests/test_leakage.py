@@ -306,3 +306,17 @@ def test_duplicate_index_raises():
     raw = pd.concat([raw, raw.iloc[[0]]])
     with pytest.raises(ValueError):
         align_point_in_time(raw, {"kr_005930_close": R.KR_SAME_DAY}, max_age=5)
+
+
+# --- P lock guard (Task 6) ---
+def test_make_folds_never_reach_p_and_guard_raises():
+    from src.tchin.config import load_splits
+    from src.tchin.train.walk_forward import PLockViolation, assert_pre_p, make_folds
+
+    cfg = load_splits()
+    days = pd.bdate_range("2000-01-04", "2026-12-18")
+    for f in make_folds(days, cfg):
+        for seg in (f.train, f.search, f.confirm):
+            assert_pre_p(seg, cfg)
+    with pytest.raises(PLockViolation):
+        assert_pre_p(days, cfg)
