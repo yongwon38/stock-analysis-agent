@@ -226,9 +226,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--manifest-dir", default="data/manifests")
     args = parser.parse_args(argv)
     load_dotenv(override=False)
-    url = os.environ.get("SUPABASE_DB_URL")
+    url = os.environ.get("SUPABASE_DB_URL") or os.environ.get("DATABASE_URL")  # same fallback as the pipelines
     if not url:
-        print("SUPABASE_DB_URL is not set; cannot build the snapshot.", file=sys.stderr)
+        print("SUPABASE_DB_URL (or DATABASE_URL) is not set; cannot build the snapshot.", file=sys.stderr)
         return 2
     try:
         m = build_snapshot(Path(args.out_dir), database_url=url, version=args.version,
