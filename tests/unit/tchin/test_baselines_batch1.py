@@ -358,3 +358,84 @@ def test_arimax_rows_inside_training_are_not_predicted():
     # rows up to the last training label get no prediction: no one-step use of unrealized labels
     assert np.all(np.isnan(dist.loc[inside]))
     assert np.all(np.isfinite(dist.loc[~inside]))
+
+
+# ---------------------------------------------------------------- fix round 2
+
+
+def _arimax_synthetic(n=1500, phi=0.7, seed=5):
+    """Known regression with AR(1) errors on prepared exog: y = c + X beta + u, u_t = phi u_{t-1} + e_t."""
+    rng = np.random.default_rng(seed)
+    raw = pd.DataFrame({TARGET_RET: rng.normal(size=n), "a__ret": rng.normal(size=n),
+                        "b__ret": rng.normal(size=n)})
+    X = prepare_X(raw, train_index=raw.index)
+    beta = np.array([0.5, -0.3, 0.2])
+    u = np.zeros(n)
+    e = rng.normal(size=n)
+    for t in range(1, n):
+        u[t] = phi * u[t - 1] + e[t]
+    y = pd.Series(0.1 + X.to_numpy() @ beta + u, index=X.index, name="y_h1")
+    y.iloc[[100, 101, 700]] = np.nan  # masked labels inside the span
+    return X, y, beta
+
+
+def test_arimax_fgls_recovers_beta_and_ar():
+    X, y, beta = _arimax_synthetic()
+    model = build_baseline("arimax", {"p": 1, "q": 0})
+    model.fit(X, y)
+    np.testing.assert_allclose(model.beta_, beta, atol=0.06)
+    assert model.const_ == pytest.approx(0.1, abs=0.25)
+    assert model.arma_params_[0] == pytest.approx(0.7, abs=0.05)
+    assert model.converged_ is True
+    assert 1 <= model.n_iter_ <= 20
+
+
+def test_arimax_fgls_loglik_not_below_ols_arma():
+    for p, q in ((1, 0), (2, 1)):
+        X, y, _ = _arimax_synthetic(phi=0.6, seed=7)
+        model = build_baseline("arimax", {"p": p, "q": q})
+        model.fit(X, y)
+        assert model.loglik_ >= model.loglik_ols_arma_ - 1e-8
+
+
+def test_arma_whitening_matches_statsmodels_loglik():
+    from statsmodels.tsa.statespace.sarimax import SARIMAX
+
+    from src.tchin.models.baselines.econometric import arma_whiten
+
+    rng = np.random.default_rng(2)
+    u = rng.normal(size=400).cumsum() * 0.05 + rng.normal(size=400)
+    u[[10, 11, 250]] = np.nan
+    params = np.array([0.5, -0.2, 0.3, 1.3])  # ar1, ar2, ma1, sigma2
+    _, ll = arma_whiten(u[:, None], ar=params[:2], ma=params[2:3], sigma2=params[3])
+    ref = SARIMAX(u, order=(2, 0, 1), trend="n").loglike(params)
+    assert ll[0] == pytest.approx(ref, rel=1e-9)
+
+
+def test_arimax_outer_loop_cap_flags_non_convergence():
+    X, y, _ = _arimax_synthetic()
+    model = build_baseline("arimax", {"p": 1, "q": 0, "max_outer": 1})
+    model.fit(X, y)
+    assert model.n_iter_ == 1
+    assert model.converged_ is False
+
+
+def test_garch_same_block_start_is_deterministic():
+    X, y = _train_test(5)
+    model = build_baseline("garch_t", {"p": 1, "q": 1})
+    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    a, b = model.predict(X), model.predict(X)
+    np.testing.assert_array_equal(a.loc, b.loc)
+    np.testing.assert_array_equal(a.scale, b.scale)
+    np.testing.assert_array_equal(a.df, b.df)
+
+
+def test_elastic_net_random_selection_seeded():
+    X, y = _train_test(5)
+    params = load_baseline_config().models["elastic_net"][0]
+    m1, m2 = build_baseline("elastic_net", params), build_baseline("elastic_net", params)
+    m1.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    m2.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    est = m1.model.model_
+    assert est.selection == "random" and est.random_state == params["seed"]
+    np.testing.assert_array_equal(m1.predict(X).loc, m2.predict(X).loc)

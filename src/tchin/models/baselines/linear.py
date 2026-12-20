@@ -65,7 +65,7 @@ class LagPointModel:
 
 
 class ElasticNetLag(LagPointModel):
-    """sklearn ElasticNet; the target is standardized inside with training-label stats only.
+    """sklearn ElasticNet (random coordinate selection, seeded); target standardized with train-label stats.
 
     A sklearn ConvergenceWarning is captured into ``converged_ = False`` (not raised, not printed).
     """
@@ -78,7 +78,7 @@ class ElasticNetLag(LagPointModel):
 
     def _make(self):
         return ElasticNet(alpha=self.alpha, l1_ratio=self.l1_ratio, max_iter=self.max_iter,
-                          random_state=self.seed, selection="cyclic")
+                          random_state=self.seed, selection="random")
 
     def _fit_estimator(self, est, Z, y):
         with warnings.catch_warnings(record=True) as caught:
