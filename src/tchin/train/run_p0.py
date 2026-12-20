@@ -15,7 +15,8 @@ Flow per model × horizon × fold (design §6, controller rulings R1–R6):
    predict one contiguous block from the fold's train start through the search end; score on search samples.
    Criterion (pre-registered): residual-t models -> search MSE of loc; native-distribution models -> search
    mean NLL of their own distribution. Ties -> earliest config in baseline.yaml order. Per fold only.
-2. refit: ``prepare_X`` with train ∪ search stats; refit the chosen config on (train mask | search mask) & finite y.
+2. refit: ``prepare_X`` with train ∪ search stats; refit the chosen config on train ∪ search rows whose label ends
+   before confirm start and before p_start, with finite y (``refit_mask``).
 3. residual-t models: ``set_residuals`` with the chosen config's out-of-sample search residuals from step 1,
    after the refit; ``residual_source_ == "external"`` is asserted.
 4. confirm: predict one contiguous block from the train start through the confirm end; keep confirm samples.
@@ -312,6 +313,19 @@ def choose_config(scores: Sequence[float]) -> int:
     return best_i
 
 
+def refit_mask(ctx: RunContext, fold: Fold, h: int) -> np.ndarray:
+    """Refit samples: train ∪ search rows whose label ends before confirm start and before p_start, finite y.
+
+    Train labels ending inside the search segment are included: they end before confirm start, so the
+    confirm forecasts never see them (controller correction to ruling R2.3).
+    """
+    # REQ: SPEC-§8.1-02, SPEC-§8.1-03, PAPER-§7.2-03
+    y = ctx.frame[f"y_h{h}"].to_numpy(dtype=float)
+    in_seg = np.asarray(ctx.dates.isin(fold.train) | ctx.dates.isin(fold.search))
+    return (in_seg & label_mask(ctx.dates, h, fold.confirm[0])
+            & label_mask(ctx.dates, h, pd.Timestamp(ctx.cfg.p_start)) & np.isfinite(y))
+
+
 def phase_b_unit(ctx: RunContext, unit: tuple[str, int], chosen: list[tuple[int, list[float]]]) -> list[dict]:
     """Refit the chosen config per fold on train ∪ search and predict the confirm segment."""
     # REQ: SPEC-§8.1-01 (only confirm rows are reported), SPEC-§8.1-02, SPEC-§8.1-03
@@ -323,7 +337,7 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int], chosen: list[tuple[int,
         tr, se, cf = _pos(ctx, fold.train), _pos(ctx, fold.search), _pos(ctx, fold.confirm)
         a, c, e = int(tr[0]), int(se[-1]) + 1, int(cf[-1]) + 1
         masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
-        fit_ok = (masks["train"] | masks["search"]) & np.isfinite(y)
+        fit_ok = refit_mask(ctx, fold, h)
         X = _prepared(ctx, fold, "train_search")
         model = build_baseline(model_name, _params(model_name, params, h, ctx.lags))
         model.fit(slice_block(X, a, c), _labels(ctx, h, fit_ok).iloc[a:c])

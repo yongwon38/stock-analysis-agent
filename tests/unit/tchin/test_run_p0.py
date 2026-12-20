@@ -342,3 +342,26 @@ def test_existing_run_dir_not_overwritten(serial_run, env):
 
 def test_default_run_id_format():
     assert re.fullmatch(r"p0_b1_\d{8}T\d{6}", rp.default_run_id(1))
+
+
+def test_refit_samples_use_confirm_start_cutoff(ctx):
+    # REQ: SPEC-§8.1-02, SPEC-§8.1-03 — refit labels end before confirm start (and p_start), nothing more
+    h = 5
+    y = ctx.frame[f"y_h{h}"].to_numpy()
+    for f in ctx.folds:
+        ok = rp.refit_mask(ctx, f, h)
+        tr = ctx.dates.get_indexer(f.train)
+        se = ctx.dates.get_indexer(f.search)
+        c0 = ctx.dates.get_loc(f.confirm[0])
+        # a train row whose label ends inside search is a refit sample
+        i = tr[-1]
+        assert c0 > i + h > se[0] - 1 and np.isfinite(y[i])
+        assert ok[i]
+        # no refit sample's label reaches confirm; only train ∪ search rows; all labels finite
+        pos = np.flatnonzero(ok)
+        assert (pos + h < c0).all()
+        assert set(pos) <= set(tr) | set(se)
+        assert np.isfinite(y[pos]).all()
+        # every train ∪ search row with a finite label ending before confirm start is included
+        expect = [p for p in np.concatenate([tr, se]) if p + h < c0 and np.isfinite(y[p])]
+        assert pos.tolist() == expect
