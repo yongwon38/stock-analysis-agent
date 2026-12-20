@@ -1,0 +1,246 @@
+"""Task 8: baseline interface and batch-1 P0 models (synthetic data only).
+
+# REQ: SPEC-§8.2-01, PAPER-§7.1-08, SPEC-§1.2-06, PAPER-§2.2-04
+"""
+import numpy as np
+import pandas as pd
+import pytest
+from arch import arch_model
+
+from src.tchin.evaluation.calibration import Dist, crps
+from src.tchin.models.baselines import (
+    BATCH1,
+    ResidualT,
+    build_baseline,
+    fit_residual_t,
+    lag_matrix,
+    load_baseline_config,
+    prepare_X,
+)
+from src.tchin.models.baselines.base import TARGET_RET
+from src.tchin.models.baselines.econometric import VARModel
+
+N, N_TRAIN = 300, 200
+TUNABLE = ("elastic_net", "arimax", "var", "garch_t", "lgbm", "xgb")
+
+
+def _synthetic(n=N, seed=0):
+    """AR(1) Samsung daily log returns plus a few feature/mask/age columns; y_h = forward sums."""
+    rng = np.random.default_rng(seed)
+    r = np.zeros(n)
+    for t in range(1, n):
+        r[t] = 0.3 * r[t - 1] + 0.02 * rng.standard_normal()
+    level = 1300 + np.cumsum(rng.standard_normal(n))
+    df = pd.DataFrame(
+        {
+            TARGET_RET: r,
+            f"{TARGET_RET}__mask": np.zeros(n, dtype="int8"),
+            "kr_005930_close__age": np.zeros(n),
+            "us_x_close__ret": 0.5 * np.roll(r, 1) + 0.01 * rng.standard_normal(n),
+            "us_x_close__ret__mask": np.zeros(n, dtype="int8"),
+            "fx_level": level,
+            "fx_level__mask": np.zeros(n, dtype="int8"),
+            "fx_level__age": rng.integers(0, 3, n).astype(float),
+        }
+    )
+    df.loc[:39, "fx_level"] = np.nan
+    df.loc[:39, "fx_level__mask"] = 1
+    feats = list(df.columns)
+    rs = pd.Series(r)
+    for h in (1, 5, 20):
+        df[f"y_h{h}"] = sum(rs.shift(-k) for k in range(1, h + 1))
+    return df, feats
+
+
+def _train_test(h, df=None, feats=None):
+    if df is None:
+        df, feats = _synthetic()
+    X = prepare_X(df[feats], train_index=df.index[:N_TRAIN])
+    y = df[f"y_h{h}"].copy()
+    y.iloc[N_TRAIN - h:] = np.nan  # label expiry: t + h must be inside the train segment
+    return X, y
+
+
+@pytest.mark.parametrize("h", [1, 5])
+@pytest.mark.parametrize("name", BATCH1)
+def test_all_batch1_build_and_predict(name, h):
+    X, y = _train_test(h)
+    params = load_baseline_config().models[name][0]
+    model = build_baseline(name, params)
+    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    dist = model.predict(X.iloc[N_TRAIN:])
+    assert isinstance(dist, Dist)
+    assert dist.loc.shape == (N - N_TRAIN,)
+    assert np.all(np.isfinite(dist.loc))
+    assert np.all(np.broadcast_to(dist.scale, dist.loc.shape) > 0)
+    assert model.dist_source in ("native", "residual_t")
+    assert np.isfinite(crps(y.iloc[N_TRAIN:].fillna(0.0), dist))
+
+
+def test_every_config_builds_unfitted():
+    cfg = load_baseline_config()
+    for name in BATCH1:
+        for params in cfg.models[name]:
+            assert build_baseline(name, params).name == name
+
+
+def test_dist_source_tags():
+    cfg = load_baseline_config()
+    native = {"arimax", "garch_t"}
+    for name in BATCH1:
+        model = build_baseline(name, cfg.models[name][0])
+        expected = "native" if name in native else "residual_t"
+        assert model.dist_source == expected
+        assert isinstance(model, ResidualT) == (expected == "residual_t")
+
+
+def test_prepare_X_uses_train_stats_only():
+    df, feats = _synthetic()
+    train = df.index[:N_TRAIN]
+    base = prepare_X(df[feats], train_index=train)
+    shocked = df[feats].copy()
+    shocked.loc[N_TRAIN:, ["us_x_close__ret", "fx_level"]] = 1e9
+    out = prepare_X(shocked, train_index=train)
+    pd.testing.assert_frame_equal(base.loc[train], out.loc[train])
+    # train rows standardized with train stats, NaN -> 0, masks untouched
+    tr = base.loc[train]
+    assert abs(tr["us_x_close__ret"].mean()) < 1e-9
+    assert tr["us_x_close__ret"].std(ddof=0) == pytest.approx(1.0)
+    assert not base.isna().any().any()
+    assert (base.loc[:39, "fx_level"] == 0).all()
+    pd.testing.assert_series_equal(base["fx_level__mask"], df["fx_level__mask"], check_dtype=False)
+    assert base.loc[train, "fx_level__age"].std(ddof=0) == pytest.approx(1.0)  # ages are standardized too
+
+
+def test_prepare_X_zero_variance_and_untrained_columns():
+    df, feats = _synthetic()
+    df["const"] = 5.0
+    df["late"] = np.where(df.index >= N_TRAIN, 1234.0, np.nan)  # no train observation at all
+    X = prepare_X(df[feats + ["const", "late"]], train_index=df.index[:N_TRAIN])
+    assert (X["const"] == 0).all()  # std set to 1, centered on train mean
+    assert (X["late"] == 0).all()   # no train information: carries nothing
+
+
+def test_same_feature_matrix_for_all():
+    X, y = _train_test(5)
+    cfg = load_baseline_config()
+    seen = set()
+    for name in BATCH1:
+        model = build_baseline(name, cfg.models[name][0])
+        model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+        seen.add(tuple(model.input_columns_))
+    assert len(seen) == 1
+    assert seen.pop() == tuple(X.columns)
+
+
+def test_grid_budget_equal():
+    cfg = load_baseline_config()
+    assert set(cfg.models) == set(BATCH1)
+    for name in TUNABLE:
+        assert len(cfg.models[name]) == 6, name
+    for name in ("rw", "hist_mean"):
+        assert cfg.models[name] == [{}], name
+    assert cfg.lookback == 60
+    assert max(cfg.lags) < cfg.lookback
+    assert max(c["p"] for c in cfg.models["var"]) <= cfg.lookback
+
+
+def test_rw_predicts_zero():
+    X, y = _train_test(5)
+    model = build_baseline("rw", {})
+    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    assert np.all(model.predict(X.iloc[N_TRAIN:]).loc == 0.0)
+
+
+def test_hist_mean_train_only():
+    X, y = _train_test(5)
+    model = build_baseline("hist_mean", {})
+    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    expected = y.iloc[:N_TRAIN].mean()
+    assert np.allclose(model.predict(X.iloc[N_TRAIN:]).loc, expected)
+    y2 = y.copy()
+    y2.iloc[N_TRAIN:] = 99.0  # future labels never reach fit
+    model2 = build_baseline("hist_mean", {})
+    model2.fit(X.iloc[:N_TRAIN], y2.iloc[:N_TRAIN])
+    assert np.allclose(model2.predict(X.iloc[N_TRAIN:]).loc, expected)
+
+
+def test_lag_matrix_no_future():
+    X, _ = _train_test(1)
+    lags = load_baseline_config().lags
+    base = lag_matrix(X, lags)
+    t = 150
+    X2 = X.copy()
+    X2.iloc[t + 1:] = 777.0
+    after = lag_matrix(X2, lags)
+    pd.testing.assert_frame_equal(base.iloc[: t + 1], after.iloc[: t + 1])
+    assert base.shape[1] == len(lags) * X.shape[1]
+    # lag l at row t is row t - l
+    col = X.columns[0]
+    assert base[f"{col}__lag4"].iloc[t] == X[col].iloc[t - 4]
+
+
+@pytest.mark.parametrize("name", ["elastic_net", "var", "garch_t", "lgbm"])
+def test_predict_row_unaffected_by_later_rows(name):
+    X, y = _train_test(5)
+    model = build_baseline(name, load_baseline_config().models[name][0])
+    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    a = model.predict(X.iloc[N_TRAIN:]).loc[:50]
+    X2 = X.copy()
+    X2.iloc[N_TRAIN + 50:] = 5.0
+    b = model.predict(X2.iloc[N_TRAIN:]).loc[:50]
+    np.testing.assert_allclose(a, b)
+
+
+def test_residual_t_df_above_two():
+    rng = np.random.default_rng(1)
+    for resid in (rng.standard_cauchy(2000) * 0.01, rng.normal(0, 0.02, 2000), rng.standard_t(4, 2000)):
+        scale, df = fit_residual_t(resid)
+        assert scale > 0
+        assert df > 2.05
+    scale, df = fit_residual_t(rng.standard_t(4, 20000) * 0.03)
+    assert 3.0 < df < 6.0
+    assert scale == pytest.approx(0.03, rel=0.1)
+
+
+def test_var_singular_case():
+    X, y = _train_test(5)
+    X = X.copy()
+    X["dup__ret"] = X[TARGET_RET]           # perfectly collinear endogenous series
+    X["zero__ret"] = 0.0
+    model = VARModel(p=3)
+    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN].rename("y_h5"))
+    pred = model.predict_point(X.iloc[N_TRAIN:])
+    assert np.all(np.isfinite(pred))
+    assert TARGET_RET in model.endog_columns_
+    assert not any(c.endswith(("__mask", "__age")) for c in model.endog_columns_)
+
+
+def test_garch_h_day_variance_is_sum_of_steps():
+    h = 5
+    X, y = _train_test(h)
+    model = build_baseline("garch_t", {"p": 1, "q": 1})
+    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    dist = model.predict(X.iloc[N_TRAIN:])
+    implied_var = dist.scale**2 * dist.df / (dist.df - 2)
+    # independent recomputation: arch step variances on the same z path, summed, mapped back to returns
+    z = pd.concat([X[TARGET_RET].iloc[:N_TRAIN], X[TARGET_RET].iloc[N_TRAIN:]]).to_numpy()
+    am = arch_model(z, mean="Constant", vol="GARCH", p=1, q=1, dist="t", rescale=False)
+    fc = am.fix(model.params_).forecast(horizon=h, start=0, reindex=False)
+    step_var = fc.variance.to_numpy()[N_TRAIN:]
+    sd = X.attrs["prepare_X"]["std"][TARGET_RET]
+    np.testing.assert_allclose(implied_var, sd**2 * step_var.sum(axis=1), rtol=1e-8)
+    assert np.all(dist.df == model.params_["nu"])
+
+
+def test_arimax_rows_inside_training_are_not_predicted():
+    X, y = _train_test(1)
+    model = build_baseline("arimax", {"p": 1, "q": 0})
+    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    block = X.iloc[N_TRAIN - 10:]
+    dist = model.predict(block)
+    inside = np.asarray(block.index <= y.iloc[:N_TRAIN].last_valid_index())
+    assert inside.sum() == 9
+    # rows up to the last training label get no prediction: no one-step use of unrealized labels
+    assert np.all(np.isnan(dist.loc[inside]))
+    assert np.all(np.isfinite(dist.loc[~inside]))
