@@ -12,12 +12,12 @@ models:
   hist_mean:
     - {}
   elastic_net:                       # target standardized inside the model with train-only stats
-    - {alpha: 0.001, l1_ratio: 0.1, max_iter: 5000, seed: 0}
-    - {alpha: 0.001, l1_ratio: 0.9, max_iter: 5000, seed: 0}
-    - {alpha: 0.01, l1_ratio: 0.1, max_iter: 5000, seed: 0}
-    - {alpha: 0.01, l1_ratio: 0.9, max_iter: 5000, seed: 0}
-    - {alpha: 0.1, l1_ratio: 0.1, max_iter: 5000, seed: 0}
-    - {alpha: 0.1, l1_ratio: 0.9, max_iter: 5000, seed: 0}
+    - {alpha: 0.001, l1_ratio: 0.1, max_iter: 20000, seed: 0}
+    - {alpha: 0.001, l1_ratio: 0.9, max_iter: 20000, seed: 0}
+    - {alpha: 0.01, l1_ratio: 0.1, max_iter: 20000, seed: 0}
+    - {alpha: 0.01, l1_ratio: 0.9, max_iter: 20000, seed: 0}
+    - {alpha: 0.1, l1_ratio: 0.1, max_iter: 20000, seed: 0}
+    - {alpha: 0.1, l1_ratio: 0.9, max_iter: 20000, seed: 0}
   arimax:                            # ARMA(p, q) errors, trend "c"; statsmodels SARIMAX
     - {p: 1, q: 0}
     - {p: 0, q: 1}

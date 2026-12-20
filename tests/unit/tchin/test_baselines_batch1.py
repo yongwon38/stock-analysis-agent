@@ -2,10 +2,13 @@
 
 # REQ: SPEC-§8.2-01, PAPER-§7.1-08, SPEC-§1.2-06, PAPER-§2.2-04
 """
+import warnings
+
 import numpy as np
 import pandas as pd
 import pytest
 from arch import arch_model
+from statsmodels.tsa.api import VAR as SMVAR
 
 from src.tchin.evaluation.calibration import Dist, crps
 from src.tchin.models.baselines import (
@@ -68,12 +71,15 @@ def test_all_batch1_build_and_predict(name, h):
     params = load_baseline_config().models[name][0]
     model = build_baseline(name, params)
     model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
-    dist = model.predict(X.iloc[N_TRAIN:])
-    assert isinstance(dist, Dist)
-    assert dist.loc.shape == (N - N_TRAIN,)
+    full = model.predict(X)  # contiguous block: earlier rows are history, one row per X row
+    assert isinstance(full, Dist)
+    assert full.loc.shape == (N,)
+    dist = Dist(full.family, full.loc[N_TRAIN:], np.broadcast_to(full.scale, full.loc.shape)[N_TRAIN:],
+                None if full.df is None else np.broadcast_to(full.df, full.loc.shape)[N_TRAIN:])
     assert np.all(np.isfinite(dist.loc))
-    assert np.all(np.broadcast_to(dist.scale, dist.loc.shape) > 0)
+    assert np.all(dist.scale > 0)
     assert model.dist_source in ("native", "residual_t")
+    assert isinstance(model.converged_, bool)
     assert np.isfinite(crps(y.iloc[N_TRAIN:].fillna(0.0), dist))
 
 
@@ -180,16 +186,124 @@ def test_lag_matrix_no_future():
     assert base[f"{col}__lag4"].iloc[t] == X[col].iloc[t - 4]
 
 
-@pytest.mark.parametrize("name", ["elastic_net", "var", "garch_t", "lgbm"])
+@pytest.mark.parametrize("name", ["elastic_net", "var", "garch_t", "lgbm", "xgb", "arimax"])
 def test_predict_row_unaffected_by_later_rows(name):
     X, y = _train_test(5)
     model = build_baseline(name, load_baseline_config().models[name][0])
     model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
-    a = model.predict(X.iloc[N_TRAIN:]).loc[:50]
+    a = model.predict(X).loc[: N_TRAIN + 50]
     X2 = X.copy()
     X2.iloc[N_TRAIN + 50:] = 5.0
-    b = model.predict(X2.iloc[N_TRAIN:]).loc[:50]
+    b = model.predict(X2).loc[: N_TRAIN + 50]
     np.testing.assert_allclose(a, b)
+
+
+GAP_TRAIN, GAP_END = 150, 170  # train rows [0, 150), purge gap [150, 170), evaluated rows [170, 300)
+
+
+@pytest.mark.parametrize("name", ["elastic_net", "lgbm", "xgb", "var", "garch_t"])
+def test_gap_rows_are_real_history(name):
+    df, feats = _synthetic()
+    X = prepare_X(df[feats], train_index=df.index[:GAP_TRAIN])
+    y = df["y_h5"].copy()
+    y.iloc[GAP_TRAIN - 5:] = np.nan
+    model = build_baseline(name, load_baseline_config().models[name][-1])
+    model.fit(X.iloc[:GAP_TRAIN], y.iloc[:GAP_TRAIN])
+    full = model.predict(X).loc[GAP_END:]  # full contiguous block, gap rows included
+    if name == "garch_t":
+        z = X[TARGET_RET].to_numpy()
+        cfg = load_baseline_config().models[name][-1]
+        am = arch_model(z, mean="Constant", vol="GARCH", p=cfg["p"], q=cfg["q"], dist="t", rescale=False)
+        fc = am.fix(model.params_).forecast(horizon=5, start=0, reindex=False)
+        mu = X.attrs["prepare_X"]["mean"][TARGET_RET]
+        sd = X.attrs["prepare_X"]["std"][TARGET_RET]
+        expected = 5 * (mu + sd * fc.mean.to_numpy()[GAP_END:, 0])
+    else:
+        ctx = 60  # >= max lag 59 and >= VAR p - 1
+        expected = model.predict(X.iloc[GAP_END - ctx:]).loc[ctx:]  # contiguous-history path
+    np.testing.assert_allclose(full, expected, rtol=1e-10, atol=1e-12)
+    assert np.all(np.isfinite(full))
+    # the old stored-tail shortcut (train rows glued to the post-gap block) is refused
+    glued = pd.concat([X.iloc[:GAP_TRAIN], X.iloc[GAP_END:]])
+    with pytest.raises(ValueError, match="contiguous"):
+        model.predict(glued)
+
+
+def test_lag_models_nan_without_history():
+    X, y = _train_test(1)
+    model = build_baseline("elastic_net", load_baseline_config().models["elastic_net"][0])
+    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    loc = model.predict(X.iloc[N_TRAIN:]).loc
+    assert np.all(np.isnan(loc[:59])) and np.all(np.isfinite(loc[59:]))
+
+
+def test_converged_flags_closed_form_true():
+    X, y = _train_test(5)
+    for name in ("rw", "hist_mean", "var", "lgbm", "xgb"):
+        model = build_baseline(name, load_baseline_config().models[name][0])
+        model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+        assert model.converged_ is True
+        assert model.n_iter_ is not None
+
+
+def test_arimax_non_convergence_flagged_not_raised():
+    X, y = _train_test(1)
+    model = build_baseline("arimax", {"p": 2, "q": 2, "maxiter": 1})
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")  # nothing may escape: the flag carries it
+        model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    assert model.converged_ is False
+    assert model.n_iter_ >= 0
+    assert np.all(np.isfinite(model.predict(X).loc[N_TRAIN:]))
+
+
+def test_elastic_net_non_convergence_flagged_not_printed():
+    X, y = _train_test(1)
+    model = build_baseline("elastic_net", {"alpha": 1e-4, "l1_ratio": 0.1, "max_iter": 1, "seed": 0})
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    assert model.converged_ is False
+    assert model.n_iter_ == 1
+    good = build_baseline("elastic_net", load_baseline_config().models["elastic_net"][-1])
+    good.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    assert good.converged_ is True
+
+
+def test_elastic_net_max_iter_in_config():
+    assert all(c["max_iter"] == 20000 for c in load_baseline_config().models["elastic_net"])
+
+
+def test_residual_t_external_residuals_override():
+    X, y = _train_test(5)
+    model = build_baseline("rw", {})
+    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    assert model.residual_source_ == "in_sample"
+    in_sample = (model.scale_, model.df_)
+    oos = np.random.default_rng(3).standard_t(4, 20000) * 0.05
+    model.set_residuals(oos)
+    assert model.residual_source_ == "external"
+    assert (model.scale_, model.df_) != in_sample
+    assert (model.scale_, model.df_) == fit_residual_t(oos)
+    assert model.scale_ == pytest.approx(0.05, rel=0.1) and model.df_ > 2.05
+    dist = model.predict(X)
+    assert np.all(dist.scale == model.scale_) and np.all(dist.df == model.df_)
+
+
+def test_var_matches_statsmodels_forecast_sum():
+    h, p = 5, 2
+    X, y = _train_test(h)
+    model = VARModel(p=p, horizon=h)
+    model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
+    E = X[model.endog_columns_].to_numpy()
+    sm = SMVAR(E[:N_TRAIN]).fit(p, trend="c")
+    np.testing.assert_allclose(model.B_, sm.params, rtol=1e-6, atol=1e-10)
+    mu = X.attrs["prepare_X"]["mean"][TARGET_RET]
+    sd = X.attrs["prepare_X"]["std"][TARGET_RET]
+    pred = model.predict_point(X)
+    for t in (N_TRAIN, N_TRAIN + 37, N - 1):
+        path = sm.forecast(E[t - p + 1:t + 1], steps=h)
+        assert pred[t] == pytest.approx(h * mu + sd * path[:, 0].sum(), rel=1e-8, abs=1e-12)
 
 
 def test_residual_t_df_above_two():
@@ -210,8 +324,8 @@ def test_var_singular_case():
     X["zero__ret"] = 0.0
     model = VARModel(p=3)
     model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN].rename("y_h5"))
-    pred = model.predict_point(X.iloc[N_TRAIN:])
-    assert np.all(np.isfinite(pred))
+    pred = model.predict_point(X)
+    assert np.all(np.isnan(pred[:2])) and np.all(np.isfinite(pred[2:]))
     assert TARGET_RET in model.endog_columns_
     assert not any(c.endswith(("__mask", "__age")) for c in model.endog_columns_)
 
@@ -221,13 +335,13 @@ def test_garch_h_day_variance_is_sum_of_steps():
     X, y = _train_test(h)
     model = build_baseline("garch_t", {"p": 1, "q": 1})
     model.fit(X.iloc[:N_TRAIN], y.iloc[:N_TRAIN])
-    dist = model.predict(X.iloc[N_TRAIN:])
+    dist = model.predict(X)
     implied_var = dist.scale**2 * dist.df / (dist.df - 2)
     # independent recomputation: arch step variances on the same z path, summed, mapped back to returns
-    z = pd.concat([X[TARGET_RET].iloc[:N_TRAIN], X[TARGET_RET].iloc[N_TRAIN:]]).to_numpy()
+    z = X[TARGET_RET].to_numpy()
     am = arch_model(z, mean="Constant", vol="GARCH", p=1, q=1, dist="t", rescale=False)
     fc = am.fix(model.params_).forecast(horizon=h, start=0, reindex=False)
-    step_var = fc.variance.to_numpy()[N_TRAIN:]
+    step_var = fc.variance.to_numpy()
     sd = X.attrs["prepare_X"]["std"][TARGET_RET]
     np.testing.assert_allclose(implied_var, sd**2 * step_var.sum(axis=1), rtol=1e-8)
     assert np.all(dist.df == model.params_["nu"])

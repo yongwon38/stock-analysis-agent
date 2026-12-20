@@ -3,15 +3,18 @@
 # REQ: SPEC-§8.2-01, PAPER-§7.1-08 (P0: same input, cutoff, period, horizon)
 # REQ: SPEC-§1.2-06, PAPER-§2.2-04 (scalers fit on the training fold only)
 
-Conventions every baseline follows (Task 9's runner relies on them):
+Predict contract (Task 9's runner relies on it):
 - One model instance handles one horizon h (direct per-horizon models). h comes from ``params["horizon"]``
   or from the target name ``y_h{h}``.
-- ``X`` is the output of ``prepare_X`` with the snapshot's integer row index (one row per KRX trading day).
-- ``fit(X, y)``: X holds rows whose features are available by the train cutoff. ``y`` is aligned to X; NaN
-  labels (unexpired / masked) are skipped as targets, but their rows still serve as feature history.
-- ``predict(X)`` returns one distribution row per input row. Row t only uses rows <= t. When X starts after
-  the training rows, the stored training tail is prepended as history; for exact lags the caller should
-  pass the contiguous history (e.g. all rows from the fold start) and select the rows it evaluates.
+- ``X`` is the output of ``prepare_X`` on the full snapshot. ``prepare_X`` records each row's integer
+  position in the snapshot; ``fit`` and ``predict`` raise ValueError unless X is one contiguous block of the
+  master calendar in snapshot order (purge-gap rows included: their features are real, only labels masked).
+- ``fit(X, y)``: X is the contiguous block of rows available by the train cutoff. ``y`` is aligned to X; NaN
+  labels (unexpired / masked) are skipped as targets, but their rows still serve as history.
+- ``predict(X)`` returns one distribution row per X row; row t only uses rows <= t of the same block.
+  Earlier rows of X act as history: loc is NaN where history inside X is insufficient (and, for ARIMAX, at or
+  before the last training label). The runner passes e.g. fold start .. segment end and slices its rows.
+- Every fitted model exposes ``converged_`` (bool) and ``n_iter_``; closed-form models report True.
 """
 from __future__ import annotations
 
@@ -102,7 +105,8 @@ def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | No
       information and become 0;
     - NaN is filled with 0 after standardizing.
     The stats are kept in ``out.attrs["prepare_X"]`` (``mean``/``std`` dicts) so models that forecast the
-    Samsung return in standardized units can map back to log returns.
+    Samsung return in standardized units can map back to log returns. ``position`` maps each row label to
+    its integer position in ``df`` (pass the full snapshot), which models use to enforce contiguous blocks.
     """
     # REQ: SPEC-§1.2-06, PAPER-§2.2-04
     if feature_columns is None:
@@ -122,6 +126,8 @@ def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | No
     out.loc[:, list(untrained[untrained].index)] = 0.0
     out = out.fillna(0.0)
     out.attrs["prepare_X"] = {
+        # plain dict (not a Series): pandas compares attrs when concatenating
+        "position": {label: i for i, label in enumerate(df.index.tolist())},
         "mean": {c: float(mean[c]) for c in scaled},
         "std": {c: float(std[c]) for c in scaled},
         "untrained": [c for c in scaled if untrained[c]],
@@ -154,21 +160,23 @@ def lag_matrix(X: pd.DataFrame, lags: Sequence[int]) -> pd.DataFrame:
     return pd.concat(parts, axis=1).fillna(0.0)
 
 
-class HistoryMixin:
-    """Keeps the last rows of the training X so a later predict block can see its own history."""
+def positions(X: pd.DataFrame) -> np.ndarray:
+    """Snapshot positions of X's rows (recorded by ``prepare_X``)."""
+    meta = X.attrs.get("prepare_X")
+    if not meta or "position" not in meta:
+        raise ValueError("X must come from prepare_X (row positions missing)")
+    pos_map = meta["position"]
+    return np.array([pos_map.get(label, np.nan) for label in X.index.tolist()], dtype=float)
 
-    _history: pd.DataFrame | None = None
 
-    def _store_history(self, X: pd.DataFrame, n: int | None) -> None:
-        self._history = X if n is None else X.iloc[max(len(X) - n, 0):]
-
-    def _with_history(self, X: pd.DataFrame) -> tuple[pd.DataFrame, int]:
-        if self._history is None or len(X) == 0:
-            return X, 0
-        prior = self._history[self._history.index < X.index.min()]
-        if len(prior) == 0:
-            return X, 0
-        return pd.concat([prior, X]), len(prior)
+def check_contiguous(X: pd.DataFrame) -> np.ndarray:
+    """Positions of X's rows; ValueError unless they are one consecutive block in snapshot order."""
+    pos = positions(X)
+    if len(pos) == 0:
+        raise ValueError("empty X")
+    if np.isnan(pos).any() or (len(pos) > 1 and not np.all(np.diff(pos) == 1)):
+        raise ValueError("X must be one contiguous block of the master calendar in snapshot order")
+    return pos.astype(np.int64)
 
 
 # ---------------------------------------------------------------- residual Student-t
@@ -208,8 +216,9 @@ def fit_residual_t(resid, df_min: float = DF_MIN, df_max: float = DF_MAX) -> tup
 class ResidualT:
     """Gives a point model a predictive distribution: Student-t around its point forecast.
 
-    scale and df are fit by MLE to the training residuals y - ŷ_train (location 0, df > 2.05).
-    Result tables tag this ``dist_source="residual_t"`` ("잔차 보정 분포", design §6).
+    scale and df are fit by MLE (location 0, df > 2.05). Default: training residuals y - ŷ_train (in-sample).
+    ``set_residuals`` overrides them with externally supplied out-of-sample residuals (Task 9: the train-only
+    fit's search-segment residuals). Result tables tag this ``dist_source="residual_t"`` (design §6).
     """
 
     dist_source = "residual_t"
@@ -225,12 +234,26 @@ class ResidualT:
     def input_columns_(self) -> list[str]:
         return self.model.input_columns_
 
+    @property
+    def converged_(self) -> bool:
+        return self.model.converged_
+
+    @property
+    def n_iter_(self):
+        return self.model.n_iter_
+
     def fit(self, X: pd.DataFrame, y: pd.Series) -> None:
         self.model.fit(X, y)
         yv = y.reindex(X.index).to_numpy(dtype=float)
         pred = self.model.predict_point(X)
         ok = np.isfinite(yv) & np.isfinite(pred)
         self.scale_, self.df_ = fit_residual_t(yv[ok] - pred[ok])
+        self.residual_source_ = "in_sample"
+
+    def set_residuals(self, residuals: np.ndarray) -> None:
+        """Refit scale/df on external (out-of-sample) residuals; overrides the in-sample fit."""
+        self.scale_, self.df_ = fit_residual_t(residuals)
+        self.residual_source_ = "external"
 
     def predict(self, X: pd.DataFrame) -> Dist:
         loc = self.model.predict_point(X)

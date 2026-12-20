@@ -2,6 +2,7 @@
 
 # REQ: SPEC-§8.2-01, PAPER-§7.1-08
 CPU, n_jobs=1 inside a model; the experiment runner parallelizes across processes.
+Boosting runs a fixed number of rounds (no stopping criterion), so converged_ is True and n_iter_ = n_estimators.
 """
 from __future__ import annotations
 
