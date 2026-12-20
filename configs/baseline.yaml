@@ -6,6 +6,12 @@
 lookback: 60                         # L: lookback window (trading days)
 lags: [0, 1, 2, 4, 9, 19, 39, 59]    # lag positions within the L window used by the tabular "lag" models
 
+# --batch mapping for src/tchin/train/run_p0.py (design §3). Batch 1 runs in a process pool; batch 2 (deep, GPU)
+# runs sequentially and has no implementation yet (later task: add to the runner registry and to `models`).
+batches:
+  1: [rw, hist_mean, elastic_net, arimax, var, garch_t, lgbm, xgb]
+  2: [dlinear, tcn, patchtst, itransformer, timexer]
+
 models:
   rw:
     - {}

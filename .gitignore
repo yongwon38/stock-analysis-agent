@@ -26,6 +26,9 @@ data/clean/**/*.parquet
 data/features/
 data/reports/
 
+# Experiment predictions (large); config/manifest/metrics/summary are committed
+experiments/**/predictions.parquet
+
 # Local databases / logs
 *.db
 *.sqlite
