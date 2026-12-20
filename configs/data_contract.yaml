@@ -1,6 +1,6 @@
 # Per-column availability contract (design §5). Changing a rule requires a new snapshot version.
 # REQ: SPEC-§1.2-01, SPEC-§1.2-02, SPEC-§1.2-03, PAPER-§2.2-01, PAPER-§2.2-02
-# Cutoff tau_t = just after the KRX close of trading day t (SPEC-§1-01). Rules: see
+# Cutoff tau_t = KRX trading day t at 18:00 KST (SPEC-§1-01; design §5). Rules: see
 # src/tchin/data/point_in_time.py.
 # Deliberately NO rule (never enters features): investor-flow columns (*_net_buy, excluded in S0,
 # DEVIATIONS SPEC-§1.1-01), *_fred, rate_us_2y (mislabeled ^IRX), rate_us_2y_10y_spread (derived from

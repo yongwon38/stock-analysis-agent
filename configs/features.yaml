@@ -1,0 +1,95 @@
+# Frozen S0 feature source columns (design §4, as updated 2026-12-20). Changing this list requires a new snapshot version.
+# REQ: SPEC-§1-04, SPEC-§1.1-01~07, PAPER-§2.1-08~11 (minus DEVIATIONS.md rows: flows, VKOSPI, fundamentals/industry).
+# Excluded: investor flows, *_fred, rate_us_2y (^IRX), rate_us_2y_10y_spread, risk_vix_close, autos/telecom/internet tickers.
+version: 1
+# Default max age (KRX trading days) passed to align_point_in_time; data_contract.yaml max_age overrides per column.
+max_age_default: 5
+realized_vol_window: 20
+columns:
+  # Target asset (SPEC-§1.1-01) and same-market peers/indexes
+  - kr_005930_open
+  - kr_005930_high
+  - kr_005930_low
+  - kr_005930_close
+  - kr_005930_volume
+  - kr_000660_close
+  - kr_000660_volume
+  - index_kospi_close
+  - index_kosdaq_close
+  - index_kospi200_close
+  # US peers, ETFs (SPEC-§1.1-02..04, PAPER-§2.1-08..09)
+  - us_nvda_close
+  - us_nvda_volume
+  - us_tsm_close
+  - us_tsm_volume
+  - us_asml_close
+  - us_asml_volume
+  - us_aapl_close
+  - us_aapl_volume
+  - us_mu_close
+  - us_mu_volume
+  - us_amd_close
+  - us_amd_volume
+  - us_soxx_close
+  - us_soxx_volume
+  - us_smh_close
+  - us_smh_volume
+  - us_soxl_close
+  - us_soxl_volume
+  - us_spy_close
+  - us_spy_volume
+  - us_qqq_close
+  - us_qqq_volume
+  # US indexes, VIX
+  - index_sp500_close
+  - index_nasdaq100_close
+  - index_dow_close
+  - index_sox_close
+  - index_vix_close
+  # KOSPI200 night futures
+  - futures_kospi200_night_open
+  - futures_kospi200_night_high
+  - futures_kospi200_night_low
+  - futures_kospi200_night_close
+  - futures_kospi200_night_volume
+  # FX and commodities
+  - fx_usd_krw_close
+  - fx_dxy_close
+  - fx_jpy_krw_close
+  - fx_usd_jpy_close
+  - fx_eur_usd_close
+  - fx_cny_krw_close
+  - commodity_wti_close
+  - commodity_brent_close
+  - commodity_gold_close
+  - commodity_copper_close
+  - commodity_natural_gas_close
+  # Rates, sentiment, derived volatility
+  - rate_us_10y
+  - rate_us_30y
+  - sentiment_fear_greed_index
+  - rate_us_2y_ust
+  - rate_us_10y_ust
+  - rate_us_2y_10y_spread_ust
+  - rate_kr_3y
+  - rate_kr_5y
+  - rate_kr_10y
+  - rate_kr_3y_10y_spread
+  - risk_usd_krw_volatility_20d
+  - risk_kospi_volatility_20d
+  - risk_sp500_volatility_20d
+
+# Columns whose LEVEL is also a feature (PAPER-§2.1-10 "수준·차분" macro: USD/KRW, DXY, VIX, UST 2y/10y/spread, Fear & Greed).
+# SOXL (daily-leveraged ETF, SPEC-§1.1-03) is deliberately absent: returns only, no price level.
+# risk_* are already stationary volatility levels: level only (no change feature).
+level_columns:
+  - fx_usd_krw_close
+  - fx_dxy_close
+  - index_vix_close
+  - rate_us_2y_ust
+  - rate_us_10y_ust
+  - rate_us_2y_10y_spread_ust
+  - sentiment_fear_greed_index
+  - risk_usd_krw_volatility_20d
+  - risk_kospi_volatility_20d
+  - risk_sp500_volatility_20d

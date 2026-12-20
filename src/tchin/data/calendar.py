@@ -1,8 +1,8 @@
 """KRX trading calendar derived from the raw wide table.
 
 # REQ: SPEC-§1-01, SPEC-§8.1-05
-The reference clock is the KRX trading-day calendar: the forecast cutoff tau_t is just after
-the KRX close on trading day t (SPEC-§1-01 example).
+The reference clock is the KRX trading-day calendar: the forecast cutoff tau_t is KRX trading
+day t at 18:00 KST, after the regular close and after-hours trading (SPEC-§1-01 example; design §5).
 """
 from __future__ import annotations
 

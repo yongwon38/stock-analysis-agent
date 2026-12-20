@@ -1,0 +1,332 @@
+import hashlib
+import json
+import math
+
+import numpy as np
+import pandas as pd
+import pytest
+
+from src.tchin.data import dataset as ds
+from src.tchin.data.features import (
+    EXCLUDED_SUFFIXES,
+    change_kind,
+    load_features_config,
+    make_features,
+    make_targets,
+    select_feature_columns,
+)
+from src.tchin.data.point_in_time import align_point_in_time, load_contract
+from src.tchin.data.source import SourceUnavailable
+
+# Frozen list rebuilt from design §4 (kept + added, minus excluded), NOT copied from the yaml.
+DESIGN_COLUMNS = (
+    # Samsung (OHLCV), SK hynix
+    ["kr_005930_open", "kr_005930_high", "kr_005930_low", "kr_005930_close", "kr_005930_volume"]
+    + ["kr_000660_close", "kr_000660_volume"]
+    # NVDA, TSMC, ASML, Apple, Micron, AMD
+    + [f"us_{t}_{f}" for t in ("nvda", "tsm", "asml", "aapl", "mu", "amd") for f in ("close", "volume")]
+    # industry ETFs SOXX/SMH/SOXL, market ETFs SPY/QQQ
+    + [f"us_{t}_{f}" for t in ("soxx", "smh", "soxl", "spy", "qqq") for f in ("close", "volume")]
+    # indexes
+    + ["index_kospi_close", "index_kosdaq_close", "index_kospi200_close", "index_sp500_close",
+       "index_nasdaq100_close", "index_dow_close", "index_sox_close", "index_vix_close"]
+    # KOSPI200 night futures
+    + [f"futures_kospi200_night_{f}" for f in ("open", "high", "low", "close", "volume")]
+    # FX (5 + DXY), commodities (5)
+    + ["fx_usd_krw_close", "fx_jpy_krw_close", "fx_usd_jpy_close", "fx_eur_usd_close", "fx_cny_krw_close",
+       "fx_dxy_close"]
+    + [f"commodity_{c}_close" for c in ("wti", "brent", "gold", "copper", "natural_gas")]
+    # rates (US 10y/30y, Treasury 2y/10y/spread, KR), fear-greed, derived volatility
+    + ["rate_us_10y", "rate_us_30y", "rate_us_2y_ust", "rate_us_10y_ust", "rate_us_2y_10y_spread_ust"]
+    + ["rate_kr_3y", "rate_kr_5y", "rate_kr_10y", "rate_kr_3y_10y_spread", "sentiment_fear_greed_index"]
+    + ["risk_usd_krw_volatility_20d", "risk_kospi_volatility_20d", "risk_sp500_volatility_20d"]
+)
+
+
+def _days(n, start="2024-03-04"):
+    return pd.bdate_range(start, periods=n)
+
+
+def _raw_frame(n=70):
+    idx = _days(n)
+    rng = np.random.default_rng(0)
+    close = 50000 * np.exp(np.cumsum(rng.normal(0, 0.01, n)))
+    raw = pd.DataFrame(
+        {
+            "kr_005930_open": close * 0.99,
+            "kr_005930_high": close * 1.02,
+            "kr_005930_low": close * 0.98,
+            "kr_005930_close": close,
+            "kr_005930_volume": rng.integers(1_000_000, 2_000_000, n).astype(float),
+            "us_nvda_close": 100 * np.exp(np.cumsum(rng.normal(0, 0.02, n))),
+            "fx_usd_krw_close": 1300 * np.exp(np.cumsum(rng.normal(0, 0.003, n))),
+            "rate_kr_3y": np.nan,
+        },
+        index=pd.DatetimeIndex(idx, name="trade_date"),
+    )
+    return raw
+
+
+def _fake_reader(raw):
+    def reader(database_url, columns):
+        return raw[[c for c in columns if c in raw.columns]]
+    return reader
+
+
+# --- targets ---------------------------------------------------------------
+
+def test_target_formula():
+    y = make_targets(pd.Series([100.0, 110.0, 121.0]), [1, 5])
+    assert list(y.columns) == ["y_h1", "y_h5"]
+    expected = [math.log(1.1), math.log(1.1), float("nan")]
+    assert np.allclose(y["y_h1"].to_numpy(), expected, equal_nan=True)
+    assert y["y_h5"].isna().all()
+
+
+def test_target_uses_future_only_through_label():
+    close = pd.Series(np.arange(1.0, 200.0))
+    y = make_targets(close, [1, 5, 20, 60, 120])
+    assert y["y_h120"].notna().sum() == len(close) - 120
+    assert y["y_h120"].iloc[0] == pytest.approx(math.log(121.0 / 1.0))
+
+
+# --- split continuity ------------------------------------------------------
+
+def test_split_2018_continuity():
+    # 50:1 split on 2018-05-04. yfinance auto_adjust=False closes are split-adjusted (ratio only),
+    # so the series is continuous across 2018-04-30 -> 2018-05-04.
+    idx = pd.DatetimeIndex(pd.to_datetime(["2018-04-26", "2018-04-27", "2018-04-30", "2018-05-02",
+                                           "2018-05-03", "2018-05-04", "2018-05-08"]), name="trade_date")
+    raw = pd.DataFrame({"kr_005930_close": [51000.0, 51200.0, 50800.0, 50900.0, 51000.0, 53000.0, 52500.0]},
+                       index=idx)
+    pit = align_point_in_time(raw, load_contract(), max_age=5)
+    feats = make_features(pit, load_features_config())
+    r = feats["kr_005930_close__ret"].dropna()
+    assert (r.abs() < math.log(50) * 0.5).all()
+    assert abs(r.loc["2018-05-04"]) < 0.05
+
+
+# --- R1: repeated values are not zero returns -----------------------------
+
+def test_us_holiday_repeat_is_nan_not_zero_return():
+    # KRX trading days Mon..Fri; US traded Mon, Tue, Thu (Wed = US holiday).
+    kr_days = pd.bdate_range("2024-07-01", "2024-07-05")
+    raw = pd.DataFrame(index=pd.DatetimeIndex(kr_days, name="trade_date"))
+    raw["kr_005930_close"] = [100.0, 101.0, 102.0, 103.0, 104.0]
+    raw["us_nvda_close"] = [100.0, 101.0, np.nan, 103.0, np.nan]  # Wed holiday, Fri not yet published
+    pit = align_point_in_time(raw, load_contract(), max_age=5)
+    # naive diff of the aligned level has a zero on Thu (Wed's session absent -> Tue repeated)
+    naive = np.log(pit["us_nvda_close"]).diff()
+    assert (naive == 0).any()
+    feats = make_features(pit, load_features_config())
+    ret = feats["us_nvda_close__ret"]
+    mask = feats["us_nvda_close__ret__mask"]
+    assert not (ret == 0).any()
+    tue, wed, thu, fri = (pd.Timestamp(f"2024-07-0{d}") for d in (2, 3, 4, 5))
+    assert np.isnan(ret.loc[tue])  # first observation has no predecessor
+    assert ret.loc[wed] == pytest.approx(math.log(101.0 / 100.0))
+    assert np.isnan(ret.loc[thu]) and mask.loc[thu] == 1  # repeated Tue value (age 1)
+    assert ret.loc[fri] == pytest.approx(math.log(103.0 / 101.0))  # change between distinct observations
+    assert (mask[ret.isna()] == 1).all() and (mask[ret.notna()] == 0).all()
+
+
+def test_nonpositive_price_gives_nan_return():
+    raw = _raw_frame(30)
+    raw["commodity_wti_close"] = 70.0
+    raw.iloc[10, raw.columns.get_loc("commodity_wti_close")] = -5.0
+    pit = align_point_in_time(raw, load_contract(), max_age=5)
+    feats = make_features(pit, load_features_config())
+    ret = feats["commodity_wti_close__ret"]
+    assert not np.isinf(ret.dropna()).any()
+    assert ret.isna().sum() >= 2
+
+
+# --- R2: feature set --------------------------------------------------------
+
+def test_feature_matrix_contents():
+    raw = _raw_frame(70)
+    raw["fx_dxy_close"] = 100.0 + np.arange(70) * 0.1
+    raw["us_soxl_close"] = 30.0 + np.arange(70) * 0.1
+    raw["index_vix_close"] = 15.0 + np.arange(70) * 0.1
+    raw["rate_us_10y_ust"] = 4.0 + np.arange(70) * 0.01
+    pit = align_point_in_time(raw, load_contract(), max_age=5)
+    feats = make_features(pit, load_features_config())
+    cols = set(feats.columns)
+    # macro: level and change
+    assert {"fx_usd_krw_close", "fx_usd_krw_close__ret", "fx_dxy_close", "fx_dxy_close__ret",
+            "index_vix_close", "index_vix_close__ret", "rate_us_10y_ust", "rate_us_10y_ust__diff"} <= cols
+    # SOXL: returns only, no level
+    assert "us_soxl_close" not in cols and "us_soxl_close__ret" in cols
+    # volume: log1p difference
+    assert "kr_005930_volume__dvol" in cols
+    v = raw["kr_005930_volume"]
+    assert feats["kr_005930_volume__dvol"].iloc[5] == pytest.approx(np.log1p(v.iloc[5]) - np.log1p(v.iloc[4]))
+    # target asset extras
+    for extra in ("kr_005930__log_hl", "kr_005930__log_co", "kr_005930__rv20"):
+        assert extra in cols and f"{extra}__mask" in cols
+    assert feats["kr_005930__log_hl"].iloc[3] == pytest.approx(math.log(1.02 / 0.98))
+    assert feats["kr_005930__log_co"].iloc[3] == pytest.approx(math.log(1 / 0.99))
+    # every aligned column keeps mask and age
+    for c in ("kr_005930_close", "us_nvda_close", "fx_usd_krw_close", "us_soxl_close"):
+        assert f"{c}__mask" in cols and f"{c}__age" in cols
+
+
+def test_realized_vol_is_causal_20d_std_of_log_return():
+    raw = _raw_frame(60)
+    pit = align_point_in_time(raw, load_contract(), max_age=5)
+    base = make_features(pit, load_features_config())
+    t = 40
+    expected = base["kr_005930_close__ret"].iloc[t - 19: t + 1].std()
+    assert base["kr_005930__rv20"].iloc[t] == pytest.approx(expected)
+    assert base["kr_005930__rv20"].iloc[:19].isna().all()
+    raw2 = raw.copy()
+    raw2.iloc[t + 1:, raw2.columns.get_loc("kr_005930_close")] *= 3.0
+    pit2 = align_point_in_time(raw2, load_contract(), max_age=5)
+    changed = make_features(pit2, load_features_config())
+    assert changed["kr_005930__rv20"].iloc[: t + 1].equals(base["kr_005930__rv20"].iloc[: t + 1])
+
+
+def test_obs_date_and_datetimes_excluded_by_suffix():
+    raw = _raw_frame(40)
+    pit = align_point_in_time(raw, load_contract(), max_age=5)
+    assert any(c.endswith("__obs_date") for c in pit.columns)
+    feats = make_features(pit, load_features_config())
+    assert not any(c.endswith(s) for c in feats.columns for s in EXCLUDED_SUFFIXES)
+    assert all(pd.api.types.is_numeric_dtype(t) for t in feats.dtypes)
+    mixed = pit.join(make_targets(pit["kr_005930_close"], [1]))
+    chosen = select_feature_columns(mixed)
+    assert not any(c.endswith("__obs_date") for c in chosen)
+    assert "y_h1" not in chosen
+    assert "kr_005930_close__age" in chosen and "kr_005930_close__mask" in chosen
+
+
+def test_every_configured_column_has_a_change_kind_rule():
+    cfg = load_features_config()
+    assert change_kind("rate_us_10y_ust") == "diff"
+    assert change_kind("kr_005930_volume") == "logvol"
+    assert change_kind("us_amd_close") == "logret"
+    assert change_kind("risk_kospi_volatility_20d") is None
+    for c in cfg.columns:
+        change_kind(c)
+
+
+# --- R3: frozen feature list ----------------------------------------------
+
+def test_feature_list_frozen():
+    cfg = load_features_config()
+    assert len(cfg.columns) == len(set(cfg.columns))
+    assert sorted(cfg.columns) == sorted(DESIGN_COLUMNS)
+    assert set(cfg.columns) == set(load_contract())
+    assert not [c for c in cfg.columns if any(x in c for x in
+                ("kr_005380", "kr_000270", "kr_012330", "kr_017670", "kr_030200", "kr_032640", "kr_035420",
+                 "kr_035720", "us_tsla", "us_gm", "us_tm", "us_vz", "us_t_", "us_googl", "us_meta", "us_amzn"))]
+    assert "risk_vix_close" not in cfg.columns
+    assert "rate_us_2y" not in cfg.columns and "rate_us_2y_10y_spread" not in cfg.columns
+    assert not [c for c in cfg.columns if c.endswith("_fred") or "net_buy" in c]
+    assert "us_soxl_close" not in cfg.level_columns
+    assert {"us_amd_close", "us_soxx_close", "us_smh_close", "us_soxl_close", "us_spy_close", "us_qqq_close",
+            "rate_us_2y_ust", "rate_us_10y_ust", "rate_us_2y_10y_spread_ust"} <= set(cfg.columns)
+
+
+# --- snapshot --------------------------------------------------------------
+
+def _build(tmp_path, raw, monkeypatch, version="s0_v9"):
+    monkeypatch.setattr(ds, "read_wide_table", _fake_reader(raw))
+    return ds.build_snapshot(tmp_path / "clean", database_url="postgres://unused", version=version,
+                             manifest_dir=tmp_path / "manifests")
+
+
+def _no_leftovers(tmp_path):
+    clean = tmp_path / "clean"
+    assert not list(clean.rglob("*.parquet")) if clean.exists() else True
+    assert not [p for p in clean.iterdir()] if clean.exists() else True
+    man = tmp_path / "manifests"
+    assert not list(man.iterdir()) if man.exists() else True
+
+
+def test_snapshot_atomic_on_source_failure(tmp_path, monkeypatch):
+    def boom(database_url, columns):
+        raise SourceUnavailable("db down")
+    monkeypatch.setattr(ds, "read_wide_table", boom)
+    with pytest.raises(SourceUnavailable):
+        ds.build_snapshot(tmp_path / "clean", database_url="x", version="s0_v9",
+                          manifest_dir=tmp_path / "manifests")
+    _no_leftovers(tmp_path)
+
+
+def test_snapshot_atomic_on_midbuild_failure(tmp_path, monkeypatch):
+    monkeypatch.setattr(ds, "read_wide_table", _fake_reader(_raw_frame()))
+
+    def boom(*a, **k):
+        raise RuntimeError("write failed")
+    monkeypatch.setattr(ds, "_write_parquet", boom)
+    with pytest.raises(RuntimeError):
+        ds.build_snapshot(tmp_path / "clean", database_url="x", version="s0_v9",
+                          manifest_dir=tmp_path / "manifests")
+    _no_leftovers(tmp_path)
+
+
+def test_snapshot_refuses_to_overwrite_existing_version(tmp_path, monkeypatch):
+    _build(tmp_path, _raw_frame(), monkeypatch)
+    with pytest.raises(FileExistsError):
+        _build(tmp_path, _raw_frame(), monkeypatch)
+    assert (tmp_path / "clean" / "s0_v9" / "dataset.parquet").exists()
+    assert not [p for p in (tmp_path / "clean").iterdir() if p.name.startswith(".")]
+
+
+def test_manifest_hash_matches_file(tmp_path, monkeypatch):
+    m = _build(tmp_path, _raw_frame(), monkeypatch)
+    snap = tmp_path / "clean" / "s0_v9"
+    assert m.sha256 == hashlib.sha256((snap / "dataset.parquet").read_bytes()).hexdigest()
+    assert m.observations_sha256 == hashlib.sha256((snap / "observations.parquet").read_bytes()).hexdigest()
+    on_disk = json.loads((tmp_path / "manifests" / "s0_v9.json").read_text(encoding="utf-8"))
+    assert on_disk["sha256"] == m.sha256 and on_disk["observations_sha256"] == m.observations_sha256
+    assert on_disk["contract_sha256"] == hashlib.sha256(
+        open("configs/data_contract.yaml", "rb").read()).hexdigest()
+    assert on_disk["features_cfg_sha256"] == hashlib.sha256(open("configs/features.yaml", "rb").read()).hexdigest()
+
+
+def test_snapshot_contents_and_manifest_fields(tmp_path, monkeypatch):
+    raw = _raw_frame(70)
+    m = _build(tmp_path, raw, monkeypatch)
+    snap = tmp_path / "clean" / "s0_v9"
+    data = pd.read_parquet(snap / "dataset.parquet")
+    obs = pd.read_parquet(snap / "observations.parquet")
+    assert len(data) == m.rows == 70
+    assert m.feature_columns and set(m.feature_columns).isdisjoint(m.target_columns)
+    assert m.target_columns == ["y_h1", "y_h5", "y_h20", "y_h60", "y_h120"]
+    assert not any(c.endswith("__obs_date") for c in data.columns)
+    assert m.dropped_empty_columns == ["rate_kr_3y"]
+    assert not any(c.startswith("rate_kr_3y") for c in m.feature_columns)
+    assert "us_amd_close" in m.absent_from_source_columns
+    assert m.source_columns_nonnull["kr_005930_close"] == 70
+    assert m.target_nonnull["y_h1"] == 69 and m.target_nonnull["y_h60"] == 10
+    assert m.p_start == "2024-12-19" and "never" in m.p_note.lower() or "enforced" in m.p_note.lower()
+    assert "snapshot" in m.vintage_note.lower()
+    assert m.date_min == "2024-03-04"
+    # observations: FULL extract, SPEC-§1.2-01 fields
+    assert {"event_time", "available_at", "source_id", "vintage", "asset", "column", "value"} <= set(obs.columns)
+    n_cells = int(raw[["kr_005930_open", "kr_005930_high", "kr_005930_low", "kr_005930_close",
+                       "kr_005930_volume", "us_nvda_close", "fx_usd_krw_close"]].notna().sum().sum())
+    assert len(obs) == n_cells == m.observation_rows
+    assert (obs["vintage"] == m.vintage).all()
+    assert set(obs.loc[obs["column"] == "us_nvda_close", "source_id"]) == {"yfinance:NVDA"}
+    assert set(obs.loc[obs["column"] == "us_nvda_close", "asset"]) == {"US_NVDA"}
+
+
+def test_dataset_values_are_unscaled(tmp_path, monkeypatch):
+    raw = _raw_frame(70)
+    _build(tmp_path, raw, monkeypatch)
+    data = pd.read_parquet(tmp_path / "clean" / "s0_v9" / "dataset.parquet").set_index("trade_date")
+    c = raw["kr_005930_close"]
+    assert data["kr_005930_close__ret"].iloc[7] == pytest.approx(math.log(c.iloc[7] / c.iloc[6]))
+    assert data["y_h5"].iloc[3] == pytest.approx(math.log(c.iloc[8] / c.iloc[3]))
+    # levels are raw (no standardization): USD/KRW level stays ~1300
+    assert data["fx_usd_krw_close"].dropna().abs().min() > 1000
+
+
+def test_cli_requires_env_url(monkeypatch, capsys):
+    monkeypatch.delenv("SUPABASE_DB_URL", raising=False)
+    monkeypatch.setattr(ds, "load_dotenv", lambda *a, **k: False)
+    assert ds.main(["--build"]) == 2
+    assert "SUPABASE_DB_URL" in capsys.readouterr().err

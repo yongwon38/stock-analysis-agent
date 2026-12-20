@@ -22,6 +22,7 @@ out/
 # Data (gitignored — fetched at runtime)
 data/raw/
 data/clean/
+data/clean/**/*.parquet
 data/features/
 data/reports/
 

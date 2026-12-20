@@ -1,7 +1,7 @@
 """Point-in-time alignment of the wide market table under a per-column availability contract.
 
 # REQ: SPEC-§1.2-01, SPEC-§1.2-02, SPEC-§1.2-03, SPEC-§8.1-05, PAPER-§2.2-01, PAPER-§2.2-02
-Timing basis: the cutoff tau_t is just after the KRX close (15:30 KST) of KRX trading day t.
+Timing basis: the cutoff tau_t is KRX trading day t at 18:00 KST (after the regular close and after-hours trading).
 The US session of US date t-1 closes at 06:00 KST on day t (before tau_t); the US session of US
 date t has not closed by tau_t. Raw dates (``trade_date``) are source-market dates; they are never
 joined by equal date (SPEC-§1.2-03). Each column carries an :class:`AvailabilityRule` that fixes,
