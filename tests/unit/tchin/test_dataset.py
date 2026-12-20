@@ -230,10 +230,10 @@ def test_feature_list_frozen():
 
 # --- snapshot --------------------------------------------------------------
 
-def _build(tmp_path, raw, monkeypatch, version="s0_v9"):
+def _build(tmp_path, raw, monkeypatch, version="s0_v9", min_obs=1):
     monkeypatch.setattr(ds, "read_wide_table", _fake_reader(raw))
     return ds.build_snapshot(tmp_path / "clean", database_url="postgres://unused", version=version,
-                             manifest_dir=tmp_path / "manifests")
+                             manifest_dir=tmp_path / "manifests", min_observations=min_obs)
 
 
 def _no_leftovers(tmp_path):
@@ -262,7 +262,7 @@ def test_snapshot_atomic_on_midbuild_failure(tmp_path, monkeypatch):
     monkeypatch.setattr(ds, "_write_parquet", boom)
     with pytest.raises(RuntimeError):
         ds.build_snapshot(tmp_path / "clean", database_url="x", version="s0_v9",
-                          manifest_dir=tmp_path / "manifests")
+                          manifest_dir=tmp_path / "manifests", min_observations=1)
     _no_leftovers(tmp_path)
 
 
@@ -330,3 +330,77 @@ def test_cli_requires_env_url(monkeypatch, capsys):
     monkeypatch.setattr(ds, "load_dotenv", lambda *a, **k: False)
     assert ds.main(["--build"]) == 2
     assert "SUPABASE_DB_URL" in capsys.readouterr().err
+
+
+# --- no-trade days (SPEC-§1.2-04) -------------------------------------------
+
+def _halt_frame():
+    # 2018-04-27 traded; 04-30..05-03 halted (close repeated, volume 0); 05-04 trades after the split.
+    days = pd.DatetimeIndex(pd.to_datetime(["2018-04-26", "2018-04-27", "2018-04-30", "2018-05-02",
+                                            "2018-05-03", "2018-05-04", "2018-05-08"]), name="trade_date")
+    close = [51000.0, 51200.0, 51200.0, 51200.0, 51200.0, 53000.0, 52500.0]
+    raw = pd.DataFrame({
+        "kr_005930_open": close, "kr_005930_high": close, "kr_005930_low": close,
+        "kr_005930_close": close,
+        "kr_005930_volume": [1e6, 1e6, 0.0, 0.0, 0.0, 2e6, 1e6],
+    }, index=days)
+    return raw
+
+
+def test_no_trade_rows_masked_and_gap_return_spans_halt():
+    raw = _halt_frame()
+    pit = align_point_in_time(raw, load_contract(), max_age=5)
+    feats = make_features(pit, load_features_config())
+    halt = [pd.Timestamp(d) for d in ("2018-04-30", "2018-05-02", "2018-05-03")]
+    for col in ("kr_005930_close__ret", "kr_005930_open__ret", "kr_005930_volume__dvol",
+                "kr_005930__log_hl", "kr_005930__log_co"):
+        assert feats.loc[halt, col].isna().all(), col
+        assert (feats.loc[halt, f"{col}__mask"] == 1).all(), col
+    assert not (feats["kr_005930_close__ret"].dropna() == 0).any()
+    # first traded row after the halt: change against the last traded close (2018-04-27)
+    assert feats["kr_005930_close__ret"].loc["2018-05-04"] == pytest.approx(math.log(53000.0 / 51200.0))
+    assert feats["kr_005930_volume__dvol"].loc["2018-05-04"] == pytest.approx(math.log1p(2e6) - math.log1p(1e6))
+
+
+def test_realized_vol_uses_only_real_returns():
+    raw = _raw_frame(60)
+    raw.iloc[30:33, raw.columns.get_loc("kr_005930_volume")] = 0.0
+    raw.iloc[30:33, raw.columns.get_loc("kr_005930_close")] = raw["kr_005930_close"].iloc[29]
+    pit = align_point_in_time(raw, load_contract(), max_age=5)
+    f = make_features(pit, load_features_config())
+    real = f["kr_005930_close__ret"].dropna()
+    assert (f["kr_005930_close__ret"].iloc[30:33].isna()).all()
+    t = 50
+    window = real.loc[:f.index[t]].iloc[-20:]
+    assert f["kr_005930__rv20"].iloc[t] == pytest.approx(window.std())
+
+
+def test_origin_traded_and_targets_use_last_traded_close(tmp_path, monkeypatch):
+    raw = _raw_frame(70)
+    raw.iloc[20:23, raw.columns.get_loc("kr_005930_volume")] = 0.0
+    raw.iloc[20:23, raw.columns.get_loc("kr_005930_close")] = raw["kr_005930_close"].iloc[19]
+    _build(tmp_path, raw, monkeypatch)
+    data = pd.read_parquet(tmp_path / "clean" / "s0_v9" / "dataset.parquet")
+    assert data["origin_traded"].dtype == bool
+    assert list(data["origin_traded"].iloc[19:24]) == [True, False, False, False, True]
+    assert len(data) == 70  # rows kept
+    c = raw["kr_005930_close"]
+    assert data["y_h1"].iloc[20] == pytest.approx(math.log(c.iloc[21] / c.iloc[20]))
+    assert "origin_traded" not in select_feature_columns(data)
+
+
+# --- sparse columns ---------------------------------------------------------
+
+def test_sparse_column_rule_drops_and_records(tmp_path, monkeypatch):
+    raw = _raw_frame(70)
+    raw["fx_cny_krw_close"] = np.nan
+    raw.iloc[:3, raw.columns.get_loc("fx_cny_krw_close")] = 190.0
+    monkeypatch.setattr(ds, "read_wide_table", _fake_reader(raw))
+    m = ds.build_snapshot(tmp_path / "clean", database_url="x", version="s0_v9",
+                          manifest_dir=tmp_path / "manifests", min_observations=10)
+    assert m.dropped_sparse_columns == ["fx_cny_krw_close"]
+    assert "fx_cny_krw_close" not in m.dropped_empty_columns
+    assert not any(c.startswith("fx_cny_krw_close") for c in m.feature_columns)
+    assert m.min_source_observations == 10
+    assert "max_age_default" in m.build_notes and "DATABASE_URL" in m.build_notes["database_url"]
+    assert load_features_config().min_source_observations == 250

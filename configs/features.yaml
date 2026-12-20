@@ -5,6 +5,10 @@ version: 1
 # Default max age (KRX trading days) passed to align_point_in_time; data_contract.yaml max_age overrides per column.
 max_age_default: 5
 realized_vol_window: 20
+# Build rule: a configured column with fewer non-null source observations than this is dropped and recorded
+# in the manifest (dropped_sparse_columns). Columns with zero observations go to dropped_empty_columns.
+min_source_observations: 250
+# Note: DB URL comes from SUPABASE_DB_URL, falling back to DATABASE_URL (same as the pipelines).
 columns:
   # Target asset (SPEC-§1.1-01) and same-market peers/indexes
   - kr_005930_open

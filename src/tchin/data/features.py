@@ -27,6 +27,7 @@ class FeaturesConfig:
     version: int
     max_age_default: int
     realized_vol_window: int
+    min_source_observations: int
     columns: tuple[str, ...]
     level_columns: frozenset[str]
 
@@ -37,6 +38,7 @@ def load_features_config(path: str | Path = DEFAULT_FEATURES_PATH) -> FeaturesCo
         version=int(raw["version"]),
         max_age_default=int(raw["max_age_default"]),
         realized_vol_window=int(raw["realized_vol_window"]),
+        min_source_observations=int(raw["min_source_observations"]),
         columns=tuple(raw["columns"]),
         level_columns=frozenset(raw["level_columns"]),
     )
@@ -66,12 +68,34 @@ def _transform(kind: str, value: pd.Series, prev: pd.Series) -> pd.Series:
     raise ValueError(kind)
 
 
+NO_TRADE_PREFIXES = ("kr_005930", "kr_000660")  # KR stocks with a volume column
+
+
+def traded_rows(pit: pd.DataFrame, column: str) -> pd.Series | None:
+    """True where the stock traded (volume > 0). None for series without a volume companion.
+
+    # REQ: SPEC-§1.2-04 A row with volume 0 or NaN is a non-trading carry (e.g. the 2018-04-30..05-03
+    split halt), not a new observation: its repeated close must not become a zero return.
+    """
+    for p in NO_TRADE_PREFIXES:
+        if column.startswith(p + "_") and f"{p}_volume" in pit.columns:
+            vol = pit[f"{p}_volume"]
+            return (vol.notna() & (vol > 0)) & (pit[f"{p}_volume__mask"] == 0)
+    return None
+
+
 def observation_change(pit: pd.DataFrame, column: str, kind: str) -> pd.Series:
-    """Change between consecutive distinct observations of ``column``; NaN on stale/repeated rows."""
+    """Change between consecutive distinct observations of ``column``; NaN on stale/repeated rows.
+
+    On no-trade rows (see :func:`traded_rows`) the change is NaN; the next traded row is compared against
+    the last traded observation, so the multi-day move is kept."""
     value = pit[column]
     obs_date = pit[f"{column}__obs_date"]
     age = pit[f"{column}__age"]
     valid = (pit[f"{column}__mask"] == 0) & obs_date.notna() & value.notna()
+    traded = traded_rows(pit, column)
+    if traded is not None:
+        valid = valid & traded
     distinct = pd.DataFrame({"obs_date": obs_date[valid], "v": value[valid]}).drop_duplicates("obs_date")
     prev_by_obs = pd.Series(distinct["v"].shift(1).to_numpy(), index=pd.DatetimeIndex(distinct["obs_date"]))
     prev = pd.Series(obs_date.map(prev_by_obs).to_numpy(dtype="float64"), index=pit.index)
@@ -108,6 +132,9 @@ def _add_target_asset_features(pit: pd.DataFrame, cfg: FeaturesConfig, out: dict
     if all(f"{c}__mask" in pit.columns for c in need):
         o, h, l, c = (pit[x] for x in need)
         same_day = sum(pit[f"{x}__mask"] for x in need) == 0
+        traded = traded_rows(pit, need[0])
+        if traded is not None:
+            same_day = same_day & traded
         ok_hl = same_day & (h > 0) & (l > 0)
         ok_co = same_day & (c > 0) & (o > 0)
         hl = pd.Series(np.where(ok_hl, np.log(h.where(ok_hl) / l.where(ok_hl)), np.nan), index=pit.index)
@@ -120,7 +147,8 @@ def _add_target_asset_features(pit: pd.DataFrame, cfg: FeaturesConfig, out: dict
         # REQ: SPEC-§1.1-01 realized volatility: 20-trading-day rolling std of the Samsung log return,
         # using returns up to and including day t only (causal; no centered window, no future rows).
         w = cfg.realized_vol_window
-        rv = ret.rolling(w, min_periods=w).std()
+        # Only real returns count: no-trade rows (NaN return) are skipped, and rv carries the latest value.
+        rv = ret.dropna().rolling(w).std().reindex(ret.index).ffill()
         out[f"{p}__rv{w}"] = rv
         out[f"{p}__rv{w}__mask"] = rv.isna().astype("int8")
 
@@ -129,7 +157,7 @@ def select_feature_columns(frame: pd.DataFrame) -> list[str]:
     """Columns usable as model inputs: numeric, not a target (``y_h*``), not metadata by suffix rule."""
     chosen = []
     for col in frame.columns:
-        if col.endswith(EXCLUDED_SUFFIXES) or col.startswith("y_h"):
+        if col.endswith(EXCLUDED_SUFFIXES) or col.startswith("y_h") or col == "origin_traded":
             continue
         if not pd.api.types.is_numeric_dtype(frame[col]):
             continue

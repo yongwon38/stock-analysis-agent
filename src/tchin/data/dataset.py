@@ -17,6 +17,7 @@ CLI: ``python -m src.tchin.data.dataset --build`` reads ``SUPABASE_DB_URL`` from
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import hashlib
 import json
 import os
@@ -82,6 +83,9 @@ class SnapshotManifest:
     vintage_note: str
     source_columns_nonnull: dict[str, int]
     dropped_empty_columns: list[str]
+    dropped_sparse_columns: list[str]
+    min_source_observations: int
+    build_notes: dict[str, str]
     absent_from_source_columns: list[str]
     target_nonnull: dict[str, int]
     price_note: str = ("kr_005930_close is split-adjusted (yfinance auto_adjust=False), not dividend-adjusted "
@@ -119,13 +123,16 @@ def _frames(
     vintage: str,
     horizons: tuple[int, ...],
     contract_path: str,
-) -> tuple[pd.DataFrame, pd.DataFrame, list[str], list[str], dict[str, int]]:
+) -> tuple[pd.DataFrame, pd.DataFrame, list[str], list[str], list[str], dict[str, int]]:
     contract = load_contract(contract_path)
     present = [c for c in cfg.columns if c in raw.columns]
     absent = [c for c in cfg.columns if c not in raw.columns]
     # Never silently drop a column that has data: only columns with zero non-null values are dropped.
     dropped_empty = [c for c in present if not raw[c].notna().any()]
-    usable = [c for c in present if c not in dropped_empty]
+    # Sparse rule: fewer than min_source_observations non-null source values -> dropped and recorded.
+    dropped_sparse = [c for c in present if c not in dropped_empty
+                      and int(raw[c].notna().sum()) < cfg.min_source_observations]
+    usable = [c for c in present if c not in dropped_empty and c not in dropped_sparse]
     if TARGET_CLOSE not in usable:
         raise ValueError(f"{TARGET_CLOSE} is required but absent or empty in the extract")
     pit = align_point_in_time(
@@ -135,12 +142,16 @@ def _frames(
     if pit[TARGET_CLOSE].isna().any():
         raise ValueError("target close has gaps on KRX trading days")
     targets = make_targets(pit[TARGET_CLOSE], horizons)
-    data = pd.concat([features, targets], axis=1)
+    vol = pit["kr_005930_volume"] if "kr_005930_volume" in pit.columns else None
+    traded = (vol.notna() & (vol > 0)) if vol is not None else pd.Series(True, index=pit.index)
+    # origin_traded: False on no-trade rows (volume 0/NaN); rows are kept, later tasks decide on origins.
+    data = pd.concat([features, pd.Series(traded.to_numpy(), index=pit.index, name="origin_traded"), targets],
+                     axis=1)
     data.index.name = "trade_date"
     source_ids, assets = _catalog_maps(usable)
     obs = observation_records(raw[usable], contract, source_ids=source_ids, assets=assets, vintage=vintage)
     nonnull = {c: int(raw[c].notna().sum()) for c in present}
-    return data.reset_index(), obs, dropped_empty, absent, nonnull
+    return data.reset_index(), obs, dropped_empty, dropped_sparse, absent, nonnull
 
 
 def build_snapshot(
@@ -151,6 +162,7 @@ def build_snapshot(
     manifest_dir: Path | None = None,
     features_path: str = DEFAULT_FEATURES_PATH,
     contract_path: str = DEFAULT_CONTRACT_PATH,
+    min_observations: int | None = None,
 ) -> SnapshotManifest:
     out_dir = Path(out_dir)
     manifest_dir = Path(manifest_dir) if manifest_dir is not None else Path("data/manifests")
@@ -160,10 +172,12 @@ def build_snapshot(
         raise FileExistsError(f"snapshot {version} already exists; snapshots are immutable")
 
     cfg = load_features_config(features_path)
+    if min_observations is not None:  # test hook; the real build uses configs/features.yaml
+        cfg = dataclasses.replace(cfg, min_source_observations=min_observations)
     splits = load_splits()
     raw = read_wide_table(database_url, list(cfg.columns))  # raises SourceUnavailable; nothing written yet
     vintage = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    data, obs, dropped_empty, absent, nonnull = _frames(
+    data, obs, dropped_empty, dropped_sparse, absent, nonnull = _frames(
         raw, cfg, vintage=vintage, horizons=splits.horizons, contract_path=contract_path
     )
 
@@ -197,6 +211,13 @@ def build_snapshot(
             vintage_note=VINTAGE_NOTE,
             source_columns_nonnull=nonnull,
             dropped_empty_columns=dropped_empty,
+            dropped_sparse_columns=dropped_sparse,
+            min_source_observations=cfg.min_source_observations,
+            build_notes={
+                "max_age_default": "5 KRX trading days (configs/features.yaml); values older than this are masked, never forward-filled.",
+                "database_url": "read from SUPABASE_DB_URL, falling back to DATABASE_URL (same as the pipelines); read-only SELECTs.",
+                "no_trade_rows": "KR stock rows with volume 0/NaN: price/volume change features NaN+mask; origin_traded=False; rows kept.",
+            },
             absent_from_source_columns=absent,
             target_nonnull={c: int(data[c].notna().sum()) for c in target_cols},
         )
@@ -213,8 +234,8 @@ def build_snapshot(
     finally:
         shutil.rmtree(tmp_dir, ignore_errors=True)
         tmp_manifest.unlink(missing_ok=True)
-    if dropped_empty or absent:
-        print(f"[snapshot {version}] dropped empty columns: {dropped_empty}; absent from source: {absent}")
+    if dropped_empty or dropped_sparse or absent:
+        print(f"[snapshot {version}] dropped empty: {dropped_empty}; sparse: {dropped_sparse}; absent from source: {absent}")
     return manifest
 
 
