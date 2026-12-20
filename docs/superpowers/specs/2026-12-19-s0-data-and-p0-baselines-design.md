@@ -86,8 +86,8 @@
   - primary: 1·60·120일의 역사 평균 대비 OOS R²와 NLL (SPEC-§8.1-09 예시를 사전 결정 primary로 채택)
   - 보조: MAE/RMSE/CRPS/coverage/PIT/Directional Accuracy/MCC (PAPER-§7.2-05)
   - horizon 간에는 raw loss를 평균하지 않는다(SPEC-§8.1-10).
-- 점예측만 내는 모형(Random walk, 평균, Elastic Net, LGBM, XGB, 딥러닝 5종)의 확률 지표(NLL/CRPS/coverage/PIT)는 다음과 같이 낸다. **훈련 fold 잔차로 적합한 Student-t 분포**를 붙인 변형을 함께 보고하고, "잔차 보정 분포"라고 명시한다. 분포를 직접 내는 모형(GARCH-t, ARIMAX 가우시안)은 그 분포를 그대로 쓴다. (Claude 판단: 원문은 확률 지표를 요구하지만 점예측 baseline의 분포 부여 방법은 정하지 않는다.)
-- 하이퍼파라미터는 실행 전에 고정한 작은 탐색 격자로, 내부 검증 구간에서만 고른다.
+- 점예측만 내는 모형(Random walk, 평균, Elastic Net, LGBM, XGB, 딥러닝 5종)의 확률 지표(NLL/CRPS/coverage/PIT)는 다음과 같이 낸다. **fold 내부 탐색 구간의 표본외 잔차로 적합한 Student-t 분포**(2026-12-20 수정: 훈련 표본내 잔차는 트리 모형에서 지나치게 좁아 불공정하다. 훈련 구간으로만 적합한 모형의 탐색 구간 잔차로 scale·df를 정한다)를 붙인 변형을 함께 보고하고, "잔차 보정 분포"라고 명시한다. 분포를 직접 내는 모형(GARCH-t, ARIMAX 가우시안)은 그 분포를 그대로 쓴다. (Claude 판단: 원문은 확률 지표를 요구하지만 점예측 baseline의 분포 부여 방법은 정하지 않는다.)
+- 하이퍼파라미터는 실행 전에 고정한 작은 탐색 격자로, 내부 검증 구간에서만 고른다. fold마다 그 fold의 탐색 구간에서만 고르고(fold k의 확인 구간은 fold k+1의 탐색 구간이므로 여러 fold의 탐색 결과를 합쳐 고르지 않는다), 고른 설정으로 훈련+탐색 구간에 다시 적합한 뒤 확인 구간을 예측한다(2026-12-20 구체화).
 - P 잠금은 코드로 강제한다. `configs/splits.yaml`에 P 시작일을 두고, 데이터 로더가 P 이후 행을 학습·평가 경로에 넘기려 하면 예외를 낸다. 이를 검증하는 테스트를 둔다.
 
 ## 7. 산출물
