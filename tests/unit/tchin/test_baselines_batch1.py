@@ -56,10 +56,11 @@ def _synthetic(n=N, seed=0):
     return df, feats
 
 
-def _train_test(h, df=None, feats=None):
+def _train_test(h, df=None, feats=None, name=None):
     if df is None:
         df, feats = _synthetic()
-    X = prepare_X(df[feats], train_index=df.index[:N_TRAIN])
+    # garch_t takes the unwinsorized input (REQ: SPEC-§1.2-06, SPEC-§8.2-01)
+    X = prepare_X(df[feats], train_index=df.index[:N_TRAIN], winsorize=name != "garch_t")
     y = df[f"y_h{h}"].copy()
     y.iloc[N_TRAIN - h:] = np.nan  # label expiry: t + h must be inside the train segment
     return X, y
@@ -68,7 +69,7 @@ def _train_test(h, df=None, feats=None):
 @pytest.mark.parametrize("h", [1, 5])
 @pytest.mark.parametrize("name", BATCH1)
 def test_all_batch1_build_and_predict(name, h):
-    X, y = _train_test(h)
+    X, y = _train_test(h, name=name)
     params = load_baseline_config().models[name][0]
     model = build_baseline(name, params)
     model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
@@ -205,10 +206,10 @@ def test_tree_models_default_to_config_seeds():
 
 
 def test_same_feature_matrix_for_all():
-    X, y = _train_test(5)
     cfg = load_baseline_config()
     seen = set()
     for name in BATCH1:
+        X, y = _train_test(5, name=name)  # same columns; garch_t's values are only unclipped
         model = build_baseline(name, cfg.models[name][0])
         model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
         seen.add(tuple(model.input_columns_))
@@ -265,7 +266,7 @@ def test_lag_matrix_no_future():
 
 @pytest.mark.parametrize("name", ["elastic_net", "var", "garch_t", "lgbm", "xgb", "arimax"])
 def test_predict_row_unaffected_by_later_rows(name):
-    X, y = _train_test(5)
+    X, y = _train_test(5, name=name)
     model = build_baseline(name, load_baseline_config().models[name][0])
     model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     a = model.predict(X).loc[: N_TRAIN + 50]
@@ -281,7 +282,7 @@ GAP_TRAIN, GAP_END = 150, 170  # train rows [0, 150), purge gap [150, 170), eval
 @pytest.mark.parametrize("name", ["elastic_net", "lgbm", "xgb", "var", "garch_t"])
 def test_gap_rows_are_real_history(name):
     df, feats = _synthetic()
-    X = prepare_X(df[feats], train_index=df.index[:GAP_TRAIN])
+    X = prepare_X(df[feats], train_index=df.index[:GAP_TRAIN], winsorize=name != "garch_t")
     y = df["y_h5"].copy()
     y.iloc[GAP_TRAIN - 5:] = np.nan
     model = build_baseline(name, load_baseline_config().models[name][-1])
@@ -409,7 +410,7 @@ def test_var_singular_case():
 
 def test_garch_h_day_variance_is_sum_of_steps():
     h = 5
-    X, y = _train_test(h)
+    X, y = _train_test(h, name="garch_t")
     model = build_baseline("garch_t", {"p": 1, "q": 1})
     model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     dist = model.predict(X)
@@ -498,7 +499,7 @@ def test_arimax_outer_loop_cap_flags_non_convergence():
 
 
 def test_garch_same_block_start_is_deterministic():
-    X, y = _train_test(5)
+    X, y = _train_test(5, name="garch_t")
     model = build_baseline("garch_t", {"p": 1, "q": 1})
     model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     a, b = model.predict(X), model.predict(X)
@@ -547,7 +548,7 @@ def test_plain_slicing_loses_alignment_and_raises():
 
 
 def test_garch_later_block_start_is_refused():
-    X, y = _train_test(5)
+    X, y = _train_test(5, name="garch_t")
     model = build_baseline("garch_t", {"p": 1, "q": 1})
     model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
     assert model.start_pos_ == 0
@@ -566,3 +567,34 @@ def test_residual_t_refit_resets_external_residuals():
     assert model.residual_source_ == "external"
     model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])  # a refit after set_residuals discards them
     assert model.residual_source_ == "in_sample"
+
+
+def test_garch_input_not_winsorized():
+    # REQ: SPEC-§1.2-06, SPEC-§8.2-01 — garch_t models its own return series without the winsorization clip:
+    # an extreme train return must change the fitted volatility versus the same series with that point clipped.
+    df, feats = _synthetic()
+    df.loc[100, TARGET_RET] = 0.4  # ~20 sd shock inside train
+    lo, hi = np.nanquantile(df.loc[: N_TRAIN - 1, TARGET_RET], [0.005, 0.995])
+    clipped = df.copy()
+    clipped.loc[100, TARGET_RET] = float(np.clip(0.4, lo, hi))
+    y = df["y_h5"].copy()
+    y.iloc[N_TRAIN - 5:] = np.nan
+
+    def fitted(frame, **kw):
+        X = prepare_X(frame[feats], train_index=frame.index[:N_TRAIN], **kw)
+        m = build_baseline("garch_t", {"p": 1, "q": 1})
+        m.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
+        return X, m
+
+    X_raw, raw = fitted(df, winsorize=False)
+    _, clip = fitted(clipped, winsorize=False)
+    assert X_raw.attrs["prepare_X"]["winsorized"] is False
+    assert X_raw[TARGET_RET].iloc[100] > 10  # the shock reaches the model unclipped (standardized units)
+    s_raw = raw.predict(X_raw).scale[N_TRAIN:]
+    s_clip = clip.predict(prepare_X(clipped[feats], train_index=clipped.index[:N_TRAIN], winsorize=False)).scale[N_TRAIN:]
+    assert not np.allclose(raw.params_.to_numpy(), clip.params_.to_numpy())
+    assert not np.allclose(s_raw, s_clip)
+    # the shared (winsorized) matrix is refused on garch_t's path
+    X_w = prepare_X(df[feats], train_index=df.index[:N_TRAIN])
+    with pytest.raises(ValueError, match="winsorize=False"):
+        build_baseline("garch_t", {"p": 1, "q": 1}).fit(slice_block(X_w, 0, N_TRAIN), y.iloc[:N_TRAIN])

@@ -108,7 +108,8 @@ def resolve_horizon(horizon: int | None, y: pd.Series) -> int:
 # ---------------------------------------------------------------- shared input
 
 
-def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | None = None) -> pd.DataFrame:
+def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | None = None,
+              winsorize: bool = True) -> pd.DataFrame:
     """The single input transform shared by every baseline (design §8.5, ruling R2).
 
     - every numeric non-``__mask`` column (values and ages) is winsorized: clipped on all rows to the
@@ -119,7 +120,8 @@ def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | No
       information and become 0;
     - NaN is filled with 0 after standardizing.
     The stats are kept in ``out.attrs["prepare_X"]`` (``mean``/``std`` dicts) so models that forecast the
-    Samsung return in standardized units can map back to log returns. ``position`` maps each row label to
+    Samsung return in standardized units can map back to log returns. ``winsorize=False`` skips the clip (train
+    standardization only); it is used only on garch_t's path (see ``GARCHT``). ``position`` maps each row label to
     its integer position in ``df`` (pass the full snapshot) and ``row_positions`` holds those positions in row
     order. pandas copies attrs unchanged on ``.iloc``/``.loc``, so slice with ``slice_block`` (plain slicing
     leaves ``row_positions`` misaligned and models then raise).
@@ -139,7 +141,7 @@ def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | No
     has_train = np.isfinite(tv).any(axis=0)
     lo = pd.Series(np.nan, index=scaled)
     hi = pd.Series(np.nan, index=scaled)
-    if has_train.any():
+    if winsorize and has_train.any():  # REQ: SPEC-§1.2-06, SPEC-§8.2-01 (garch_t path passes False)
         q = np.nanquantile(tv[:, has_train], [WINSOR_Q_LO, WINSOR_Q_HI], axis=0)
         lo[np.asarray(scaled)[has_train]] = q[0]
         hi[np.asarray(scaled)[has_train]] = q[1]
@@ -164,6 +166,7 @@ def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | No
         "clip_lo": {c: (None if untrained[c] else float(lo[c])) for c in scaled},
         "clip_hi": {c: (None if untrained[c] else float(hi[c])) for c in scaled},
         "untrained": [c for c in scaled if untrained[c]],
+        "winsorized": bool(winsorize),
     }
     return out
 

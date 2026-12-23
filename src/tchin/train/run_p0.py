@@ -250,16 +250,19 @@ def _params(model: str, params: dict, h: int, lags: tuple[int, ...], seeds=None)
 _X_CACHE: dict = {}
 
 
-def _prepared(ctx: RunContext, fold: Fold, kind: str) -> pd.DataFrame:
-    """prepare_X on the full pre-P frame with stats from train rows ("train") or train ∪ search ("train_search")."""
-    # REQ: SPEC-§1.2-06, PAPER-§2.2-04 (stats from the fitting rows only)
-    key = (ctx.token, fold.fold_id, kind)
+def _prepared(ctx: RunContext, fold: Fold, kind: str, winsorize: bool = True) -> pd.DataFrame:
+    """prepare_X on the full pre-P frame with stats from train rows ("train") or train ∪ search ("train_search").
+
+    ``winsorize=False`` only for models with ``winsorize_input = False`` (garch_t)."""
+    # REQ: SPEC-§1.2-06, PAPER-§2.2-04 (stats from the fitting rows only); SPEC-§8.2-01 (garch_t unclipped)
+    key = (ctx.token, fold.fold_id, kind, bool(winsorize))
     if key not in _X_CACHE:
         while len(_X_CACHE) >= 2:
             _X_CACHE.pop(next(iter(_X_CACHE)))
         pos = _pos(ctx, fold.train) if kind == "train" else np.concatenate([_pos(ctx, fold.train),
                                                                            _pos(ctx, fold.search)])
-        _X_CACHE[key] = prepare_X(ctx.frame, train_index=ctx.frame.index[pos], feature_columns=ctx.feature_columns)
+        _X_CACHE[key] = prepare_X(ctx.frame, train_index=ctx.frame.index[pos], feature_columns=ctx.feature_columns,
+                                  winsorize=winsorize)
     return _X_CACHE[key]
 
 
@@ -294,8 +297,8 @@ def phase_a_unit(ctx: RunContext, unit: tuple[str, int, int]) -> list[dict]:
         a, b, c = int(tr[0]), int(tr[-1]) + 1, int(se[-1]) + 1
         masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
         fit_ok = masks["train"] & np.isfinite(y)
-        X = _prepared(ctx, fold, "train")
         model = build_baseline(model_name, _params(model_name, params, h, ctx.lags, ctx.seeds.get(model_name)))
+        X = _prepared(ctx, fold, "train", getattr(model, "winsorize_input", True))
         t0 = time.perf_counter()
         model.fit(slice_block(X, a, b), _labels(ctx, h, fit_ok).iloc[a:b])
         dist = model.predict(slice_block(X, a, c))
@@ -376,8 +379,8 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int],
         a, c, e = int(tr[0]), int(se[-1]) + 1, int(cf[-1]) + 1
         masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
         fit_ok = refit_mask(ctx, fold, h)
-        X = _prepared(ctx, fold, "train_search")
         model = build_baseline(model_name, _params(model_name, params, h, ctx.lags, ctx.seeds.get(model_name)))
+        X = _prepared(ctx, fold, "train_search", getattr(model, "winsorize_input", True))
         t0 = time.perf_counter()
         model.fit(slice_block(X, a, c), _labels(ctx, h, fit_ok).iloc[a:c])
         if model.dist_source == "residual_t":

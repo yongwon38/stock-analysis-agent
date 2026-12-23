@@ -463,3 +463,13 @@ def test_tree_seed_predictions_recorded(env):
     assert m["seeds"]["models"]["lgbm"] == [0, 1, 2]
     assert m["seeds"]["models"]["hist_mean"] == []
     assert m["seeds"]["bootstrap"] == 0
+
+
+def test_runner_feeds_garch_unwinsorized(env):
+    # REQ: SPEC-§1.2-06, SPEC-§8.2-01 — garch_t gets prepare_X(winsorize=False); garch_t raises otherwise
+    ctx = rp.prepare_context(snapshot=env["version"], batch=1, models=["garch_t"], baseline_path=env["baseline"],
+                             splits_path=env["splits"], data_root=env["data"])
+    res = rp.phase_a_unit(ctx, ("garch_t", 0, 5))
+    assert len(res) == len(ctx.folds)
+    assert rp._prepared(ctx, ctx.folds[0], "train", False).attrs["prepare_X"]["winsorized"] is False
+    assert rp._prepared(ctx, ctx.folds[0], "train").attrs["prepare_X"]["winsorized"] is True

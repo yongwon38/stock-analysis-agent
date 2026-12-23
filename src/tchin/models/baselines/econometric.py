@@ -244,6 +244,12 @@ class VARModel:
         return out
 
 
+def _require_unwinsorized(X: pd.DataFrame) -> None:
+    # REQ: SPEC-§1.2-06, SPEC-§8.2-01
+    if X.attrs.get("prepare_X", {}).get("winsorized", True):
+        raise ValueError("garch_t needs prepare_X(..., winsorize=False): its return series must not be clipped")
+
+
 class GARCHT:
     """Constant mean + GARCH(p, q) with Student-t innovations on the Samsung daily log return (arch package).
 
@@ -251,10 +257,14 @@ class GARCHT:
     loc = h × daily mean; variance = sum of the 1..h-step-ahead variance forecasts; df = fitted ν.
     Approximation (named): the h-day sum of t-innovations is not exactly Student-t; it is approximated as a
     Student-t with the same ν and matched variance, scale = sqrt(var (ν - 2) / ν). ``dist_source="native"``.
+    Input must come from ``prepare_X(..., winsorize=False)``: a volatility model fit to winsorized returns
+    understates tail volatility, and GARCH-t is the fat-tail baseline (SPEC-§8.2-01).
     """
 
+    # REQ: SPEC-§1.2-06, SPEC-§8.2-01 — train-fold standardization only, no winsorization of the return series
     name = "garch_t"
     dist_source = "native"
+    winsorize_input = False
 
     def __init__(self, p: int, q: int, horizon: int | None = None):
         self.p, self.q = int(p), int(q)
@@ -265,6 +275,7 @@ class GARCHT:
 
     def fit(self, X: pd.DataFrame, y: pd.Series) -> None:
         self.start_pos_ = int(check_contiguous(X)[0])
+        _require_unwinsorized(X)
         self.input_columns_ = list(X.columns)
         self.h_ = resolve_horizon(self.horizon, y)
         self.mu_, self.sd_ = ret_affine(X)
@@ -291,6 +302,7 @@ class GARCHT:
         if int(pos[0]) != self.start_pos_:
             raise ValueError(f"GARCH-t predict block must start at the training start position "
                              f"{self.start_pos_} (got {int(pos[0])})")
+        _require_unwinsorized(X)
         z = X[TARGET_RET].to_numpy(dtype=float)
         fc = self._model(z).fix(self.params_).forecast(horizon=self.h_, start=0, reindex=False)
         return fc.mean.to_numpy()[:, 0], fc.variance.to_numpy()
