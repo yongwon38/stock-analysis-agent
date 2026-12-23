@@ -52,17 +52,17 @@ models:
     - {num_leaves: 15, learning_rate: 0.1, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5}
     - {num_leaves: 31, learning_rate: 0.03, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5}
     - {num_leaves: 31, learning_rate: 0.1, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5}
-  xgb:
-    - {max_depth: 2, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
-    - {max_depth: 2, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
-    - {max_depth: 4, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
-    - {max_depth: 4, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
-    - {max_depth: 6, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
-    - {max_depth: 6, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
+  xgb:                               # device: cuda = GPU (xgboost CUDA build; user 2026-12-23). LightGBM pip build has no GPU.
+    - {max_depth: 2, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, device: cuda}
+    - {max_depth: 2, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, device: cuda}
+    - {max_depth: 4, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, device: cuda}
+    - {max_depth: 4, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, device: cuda}
+    - {max_depth: 6, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, device: cuda}
+    - {max_depth: 6, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, device: cuda}
 
-# REQ: SPEC-§8.2-11 ("최소 3개 seed는 pilot 기준"). The stochastic tree models (row/column subsampling) are fit
-# once per seed with the same config and rows; their point forecast is the mean of the seed forecasts (used for
-# search selection, residuals and the residual-t fit). Other models are deterministic: one seed (elastic_net: 0).
+# REQ: SPEC-§8.2-11 ("최소 3개 seed는 pilot 기준"). DEVIATIONS.md 2026-12-23 (user): batch-1 tree models run ONE
+# seed. The seed-averaging path stays in the runner (a list of N seeds -> mean of the N seed forecasts, used for
+# search selection, residuals and the residual-t fit); restore [0, 1, 2] to undo. Other models: one seed.
 seeds:
-  lgbm: [0, 1, 2]
-  xgb: [0, 1, 2]
+  lgbm: [0]
+  xgb: [0]

@@ -195,10 +195,11 @@ def test_tree_models_average_three_seeds(name, params):
 
 def test_tree_models_default_to_config_seeds():
     cfg = load_baseline_config()
-    assert cfg.seeds == {"lgbm": (0, 1, 2), "xgb": (0, 1, 2)}
+    # DEVIATIONS SPEC-§8.2-11 (2026-12-23): batch-1 trees run one seed; the N-seed path is pinned by other tests
+    assert cfg.seeds == {"lgbm": (0,), "xgb": (0,)}
     for name in ("lgbm", "xgb"):
         assert all("seed" not in c for c in cfg.models[name])
-        assert build_baseline(name, cfg.models[name][0]).seeds == (0, 1, 2)
+        assert build_baseline(name, cfg.models[name][0]).seeds == (0,)
     assert build_baseline("elastic_net", cfg.models["elastic_net"][0]).seeds == (0,)
     assert build_baseline("rw", {}).seeds == ()
     with pytest.raises(ValueError):

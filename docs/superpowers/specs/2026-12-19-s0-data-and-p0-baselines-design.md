@@ -136,7 +136,7 @@ spec-fidelity-reviewer 실패였다. 아래 항목은 재실행 전에 고정하
   - 모두 미수렴이면 전체에서 고르고 `all_unconverged`로 표시한다.
   - 설정별 탐색 점수와 수렴 여부를 manifest에 남긴다.
 - **확률적 트리 모형 seed** (SPEC-§8.2-11 "최소 3개 seed"): LGBM·XGB는 seed 0·1·2의 평균 예측을 쓴다.
-  딥러닝 규칙과 같고, seed별 예측은 predictions에 남긴다.
+  딥러닝 규칙과 같고, seed별 예측은 predictions에 남긴다. **2026-12-23 변경(사용자 지시, DEVIATIONS SPEC-§8.2-11):** 1묶음 LGBM·XGB는 seed 1개로 실행한다. XGBoost는 GPU(`device: cuda`)로 학습한다. LightGBM은 설치본에 GPU 지원이 없어 CPU로 둔다.
 - **실행 기록** (SPEC-§9-06):
   - manifest에 실행 인자, 모형별 소요 시간, 경고 요약을 남긴다.
   - config 해시는 줄바꿈을 LF로 통일한 값으로 계산한다.
