@@ -143,6 +143,14 @@ class TemporalBasis:
     def fit(cls, X: Tensor, missing: Tensor, fit_rows: Tensor, layout: GroupLayout, lookback: int, q: int,
             d_b: int = 8) -> tuple[TemporalBasis, Tensor]:
         """Fit on ``fit_rows`` of the standardized, winsorized X [n, d]; returns (basis, z [n, C, q])."""
+        self = cls.fit_values(X, missing, fit_rows, layout, lookback, q, d_b)
+        z = self._convolve(self.day_values(X, missing))
+        return self, self.fit_paths(z, fit_rows[fit_rows >= lookback - 1])
+
+    @classmethod
+    def fit_values(cls, X: Tensor, missing: Tensor, fit_rows: Tensor, layout: GroupLayout, lookback: int, q: int,
+                   d_b: int = 8) -> TemporalBasis:
+        """Knots, centers and scales of the day values. Rows need no time order here."""
         dev = X.device
         psi, norm = lag_basis(lookback, q)
         knots, feats = {}, []
@@ -171,11 +179,24 @@ class TemporalBasis:
         n = ok.sum(0).clamp(min=1)
         self.v_mean = (raw * ok).sum(0) / n
         self.v_scale = self._pooled(((raw - self.v_mean).square() * ok).sum(0) / n).clamp(min=1e-3)
-        z = self._convolve(self.day_values(X, missing))
-        full = fit_rows[fit_rows >= lookback - 1]
+        return self
+
+    def fit_paths(self, z: Tensor, full: Tensor) -> Tensor:
+        """Center and scale of the paths from the rows ``full`` (complete windows); returns the normalized z."""
         self.z_mean = z[full].mean(0)
         self.z_scale = self._pooled(z[full].var(0, unbiased=False)).clamp(min=MIN_SCALE)
-        return self, (z - self.z_mean) / self.z_scale
+        return (z - self.z_mean) / self.z_scale
+
+    @staticmethod
+    def concat(first: TemporalBasis, second: TemporalBasis, layout: GroupLayout) -> TemporalBasis:
+        """One basis over the features of ``first`` followed by those of ``second`` (``layout`` covers both)."""
+        k = len(first.layout.feature_group)
+        cf = torch.cat([first.column_feature, second.column_feature + k])
+        return TemporalBasis(
+            layout, first.lookback, first.psi, first.psi_norm,
+            {**first.knots, **{j + k: v for j, v in second.knots.items()}}, cf,
+            torch.as_tensor(layout.feature_group, device=cf.device)[cf],
+            *(torch.cat([getattr(first, n), getattr(second, n)]) for n in ("v_mean", "v_scale", "z_mean", "z_scale")))
 
     def _pooled(self, var: Tensor) -> Tensor:
         """RMS std over the basis columns of each feature, broadcast back to the columns."""

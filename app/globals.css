@@ -614,3 +614,109 @@ tbody tr:hover {
 .periodBar label {
   font-weight: 600;
 }
+
+.perfFilters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.6fr);
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.perfFilters label {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.perfFilters select {
+  width: 100%;
+  min-width: 0;
+}
+
+.headline {
+  padding: 18px 16px 0;
+}
+
+.headline h2 {
+  margin: 8px 0 6px;
+  font-size: 22px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.headline p,
+.perfNote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+
+.perfNote {
+  padding: 0 16px 16px;
+  font-size: 13px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding: 12px 16px 4px;
+  font-size: 13px;
+}
+
+.key.kospi,
+.dot.kospi {
+  background: #f47230;
+  fill: #f47230;
+}
+
+.eqLine.kospi {
+  stroke: #f47230;
+  stroke-width: 1.5;
+}
+
+.panelHeader.second {
+  border-top: 1px solid var(--line);
+}
+
+.heat {
+  min-width: 760px;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+
+.heat th,
+.heat td {
+  padding: 6px 4px;
+  border: 0;
+  text-align: center;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.heat .sum {
+  font-weight: 700;
+}
+
+.perfMore {
+  margin-bottom: 18px;
+}
+
+.perfMore summary {
+  padding: 14px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .perfFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .headline h2 {
+    font-size: 19px;
+  }
+}

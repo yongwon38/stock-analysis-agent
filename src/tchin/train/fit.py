@@ -136,12 +136,19 @@ def fit_tchin(X: np.ndarray, missing: np.ndarray, basis_rows: np.ndarray, Y: np.
     model = TCHIN(basis, Y.shape[1], cc)
     _start_at_unconditional(model, yt)
     out = TchinFit(model, basis, z, v, ref, mean, std, 0, 0, False, [])
+    return optimize(out, rows, yt, side(Y_val) if Y_val is not None else None, tc, lam, rng)
+
+
+def optimize(out, rows: Tensor, yt: Tensor, val: tuple[Tensor, Tensor] | None, tc: TrainConfig, lam: Penalty,
+             rng: torch.Generator):
+    """AdamW on batches of ``rows`` (indices understood by ``out.inputs``) with labels ``yt``; early stopping on
+    ``val`` = (rows, labels), or exactly ``max_steps`` steps without it. ``out`` is filled in and returned."""
+    model, basis, device = out.model, out.basis, yt.device
     decay = [p for n, p in model.named_parameters() if not n.startswith(("bias", "raw_df"))]
     plain = [p for n, p in model.named_parameters() if n.startswith(("bias", "raw_df"))]
     opt = torch.optim.AdamW([{"params": decay, "weight_decay": tc.weight_decay},
                              {"params": plain, "weight_decay": 0.0}], lr=tc.lr)
-    weights = torch.ones(Y.shape[1], device=device)  # w_h fixed in advance: equal
-    val = side(Y_val) if Y_val is not None else None
+    weights = torch.ones(yt.shape[1], device=device)  # w_h fixed in advance: equal
 
     @torch.no_grad()
     def val_loss() -> float:  # pure NLL, no penalty

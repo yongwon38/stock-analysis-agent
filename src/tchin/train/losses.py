@@ -27,6 +27,7 @@ class Penalty:
     lambda_3: float = 1e-3  # third-order group shrinkage
     lambda_l: float = 1e-3  # lag smoothness
     lambda_g: float = 1e-3  # gate size
+    lambda_a: float = 1e-3  # asset deviations (panel only)
 
 
 def student_t_nll(y: Tensor, dist: StudentT) -> Tensor:
@@ -60,9 +61,9 @@ def _group_norms(coef: Tensor) -> Tensor:
 
 
 def penalties(model: TCHIN, basis: TemporalBasis) -> dict[str, Tensor]:
-    """Omega_H, Omega_2, Omega_3, Omega_L, Omega_G (unweighted)."""
+    """Omega_H, Omega_2, Omega_3, Omega_L, Omega_G and the asset deviation size (unweighted)."""
     zero = model.raw_df.new_zeros(())
-    out = {k: zero for k in ("h", "2", "3", "l", "g")}
+    out = {k: zero for k in ("h", "2", "3", "l", "g", "a")}
     for b in model.beta.values():
         out["h"] = out["h"] + b.omega_h()
     for key, order in model.inter.items():
@@ -74,10 +75,12 @@ def penalties(model: TCHIN, basis: TemporalBasis) -> dict[str, Tensor]:
     for enc in model.encoders.values():
         if isinstance(enc, BasisProjection):  # second differences along the lag basis index
             out["l"] = out["l"] + torch.diff(basis.lag_coefficients(enc.W), n=2, dim=1).square().sum()
+    if model.asset is not None:
+        out["a"] = model.asset.omega_a()
     return out
 
 
 def total_penalty(model: TCHIN, basis: TemporalBasis, lam: Penalty) -> Tensor:
     o = penalties(model, basis)
     return (lam.lambda_h * o["h"] + lam.lambda_2 * o["2"] + lam.lambda_3 * o["3"] + lam.lambda_l * o["l"]
-            + lam.lambda_g * o["g"])
+            + lam.lambda_g * o["g"] + lam.lambda_a * o["a"])

@@ -133,6 +133,9 @@ class RunContext:
     seeds: dict[str, tuple[int, ...]] = field(default_factory=dict)  # seed-averaged models only
     seed_columns: list[str] = field(default_factory=list)            # loc_seed{i} columns of predictions
     token: str = field(default_factory=lambda: uuid.uuid4().hex)
+    panel: object | None = None       # fit_panel.PanelStore (configs/panel.yaml)
+    panel_info: dict | None = None
+    panel_rows: list = field(default_factory=list)  # confirm forecasts of every member and holdout stock
     refit_days: tuple[int, ...] = ()  # extra refit schedules (configs/refit.yaml); () = one refit per fold
 
     @property
@@ -256,8 +259,17 @@ def prepare_context(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence
     dist_sources = {m: "native" if is_tchin(m) else "residual_t" if m in DEEP_MODELS else build_baseline(m, _params(m, bcfg.models[m][0], cfg.horizons[0], bcfg.lags,
                                                  seeds.get(m))).dist_source
                     for m in model_list}
+    panel_name = yaml.safe_load(baseline_path.read_text(encoding="utf-8")).get("panel")
+    if any("panel_n" in g for m in model_list for g in bcfg.models[m]) and not panel_name:
+        raise ValueError(f"{baseline_path}: panel_n needs a 'panel' entry")
+    panel, panel_info = None, None
+    if panel_name:
+        from src.tchin.train.fit_panel import load_store
+
+        panel, panel_info = load_store(panel_name, {"version": snapshot}, own_columns(features), dates, cfg.horizons,
+                                       data_root)
     return RunContext(
-        frame=frame, dates=dates, feature_columns=features, cfg=cfg, folds=folds, models=model_list,
+        frame=frame, panel=panel, panel_info=panel_info, dates=dates, feature_columns=features, cfg=cfg, folds=folds, models=model_list,
         grids={m: bcfg.models[m] for m in model_list}, lags=bcfg.lags, lookback=bcfg.lookback, dist_sources=dist_sources,
         batch=int(batch),
         snapshot={"version": snapshot, "sha256": sha, "manifest_path": _rel(manifest_path),
@@ -266,6 +278,11 @@ def prepare_context(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence
         seeds=seeds, seed_columns=[f"loc_seed{i}" for i in range(n_seed_cols)],
         refit_days=_load_refit_days(baseline_path),
     )
+
+
+def own_columns(features: Sequence[str]) -> list[str]:
+    """The target's own columns, replaced by each stock's own values in the panel."""
+    return [c for c in features if c.startswith("kr_005930")]
 
 
 def _rel(path: Path) -> str:
@@ -388,6 +405,11 @@ def _tchin_fit(ctx: RunContext, model: str, ci: int, fold: Fold, phase: str) -> 
     a, b, c, e = int(tr[0]), int(tr[-1]) + 1, int(se[-1]) + 1, int(cf[-1]) + 1
     refit = phase == "refit"
     end, basis_end = (e, c) if refit else (c, b)
+    if "panel_n" in params:
+        out = _panel_fit(ctx, fold, params, refit, basis_end, end,
+                         _DEEP_CACHE[(ctx.token, model, ci, fold.fold_id, "search")] if refit else None)
+        _DEEP_CACHE[key] = out
+        return {**out, "new_seconds": time.perf_counter() - t0}
     X = _prepared(ctx, fold, "train_search" if refit else "train").to_numpy(dtype=np.float32)[a:end]
     missing = ctx.frame[ctx.feature_columns].isna().to_numpy()[a:end]
     fit_y, val_y = [], []
@@ -407,6 +429,84 @@ def _tchin_fit(ctx: RunContext, model: str, ci: int, fold: Fold, phase: str) -> 
            "converged": first["converged"] if refit else fit.stopped_early}
     _DEEP_CACHE[key] = out
     return {**out, "new_seconds": time.perf_counter() - t0}
+
+
+def _panel_fit(ctx: RunContext, fold: Fold, params: dict, refit: bool, basis_end: int, end: int,
+               first: dict | None) -> dict:
+    """Many-stock fit; returns the target's forecasts like ``_tchin_fit`` plus every stock's confirm forecasts."""
+    # REQ: SPEC-§7-01, SPEC-§7-04, SPEC-§7-05, SPEC-§8.1-02, SPEC-§8.1-03
+    from src.tchin.model.temporal_basis import load_layout
+    from src.tchin.models.baselines.deep import resolve_device
+    from src.tchin.train.fit_panel import fit_panel
+
+    own = own_columns(ctx.feature_columns)
+    market = [c for c in ctx.feature_columns if c not in set(own)]
+    p_start = pd.Timestamp(ctx.cfg.p_start)
+    fit_mask, val_mask = [], []
+    for h in ctx.horizons:  # calendar masks only: the same days for every stock
+        masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
+        in_seg = np.asarray(ctx.dates.isin(fold.train) | ctx.dates.isin(fold.search))
+        fit_mask.append(in_seg & label_mask(ctx.dates, h, fold.confirm[0]) & label_mask(ctx.dates, h, p_start)
+                        if refit else masks["train"])
+        val_mask.append(masks["search"])
+    if refit:
+        params["max_steps"] = first["best_step"]
+    fit = fit_panel(ctx.panel, _prepared(ctx, fold, "train_search" if refit else "train")[market].to_numpy(np.float32),
+                    ctx.frame[market].isna().to_numpy(), load_layout(own + market), np.column_stack(fit_mask),
+                    None if refit else np.column_stack(val_mask), basis_end, end, params, resolve_device())
+    s = ctx.panel
+    stock, day = s.stock[fit.row], s.day[fit.row]
+    mine = np.flatnonzero(stock == s.target)
+    loc, scale = (np.full((end, len(ctx.horizons)), np.nan) for _ in range(2))
+    loc[day[mine]], scale[day[mine]], df = fit.forecast(mine)
+    out = {"loc": loc, "scale": scale, "df": df, "best_step": fit.best_step,
+           "converged": first["converged"] if refit else fit.stopped_early}
+    if refit:
+        at = np.flatnonzero(day >= basis_end)
+        o_loc, o_scale, _ = fit.forecast(at)
+        out["others"] = {"stock": stock[at], "day": day[at], "loc": o_loc, "scale": o_scale, "y": s.y[fit.row[at]],
+                         "trained": fit.asset.cpu().numpy()[at] >= 0, "bench_loc": fit.y_mean[at],
+                         "bench_scale": fit.y_std[at] * fit.start[0], "bench_df": fit.start[1]}
+    return out
+
+
+def _panel_rows(ctx: RunContext, name: str, h: int, fold: Fold, d: dict, confirm: np.ndarray) -> pd.DataFrame:
+    """Every forecast of the confirm days. ``y`` is NaN when no label was observed (a halt or a delisting ahead):
+    such rows must stay, since leaving them out of a stock choice would use the future."""
+    # REQ: SPEC-§1.2-02, SPEC-§1.2-07
+    o, k = d["others"], ctx.horizons.index(h)
+    keep = confirm[o["day"]]
+    stock = o["stock"][keep]
+    group = np.select([stock == ctx.panel.target, ctx.panel.holdout[stock], o["trained"][keep]],
+                      ["target", "holdout", "trained"], "new")
+    return pd.DataFrame({"model": name, "horizon": h, "fold": fold.fold_id, "date": ctx.dates[o["day"][keep]],
+                         "symbol": np.array(ctx.panel.symbols)[stock], "group": group, "y": o["y"][keep, k],
+                         "loc": o["loc"][keep, k], "scale": o["scale"][keep, k], "df": d["df"][k],
+                         "bench_loc": o["bench_loc"][keep, k], "bench_scale": o["bench_scale"][keep, k],
+                         "bench_df": o["bench_df"][k]})
+
+
+def panel_metrics(rows: pd.DataFrame) -> pd.DataFrame:
+    """Per model, horizon and group: against each stock's own unconditional Student-t (its past labels only).
+
+    The bootstrap resamples blocks of days of the cross-sectional mean, so stocks of one day stay together.
+    """
+    # REQ: SPEC-§7-05 (single vs panel, unseen-stock holdout), SPEC-§8.1-05, SPEC-§8.1-09
+    out = []
+    rows = rows[np.isfinite(rows["y"])]
+    for (m, h, g), r in rows.groupby(["model", "horizon", "group"], sort=True):
+        y = r["y"].to_numpy()
+        a = _row_nll(y, Dist("t", r["loc"].to_numpy(), r["scale"].to_numpy(), r["df"].to_numpy()))
+        b = _row_nll(y, Dist("t", r["bench_loc"].to_numpy(), r["bench_scale"].to_numpy(), r["bench_df"].to_numpy()))
+        daily = pd.Series(a - b).groupby(r["date"].to_numpy()).mean().sort_index().to_numpy()
+        lo, hi = block_bootstrap_ci(daily, max(5, int(h)), n_boot=N_BOOT, seed=BOOT_SEED)
+        moved = y != 0
+        out.append({"model": m, "horizon": h, "group": g, "n": len(r), "n_stocks": r["symbol"].nunique(),
+                    "n_days": len(daily), "nll": a.mean(), "nll_bench": b.mean(), "nll_diff": daily.mean(),
+                    "nll_diff_lo": lo, "nll_diff_hi": hi,
+                    "r2_oos": 1 - ((y - r["loc"]) ** 2).sum() / ((y - r["bench_loc"]) ** 2).sum(),
+                    "direction_acc": ((r["loc"] > 0) == (y > 0))[moved].mean(), "up_share": (y > 0)[moved].mean()})
+    return pd.DataFrame(out)
 
 
 def _tchin_dist(d: dict, k: int) -> Dist:
@@ -526,6 +626,8 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int, int],
         if is_tchin(model_name):
             d = _tchin_fit(ctx, model_name, ci, fold, "refit")
             dist = _tchin_dist(d, ctx.horizons.index(h))
+            if "others" in d:
+                ctx.panel_rows.append(_panel_rows(ctx, refit_name(model_name, days), h, fold, d, masks["confirm"]))
             dist_source, residual_source, seed_points = "native", "native", None
             converged, n_iter = d["converged"], d["best_step"]
             seconds.append(d["new_seconds"])
@@ -992,6 +1094,11 @@ def run_p0(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence[str] | N
         (tmp / "config.yaml").write_text(_config_copy(ctx.baseline_path, ctx.splits_path), encoding="utf-8")
         pred.to_parquet(tmp / "predictions.parquet", index=False)
         metrics.to_csv(tmp / "metrics.csv", index=False)
+        if ctx.panel_rows:
+            everyone = pd.concat(ctx.panel_rows, ignore_index=True)
+            assert_pre_p(pd.DatetimeIndex(everyone["date"]), ctx.cfg)
+            everyone.to_parquet(tmp / "panel_predictions.parquet", index=False)
+            panel_metrics(everyone).to_csv(tmp / "panel_metrics.csv", index=False)
         if ctx.refit_days:
             compare_refits(pred, ctx).to_csv(tmp / "refit_comparison.csv", index=False)
         (tmp / "summary.md").write_text(render_summary(tmp / "metrics.csv", run_id, int(batch)),
@@ -1002,7 +1109,7 @@ def run_p0(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence[str] | N
             "snapshot_version": snapshot, "snapshot_sha256": ctx.snapshot["sha256"], "snapshot": ctx.snapshot,
             "seeds": _seeds(ctx), "python": env["python"], "platform": env["platform"],
             "packages": env["packages"], "started_at": started_at, "models": ctx.models, "batch": int(batch),
-            "refit_days": list(ctx.refit_days),
+            "refit_days": list(ctx.refit_days), **({"panel": ctx.panel_info} if ctx.panel_info else {}),
             "horizons": list(ctx.horizons), "p_start": ctx.cfg.p_start.isoformat(),
             "predictions_sha256": mf.sha256_file(tmp / "predictions.parquet"),
             "metrics_sha256": mf.sha256_file(tmp / "metrics.csv"),

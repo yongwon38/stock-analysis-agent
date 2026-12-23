@@ -17,6 +17,7 @@ from itertools import combinations
 import torch
 from torch import Tensor, nn
 
+from src.tchin.model.asset import AssetDeviation
 from src.tchin.model.encoder import BasisProjection, VariableTCN
 from src.tchin.model.heads import PooledCoefficient, StudentT, degrees_of_freedom, link_log_scale
 from src.tchin.model.regime import RegimeGate
@@ -39,6 +40,7 @@ class CoreConfig:
     encoder: str = "basis"
     share_projection: bool = False
     scale_link: str = "exp"
+    asset_dim: int = 0          # panel: size of e_a (SPEC-§7-01); 0 = no asset term
 
     def __post_init__(self):
         if self.gate not in GATES or self.encoder not in ENCODERS:
@@ -49,18 +51,19 @@ class CoreConfig:
 
 @dataclass
 class Terms:
-    """Addends of eta per head: bias [H], main [B,p,H], inter/context {order: [B,n_atoms,H]}."""
+    """Addends of eta per head: bias [H], main [B,p,H], inter/context {order: [B,n_atoms,H]}, asset [B,1+p,H]."""
 
     bias: Tensor
     main: Tensor
     inter: dict[int, Tensor] = field(default_factory=dict)
     context: dict[int, Tensor] = field(default_factory=dict)
+    asset: Tensor | None = None
 
     def total(self) -> Tensor:
         out = self.bias + self.main.sum(1)
         for part in (*self.inter.values(), *self.context.values()):
             out = out + part.sum(1)
-        return out
+        return out if self.asset is None else out + self.asset.sum(1)
 
 
 class _Order(nn.Module):
@@ -88,7 +91,7 @@ class _Order(nn.Module):
 class TCHIN(nn.Module):
     """Input: z [B, C, q]; the TCN control also takes day-basis windows v [B, L, C]."""
 
-    def __init__(self, basis: TemporalBasis, n_horizons: int, cfg: CoreConfig):
+    def __init__(self, basis: TemporalBasis, n_horizons: int, cfg: CoreConfig, n_assets: int = 0, n_sectors: int = 0):
         super().__init__()
         self.cfg, self.n_horizons = cfg, n_horizons
         cg, p, dev = basis.column_group, basis.layout.p, basis.column_group.device
@@ -109,6 +112,8 @@ class TCHIN(nn.Module):
         self.gates = nn.ModuleDict({str(o): RegimeGate(basis.layout, cg, basis.q, cfg.n_states, atoms[o])
                                     for o in self.orders} if cfg.gate != "none" else {})
         self.raw_df = nn.Parameter(torch.full((n_horizons,), 3.0, device=dev))  # nu starts near 5
+        self.asset = AssetDeviation(n_assets, n_sectors, cfg.asset_dim, HEADS, p, n_horizons, cfg.rank,
+                                    dev) if cfg.asset_dim else None
 
     def _u(self, head: str, x: Tensor, x_ref: Tensor | None) -> Tensor:
         enc = self.encoders["mu" if self.cfg.share_projection else head]
@@ -116,8 +121,9 @@ class TCHIN(nn.Module):
             return enc(x)  # z is already centered on the path reference, so u is too
         return enc(x) - enc(x_ref).mean(0, keepdim=True)
 
-    def terms(self, z: Tensor, z_ref: Tensor, v: Tensor | None = None,
-              v_ref: Tensor | None = None) -> dict[str, Terms]:
+    def terms(self, z: Tensor, z_ref: Tensor, v: Tensor | None = None, v_ref: Tensor | None = None,
+              asset: tuple[Tensor, Tensor] | None = None) -> dict[str, Terms]:
+        """``asset`` = (asset index, sector index) of each row; needed iff the model has an asset term."""
         x, x_ref = (z, None) if self.cfg.encoder == "basis" else (v, v_ref)
         gates = {o: self.gates[str(o)](z, z_ref) if len(self.gates) else None for o in self.orders}
         out = {}
@@ -128,10 +134,13 @@ class TCHIN(nn.Module):
                 t.inter[o], ctx = self.inter[f"{d}{o}"](u, gates[o])
                 if ctx is not None:
                     t.context[o] = ctx
+            if self.asset is not None:
+                t.asset = self.asset(d, u, *asset)
             out[d] = t
         return out
 
-    def forward(self, z: Tensor, z_ref: Tensor, v: Tensor | None = None, v_ref: Tensor | None = None) -> StudentT:
-        t = self.terms(z, z_ref, v, v_ref)
+    def forward(self, z: Tensor, z_ref: Tensor, v: Tensor | None = None, v_ref: Tensor | None = None,
+                asset: tuple[Tensor, Tensor] | None = None) -> StudentT:
+        t = self.terms(z, z_ref, v, v_ref, asset)
         return StudentT(t["mu"].total(), link_log_scale(t["s"].total(), self.cfg.scale_link),
                         degrees_of_freedom(self.raw_df))

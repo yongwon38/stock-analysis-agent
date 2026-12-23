@@ -214,11 +214,13 @@ def observation_change(pit: pd.DataFrame, column: str, kind: str) -> pd.Series:
     return change.where(place)
 
 
-def make_features(pit: pd.DataFrame, cfg: FeaturesConfig, report: dict | None = None) -> pd.DataFrame:
+def make_features(pit: pd.DataFrame, cfg: FeaturesConfig, report: dict | None = None,
+                  target_error_rows: pd.Series | None = None) -> pd.DataFrame:
     """Feature matrix on KRX days: levels (macro only), observation-sequence changes, masks, ages.
 
     ``report`` (optional dict) receives ``roll_masked_returns``: per ``futures_roll`` column, the number of
-    returns set to NaN by the roll rule (0 for columns absent from ``pit``).
+    returns set to NaN by the roll rule (0 for columns absent from ``pit``). ``target_error_rows`` (panel only)
+    marks days whose price move is a data error: the asset's price returns are NaN there, mask 1.
     """
     out: dict[str, pd.Series] = {}
     roll_counts = {col: 0 for col in cfg.futures_roll}
@@ -238,6 +240,8 @@ def make_features(pit: pd.DataFrame, cfg: FeaturesConfig, report: dict | None = 
                 rows = roll_return_rows(pit, col, cfg.futures_roll[col])
                 roll_counts[col] = int((rows & change.notna()).sum())
                 change = change.where(~rows)
+            if target_error_rows is not None and kind == "logret" and col.startswith(TARGET_PREFIX):
+                change = change.where(~target_error_rows)
             out[name] = change
             out[f"{name}__mask"] = change.isna().astype("int8")
     _add_target_asset_features(pit, cfg, out)

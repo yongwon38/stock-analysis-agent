@@ -99,12 +99,14 @@ def align_point_in_time(
     max_age: int,
     max_ages: dict[str, int] | None = None,
     columns: list[str] | None = None,
+    days: pd.DatetimeIndex | None = None,
 ) -> pd.DataFrame:
     """Align ``raw`` (indexed by source date) onto KRX trading days under ``contract``.
 
     ``columns`` defaults to every raw column: a column without a contract rule raises
     ``KeyError`` (so unvetted columns can never enter the features). Contract columns absent from
-    ``raw`` are ignored. ``max_ages`` overrides ``max_age`` per column.
+    ``raw`` are ignored. ``max_ages`` overrides ``max_age`` per column. ``days`` sets the KRX calendar when
+    ``raw`` holds another stock (panel); by default it is derived from the Samsung close.
     """
     # REQ: SPEC-§1.2-05, PAPER-§2.2-03
     cols = list(raw.columns) if columns is None else list(columns)
@@ -113,7 +115,7 @@ def align_point_in_time(
         raise KeyError(f"no availability rule in data contract for columns: {missing}")
     overrides = max_ages or {}
 
-    days = krx_trading_days(raw)
+    days = krx_trading_days(raw) if days is None else pd.DatetimeIndex(days)
     src_index = pd.DatetimeIndex(pd.to_datetime(raw.index)).astype("datetime64[ns]")
     out: dict[str, np.ndarray | pd.Series] = {}
     for col in cols:
