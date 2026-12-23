@@ -355,3 +355,250 @@ tbody tr:hover {
   }
 }
 
+
+/* Model performance page */
+.navLink {
+  color: var(--accent-2);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.notice {
+  padding: 12px 14px;
+  background: #fff8ec;
+  border: 1px solid #f0d9b0;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  word-break: keep-all;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.tabs button {
+  min-height: 56px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  display: grid;
+  place-content: center;
+  gap: 2px;
+}
+
+.tabs button span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tabs button[aria-pressed="true"] {
+  border-color: var(--accent);
+  box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.tabs button:focus-visible,
+.rowButton:focus-visible,
+.navLink:focus-visible,
+.equity svg:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.perfChart {
+  margin-bottom: 18px;
+}
+
+.perfStats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding: 16px;
+}
+
+.perfStat {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+
+.perfStat span,
+.perfStat small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.perfStat strong {
+  font-size: 22px;
+  word-break: keep-all;
+}
+
+.key {
+  display: inline-block;
+  width: 14px;
+  height: 3px;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.key.model {
+  background: #257de0;
+}
+
+.key.hold {
+  background: #7b8794;
+}
+
+.equity {
+  position: relative;
+  padding: 0 16px 12px;
+  touch-action: pan-y;
+}
+
+.equity svg {
+  height: auto;
+}
+
+.equity svg text {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.eqLine {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.eqLine.model {
+  stroke: #257de0;
+}
+
+.eqLine.hold {
+  stroke: #7b8794;
+}
+
+.cross {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+
+.dot {
+  stroke: var(--surface);
+  stroke-width: 2;
+}
+
+.dot.model {
+  fill: #257de0;
+}
+
+.dot.hold {
+  fill: #7b8794;
+}
+
+.tip {
+  position: absolute;
+  top: 8px;
+  margin-left: 12px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tip.left {
+  transform: translateX(-100%);
+  margin-left: -12px;
+}
+
+.perfTable th {
+  text-transform: none;
+}
+
+.perfTable th:not(:first-child),
+.perfTable td:not(:first-child) {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.perfTable tr.selected {
+  background: #eef5fc;
+}
+
+.perfTable tr.reference td {
+  color: var(--muted);
+  background: #f8fafb;
+}
+
+.rowButton {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  color: var(--accent-2);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.glossary {
+  margin: 0;
+  padding: 14px 16px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  font-size: 13px;
+  word-break: keep-all;
+}
+
+.glossary div {
+  display: flex;
+  gap: 8px;
+}
+
+.glossary dt {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.glossary dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.provenance {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .tabs button strong {
+    font-size: 13px;
+  }
+
+  .tabs button span {
+    font-size: 11px;
+  }
+
+  .perfStats,
+  .glossary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .glossary {
+    grid-template-columns: 1fr;
+  }
+
+  .perfStat strong {
+    font-size: 18px;
+  }
+}

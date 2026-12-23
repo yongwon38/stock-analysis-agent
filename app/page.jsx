@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Activity, BarChart3, CheckCircle2, Database, RefreshCw, Server, Table2 } from "lucide-react";
 
@@ -61,6 +62,7 @@ export default function DashboardPage() {
           <p className="eyebrow">stock-analysis-agent</p>
           <h1>Market Data Pipeline</h1>
         </div>
+        <Link className="navLink" href="/performance">모델 성능</Link>
         <button className="iconButton" onClick={() => { loadDashboard(); loadSeries(); }} aria-label="Refresh dashboard">
           <RefreshCw size={18} />
         </button>
