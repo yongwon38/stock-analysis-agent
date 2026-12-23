@@ -1,0 +1,9118 @@
+{
+  "batch": 1,
+  "block_len_rule": "circular moving-block bootstrap on date-ordered loss differentials vs hist_mean, block_len = max(5, h), n_boot 2000, seed 0; HAC (Newey-West) with h; sensitivity at block_len 5, 20, 60, 120",
+  "config_files": {
+    "baseline": {
+      "path": "configs/baseline.yaml",
+      "sha256": "068265b5a68eb8b4ecff8fb3bb0df6905f33813578ea732152d40e3fa183a082"
+    },
+    "splits": {
+      "path": "configs/splits.yaml",
+      "sha256": "f4c3cf2cdf36cde70d1cdb8ba01a24fd4d8aee1c6ff04823e5a64fabe8d9dc2d"
+    }
+  },
+  "feature_count": 221,
+  "finished_at": "2026-12-20T05:19:39+00:00",
+  "fold_count": 17,
+  "folds": [
+    {
+      "confirm": [
+        "2007-10-05",
+        "2008-10-09"
+      ],
+      "fold": 0,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 1659,
+      "search": [
+        "2006-09-26",
+        "2007-10-04"
+      ],
+      "train": [
+        "2000-01-04",
+        "2006-09-25"
+      ]
+    },
+    {
+      "confirm": [
+        "2008-10-10",
+        "2009-10-06"
+      ],
+      "fold": 1,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 1909,
+      "search": [
+        "2007-10-05",
+        "2008-10-09"
+      ],
+      "train": [
+        "2000-01-04",
+        "2007-10-04"
+      ]
+    },
+    {
+      "confirm": [
+        "2009-10-07",
+        "2010-10-06"
+      ],
+      "fold": 2,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 2159,
+      "search": [
+        "2008-10-10",
+        "2009-10-06"
+      ],
+      "train": [
+        "2000-01-04",
+        "2008-10-09"
+      ]
+    },
+    {
+      "confirm": [
+        "2010-10-07",
+        "2011-10-07"
+      ],
+      "fold": 3,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 2409,
+      "search": [
+        "2009-10-07",
+        "2010-10-06"
+      ],
+      "train": [
+        "2000-01-04",
+        "2009-10-06"
+      ]
+    },
+    {
+      "confirm": [
+        "2011-10-10",
+        "2012-10-08"
+      ],
+      "fold": 4,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 2659,
+      "search": [
+        "2010-10-07",
+        "2011-10-07"
+      ],
+      "train": [
+        "2000-01-04",
+        "2010-10-06"
+      ]
+    },
+    {
+      "confirm": [
+        "2012-10-09",
+        "2013-10-14"
+      ],
+      "fold": 5,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 2909,
+      "search": [
+        "2011-10-10",
+        "2012-10-08"
+      ],
+      "train": [
+        "2000-01-04",
+        "2011-10-07"
+      ]
+    },
+    {
+      "confirm": [
+        "2013-10-15",
+        "2014-10-21"
+      ],
+      "fold": 6,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 3159,
+      "search": [
+        "2012-10-09",
+        "2013-10-14"
+      ],
+      "train": [
+        "2000-01-04",
+        "2012-10-08"
+      ]
+    },
+    {
+      "confirm": [
+        "2014-10-22",
+        "2015-10-23"
+      ],
+      "fold": 7,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 3409,
+      "search": [
+        "2013-10-15",
+        "2014-10-21"
+      ],
+      "train": [
+        "2000-01-04",
+        "2013-10-14"
+      ]
+    },
+    {
+      "confirm": [
+        "2015-10-26",
+        "2016-10-31"
+      ],
+      "fold": 8,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 3659,
+      "search": [
+        "2014-10-22",
+        "2015-10-23"
+      ],
+      "train": [
+        "2000-01-04",
+        "2014-10-21"
+      ]
+    },
+    {
+      "confirm": [
+        "2016-11-01",
+        "2017-11-07"
+      ],
+      "fold": 9,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 3909,
+      "search": [
+        "2015-10-26",
+        "2016-10-31"
+      ],
+      "train": [
+        "2000-01-04",
+        "2015-10-23"
+      ]
+    },
+    {
+      "confirm": [
+        "2017-11-08",
+        "2018-11-15"
+      ],
+      "fold": 10,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 4159,
+      "search": [
+        "2016-11-01",
+        "2017-11-07"
+      ],
+      "train": [
+        "2000-01-04",
+        "2016-10-31"
+      ]
+    },
+    {
+      "confirm": [
+        "2018-11-16",
+        "2019-11-21"
+      ],
+      "fold": 11,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 4409,
+      "search": [
+        "2017-11-08",
+        "2018-11-15"
+      ],
+      "train": [
+        "2000-01-04",
+        "2017-11-07"
+      ]
+    },
+    {
+      "confirm": [
+        "2019-11-22",
+        "2020-11-25"
+      ],
+      "fold": 12,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 4659,
+      "search": [
+        "2018-11-16",
+        "2019-11-21"
+      ],
+      "train": [
+        "2000-01-04",
+        "2018-11-15"
+      ]
+    },
+    {
+      "confirm": [
+        "2020-11-26",
+        "2021-11-30"
+      ],
+      "fold": 13,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 4909,
+      "search": [
+        "2019-11-22",
+        "2020-11-25"
+      ],
+      "train": [
+        "2000-01-04",
+        "2019-11-21"
+      ]
+    },
+    {
+      "confirm": [
+        "2021-12-01",
+        "2022-12-05"
+      ],
+      "fold": 14,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 5159,
+      "search": [
+        "2020-11-26",
+        "2021-11-30"
+      ],
+      "train": [
+        "2000-01-04",
+        "2020-11-25"
+      ]
+    },
+    {
+      "confirm": [
+        "2022-12-06",
+        "2023-12-08"
+      ],
+      "fold": 15,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 5409,
+      "search": [
+        "2021-12-01",
+        "2022-12-05"
+      ],
+      "train": [
+        "2000-01-04",
+        "2021-11-30"
+      ]
+    },
+    {
+      "confirm": [
+        "2023-12-11",
+        "2024-12-18"
+      ],
+      "fold": 16,
+      "n_confirm": 250,
+      "n_search": 250,
+      "n_train": 5659,
+      "search": [
+        "2022-12-06",
+        "2023-12-08"
+      ],
+      "train": [
+        "2000-01-04",
+        "2022-12-05"
+      ]
+    }
+  ],
+  "git_commit": "117cc262abf6abd76aca5199cf99903e3dac915d",
+  "git_dirty": false,
+  "horizons": [
+    1,
+    5,
+    20,
+    60,
+    120
+  ],
+  "metrics_sha256": "8168729e6ba6281c64cfaf6c88408bab3d1315f6470dcb70d109aec0959cce3b",
+  "models": [
+    "rw",
+    "hist_mean",
+    "elastic_net",
+    "arimax",
+    "var",
+    "garch_t",
+    "lgbm",
+    "xgb"
+  ],
+  "n_boot": 2000,
+  "n_jobs": 22,
+  "p_start": "2024-12-19",
+  "packages": {
+    "PyYAML": "6.0.3",
+    "arch": "9.0.0",
+    "lightgbm": "4.7.0",
+    "numpy": "2.5.0",
+    "pandas": "3.0.3",
+    "pyarrow": "26.0.1",
+    "scikit-learn": "1.10.0",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "threadpoolctl": "3.8.0",
+    "xgboost": "3.4.1"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "predictions_sha256": "2a465b72379c3022eec2607208a9ec6c3f4f2af5bf515afa1c3449ed63c32622",
+  "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]",
+  "run_id": "p0_b1_20261220T044625",
+  "seeds": {
+    "bootstrap": 0,
+    "config_seeds": {
+      "arimax": [],
+      "elastic_net": [
+        0
+      ],
+      "garch_t": [],
+      "hist_mean": [],
+      "lgbm": [
+        0
+      ],
+      "rw": [],
+      "var": [],
+      "xgb": [
+        0
+      ]
+    }
+  },
+  "selection": [
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 1,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 5,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 20,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 60,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 120,
+      "model": "rw",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 1,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 5,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 20,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 60,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 120,
+      "model": "hist_mean",
+      "n_nonfinite_search": [
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 0,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 1,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 2,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 3,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 4,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 5,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 6,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 7,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 8,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 9,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 10,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 11,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 12,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 13,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 14,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 15,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 16,
+      "horizon": 1,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 0,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 1,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 2,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 3,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 4,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 5,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 6,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 7,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 8,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 9,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 10,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 11,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 12,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 13,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 14,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 15,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 16,
+      "horizon": 5,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 0,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 1,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 2,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 3,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 4,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 5,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 6,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 7,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 8,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 9,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 10,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 11,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 12,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 13,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 15,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 16,
+      "horizon": 20,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 0,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 1,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 2,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 3,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 4,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 5,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 7,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 8,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 9,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 10,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 11,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 12,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 13,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 15,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 16,
+      "horizon": 60,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 0,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 1,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 2,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 3,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 4,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 5,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 7,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 8,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 9,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 10,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 11,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 12,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 13,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 14,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 16,
+      "horizon": 120,
+      "model": "elastic_net",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 0,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 1,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 3,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 4,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 5,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 7,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 8,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 10,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 11,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 12,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 13,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 14,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 16,
+      "horizon": 1,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 0,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 1,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 2,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 3,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 4,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 5,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 6,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 7,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 8,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 9,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 10,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 11,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 12,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 13,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 14,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 15,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 16,
+      "horizon": 5,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 0,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 1,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 2,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 3,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 4,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 7,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 8,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 9,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 10,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 11,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 12,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 13,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 14,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 15,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 16,
+      "horizon": 20,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 0,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 1,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 2,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 3,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 4,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 6,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 7,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 8,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 9,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 10,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 11,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 12,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 13,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 14,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 16,
+      "horizon": 60,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 0,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 2,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 4,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 5,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 7,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 9,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 11,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 12,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 13,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 14,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 15,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 16,
+      "horizon": 120,
+      "model": "arimax",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 4,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 8,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 13,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 1,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 3,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 4,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 6,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 9,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 12,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 14,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 15,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 5,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 5,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 6,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 8,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 9,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 11,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 12,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 15,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 20,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 2,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 3,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 4,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 5,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 6,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 8,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 11,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 12,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 15,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 60,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 2,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 3,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 4,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 5,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 6,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 8,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 10,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 11,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 12,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 15,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 120,
+      "model": "var",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 0,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 1,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 2,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 3,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 4,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 5,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 6,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 7,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 8,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 9,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 10,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 11,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 12,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 13,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 14,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 15,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 16,
+      "horizon": 1,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 0,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 1,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 2,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 3,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 4,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 5,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 6,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 7,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 8,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 9,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 10,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 11,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 12,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 13,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 14,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 15,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 16,
+      "horizon": 5,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 0,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 1,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 3,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 4,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 5,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 6,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 7,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 8,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 9,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 10,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 11,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 12,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 13,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 14,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 15,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 20,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 0,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 1,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 2,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 3,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 4,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 5,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 6,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 7,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 8,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 10,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 11,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 12,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 13,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 14,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 15,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 16,
+      "horizon": 60,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 0,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 1,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 2,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 3,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 4,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 5,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 6,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 7,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 8,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 10,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 11,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 12,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 13,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 14,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 15,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 120,
+      "model": "garch_t",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 11,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 16,
+      "horizon": 1,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 2,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 4,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 5,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 6,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 7,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 12,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 5,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 2,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 3,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 5,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 6,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 7,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 12,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 13,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 20,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 1,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 2,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 3,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 4,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 5,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 6,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 7,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 8,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 10,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 11,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 12,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 13,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 14,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 60,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 0,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 1,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 2,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 3,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 4,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 5,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 6,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 7,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 8,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 9,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 10,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 11,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 12,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 14,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 15,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 16,
+      "horizon": 120,
+      "model": "lgbm",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 1,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 3,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 7,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 12,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 1,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 0,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 1,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 2,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 3,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 4,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 6,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 7,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 9,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 12,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 5,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 1,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 2,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 3,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 4,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 6,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 7,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 10,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 12,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 16,
+      "horizon": 20,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 0,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 1,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 2,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 3,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 4,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 5,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 6,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 7,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 8,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 10,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 12,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 13,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 14,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 1,
+      "fold": 16,
+      "horizon": 60,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 0,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 1,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 2,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 3,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 4,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 5,
+      "fold": 5,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 6,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 7,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 8,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 9,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 10,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 11,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 2,
+      "fold": 12,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 13,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 4,
+      "fold": 14,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 0,
+      "fold": 15,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "config_index": 3,
+      "fold": 16,
+      "horizon": 120,
+      "model": "xgb",
+      "n_nonfinite_search": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "selection_criterion": "per fold, on that fold's own search segment only: residual_t models minimize search MSE of loc; native-distribution models (garch_t, arimax) minimize search mean NLL of their native distribution; ties break to the earliest config in baseline.yaml order",
+  "snapshot": {
+    "data_path": "data/clean/s0_v3/dataset.parquet",
+    "manifest_path": "data/manifests/s0_v3.json",
+    "rows_pre_p": 6159,
+    "rows_total": 6645,
+    "sha256": "6cdfcfbd526dde97fdd76a52eab18bbff5ade46bc320d3e8725a171e16ec8425",
+    "version": "s0_v3"
+  },
+  "snapshot_sha256": "6cdfcfbd526dde97fdd76a52eab18bbff5ade46bc320d3e8725a171e16ec8425",
+  "snapshot_version": "s0_v3",
+  "started_at": "2026-12-20T04:46:25+00:00",
+  "unconverged": {
+    "arimax": {
+      "refit_fits": 26,
+      "refit_total": 85,
+      "selection_fits": 177,
+      "selection_total": 510
+    },
+    "elastic_net": {
+      "refit_fits": 0,
+      "refit_total": 85,
+      "selection_fits": 0,
+      "selection_total": 510
+    },
+    "garch_t": {
+      "refit_fits": 0,
+      "refit_total": 85,
+      "selection_fits": 0,
+      "selection_total": 510
+    },
+    "hist_mean": {
+      "refit_fits": 0,
+      "refit_total": 85,
+      "selection_fits": 0,
+      "selection_total": 85
+    },
+    "lgbm": {
+      "refit_fits": 0,
+      "refit_total": 85,
+      "selection_fits": 0,
+      "selection_total": 510
+    },
+    "rw": {
+      "refit_fits": 0,
+      "refit_total": 85,
+      "selection_fits": 0,
+      "selection_total": 85
+    },
+    "var": {
+      "refit_fits": 0,
+      "refit_total": 85,
+      "selection_fits": 0,
+      "selection_total": 510
+    },
+    "xgb": {
+      "refit_fits": 0,
+      "refit_total": 85,
+      "selection_fits": 0,
+      "selection_total": 510
+    }
+  }
+}
