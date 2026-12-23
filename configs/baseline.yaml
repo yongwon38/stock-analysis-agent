@@ -7,10 +7,10 @@ lookback: 60                         # L: lookback window (trading days)
 lags: [0, 1, 2, 4, 9, 19, 39, 59]    # lag positions within the L window used by the tabular "lag" models
 
 # --batch mapping for src/tchin/train/run_p0.py (design §3). Batch 1 runs in a process pool; batch 2 (deep, GPU)
-# runs sequentially and has no implementation yet (later task: add to the runner registry and to `models`).
+# runs sequentially.
 batches:
   1: [rw, hist_mean, elastic_net, arimax, var, garch_t, lgbm, xgb]
-  2: [dlinear, tcn, patchtst, itransformer, timexer]
+  2: [tcn, itransformer, timexer]    # dlinear, patchtst: deferred by the user (DEVIATIONS.md SPEC-§8.2-01)
 
 models:
   rw:
@@ -59,6 +59,30 @@ models:
     - {max_depth: 4, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, device: cuda}
     - {max_depth: 6, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, device: cuda}
     - {max_depth: 6, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, device: cuda}
+
+  # Batch 2 (design §8.7): neuralforecast networks; keys not listed here keep the library defaults.
+  # max_steps is a cap above the library default (1000); early stopping on the search segment ends the fit.
+  tcn:
+    - {encoder_hidden_size: 32, decoder_hidden_size: 32, lr: 0.0003, batch_size: 128, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {encoder_hidden_size: 32, decoder_hidden_size: 32, lr: 0.001, batch_size: 128, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {encoder_hidden_size: 64, decoder_hidden_size: 64, lr: 0.0003, batch_size: 128, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {encoder_hidden_size: 64, decoder_hidden_size: 64, lr: 0.001, batch_size: 128, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {encoder_hidden_size: 128, decoder_hidden_size: 128, lr: 0.0003, batch_size: 128, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {encoder_hidden_size: 128, decoder_hidden_size: 128, lr: 0.001, batch_size: 128, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+  itransformer:
+    - {hidden_size: 128, d_ff: 512, lr: 0.0003, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {hidden_size: 128, d_ff: 512, lr: 0.001, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {hidden_size: 256, d_ff: 1024, lr: 0.0003, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {hidden_size: 256, d_ff: 1024, lr: 0.001, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {hidden_size: 512, d_ff: 2048, lr: 0.0003, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {hidden_size: 512, d_ff: 2048, lr: 0.001, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+  timexer:
+    - {hidden_size: 128, d_ff: 512, lr: 0.0003, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {hidden_size: 128, d_ff: 512, lr: 0.001, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {hidden_size: 256, d_ff: 1024, lr: 0.0003, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {hidden_size: 256, d_ff: 1024, lr: 0.001, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {hidden_size: 512, d_ff: 2048, lr: 0.0003, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
+    - {hidden_size: 512, d_ff: 2048, lr: 0.001, batch_size: 32, max_steps: 3000, val_every: 50, patience: 5, seed: 0}
 
 # REQ: SPEC-§8.2-11 ("최소 3개 seed는 pilot 기준"). DEVIATIONS.md 2026-12-23 (user): batch-1 tree models run ONE
 # seed. The seed-averaging path stays in the runner (a list of N seeds -> mean of the N seed forecasts, used for

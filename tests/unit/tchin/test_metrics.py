@@ -214,3 +214,32 @@ def test_nan_ignored_in_bootstrap_and_hac():
     assert hac_mean_test(x, lag=1)["mean"] == pytest.approx(np.nanmean(x))
     lo, hi = block_bootstrap_ci(x, 2, n_boot=200)
     assert np.isfinite(lo) and np.isfinite(hi)
+
+
+def test_direction_metrics_known():
+    # REQ: PAPER-§7.2-05
+    from src.tchin.evaluation.forecast import direction_metrics
+
+    y = np.array([1.0, 1.0, 1.0, -1.0, -1.0, 0.0])
+    yh = np.array([1.0, 1.0, -1.0, -1.0, 1.0, 1.0])  # last pair excluded (flat outcome)
+    d = direction_metrics(y, yh, h=1)
+    assert d["dir_n"] == 5
+    assert d["dir_hit_rate"] == pytest.approx(3 / 5) == directional_accuracy(y, yh)
+    assert d["dir_always_up_rate"] == pytest.approx(3 / 5)
+    assert d["dir_hit_edge"] == pytest.approx(0.0)
+    assert d["dir_hit_rate_when_up"] == pytest.approx(2 / 3)
+    assert d["dir_hit_rate_when_down"] == pytest.approx(1 / 2)
+    assert d["dir_balanced_accuracy"] == pytest.approx((2 / 3 + 1 / 2) / 2)
+    assert d["dir_precision_up"] == pytest.approx(2 / 3)
+    assert d["dir_precision_down"] == pytest.approx(1 / 2)
+
+
+def test_direction_metrics_constant_up_and_no_direction():
+    from src.tchin.evaluation.forecast import direction_metrics
+
+    y = np.where(np.arange(100) % 3 == 0, -1.0, 1.0)
+    up = direction_metrics(y, np.ones(100), h=5)
+    assert (up["dir_hit_edge"], up["dir_hit_edge_ci_lo"], up["dir_hit_edge_ci_hi"]) == (0.0, 0.0, 0.0)
+    assert up["dir_balanced_accuracy"] == 0.5
+    none = direction_metrics(y, np.zeros(100), h=5)
+    assert none["dir_n"] == 0 and np.isnan(none["dir_hit_rate"])

@@ -75,3 +75,32 @@ def mcc(y, yhat) -> float:
     fn = float(np.sum((s > 0) & (sh < 0)))
     den = np.sqrt((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn))
     return 0.0 if den == 0 else float((tp * tn - fp * fn) / den)
+
+
+def direction_metrics(y, yhat, h: int, n_boot: int = 2000, seed: int = 0) -> dict:
+    """Binary up/down evaluation at horizon h against the constant "always up" call.
+
+    # REQ: PAPER-§7.2-05 (Directional Accuracy / MCC per horizon); the always-up comparison is a user addition.
+    Inputs are date-ordered. Pairs with y == 0 or yhat == 0 have no direction and are excluded.
+    ``dir_hit_edge`` = hit rate - always-up hit rate on the same rows, with a circular block bootstrap CI
+    (block max(5, h), because h-day labels overlap). ``dir_balanced_accuracy`` is the mean of the hit rates
+    on up and on down outcomes: 0.5 for any constant call. ``dir_hit_rate_when_*`` are the recalls;
+    ``dir_precision_up`` / ``_down`` are the shares of up / down calls that came true.
+    """
+    from src.tchin.evaluation.bootstrap import block_bootstrap_ci
+
+    s, sh = _sign_pairs(y, yhat)
+    keys = ("dir_hit_rate", "dir_always_up_rate", "dir_hit_edge", "dir_hit_edge_ci_lo", "dir_hit_edge_ci_hi",
+            "dir_hit_rate_when_up", "dir_hit_rate_when_down", "dir_balanced_accuracy", "dir_called_up_rate",
+            "dir_precision_up", "dir_precision_down")
+    if s.size == 0:
+        return {"dir_n": 0, **dict.fromkeys(keys, float("nan"))}
+    hit, up = (s == sh).astype(float), (s > 0).astype(float)
+    lo, hi = block_bootstrap_ci(hit - up, block_len=max(5, int(h)), n_boot=n_boot, seed=seed)
+    on_up = float(hit[s > 0].mean()) if (s > 0).any() else float("nan")
+    on_down = float(hit[s < 0].mean()) if (s < 0).any() else float("nan")
+    prec_up = float(hit[sh > 0].mean()) if (sh > 0).any() else float("nan")
+    prec_down = float(hit[sh < 0].mean()) if (sh < 0).any() else float("nan")
+    vals = (hit.mean(), up.mean(), (hit - up).mean(), lo, hi, on_up, on_down, (on_up + on_down) / 2,
+            (sh > 0).mean(), prec_up, prec_down)
+    return {"dir_n": int(s.size), **{k: float(v) for k, v in zip(keys, vals, strict=True)}}

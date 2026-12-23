@@ -67,6 +67,7 @@ from src.tchin.models.baselines import (
     prepare_X,
     slice_block,
 )
+from src.tchin.models.baselines.base import TARGET_RET, fit_residual_t
 from src.tchin.train import manifest as mf
 from src.tchin.train.walk_forward import Fold, assert_pre_p, label_mask, make_folds, segment_masks
 
@@ -76,9 +77,10 @@ DEFAULT_SPLITS = REPO_ROOT / "configs" / "splits.yaml"
 DEFAULT_DATA_ROOT = REPO_ROOT / "data"
 DEFAULT_OUT_ROOT = REPO_ROOT / "experiments"
 
-# Model registry: names the runner can build. Batch 2 (deep, GPU) models are added here by a later task and
-# run sequentially (see ``run_p0``: batch 2 forces n_jobs = 1).
-REGISTRY: tuple[str, ...] = BATCH1
+# Model registry: names the runner can build. Batch 2 (deep, GPU) runs sequentially in-process (n_jobs = 1).
+# DLinear and PatchTST are deferred by the user (DEVIATIONS.md SPEC-§8.2-01, 2026-12-23).
+DEEP_MODELS: tuple[str, ...] = ("tcn", "itransformer", "timexer")
+REGISTRY: tuple[str, ...] = BATCH1 + DEEP_MODELS
 LAG_MODELS: tuple[str, ...] = ("elastic_net", "lgbm", "xgb")  # build_baseline takes ``lags`` for these
 BENCHMARK = "hist_mean"  # SPEC-§8.1-09 "역사 평균 대비"
 PRIMARY_HORIZONS: tuple[int, ...] = (1, 60, 120)  # design §6 (SPEC-§8.1-09 example adopted as primary)
@@ -116,6 +118,7 @@ class RunContext:
     models: list[str]
     grids: dict[str, list[dict]]
     lags: tuple[int, ...]
+    lookback: int
     dist_sources: dict[str, str]
     batch: int
     snapshot: dict
@@ -173,8 +176,8 @@ def _resolve_models(batch: int, requested: Sequence[str] | None, batches: dict[i
     missing = [m for m in models if m not in REGISTRY]
     if missing:
         raise NotImplementedError(
-            f"models {missing} have no implementation in the runner registry yet (batch 2 deep models are a "
-            f"later task; they will run sequentially)")
+            f"models {missing} have no implementation in the runner registry (dlinear and patchtst are deferred, "
+            f"see DEVIATIONS.md SPEC-§8.2-01)")
     return models
 
 
@@ -213,12 +216,12 @@ def prepare_context(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence
 
     seeds = {m: tuple(v) for m, v in bcfg.seeds.items() if m in model_list}
     n_seed_cols = max([len(v) for v in bcfg.seeds.values()], default=0)
-    dist_sources = {m: build_baseline(m, _params(m, bcfg.models[m][0], cfg.horizons[0], bcfg.lags,
+    dist_sources = {m: "residual_t" if m in DEEP_MODELS else build_baseline(m, _params(m, bcfg.models[m][0], cfg.horizons[0], bcfg.lags,
                                                  seeds.get(m))).dist_source
                     for m in model_list}
     return RunContext(
         frame=frame, dates=dates, feature_columns=features, cfg=cfg, folds=folds, models=model_list,
-        grids={m: bcfg.models[m] for m in model_list}, lags=bcfg.lags, dist_sources=dist_sources,
+        grids={m: bcfg.models[m] for m in model_list}, lags=bcfg.lags, lookback=bcfg.lookback, dist_sources=dist_sources,
         batch=int(batch),
         snapshot={"version": snapshot, "sha256": sha, "manifest_path": _rel(manifest_path),
                   "data_path": _rel(data_path), "rows_total": int(len(raw)), "rows_pre_p": int(len(frame))},
@@ -285,10 +288,57 @@ def _labels(ctx: RunContext, h: int, ok: np.ndarray) -> pd.Series:
     return pd.Series(np.where(ok, y, np.nan), index=ctx.frame.index, name=f"y_h{h}")
 
 
+# ---------------------------------------------------------------- deep models (batch 2)
+
+_DEEP_CACHE: dict = {}
+
+
+def _deep_fit(ctx: RunContext, model: str, ci: int, fold: Fold, phase: str) -> dict:
+    """One joint fit for all horizons, cached so the per-horizon units share it (in-process runs only).
+
+    "search": fit on train rows, early stopping on the search segment, forecasts for train ∪ search rows.
+    "refit": fit on train ∪ search for the step count found by "search", forecasts up to the confirm end.
+    Labels are masked per horizon with the same masks as batch 1. ``new_seconds`` is non-zero only on the call
+    that trained the network, so the run's timing counts each fit once.
+    """
+    # REQ: SPEC-§8.1-01, SPEC-§8.1-02, SPEC-§8.1-03, SPEC-§1.2-02
+    from src.tchin.models.baselines import deep
+
+    key = (ctx.token, model, ci, fold.fold_id, phase)
+    if key in _DEEP_CACHE:
+        return {**_DEEP_CACHE[key], "new_seconds": 0.0}
+    t0 = time.perf_counter()
+    params = ctx.grids[model][ci]
+    train_kw = {k: params[k] for k in deep.TRAIN_KEYS if k in params}
+    arch = {k: v for k, v in params.items() if k not in deep.TRAIN_KEYS}
+    tr, se, cf = _pos(ctx, fold.train), _pos(ctx, fold.search), _pos(ctx, fold.confirm)
+    a, c, e = int(tr[0]), int(se[-1]) + 1, int(cf[-1]) + 1
+    refit = phase == "refit"
+    X = _prepared(ctx, fold, "train_search" if refit else "train").to_numpy(dtype=np.float32)
+    fit_y, val_y = [], []
+    for h in ctx.horizons:
+        y = ctx.frame[f"y_h{h}"].to_numpy(dtype=float)
+        masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
+        fit_y.append(np.where(refit_mask(ctx, fold, h) if refit else masks["train"], y, np.nan)[a:c])
+        val_y.append(np.where(masks["search"], y, np.nan)[a:c])
+    if refit:
+        first = _DEEP_CACHE[(ctx.token, model, ci, fold.fold_id, "search")]
+        train_kw["max_steps"] = first["best_step"]
+    fit = deep.fit_network(model, X[a:c], np.column_stack(fit_y), None if refit else np.column_stack(val_y),
+                           target=ctx.feature_columns.index(TARGET_RET), lookback=ctx.lookback, arch=arch,
+                           **train_kw)
+    loc = deep.forecast_block(fit, X[a : e if refit else c], ctx.lookback)
+    out = {"loc": loc, "best_step": fit.best_step,
+           "converged": first["converged"] if refit else fit.stopped_early}
+    _DEEP_CACHE[key] = out
+    return {**out, "new_seconds": time.perf_counter() - t0}
+
+
 def phase_a_unit(ctx: RunContext, unit: tuple[str, int, int]) -> list[dict]:
     """Selection fits of one (model, config, horizon) across all folds: fit on train, score on search."""
     # REQ: SPEC-§8.1-01, PAPER-§7.2-02
     model_name, ci, h = unit
+    is_deep = model_name in DEEP_MODELS
     params = ctx.grids[model_name][ci]
     y = ctx.frame[f"y_h{h}"].to_numpy(dtype=float)
     out = []
@@ -297,12 +347,19 @@ def phase_a_unit(ctx: RunContext, unit: tuple[str, int, int]) -> list[dict]:
         a, b, c = int(tr[0]), int(tr[-1]) + 1, int(se[-1]) + 1
         masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
         fit_ok = masks["train"] & np.isfinite(y)
-        model = build_baseline(model_name, _params(model_name, params, h, ctx.lags, ctx.seeds.get(model_name)))
-        X = _prepared(ctx, fold, "train", getattr(model, "winsorize_input", True))
-        t0 = time.perf_counter()
-        model.fit(slice_block(X, a, b), _labels(ctx, h, fit_ok).iloc[a:b])
-        dist = model.predict(slice_block(X, a, c))
-        seconds = time.perf_counter() - t0
+        if is_deep:
+            d = _deep_fit(ctx, model_name, ci, fold, "search")
+            loc_all = d["loc"][:, ctx.horizons.index(h)]
+            dist = Dist("t", loc=loc_all, scale=np.ones(len(loc_all)), df=np.full(len(loc_all), 5.0))  # loc only
+            dist_source, converged, n_iter, seconds = "residual_t", d["converged"], d["best_step"], d["new_seconds"]
+        else:
+            model = build_baseline(model_name, _params(model_name, params, h, ctx.lags, ctx.seeds.get(model_name)))
+            X = _prepared(ctx, fold, "train", getattr(model, "winsorize_input", True))
+            t0 = time.perf_counter()
+            model.fit(slice_block(X, a, b), _labels(ctx, h, fit_ok).iloc[a:b])
+            dist = model.predict(slice_block(X, a, c))
+            seconds = time.perf_counter() - t0
+            dist_source, converged, n_iter = model.dist_source, model.converged_, model.n_iter_
         score_pos = np.flatnonzero(masks["search"] & np.isfinite(y))
         if score_pos.size == 0 or score_pos.min() < int(se[0]) or score_pos.max() >= c:
             raise RuntimeError(f"search scoring rows outside the search segment (fold {fold.fold_id})")
@@ -310,7 +367,7 @@ def phase_a_unit(ctx: RunContext, unit: tuple[str, int, int]) -> list[dict]:
         ys = y[score_pos]
         finite = np.isfinite(loc) & np.isfinite(scale)
         n_bad = int((~finite).sum())
-        if model.dist_source == "residual_t":
+        if dist_source == "residual_t":
             score = float(np.mean((ys - loc) ** 2)) if n_bad == 0 else float("inf")
         else:
             score = nll(ys, Dist(dist.family, loc, scale, df)) if n_bad == 0 else float("inf")
@@ -318,7 +375,7 @@ def phase_a_unit(ctx: RunContext, unit: tuple[str, int, int]) -> list[dict]:
             "fold": fold.fold_id, "score": score, "n_nonfinite": n_bad,
             "score_pos": score_pos.tolist(), "residuals": (ys - loc).tolist(),
             "fit_block": (a, b), "predict_block": (a, c),
-            "converged": bool(model.converged_), "n_iter": int(model.n_iter_), "seconds": seconds,
+            "converged": bool(converged), "n_iter": int(n_iter), "seconds": seconds,
         })
     return out
 
@@ -378,22 +435,32 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int],
         tr, se, cf = _pos(ctx, fold.train), _pos(ctx, fold.search), _pos(ctx, fold.confirm)
         a, c, e = int(tr[0]), int(se[-1]) + 1, int(cf[-1]) + 1
         masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
-        fit_ok = refit_mask(ctx, fold, h)
-        model = build_baseline(model_name, _params(model_name, params, h, ctx.lags, ctx.seeds.get(model_name)))
-        X = _prepared(ctx, fold, "train_search", getattr(model, "winsorize_input", True))
-        t0 = time.perf_counter()
-        model.fit(slice_block(X, a, c), _labels(ctx, h, fit_ok).iloc[a:c])
-        if model.dist_source == "residual_t":
-            model.set_residuals(np.asarray(resid, dtype=float))  # after the final refit (Task 8 contract)
-            if model.residual_source_ != "external":
-                raise RuntimeError("residual-t distribution is not fit on external search residuals")
-            residual_source = model.residual_source_
+        if model_name in DEEP_MODELS:
+            d = _deep_fit(ctx, model_name, ci, fold, "refit")
+            loc_all = d["loc"][:, ctx.horizons.index(h)]
+            s, nu = fit_residual_t(np.asarray(resid, dtype=float))  # train-only fit's search residuals
+            dist = Dist("t", loc=loc_all, scale=np.full(len(loc_all), s), df=np.full(len(loc_all), nu))
+            dist_source, residual_source, seed_points = "residual_t", "external", None
+            converged, n_iter = d["converged"], d["best_step"]
+            seconds.append(d["new_seconds"])
         else:
-            residual_source = "native"
-        block = slice_block(X, a, e)
-        dist = model.predict(block)
-        seed_points = model.predict_seed_points(block) if hasattr(model, "predict_seed_points") else None
-        seconds.append(time.perf_counter() - t0)
+            fit_ok = refit_mask(ctx, fold, h)
+            model = build_baseline(model_name, _params(model_name, params, h, ctx.lags, ctx.seeds.get(model_name)))
+            X = _prepared(ctx, fold, "train_search", getattr(model, "winsorize_input", True))
+            t0 = time.perf_counter()
+            model.fit(slice_block(X, a, c), _labels(ctx, h, fit_ok).iloc[a:c])
+            if model.dist_source == "residual_t":
+                model.set_residuals(np.asarray(resid, dtype=float))  # after the final refit (Task 8 contract)
+                if model.residual_source_ != "external":
+                    raise RuntimeError("residual-t distribution is not fit on external search residuals")
+                residual_source = model.residual_source_
+            else:
+                residual_source = "native"
+            block = slice_block(X, a, e)
+            dist = model.predict(block)
+            seed_points = model.predict_seed_points(block) if hasattr(model, "predict_seed_points") else None
+            seconds.append(time.perf_counter() - t0)
+            dist_source, converged, n_iter = model.dist_source, model.converged_, model.n_iter_
         keep = np.flatnonzero(masks["confirm"] & np.isfinite(y))
         if keep.size == 0 or keep.min() < int(cf[0]) or keep.max() >= e:
             raise RuntimeError(f"confirm rows outside the confirm segment (fold {fold.fold_id})")
@@ -414,9 +481,9 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int],
                 "model": model_name, "horizon": int(h), "fold": int(fold.fold_id), "date": ctx.dates[p],
                 "y": float(y[p]), "loc": float(loc[j]), "scale": float(scale[j]),
                 "df": float("nan") if df is None else float(df[j]), "family": dist.family,
-                "dist_source": model.dist_source, "residual_source": residual_source,
+                "dist_source": dist_source, "residual_source": residual_source,
                 "chosen_params": chosen_json, "config_index": int(ci),
-                "converged": bool(model.converged_), "n_iter": int(model.n_iter_),
+                "converged": bool(converged), "n_iter": int(n_iter),
                 **{col: float(seed_loc[k, j]) for k, col in enumerate(ctx.seed_columns)},
             })
     return rows, seconds
@@ -651,6 +718,7 @@ def compute_metrics(pred: pd.DataFrame, ctx: RunContext) -> pd.DataFrame:
                    "n_unconverged_fits": int((~g.groupby("fold")["converged"].first()).sum())}
             row.update(_differential_cols("se_diff", (y - loc) ** 2 - (y - lb) ** 2, h))
             row.update(_differential_cols("nll_diff", rn_m - rn_b, h))
+            row.update(fc.direction_metrics(y, loc, h, n_boot=N_BOOT, seed=BOOT_SEED))
             # auxiliary non-overlapping evaluation (SPEC-§8.1-08)
             sel = np.asarray(pd.DatetimeIndex(g["date"]).isin(sub))
             row["n_nonoverlap"] = int(sel.sum())
@@ -667,6 +735,10 @@ PRIMARY_COLS = ["dist_source", "n", "r2_oos", "se_diff_ci_lo", "se_diff_ci_hi", 
 AUX_COLS = ["mae", "rmse", "crps", "coverage_50", "coverage_80", "coverage_90", "coverage_95", "pit_ks_stat",
             "pit_ks_pvalue", "directional_accuracy", "mcc", "direction_excluded", "n_nonoverlap",
             "r2_oos_nonoverlap", "mae_nonoverlap", "rmse_nonoverlap", "n_unconverged_fits"]
+
+DIRECTION_COLS = ["dir_n", "dir_hit_rate", "dir_always_up_rate", "dir_hit_edge", "dir_hit_edge_ci_lo",
+                  "dir_hit_edge_ci_hi", "dir_hit_rate_when_up", "dir_hit_rate_when_down",
+                  "dir_balanced_accuracy", "dir_called_up_rate", "dir_precision_up", "dir_precision_down"]
 
 
 def fmt_number(v) -> str:
@@ -706,6 +778,9 @@ def render_summary(metrics_csv: Path, run_id: str, batch: int) -> str:
         lines += ["(no primary horizon in this run)", ""]
     for h in primary:
         lines += [f"### h={h}", "", *_table(metrics, h, PRIMARY_COLS), ""]
+    lines += ["## Direction (binary up/down) vs always calling up", ""]
+    for h in horizons:
+        lines += [f"### h={h}", "", *_table(metrics, h, DIRECTION_COLS), ""]
     lines += ["## Auxiliary", ""]
     for h in horizons:
         lines += [f"### h={h}", ""]
@@ -777,6 +852,9 @@ def run_p0(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence[str] | N
         n_jobs = max(1, (os.cpu_count() or 3) - 2)
     if int(batch) in SEQUENTIAL_BATCHES:
         n_jobs = 1  # batch 2 (deep, GPU) runs sequentially
+        from src.tchin.models.baselines.deep import resolve_device
+
+        resolve_device()  # no silent CPU fallback: raise before any work if CUDA is missing
     ctx = prepare_context(snapshot=snapshot, batch=batch, models=models, baseline_path=baseline_path,
                           splits_path=splits_path, data_root=data_root)
     git = mf.git_info()

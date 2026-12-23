@@ -22,6 +22,7 @@ from src.tchin.models.baselines import (
     slice_block,
 )
 from src.tchin.models.baselines.base import TARGET_RET
+from src.tchin.models.baselines.deep import BATCH2
 from src.tchin.models.baselines.econometric import VARModel
 
 N, N_TRAIN = 300, 200
@@ -220,8 +221,8 @@ def test_same_feature_matrix_for_all():
 
 def test_grid_budget_equal():
     cfg = load_baseline_config()
-    assert set(cfg.models) == set(BATCH1)
-    for name in TUNABLE:
+    assert set(cfg.models) == set(BATCH1) | set(BATCH2)
+    for name in (*TUNABLE, *BATCH2):  # equal tuning budget for the deep models too
         assert len(cfg.models[name]) == 6, name
     for name in ("rw", "hist_mean"):
         assert cfg.models[name] == [{}], name

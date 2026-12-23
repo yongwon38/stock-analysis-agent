@@ -30,7 +30,7 @@ lookback: 60
 lags: [0, 1, 4, 9]
 batches:
   1: [rw, hist_mean, elastic_net, arimax, var, garch_t, lgbm, xgb]
-  2: [dlinear, tcn, patchtst, itransformer, timexer]
+  2: [dlinear, tcn, patchtst, itransformer, timexer]  # dlinear, patchtst: deferred, not in the registry
 models:
   rw:
     - {}
@@ -332,8 +332,8 @@ def test_labels_ending_in_p_removed_at_load(ctx):
         assert np.isnan(y[-h:]).all()
 
 
-def test_batch2_not_implemented(env):
-    with pytest.raises(NotImplementedError):
+def test_deferred_deep_models_refused(env):  # dlinear, patchtst: DEVIATIONS.md SPEC-§8.2-01
+    with pytest.raises(NotImplementedError, match="deferred"):
         rp.prepare_context(snapshot=env["version"], batch=2, models=None, baseline_path=env["baseline"],
                            splits_path=env["splits"], data_root=env["data"])
 
