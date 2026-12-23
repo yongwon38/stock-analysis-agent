@@ -1,0 +1,41 @@
+# T-CHIN Pure: P1 (temporal additive), P2 (lag-aware low-rank pairs), P3 (signed regime gate).
+# REQ: SPEC-§8.2-02~04, SPEC-§2.1-08 (L 60/120/250, q 4/8/16, R 4/8/16), SPEC-§9-02 (L 120, q 8, R 8, B 32~128, AdamW)
+# Run: python -m src.tchin.train.run_p0 --batch 3 --baseline-config configs/pure.yaml
+#
+# Same folds, rows, labels, inputs and metrics as P0. The grid starts at the SPEC-§9-02 setting and moves one of
+# L, q, R at a time over the SPEC-§2.1-08 values, plus one stronger-shrinkage config. lr and the penalty range were
+# chosen on fold 0's search segment only (before 2007-10-05, earlier than every confirm segment).
+# P0 used L = 60; here L is selected per fold and horizon on the search segment.
+lookback: 120
+lags: [0]            # unused here; read by the shared config loader
+batches:
+  3: [hist_mean, tchin_p1, tchin_p2, tchin_p3]
+models:
+  hist_mean: [{}]
+  tchin_p1:
+    - &p1base {pairs: false, lookback: 120, q: 8, rank: 8, lr: 3.0e-5, weight_decay: 1.0e-2, batch_size: 128, max_steps: 2000, val_every: 10, patience: 15, seed: 0, lambda_h: 0.1, lambda_2: 0.1, lambda_l: 0.1, lambda_g: 0.1}
+    - {<<: *p1base, lookback: 60}
+    - {<<: *p1base, lookback: 250}
+    - {<<: *p1base, q: 4}
+    - {<<: *p1base, q: 16}
+    - {<<: *p1base, rank: 4}
+    - {<<: *p1base, rank: 16}
+    - {<<: *p1base, lambda_h: 1.0, lambda_2: 1.0, lambda_l: 1.0, lambda_g: 1.0}
+  tchin_p2:
+    - &p2base {<<: *p1base, pairs: true}
+    - {<<: *p2base, lookback: 60}
+    - {<<: *p2base, lookback: 250}
+    - {<<: *p2base, q: 4}
+    - {<<: *p2base, q: 16}
+    - {<<: *p2base, rank: 4}
+    - {<<: *p2base, rank: 16}
+    - {<<: *p2base, lambda_h: 1.0, lambda_2: 1.0, lambda_l: 1.0, lambda_g: 1.0}
+  tchin_p3:
+    - &p3base {<<: *p2base, gate: signed, n_states: 4}
+    - {<<: *p3base, lookback: 60}
+    - {<<: *p3base, lookback: 250}
+    - {<<: *p3base, q: 4}
+    - {<<: *p3base, q: 16}
+    - {<<: *p3base, rank: 4}
+    - {<<: *p3base, rank: 16}
+    - {<<: *p3base, lambda_h: 1.0, lambda_2: 1.0, lambda_l: 1.0, lambda_g: 1.0}

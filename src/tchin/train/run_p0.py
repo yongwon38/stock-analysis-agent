@@ -73,6 +73,7 @@ from src.tchin.train.walk_forward import Fold, assert_pre_p, label_mask, make_fo
 
 REPO_ROOT = mf.REPO_ROOT
 DEFAULT_BASELINE = REPO_ROOT / "configs" / "baseline.yaml"
+TCHIN_GROUPS = REPO_ROOT / "configs" / "tchin_groups.yaml"
 DEFAULT_SPLITS = REPO_ROOT / "configs" / "splits.yaml"
 DEFAULT_DATA_ROOT = REPO_ROOT / "data"
 DEFAULT_OUT_ROOT = REPO_ROOT / "experiments"
@@ -87,11 +88,12 @@ PRIMARY_HORIZONS: tuple[int, ...] = (1, 60, 120)  # design §6 (SPEC-§8.1-09 ex
 COVERAGE_LEVELS: tuple[float, ...] = (0.5, 0.8, 0.9, 0.95)
 SENSITIVITY_LENS: tuple[int, ...] = (5, 20, 60, 120)
 N_BOOT, BOOT_SEED = 2000, 0
-SEQUENTIAL_BATCHES = {2}
+SEQUENTIAL_BATCHES = {2, 3}  # GPU, in-process
+TCHIN_PREFIX = "tchin"       # batch 3 (configs/pure.yaml): T-CHIN variants, native Student-t
 
 SELECTION_CRITERION = (
     "per fold, on that fold's own search segment only: residual_t models minimize search MSE of loc; "
-    "native-distribution models (garch_t, arimax) minimize search mean NLL of their native distribution; "
+    "native-distribution models (garch_t, arimax, tchin*) minimize search mean NLL of their native distribution; "
     "ties break to the earliest config in baseline.yaml order"
 )
 BLOCK_LEN_RULE = (
@@ -103,6 +105,10 @@ THREAD_VARS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NU
 N_WARNING_MESSAGES = 5  # unique messages kept per warning category in the manifest
 
 log = logging.getLogger(__name__)
+
+
+def is_tchin(model: str) -> bool:
+    return model.startswith(TCHIN_PREFIX)
 
 
 # ---------------------------------------------------------------- context
@@ -173,7 +179,7 @@ def _resolve_models(batch: int, requested: Sequence[str] | None, batches: dict[i
     models = [m for m in order if m in chosen]
     if BENCHMARK not in models:  # the R²_OOS / NLL benchmark is always run (ruling R3)
         models.append(BENCHMARK)
-    missing = [m for m in models if m not in REGISTRY]
+    missing = [m for m in models if m not in REGISTRY and not is_tchin(m)]
     if missing:
         raise NotImplementedError(
             f"models {missing} have no implementation in the runner registry (dlinear and patchtst are deferred, "
@@ -216,7 +222,7 @@ def prepare_context(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence
 
     seeds = {m: tuple(v) for m, v in bcfg.seeds.items() if m in model_list}
     n_seed_cols = max([len(v) for v in bcfg.seeds.values()], default=0)
-    dist_sources = {m: "residual_t" if m in DEEP_MODELS else build_baseline(m, _params(m, bcfg.models[m][0], cfg.horizons[0], bcfg.lags,
+    dist_sources = {m: "native" if is_tchin(m) else "residual_t" if m in DEEP_MODELS else build_baseline(m, _params(m, bcfg.models[m][0], cfg.horizons[0], bcfg.lags,
                                                  seeds.get(m))).dist_source
                     for m in model_list}
     return RunContext(
@@ -334,6 +340,48 @@ def _deep_fit(ctx: RunContext, model: str, ci: int, fold: Fold, phase: str) -> d
     return {**out, "new_seconds": time.perf_counter() - t0}
 
 
+def _tchin_fit(ctx: RunContext, model: str, ci: int, fold: Fold, phase: str) -> dict:
+    """T-CHIN counterpart of ``_deep_fit``: same rows, masks, phases and cache; the forecast is a full Student-t."""
+    # REQ: SPEC-§8.1-01, SPEC-§8.1-02, SPEC-§8.1-03, SPEC-§1.2-06, SPEC-§3.2-01
+    from src.tchin.model.temporal_basis import load_layout
+    from src.tchin.models.baselines.deep import resolve_device
+    from src.tchin.train.fit import fit_tchin
+
+    key = (ctx.token, model, ci, fold.fold_id, phase)
+    if key in _DEEP_CACHE:
+        return {**_DEEP_CACHE[key], "new_seconds": 0.0}
+    t0 = time.perf_counter()
+    params = dict(ctx.grids[model][ci])
+    tr, se, cf = _pos(ctx, fold.train), _pos(ctx, fold.search), _pos(ctx, fold.confirm)
+    a, b, c, e = int(tr[0]), int(tr[-1]) + 1, int(se[-1]) + 1, int(cf[-1]) + 1
+    refit = phase == "refit"
+    end, basis_end = (e, c) if refit else (c, b)
+    X = _prepared(ctx, fold, "train_search" if refit else "train").to_numpy(dtype=np.float32)[a:end]
+    missing = ctx.frame[ctx.feature_columns].isna().to_numpy()[a:end]
+    fit_y, val_y = [], []
+    for h in ctx.horizons:
+        y = ctx.frame[f"y_h{h}"].to_numpy(dtype=float)
+        masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
+        fit_y.append(np.where(refit_mask(ctx, fold, h) if refit else masks["train"], y, np.nan)[a:end])
+        val_y.append(np.where(masks["search"], y, np.nan)[a:end])
+    if refit:
+        first = _DEEP_CACHE[(ctx.token, model, ci, fold.fold_id, "search")]
+        params["max_steps"] = first["best_step"]
+    fit = fit_tchin(X, missing, np.arange(basis_end - a), np.column_stack(fit_y),
+                    None if refit else np.column_stack(val_y), load_layout(ctx.feature_columns), params,
+                    resolve_device())
+    loc, scale, df = fit.forecast()
+    out = {"loc": loc, "scale": scale, "df": df, "best_step": fit.best_step,
+           "converged": first["converged"] if refit else fit.stopped_early}
+    _DEEP_CACHE[key] = out
+    return {**out, "new_seconds": time.perf_counter() - t0}
+
+
+def _tchin_dist(d: dict, k: int) -> Dist:
+    loc = d["loc"][:, k]
+    return Dist("t", loc=loc, scale=d["scale"][:, k], df=np.full(len(loc), d["df"][k]))
+
+
 def phase_a_unit(ctx: RunContext, unit: tuple[str, int, int]) -> list[dict]:
     """Selection fits of one (model, config, horizon) across all folds: fit on train, score on search."""
     # REQ: SPEC-§8.1-01, PAPER-§7.2-02
@@ -347,7 +395,11 @@ def phase_a_unit(ctx: RunContext, unit: tuple[str, int, int]) -> list[dict]:
         a, b, c = int(tr[0]), int(tr[-1]) + 1, int(se[-1]) + 1
         masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
         fit_ok = masks["train"] & np.isfinite(y)
-        if is_deep:
+        if is_tchin(model_name):
+            d = _tchin_fit(ctx, model_name, ci, fold, "search")
+            dist = _tchin_dist(d, ctx.horizons.index(h))
+            dist_source, converged, n_iter, seconds = "native", d["converged"], d["best_step"], d["new_seconds"]
+        elif is_deep:
             d = _deep_fit(ctx, model_name, ci, fold, "search")
             loc_all = d["loc"][:, ctx.horizons.index(h)]
             dist = Dist("t", loc=loc_all, scale=np.ones(len(loc_all)), df=np.full(len(loc_all), 5.0))  # loc only
@@ -435,7 +487,13 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int],
         tr, se, cf = _pos(ctx, fold.train), _pos(ctx, fold.search), _pos(ctx, fold.confirm)
         a, c, e = int(tr[0]), int(se[-1]) + 1, int(cf[-1]) + 1
         masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
-        if model_name in DEEP_MODELS:
+        if is_tchin(model_name):
+            d = _tchin_fit(ctx, model_name, ci, fold, "refit")
+            dist = _tchin_dist(d, ctx.horizons.index(h))
+            dist_source, residual_source, seed_points = "native", "native", None
+            converged, n_iter = d["converged"], d["best_step"]
+            seconds.append(d["new_seconds"])
+        elif model_name in DEEP_MODELS:
             d = _deep_fit(ctx, model_name, ci, fold, "refit")
             loc_all = d["loc"][:, ctx.horizons.index(h)]
             s, nu = fit_residual_t(np.asarray(resid, dtype=float))  # train-only fit's search residuals
@@ -897,7 +955,9 @@ def run_p0(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence[str] | N
             "argv": argv, "timing": extra["timing"], "warnings": extra["warnings"],
             "config_files": {"baseline": {"path": _rel(ctx.baseline_path),
                                           "sha256_lf": mf.sha256_lf(ctx.baseline_path)},
-                             "splits": {"path": _rel(ctx.splits_path), "sha256_lf": mf.sha256_lf(ctx.splits_path)}},
+                             "splits": {"path": _rel(ctx.splits_path), "sha256_lf": mf.sha256_lf(ctx.splits_path)},
+                             **({"tchin_groups": {"path": _rel(TCHIN_GROUPS), "sha256_lf": mf.sha256_lf(TCHIN_GROUPS)}}
+                                if any(is_tchin(m) for m in ctx.models) else {})},
         }
         manifest["finished_at"] = mf.utc_now()
         mf.write_json(tmp / "manifest.json", manifest)
@@ -914,7 +974,7 @@ def run_p0(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence[str] | N
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="P0 baselines: nested walk-forward search/confirm (P never used)")
     ap.add_argument("--snapshot", default="s0_v4")
-    ap.add_argument("--batch", type=int, choices=(1, 2), default=1)
+    ap.add_argument("--batch", type=int, choices=(1, 2, 3), default=1)
     ap.add_argument("--models", nargs="+", default=None)
     ap.add_argument("--run-id", default=None)
     ap.add_argument("--n-jobs", type=int, default=None, help="default: os.cpu_count() - 2")

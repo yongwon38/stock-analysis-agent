@@ -1,0 +1,54 @@
+# T-CHIN variable groups (p) and regime context. Shared by pure/lite/panel/hybrid.
+# REQ: SPEC-§1-04 (a group may hold raw, derived and mask features; p != d), SPEC-§9-02 (p = 20~40 groups)
+# REQ: SPEC-§2.3-03, PAPER-§3.3-01 (context excludes the pair's variables and their derived paths)
+version: 1
+# group: source-column stems (text before the first "__") that belong to it
+groups:
+  samsung: [kr_005930, kr_005930_open, kr_005930_high, kr_005930_low, kr_005930_close, kr_005930_volume, kr_005930_excess_kospi]
+  hynix: [kr_000660_close, kr_000660_volume]
+  kospi: [index_kospi_close]
+  kosdaq: [index_kosdaq_close]
+  kospi200: [index_kospi200_close]
+  nvda: [us_nvda_close, us_nvda_volume]
+  tsm: [us_tsm_close, us_tsm_volume]
+  asml: [us_asml_close, us_asml_volume]
+  aapl: [us_aapl_close, us_aapl_volume]
+  mu: [us_mu_close, us_mu_volume]
+  amd: [us_amd_close, us_amd_volume]
+  soxx: [us_soxx_close, us_soxx_volume]
+  smh: [us_smh_close, us_smh_volume]
+  soxl: [us_soxl_close, us_soxl_volume]
+  spy: [us_spy_close, us_spy_volume]
+  qqq: [us_qqq_close, us_qqq_volume]
+  sp500: [index_sp500_close]
+  nasdaq100: [index_nasdaq100_close]
+  dow: [index_dow_close]
+  sox: [index_sox_close]
+  vix: [index_vix_close]
+  usd_krw: [fx_usd_krw_close]
+  dxy: [fx_dxy_close]
+  jpy_krw: [fx_jpy_krw_close]
+  usd_jpy: [fx_usd_jpy_close]
+  eur_usd: [fx_eur_usd_close]
+  wti: [commodity_wti_close]
+  brent: [commodity_brent_close]
+  gold: [commodity_gold_close]
+  copper: [commodity_copper_close]
+  natural_gas: [commodity_natural_gas_close]
+  # 2y, 10y and their spread are one group: the spread is computed from the other two
+  ust_2y10y: [rate_us_2y_ust, rate_us_10y_ust, rate_us_2y_10y_spread_ust, rate_us_10y]
+  us_30y: [rate_us_30y]
+# Market state c: the "시장" and "거시" rows of the SPEC-§1.1 input table
+context_groups: [kospi, kosdaq, spy, qqq, usd_krw, dxy, vix, ust_2y10y]
+# If a group on the left is in the interaction, these context groups are masked too (same underlying, or one is
+# computed from the other)
+related_context:
+  samsung: [kospi]            # kr_005930_excess_kospi is computed from KOSPI
+  kospi200: [kospi]
+  sp500: [spy, vix]           # VIX is computed from S&P 500 options
+  spy: [vix]
+  nasdaq100: [qqq]
+  jpy_krw: [usd_krw]          # cross rate
+  usd_jpy: [dxy]              # DXY basket members
+  eur_usd: [dxy]
+  us_30y: [ust_2y10y]
