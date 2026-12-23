@@ -15,7 +15,9 @@ const NAMES = {
   tcn: "TCN",
   itransformer: "iTransformer",
   timexer: "TimeXer",
-  tchin: "T-CHIN"
+  tchin_p1: "T-CHIN P1 (변수별 효과)",
+  tchin_p2: "T-CHIN P2 (변수 간 관계)",
+  tchin_p3: "T-CHIN P3 (시장 상황 반영)"
 };
 const HORIZON_NOTE = { 1: "다음 거래일", 5: "약 1주", 20: "약 1개월", 60: "약 3개월", 120: "약 6개월" };
 
