@@ -26,7 +26,7 @@ Flow per model × horizon × fold (design §6, controller rulings R1–R6):
    after the refit; ``residual_source_ == "external"`` is asserted.
 4. confirm: predict one contiguous block from the train start through the confirm end; keep confirm samples.
 
-CLI: ``python -m src.tchin.train.run_p0 --snapshot s0_v3 --batch 1 [--models ...] [--run-id ...] [--n-jobs N]``
+CLI: ``python -m src.tchin.train.run_p0 --snapshot s0_v4 --batch 1 [--models ...] [--run-id ...] [--n-jobs N]``
 """
 from __future__ import annotations
 
@@ -178,7 +178,7 @@ def _resolve_models(batch: int, requested: Sequence[str] | None, batches: dict[i
     return models
 
 
-def prepare_context(*, snapshot: str = "s0_v3", batch: int = 1, models: Sequence[str] | None = None,
+def prepare_context(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence[str] | None = None,
                     baseline_path: str | Path = DEFAULT_BASELINE, splits_path: str | Path = DEFAULT_SPLITS,
                     data_root: str | Path = DEFAULT_DATA_ROOT) -> RunContext:
     baseline_path, splits_path, data_root = Path(baseline_path), Path(splits_path), Path(data_root)
@@ -758,7 +758,7 @@ def _seeds(ctx: RunContext) -> dict:
     return {"bootstrap": BOOT_SEED, "models": models}
 
 
-def run_p0(*, snapshot: str = "s0_v3", batch: int = 1, models: Sequence[str] | None = None,
+def run_p0(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence[str] | None = None,
            run_id: str | None = None, n_jobs: int | None = None,
            baseline_path: str | Path = DEFAULT_BASELINE, splits_path: str | Path = DEFAULT_SPLITS,
            data_root: str | Path = DEFAULT_DATA_ROOT, out_root: str | Path = DEFAULT_OUT_ROOT,
@@ -832,7 +832,7 @@ def run_p0(*, snapshot: str = "s0_v3", batch: int = 1, models: Sequence[str] | N
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="P0 baselines: nested walk-forward search/confirm (P never used)")
-    ap.add_argument("--snapshot", default="s0_v3")
+    ap.add_argument("--snapshot", default="s0_v4")
     ap.add_argument("--batch", type=int, choices=(1, 2), default=1)
     ap.add_argument("--models", nargs="+", default=None)
     ap.add_argument("--run-id", default=None)
