@@ -128,6 +128,45 @@ def test_prepare_X_zero_variance_and_untrained_columns():
     assert (X["late"] == 0).all()   # no train information: carries nothing
 
 
+def _winsor_frame(confirm_value=1000.0):
+    # train: 999 zeros and one 1 (near-constant); confirm rows carry an extreme value
+    n_train, n_conf = 1000, 20
+    v = np.zeros(n_train + n_conf)
+    v[500] = 1.0
+    v[n_train:] = confirm_value
+    df = pd.DataFrame({"x": v, "x__mask": np.zeros(len(v), dtype="int8"),
+                       "x__age": np.r_[np.arange(n_train) % 3, np.full(n_conf, 50.0)].astype(float)})
+    return df, df.index[:n_train]
+
+
+def test_prepare_x_winsorizes_with_train_quantiles():
+    # REQ: SPEC-§1.2-06, PAPER-§2.2-04 (winsorization bounds fit on the training fold only)
+    df, train = _winsor_frame()
+    X = prepare_X(df, train_index=train)
+    conf = X.drop(index=train)
+    for col in ("x", "x__age"):
+        assert conf[col].abs().max() <= X.loc[train, col].max() + 1e-12, col
+    meta = X.attrs["prepare_X"]
+    tr = df.loc[train]
+    for col in ("x", "x__age"):
+        assert meta["clip_lo"][col] == pytest.approx(float(np.nanquantile(tr[col], 0.005)))
+        assert meta["clip_hi"][col] == pytest.approx(float(np.nanquantile(tr[col], 0.995)))
+        clipped = tr[col].clip(meta["clip_lo"][col], meta["clip_hi"][col])
+        assert meta["mean"][col] == pytest.approx(float(clipped.mean()))
+        std = float(clipped.std(ddof=0))
+        assert meta["std"][col] == pytest.approx(std if std > 0 else 1.0)
+    assert "x__mask" not in meta["clip_lo"]
+    assert (X["x__mask"] == 0).all()
+
+
+def test_prepare_x_clip_bounds_train_only():
+    # REQ: SPEC-§1.2-06, PAPER-§2.2-04
+    a = prepare_X(*_winsor_frame(1000.0)).attrs["prepare_X"]
+    b = prepare_X(*_winsor_frame(-5e6)).attrs["prepare_X"]
+    for key in ("clip_lo", "clip_hi", "mean", "std"):
+        assert a[key] == b[key], key
+
+
 def test_same_feature_matrix_for_all():
     X, y = _train_test(5)
     cfg = load_baseline_config()

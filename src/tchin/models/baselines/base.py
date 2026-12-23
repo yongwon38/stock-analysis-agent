@@ -36,6 +36,7 @@ TARGET_RET = "kr_005930_close__ret"  # Samsung daily log return feature (log P_t
 BATCH1: tuple[str, ...] = ("rw", "hist_mean", "elastic_net", "arimax", "var", "garch_t", "lgbm", "xgb")
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parents[4] / "configs" / "baseline.yaml"
 DF_MIN, DF_MAX = 2.05, 1000.0
+WINSOR_Q_LO, WINSOR_Q_HI = 0.005, 0.995  # REQ: SPEC-§1.2-06, PAPER-§2.2-04 (train-fold winsorization)
 
 
 @runtime_checkable
@@ -99,7 +100,9 @@ def resolve_horizon(horizon: int | None, y: pd.Series) -> int:
 def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | None = None) -> pd.DataFrame:
     """The single input transform shared by every baseline (design §8.5, ruling R2).
 
-    - mean/std come from ``train_index`` rows only (NaN skipped, ddof=0);
+    - every numeric non-``__mask`` column (values and ages) is winsorized: clipped on all rows to the
+      0.005 / 0.995 quantiles of its non-NaN ``train_index`` values (bounds in ``clip_lo`` / ``clip_hi``);
+    - mean/std come from the clipped ``train_index`` rows only (NaN skipped, ddof=0);
     - every numeric non-``__mask`` column is standardized (ages included); ``__mask`` columns stay 0/1;
     - zero-variance train columns use std 1; columns with no train observation carry no train
       information and become 0;
@@ -118,13 +121,26 @@ def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | No
     X = df[list(feature_columns)].astype(float)
     train = X.loc[train_index]
     scaled = [c for c in X.columns if not c.endswith(MASK_SUFFIX)]
-    mean = train[scaled].mean(skipna=True)
-    std = train[scaled].std(ddof=0, skipna=True)
+    # REQ: SPEC-§1.2-06, PAPER-§2.2-04 — winsorization bounds from the training rows only: per column the
+    # [WINSOR_Q_LO, WINSOR_Q_HI] quantiles (numpy.nanquantile, linear) of the non-NaN train values. Every row
+    # is clipped to them; mean/std then come from the clipped train rows.
+    tv = train[scaled].to_numpy(dtype=float)
+    has_train = np.isfinite(tv).any(axis=0)
+    lo = pd.Series(np.nan, index=scaled)
+    hi = pd.Series(np.nan, index=scaled)
+    if has_train.any():
+        q = np.nanquantile(tv[:, has_train], [WINSOR_Q_LO, WINSOR_Q_HI], axis=0)
+        lo[np.asarray(scaled)[has_train]] = q[0]
+        hi[np.asarray(scaled)[has_train]] = q[1]
+    clipped = X[scaled].clip(lower=lo, upper=hi, axis=1)  # NaN bounds (untrained columns) leave values as is
+    ctrain = clipped.loc[train_index]
+    mean = ctrain.mean(skipna=True)
+    std = ctrain.std(ddof=0, skipna=True)
     untrained = mean.isna()
     std = std.where(~(std.isna() | (std <= 0)), 1.0)
     mean = mean.fillna(0.0)
     out = X.copy()
-    out[scaled] = (X[scaled] - mean) / std
+    out[scaled] = (clipped - mean) / std
     out.loc[:, list(untrained[untrained].index)] = 0.0
     out = out.fillna(0.0)
     out.attrs["prepare_X"] = {
@@ -133,6 +149,9 @@ def prepare_X(df: pd.DataFrame, train_index, feature_columns: Sequence[str] | No
         "row_positions": tuple(range(len(df))),  # aligned with row order; kept aligned by slice_block
         "mean": {c: float(mean[c]) for c in scaled},
         "std": {c: float(std[c]) for c in scaled},
+        # None for columns without any train observation (they are set to 0 above)
+        "clip_lo": {c: (None if untrained[c] else float(lo[c])) for c in scaled},
+        "clip_hi": {c: (None if untrained[c] else float(hi[c])) for c in scaled},
         "untrained": [c for c in scaled if untrained[c]],
     }
     return out
