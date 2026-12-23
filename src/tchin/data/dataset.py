@@ -90,6 +90,10 @@ class SnapshotManifest:
     build_notes: dict[str, str]
     absent_from_source_columns: list[str]
     target_nonnull: dict[str, int]
+    # REQ: SPEC-§1.1-05, PAPER-§2.1-10 (DEVIATIONS.md 2026-12-23): inputs removed by an approved deviation
+    deviation_excluded_columns: list[str] = field(default_factory=list)
+    # REQ: SPEC-§1.1-06, PAPER-§2.1-11: returns set to NaN by the futures roll rule, per column (whole snapshot)
+    roll_masked_returns: dict[str, int] = field(default_factory=dict)
     price_note: str = ("kr_005930_close is split-adjusted (yfinance auto_adjust=False), not dividend-adjusted "
                        "(design §8.5).")
     extra: dict = field(default_factory=dict)
@@ -126,8 +130,14 @@ def _frames(
     horizons: tuple[int, ...],
     contract_path: str,
     p_start: pd.Timestamp,
-) -> tuple[pd.DataFrame, pd.DataFrame, list[str], list[str], list[str], dict[str, int], dict[str, int], dict[str, int]]:
+) -> tuple[pd.DataFrame, pd.DataFrame, list[str], list[str], list[str], dict[str, int], dict[str, int],
+           dict[str, int], dict[str, int]]:
     contract = load_contract(contract_path)
+    for name, (asset, market) in cfg.excess_return_features.items():
+        # REQ: SPEC-§1.1-04, SPEC-§1.2-03 — same-day difference only for two KR_SAME_DAY series
+        rules = {contract.get(asset), contract.get(market)}
+        if rules != {"KR_SAME_DAY"}:
+            raise ValueError(f"{name}: {asset} and {market} must both be KR_SAME_DAY (got {sorted(map(str, rules))})")
     present = [c for c in cfg.columns if c in raw.columns]
     absent = [c for c in cfg.columns if c not in raw.columns]
     # Never silently drop a column that has data: only columns with zero non-null values are dropped.
@@ -143,7 +153,8 @@ def _frames(
     pit = align_point_in_time(
         raw, contract, max_age=cfg.max_age_default, max_ages=load_max_ages(contract_path), columns=usable
     )
-    features = make_features(pit, cfg)
+    report: dict = {}
+    features = make_features(pit, cfg, report=report)
     if pit[TARGET_CLOSE].isna().any():
         raise ValueError("target close has gaps on KRX trading days")
     traded_or_none = traded_rows(pit, TARGET_CLOSE)
@@ -159,7 +170,8 @@ def _frames(
     obs = observation_records(raw[usable], contract, source_ids=source_ids, assets=assets, vintage=vintage)
     nonnull = {c: int(raw[c].notna().sum()) for c in present}
     nonnull_dev = {c: int(dev[c].notna().sum()) for c in present}
-    return data.reset_index(), obs, dropped_empty, dropped_sparse, absent, nonnull, masked_counts, nonnull_dev
+    return (data.reset_index(), obs, dropped_empty, dropped_sparse, absent, nonnull, masked_counts, nonnull_dev,
+            report["roll_masked_returns"])
 
 
 def build_snapshot(
@@ -185,7 +197,7 @@ def build_snapshot(
     splits = load_splits()
     raw = read_wide_table(database_url, list(cfg.columns))  # raises SourceUnavailable; nothing written yet
     vintage = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    data, obs, dropped_empty, dropped_sparse, absent, nonnull, masked, nonnull_dev = _frames(
+    data, obs, dropped_empty, dropped_sparse, absent, nonnull, masked, nonnull_dev, roll_masked = _frames(
         raw, cfg, vintage=vintage, horizons=splits.horizons, contract_path=contract_path,
         p_start=pd.Timestamp(splits.p_start),
     )
@@ -228,9 +240,13 @@ def build_snapshot(
                 "max_age_default": f"{cfg.max_age_default} KRX trading days (configs/features.yaml); values older than this are masked, never forward-filled.",
                 "database_url": "read from SUPABASE_DB_URL, falling back to DATABASE_URL (same as the pipelines); read-only SELECTs.",
                 "no_trade_rows": "KR stock rows with volume 0/NaN: price/volume change features NaN+mask; origin_traded=False; rows kept.",
+                "deviation_excluded_columns": "removed from the inputs by approved DEVIATIONS.md rows (SPEC-§1.1-05 / PAPER-§2.1-10, 2026-12-23); not read from the DB.",
+                "roll_masked_returns": "continuous-futures returns of the roll-day observation and the first observation after an estimated roll date (XNYS sessions, configs/features.yaml futures_roll) set to NaN with mask 1; counted over the whole snapshot including P.",
             },
             absent_from_source_columns=absent,
             target_nonnull={c: int(data[c].notna().sum()) for c in target_cols},
+            deviation_excluded_columns=list(cfg.deviation_excluded_columns),
+            roll_masked_returns=roll_masked,
         )
         tmp_manifest.write_text(
             json.dumps(asdict(manifest), ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"

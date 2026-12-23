@@ -1,7 +1,7 @@
-# Frozen S0 feature source columns (design §4, as updated 2026-12-20). Changing this list requires a new snapshot version.
+# Frozen S0 feature source columns (design §4, as updated 2026-12-20; Task 10a 2026-12-23). Changing this list requires a new snapshot version.
 # REQ: SPEC-§1-04, SPEC-§1.1-01~07, PAPER-§2.1-08~11 (minus DEVIATIONS.md rows: flows, VKOSPI, fundamentals/industry).
 # Excluded: investor flows, *_fred, rate_us_2y (^IRX), rate_us_2y_10y_spread, risk_vix_close, autos/telecom/internet tickers.
-version: 1
+version: 2  # 2: Fear & Greed excluded (DEVIATIONS), futures roll masking, KOSPI excess return (s0_v4)
 # Default max age (KRX trading days) passed to align_point_in_time; data_contract.yaml max_age overrides per column.
 max_age_default: 5
 realized_vol_window: 20
@@ -71,7 +71,8 @@ columns:
   # Rates, sentiment, derived volatility
   - rate_us_10y
   - rate_us_30y
-  - sentiment_fear_greed_index
+  # sentiment_fear_greed_index: excluded, DEVIATIONS.md rows SPEC-§1.1-05 / PAPER-§2.1-10 (approved 2026-12-23):
+  # the DB has no observation before P (2024-12-19). Listed under deviation_excluded_columns below.
   - rate_us_2y_ust
   - rate_us_10y_ust
   - rate_us_2y_10y_spread_ust
@@ -83,7 +84,8 @@ columns:
   - risk_kospi_volatility_20d
   - risk_sp500_volatility_20d
 
-# Columns whose LEVEL is also a feature (PAPER-§2.1-10 "수준·차분" macro: USD/KRW, DXY, VIX, UST 2y/10y/spread, Fear & Greed).
+# Columns whose LEVEL is also a feature (PAPER-§2.1-10 "수준·차분" macro: USD/KRW, DXY, VIX, UST 2y/10y/spread;
+# Fear & Greed excluded per DEVIATIONS.md 2026-12-23).
 # SOXL (daily-leveraged ETF, SPEC-§1.1-03) is deliberately absent: returns only, no price level.
 # risk_* are already stationary volatility levels: level only (no change feature).
 level_columns:
@@ -93,7 +95,32 @@ level_columns:
   - rate_us_2y_ust
   - rate_us_10y_ust
   - rate_us_2y_10y_spread_ust
-  - sentiment_fear_greed_index
+  # sentiment_fear_greed_index: excluded (DEVIATIONS.md SPEC-§1.1-05 / PAPER-§2.1-10, approved 2026-12-23)
   - risk_usd_krw_volatility_20d
   - risk_kospi_volatility_20d
   - risk_sp500_volatility_20d
+
+# REQ: SPEC-§1.1-05, PAPER-§2.1-10 — source columns removed from the inputs by an approved DEVIATIONS.md row.
+# Recorded in the snapshot manifest (deviation_excluded_columns); never read from the DB.
+deviation_excluded_columns:
+  - sentiment_fear_greed_index     # DEVIATIONS.md 2026-12-23 (no observation before P)
+
+# REQ: SPEC-§1.1-06, PAPER-§2.1-11 (futures roll caution; user decision 2026-12-23). Continuous-futures columns
+# and their roll rule (src/tchin/data/features.py roll_dates; business day = XNYS session; the roll dates are
+# estimates from the contracts' expiry rules, documented in the design doc). On each series' observation
+# sequence, the return of the roll-day observation and of the first observation after the roll date are set to
+# NaN with mask 1. Counts per column go to the snapshot manifest (roll_masked_returns).
+futures_roll:
+  commodity_wti_close: wti                   # monthly: 3rd session before the 25th (4th if the 25th is no session)
+  commodity_brent_close: brent               # monthly: last session of the month
+  commodity_gold_close: gold                 # last session of Jan, Mar, May, Jul, Sep, Nov
+  commodity_copper_close: copper             # last session of Feb, Apr, Jun, Aug, Nov
+  commodity_natural_gas_close: natural_gas   # monthly: 3rd session before the 1st of the next month
+
+# REQ: SPEC-§1.1-04 (market common factor / excess return vs KOSPI; user decision 2026-12-23).
+# feature = asset log return - market log return on the same KRX day t, each on its own observation sequence
+# (both KR_SAME_DAY). NaN with mask 1 if either is NaN (including Samsung no-trade days).
+excess_return_features:
+  kr_005930_excess_kospi:
+    asset: kr_005930_close
+    market: index_kospi_close

@@ -13,6 +13,8 @@ from src.tchin.data.features import (
     load_features_config,
     make_features,
     make_targets,
+    observation_change,
+    roll_dates,
     select_feature_columns,
 )
 from src.tchin.data.point_in_time import align_point_in_time, load_contract
@@ -36,9 +38,10 @@ DESIGN_COLUMNS = (
     + ["fx_usd_krw_close", "fx_jpy_krw_close", "fx_usd_jpy_close", "fx_eur_usd_close", "fx_cny_krw_close",
        "fx_dxy_close"]
     + [f"commodity_{c}_close" for c in ("wti", "brent", "gold", "copper", "natural_gas")]
-    # rates (US 10y/30y, Treasury 2y/10y/spread, KR), fear-greed, derived volatility
+    # rates (US 10y/30y, Treasury 2y/10y/spread, KR), derived volatility.
+    # Fear & Greed is excluded by DEVIATIONS.md (SPEC-§1.1-05 / PAPER-§2.1-10, approved 2026-12-23).
     + ["rate_us_10y", "rate_us_30y", "rate_us_2y_ust", "rate_us_10y_ust", "rate_us_2y_10y_spread_ust"]
-    + ["rate_kr_3y", "rate_kr_5y", "rate_kr_10y", "rate_kr_3y_10y_spread", "sentiment_fear_greed_index"]
+    + ["rate_kr_3y", "rate_kr_5y", "rate_kr_10y", "rate_kr_3y_10y_spread"]
     + ["risk_usd_krw_volatility_20d", "risk_kospi_volatility_20d", "risk_sp500_volatility_20d"]
 )
 
@@ -222,7 +225,7 @@ def test_feature_list_frozen():
     cfg = load_features_config()
     assert len(cfg.columns) == len(set(cfg.columns))
     assert sorted(cfg.columns) == sorted(DESIGN_COLUMNS)
-    assert set(cfg.columns) == set(load_contract())
+    assert set(cfg.columns) | set(cfg.deviation_excluded_columns) == set(load_contract())
     assert not [c for c in cfg.columns if any(x in c for x in
                 ("kr_005380", "kr_000270", "kr_012330", "kr_017670", "kr_030200", "kr_032640", "kr_035420",
                  "kr_035720", "us_tsla", "us_gm", "us_tm", "us_vz", "us_t_", "us_googl", "us_meta", "us_amzn"))]
@@ -530,3 +533,106 @@ def test_empty_sparse_rules_ignore_confirmation_period():
 def test_cli_requires_explicit_version():
     with pytest.raises(SystemExit):
         ds.main(["--build"])
+
+
+# --- Task 10a: futures roll, excess return, Fear & Greed exclusion ----------
+
+def _ts(*days):
+    return [pd.Timestamp(d) for d in days]
+
+
+def test_roll_dates_wti_rule():
+    # REQ: SPEC-§1.1-06, PAPER-§2.1-11 — WTI: 3rd XNYS session before the 25th (4th if the 25th is no session)
+    assert list(roll_dates("wti", "2024-01-01", "2024-01-31")) == _ts("2024-01-22")  # 25th = Thu session
+    # 2024-02-25 is a Sunday: 4th session before it; 02-19 is Presidents' Day -> 02-20
+    assert list(roll_dates("wti", "2024-02-01", "2024-02-29")) == _ts("2024-02-20")
+    assert len(roll_dates("wti", "2024-01-01", "2024-12-31")) == 12
+
+
+def test_roll_dates_other_rules():
+    assert list(roll_dates("brent", "2024-01-01", "2024-03-31")) == _ts("2024-01-31", "2024-02-29", "2024-03-28")
+    assert list(roll_dates("natural_gas", "2024-01-01", "2024-01-31")) == _ts("2024-01-29")
+    assert list(roll_dates("gold", "2024-01-01", "2024-12-31")) == _ts(
+        "2024-01-31", "2024-03-28", "2024-05-31", "2024-07-31", "2024-09-30", "2024-11-29")
+    assert list(roll_dates("copper", "2024-01-01", "2024-12-31")) == _ts(
+        "2024-02-29", "2024-04-30", "2024-06-28", "2024-08-30", "2024-11-29")
+    assert list(roll_dates("wti", "2024-01-23", "2024-02-19")) == []  # bounds are inclusive filters
+    with pytest.raises(ValueError):
+        roll_dates("silver", "2024-01-01", "2024-12-31")
+
+
+def test_roll_return_masked():
+    # REQ: SPEC-§1.1-06, PAPER-§2.1-11 — the roll-day observation's return and the next observation's return
+    # are NaN with mask 1; every other return is unchanged.
+    raw = _raw_frame(60)  # KRX sessions from 2024-03-04
+    raw["commodity_wti_close"] = 70.0 * np.exp(np.cumsum(np.random.default_rng(3).normal(0, 0.02, 60)))
+    pit = align_point_in_time(raw, load_contract(), max_age=5)
+    report = {}
+    feats = make_features(pit, load_features_config(), report=report)
+    ret = feats["commodity_wti_close__ret"]
+    mask = feats["commodity_wti_close__ret__mask"]
+    plain = observation_change(pit, "commodity_wti_close", "logret")
+    obs = pit["commodity_wti_close__obs_date"]
+    # WTI rolls inside the sample: 2024-03-20 (25th = Mon), 2024-04-22 (25th = Thu), 2024-05-21 (25th = Sat)
+    rolls = roll_dates("wti", obs.min(), obs.max())
+    assert list(rolls) == _ts("2024-03-20", "2024-04-22", "2024-05-21")
+    distinct = sorted(obs.dropna().unique())
+    hit = set()
+    for r in rolls:
+        if r in distinct:
+            hit.add(r)
+        later = [d for d in distinct if d > r]
+        if later:
+            hit.add(later[0])
+    hit_rows = obs.isin(hit) & plain.notna()
+    assert hit_rows.sum() == 6
+    assert ret[hit_rows].isna().all() and (mask[hit_rows] == 1).all()
+    pd.testing.assert_series_equal(ret[~hit_rows], plain[~hit_rows], check_names=False)
+    assert (mask[~hit_rows] == plain[~hit_rows].isna().astype("int8")).all()
+    assert report["roll_masked_returns"]["commodity_wti_close"] == 6
+    # the price level of a rolled series is never touched (no level feature for commodities anyway)
+    assert "commodity_wti_close" not in feats.columns
+
+
+def test_roll_masks_only_configured_futures():
+    cfg = load_features_config()
+    assert cfg.futures_roll == {"commodity_wti_close": "wti", "commodity_brent_close": "brent",
+                                "commodity_gold_close": "gold", "commodity_copper_close": "copper",
+                                "commodity_natural_gas_close": "natural_gas"}
+
+
+def test_excess_return_feature():
+    # REQ: SPEC-§1.1-04 — Samsung log return minus KOSPI log return on the same KRX day t
+    raw = _raw_frame(40)
+    raw["index_kospi_close"] = 2600 * np.exp(np.cumsum(np.random.default_rng(5).normal(0, 0.01, 40)))
+    raw.iloc[12, raw.columns.get_loc("kr_005930_volume")] = 0.0  # Samsung no-trade day
+    raw.iloc[12, raw.columns.get_loc("kr_005930_close")] = raw["kr_005930_close"].iloc[11]
+    raw.iloc[20, raw.columns.get_loc("index_kospi_close")] = np.nan  # KOSPI missing
+    pit = align_point_in_time(raw, load_contract(), max_age=5)
+    f = make_features(pit, load_features_config())
+    ex, m = f["kr_005930_excess_kospi"], f["kr_005930_excess_kospi__mask"]
+    expect = f["kr_005930_close__ret"] - f["index_kospi_close__ret"]
+    pd.testing.assert_series_equal(ex, expect, check_names=False)
+    c, k = raw["kr_005930_close"], raw["index_kospi_close"]
+    assert ex.iloc[5] == pytest.approx(math.log(c.iloc[5] / c.iloc[4]) - math.log(k.iloc[5] / k.iloc[4]))
+    for i in (0, 12, 20):
+        assert np.isnan(ex.iloc[i]) and m.iloc[i] == 1
+    assert (m == ex.isna().astype("int8")).all()
+    assert "kr_005930_excess_kospi" in select_feature_columns(f)
+
+
+def test_fear_greed_excluded_by_deviation(tmp_path, monkeypatch):
+    # REQ: SPEC-§1.1-05, PAPER-§2.1-10 (DEVIATIONS 2026-12-23)
+    cfg = load_features_config()
+    assert cfg.deviation_excluded_columns == ("sentiment_fear_greed_index",)
+    assert "sentiment_fear_greed_index" not in cfg.columns
+    assert "sentiment_fear_greed_index" not in cfg.level_columns
+    raw = _raw_frame(70)
+    raw["sentiment_fear_greed_index"] = 50.0
+    raw["commodity_gold_close"] = 2000.0 + np.arange(70.0)
+    m = _build(tmp_path, raw, monkeypatch)
+    assert m.deviation_excluded_columns == ["sentiment_fear_greed_index"]
+    assert not any(c.startswith("sentiment_") for c in m.feature_columns)
+    assert set(m.roll_masked_returns) == set(cfg.futures_roll)
+    assert m.roll_masked_returns["commodity_gold_close"] >= 1  # 2024-03-28 and 2024-05-31 inside the sample
+    assert m.roll_masked_returns["commodity_wti_close"] == 0  # absent column
