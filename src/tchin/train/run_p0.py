@@ -8,13 +8,18 @@
 #      sensitivity, non-overlapping auxiliary report)
 # REQ: SPEC-§8.1-09, PAPER-§7.2-05 (metrics per horizon; R²_OOS vs the historical mean)
 # REQ: SPEC-§8.1-10 (no cross-horizon averaging)
-# REQ: SPEC-§9-06, PAPER-§재현성-03 (manifest: config, hashes, snapshot, seeds, code version)
+# REQ: SPEC-§9-06, PAPER-§재현성-03 (manifest: config, hashes, snapshot, seeds, code version; argv, clock/timing,
+#      warnings, LF-normalized config hashes)
+# REQ: SPEC-§8.2-11 (stochastic tree models: 3 seeds, forecast = mean of the seed forecasts)
 
 Flow per model × horizon × fold (design §6, controller rulings R1–R6):
 1. selection: ``prepare_X`` with train-row stats; fit every config on train samples (train mask & finite y);
    predict one contiguous block from the fold's train start through the search end; score on search samples.
    Criterion (pre-registered): residual-t models -> search MSE of loc; native-distribution models -> search
    mean NLL of their own distribution. Ties -> earliest config in baseline.yaml order. Per fold only.
+   Only configs whose search fit converged are candidates; if none converged, every config is a candidate and
+   the fold's selection record carries ``all_unconverged: true``. Seed-averaged models (lgbm, xgb) score their
+   mean-over-seeds forecast and count as converged only if every seed converged.
 2. refit: ``prepare_X`` with train ∪ search stats; refit the chosen config on train ∪ search rows whose label ends
    before confirm start and before p_start, with finite y (``refit_mask``).
 3. residual-t models: ``set_residuals`` with the chosen config's out-of-sample search residuals from step 1,
@@ -27,10 +32,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import logging
 import os
 import shutil
 import sys
+import time
 import uuid
+import warnings
 from collections.abc import Callable, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from contextlib import contextmanager
@@ -90,6 +98,9 @@ BLOCK_LEN_RULE = (
 )
 D_ONLY_TEXT = "확인 구간(D) 성적만 포함, P 미사용"
 THREAD_VARS = ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS", "NUMEXPR_NUM_THREADS")
+N_WARNING_MESSAGES = 5  # unique messages kept per warning category in the manifest
+
+log = logging.getLogger(__name__)
 
 
 # ---------------------------------------------------------------- context
@@ -110,6 +121,8 @@ class RunContext:
     snapshot: dict
     baseline_path: Path
     splits_path: Path
+    seeds: dict[str, tuple[int, ...]] = field(default_factory=dict)  # seed-averaged models only
+    seed_columns: list[str] = field(default_factory=list)            # loc_seed{i} columns of predictions
     token: str = field(default_factory=lambda: uuid.uuid4().hex)
 
     @property
@@ -198,7 +211,10 @@ def prepare_context(*, snapshot: str = "s0_v3", batch: int = 1, models: Sequence
         frame.loc[~ok, f"y_h{h}"] = np.nan
     folds = plan_folds(dates, cfg)
 
-    dist_sources = {m: build_baseline(m, {**_params(m, bcfg.models[m][0], cfg.horizons[0], bcfg.lags)}).dist_source
+    seeds = {m: tuple(v) for m, v in bcfg.seeds.items() if m in model_list}
+    n_seed_cols = max([len(v) for v in bcfg.seeds.values()], default=0)
+    dist_sources = {m: build_baseline(m, _params(m, bcfg.models[m][0], cfg.horizons[0], bcfg.lags,
+                                                 seeds.get(m))).dist_source
                     for m in model_list}
     return RunContext(
         frame=frame, dates=dates, feature_columns=features, cfg=cfg, folds=folds, models=model_list,
@@ -207,6 +223,7 @@ def prepare_context(*, snapshot: str = "s0_v3", batch: int = 1, models: Sequence
         snapshot={"version": snapshot, "sha256": sha, "manifest_path": _rel(manifest_path),
                   "data_path": _rel(data_path), "rows_total": int(len(raw)), "rows_pre_p": int(len(frame))},
         baseline_path=baseline_path, splits_path=splits_path,
+        seeds=seeds, seed_columns=[f"loc_seed{i}" for i in range(n_seed_cols)],
     )
 
 
@@ -218,11 +235,13 @@ def _rel(path: Path) -> str:
         return str(path)
 
 
-def _params(model: str, params: dict, h: int, lags: tuple[int, ...]) -> dict:
+def _params(model: str, params: dict, h: int, lags: tuple[int, ...], seeds=None) -> dict:
     p = dict(params)
     p["horizon"] = int(h)
     if model in LAG_MODELS:
         p["lags"] = tuple(lags)
+    if seeds:  # REQ: SPEC-§8.2-11
+        p["seeds"] = list(seeds)
     return p
 
 
@@ -276,9 +295,11 @@ def phase_a_unit(ctx: RunContext, unit: tuple[str, int, int]) -> list[dict]:
         masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
         fit_ok = masks["train"] & np.isfinite(y)
         X = _prepared(ctx, fold, "train")
-        model = build_baseline(model_name, _params(model_name, params, h, ctx.lags))
+        model = build_baseline(model_name, _params(model_name, params, h, ctx.lags, ctx.seeds.get(model_name)))
+        t0 = time.perf_counter()
         model.fit(slice_block(X, a, b), _labels(ctx, h, fit_ok).iloc[a:b])
         dist = model.predict(slice_block(X, a, c))
+        seconds = time.perf_counter() - t0
         score_pos = np.flatnonzero(masks["search"] & np.isfinite(y))
         if score_pos.size == 0 or score_pos.min() < int(se[0]) or score_pos.max() >= c:
             raise RuntimeError(f"search scoring rows outside the search segment (fold {fold.fold_id})")
@@ -294,7 +315,7 @@ def phase_a_unit(ctx: RunContext, unit: tuple[str, int, int]) -> list[dict]:
             "fold": fold.fold_id, "score": score, "n_nonfinite": n_bad,
             "score_pos": score_pos.tolist(), "residuals": (ys - loc).tolist(),
             "fit_block": (a, b), "predict_block": (a, c),
-            "converged": bool(model.converged_), "n_iter": int(model.n_iter_),
+            "converged": bool(model.converged_), "n_iter": int(model.n_iter_), "seconds": seconds,
         })
     return out
 
@@ -313,6 +334,20 @@ def choose_config(scores: Sequence[float]) -> int:
     return best_i
 
 
+def select_config(scores: Sequence[float], converged: Sequence[bool]) -> tuple[int, bool]:
+    """(config index, all_unconverged): ``choose_config`` over the configs whose search fit converged.
+
+    If no config converged, every config is a candidate and ``all_unconverged`` is True. If configs converged
+    but none of them has a finite score, ``choose_config`` raises (as it does when no config is finite).
+    """
+    conv = [bool(c) for c in converged]
+    if len(conv) != len(scores):
+        raise ValueError("scores and converged flags differ in length")
+    if not any(conv):
+        return choose_config(scores), True
+    return choose_config([float(s) if c else float("inf") for s, c in zip(scores, conv, strict=True)]), False
+
+
 def refit_mask(ctx: RunContext, fold: Fold, h: int) -> np.ndarray:
     """Refit samples: train ∪ search rows whose label ends before confirm start and before p_start, finite y.
 
@@ -326,12 +361,15 @@ def refit_mask(ctx: RunContext, fold: Fold, h: int) -> np.ndarray:
             & label_mask(ctx.dates, h, pd.Timestamp(ctx.cfg.p_start)) & np.isfinite(y))
 
 
-def phase_b_unit(ctx: RunContext, unit: tuple[str, int], chosen: list[tuple[int, list[float]]]) -> list[dict]:
-    """Refit the chosen config per fold on train ∪ search and predict the confirm segment."""
+def phase_b_unit(ctx: RunContext, unit: tuple[str, int],
+                 chosen: list[tuple[int, list[float]]]) -> tuple[list[dict], list[float]]:
+    """Refit the chosen config per fold on train ∪ search and predict the confirm segment.
+
+    Returns (prediction rows, fit+predict wall seconds per fold)."""
     # REQ: SPEC-§8.1-01 (only confirm rows are reported), SPEC-§8.1-02, SPEC-§8.1-03
     model_name, h = unit
     y = ctx.frame[f"y_h{h}"].to_numpy(dtype=float)
-    rows = []
+    rows, seconds = [], []
     for fold, (ci, resid) in zip(ctx.folds, chosen, strict=True):
         params = ctx.grids[model_name][ci]
         tr, se, cf = _pos(ctx, fold.train), _pos(ctx, fold.search), _pos(ctx, fold.confirm)
@@ -339,7 +377,8 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int], chosen: list[tuple[int,
         masks = segment_masks(fold, ctx.dates, h, ctx.cfg)
         fit_ok = refit_mask(ctx, fold, h)
         X = _prepared(ctx, fold, "train_search")
-        model = build_baseline(model_name, _params(model_name, params, h, ctx.lags))
+        model = build_baseline(model_name, _params(model_name, params, h, ctx.lags, ctx.seeds.get(model_name)))
+        t0 = time.perf_counter()
         model.fit(slice_block(X, a, c), _labels(ctx, h, fit_ok).iloc[a:c])
         if model.dist_source == "residual_t":
             model.set_residuals(np.asarray(resid, dtype=float))  # after the final refit (Task 8 contract)
@@ -348,7 +387,10 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int], chosen: list[tuple[int,
             residual_source = model.residual_source_
         else:
             residual_source = "native"
-        dist = model.predict(slice_block(X, a, e))
+        block = slice_block(X, a, e)
+        dist = model.predict(block)
+        seed_points = model.predict_seed_points(block) if hasattr(model, "predict_seed_points") else None
+        seconds.append(time.perf_counter() - t0)
         keep = np.flatnonzero(masks["confirm"] & np.isfinite(y))
         if keep.size == 0 or keep.min() < int(cf[0]) or keep.max() >= e:
             raise RuntimeError(f"confirm rows outside the confirm segment (fold {fold.fold_id})")
@@ -356,6 +398,14 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int], chosen: list[tuple[int,
         if not (np.isfinite(loc).all() and np.isfinite(scale).all()):
             raise RuntimeError(f"non-finite confirm forecast: {model_name} h={h} fold={fold.fold_id}")
         chosen_json = json.dumps(params, sort_keys=True)
+        # REQ: SPEC-§8.2-11 — per-seed point forecasts; NaN for single-seed / deterministic models
+        seed_loc = np.full((len(ctx.seed_columns), keep.size), np.nan)
+        if seed_points is not None:
+            if seed_points.shape[0] > len(ctx.seed_columns):
+                raise RuntimeError(f"{model_name} has more seeds than loc_seed columns")
+            seed_loc[: seed_points.shape[0]] = seed_points[:, keep - a]
+            if not np.allclose(seed_loc[: seed_points.shape[0]].mean(axis=0), loc, rtol=1e-12, atol=1e-15):
+                raise RuntimeError(f"{model_name}: loc is not the mean of the seed forecasts")
         for j, p in enumerate(keep):
             rows.append({
                 "model": model_name, "horizon": int(h), "fold": int(fold.fold_id), "date": ctx.dates[p],
@@ -364,8 +414,9 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int], chosen: list[tuple[int,
                 "dist_source": model.dist_source, "residual_source": residual_source,
                 "chosen_params": chosen_json, "config_index": int(ci),
                 "converged": bool(model.converged_), "n_iter": int(model.n_iter_),
+                **{col: float(seed_loc[k, j]) for k, col in enumerate(ctx.seed_columns)},
             })
-    return rows
+    return rows, seconds
 
 
 # ---------------------------------------------------------------- execution (serial or process pool)
@@ -384,8 +435,32 @@ def _init_worker(ctx: RunContext) -> None:
     _CTX = ctx
 
 
+def _recorded(fn: Callable, ctx, *args):
+    """Run ``fn(ctx, *args)`` and return (result, [(category name, message), ...]) of every warning raised."""
+    # REQ: SPEC-§9-06 — warnings are collected inside the worker and reported in the manifest
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        result = fn(ctx, *args)
+    return result, [(w.category.__name__, str(w.message)) for w in caught]
+
+
+def summarize_warnings(caught: Sequence[tuple[str, str]]) -> dict:
+    """{"total": n, "by_category": {category: {"count": n, "first_messages": first 5 unique messages}}}."""
+    by_cat: dict[str, dict] = {}
+    for cat, msg in caught:
+        rec = by_cat.setdefault(cat, {"count": 0, "first_messages": []})
+        rec["count"] += 1
+        if msg not in rec["first_messages"] and len(rec["first_messages"]) < N_WARNING_MESSAGES:
+            rec["first_messages"].append(msg)
+    return {"total": int(len(caught)), "by_category": dict(sorted(by_cat.items()))}
+
+
 def _worker_call(fn_name: str, args: tuple):
-    return globals()[fn_name](_CTX, *args)
+    return _recorded(globals()[fn_name], _CTX, *args)
+
+
+def _log_progress(fn: Callable, i: int, n: int, task: tuple) -> None:
+    log.info("%s %d/%d done: %s", fn.__name__, i, n, task[0])
 
 
 @contextmanager
@@ -405,18 +480,29 @@ def _single_thread_env():
 
 @contextmanager
 def _executor(ctx: RunContext, n_jobs: int):
-    """Yields run(fn, list_of_args) -> results in submission order. n_jobs == 1 runs in-process."""
+    """Yields run(fn, list_of_args) -> [(result, warnings)] in submission order. n_jobs == 1 runs in-process."""
     from threadpoolctl import threadpool_limits
 
     if n_jobs <= 1:
         with threadpool_limits(limits=1):
-            yield lambda fn, tasks: [fn(ctx, *t) for t in tasks]
+            def run_serial(fn: Callable, tasks: list[tuple]):
+                out = []
+                for i, t in enumerate(tasks, 1):
+                    out.append(_recorded(fn, ctx, *t))
+                    _log_progress(fn, i, len(tasks), t)
+                return out
+
+            yield run_serial
         return
     with _single_thread_env(), ProcessPoolExecutor(max_workers=n_jobs, initializer=_init_worker,
                                                    initargs=(ctx,)) as ex:
         def run(fn: Callable, tasks: list[tuple]):
             futures = [ex.submit(_worker_call, fn.__name__, t) for t in tasks]
-            return [f.result() for f in futures]
+            out = []
+            for i, (f, t) in enumerate(zip(futures, tasks, strict=True), 1):
+                out.append(f.result())
+                _log_progress(fn, i, len(tasks), t)
+            return out
 
         yield run
 
@@ -424,8 +510,19 @@ def _executor(ctx: RunContext, n_jobs: int):
 def execute(ctx: RunContext, n_jobs: int) -> tuple[pd.DataFrame, dict]:
     """Phase A (selection) and phase B (refit + confirm); returns sorted predictions and selection records."""
     units_a = [(m, ci, h) for m in ctx.models for ci in range(len(ctx.grids[m])) for h in ctx.horizons]
+    n_folds = len(ctx.folds)
+    timing = {m: {"total_seconds": 0.0, "per_fold_seconds": [0.0] * n_folds, "selection_seconds": 0.0,
+                  "refit_confirm_seconds": 0.0} for m in ctx.models}
+    caught: list[tuple[str, str]] = []
     with _executor(ctx, n_jobs) as run:
-        res_a = dict(zip(units_a, run(phase_a_unit, [(u,) for u in units_a]), strict=True))
+        out_a = run(phase_a_unit, [(u,) for u in units_a])
+        caught += [w for _, ws in out_a for w in ws]
+        res_a = dict(zip(units_a, [r for r, _ in out_a], strict=True))
+        for (m, _ci, _h), per_fold in res_a.items():
+            for k, r in enumerate(per_fold):
+                timing[m]["per_fold_seconds"][k] += r["seconds"]
+                timing[m]["selection_seconds"] += r["seconds"]
+        log.info("selection fits done for %d units", len(units_a))
         units_b, chosen_all, selection = [], [], []
         unconverged = {m: {"selection_fits": 0, "selection_total": 0, "refit_fits": 0, "refit_total": 0}
                        for m in ctx.models}
@@ -436,23 +533,40 @@ def execute(ctx: RunContext, n_jobs: int) -> tuple[pd.DataFrame, dict]:
             for h in ctx.horizons:
                 chosen = []
                 for k, fold in enumerate(ctx.folds):
-                    scores = [res_a[(m, ci, h)][k]["score"] for ci in range(len(ctx.grids[m]))]
-                    ci = choose_config(scores)  # per fold, this fold's search segment only
+                    recs = [res_a[(m, j, h)][k] for j in range(len(ctx.grids[m]))]
+                    scores = [r["score"] for r in recs]
+                    conv = [r["converged"] for r in recs]
+                    ci, all_unconv = select_config(scores, conv)  # per fold, this fold's search segment only
                     chosen.append((ci, res_a[(m, ci, h)][k]["residuals"]))
-                    selection.append({"model": m, "horizon": int(h), "fold": fold.fold_id, "config_index": ci,
-                                      "n_nonfinite_search": [res_a[(m, j, h)][k]["n_nonfinite"]
-                                                             for j in range(len(ctx.grids[m]))]})
+                    if all_unconv:
+                        log.warning("all configs unconverged: model=%s h=%s fold=%s", m, h, fold.fold_id)
+                    selection.append({
+                        "model": m, "horizon": int(h), "fold": fold.fold_id, "config_index": ci,
+                        "all_unconverged": bool(all_unconv),
+                        "search_scores": [{"config_index": j,
+                                           "score": float(r["score"]) if np.isfinite(r["score"]) else None,
+                                           "converged": bool(r["converged"])} for j, r in enumerate(recs)],
+                        "n_nonfinite_search": [r["n_nonfinite"] for r in recs]})
                 units_b.append((m, h))
                 chosen_all.append(chosen)
-        res_b = run(phase_b_unit, [(u, ch) for u, ch in zip(units_b, chosen_all, strict=True)])
-    rows = [r for unit_rows in res_b for r in unit_rows]
+        out_b = run(phase_b_unit, [(u, ch) for u, ch in zip(units_b, chosen_all, strict=True)])
+        caught += [w for _, ws in out_b for w in ws]
+        log.info("refit + confirm done for %d units", len(units_b))
+    for (m, _h), ((_rows, secs), _ws) in zip(units_b, out_b, strict=True):
+        for k, sec in enumerate(secs):
+            timing[m]["per_fold_seconds"][k] += sec
+            timing[m]["refit_confirm_seconds"] += sec
+    for t in timing.values():
+        t["total_seconds"] = float(sum(t["per_fold_seconds"]))
+    rows = [r for ((unit_rows, _secs), _ws) in out_b for r in unit_rows]
     pred = pd.DataFrame(rows)
     for (m, _h, _f), grp in pred.groupby(["model", "horizon", "fold"], sort=False):
         unconverged[m]["refit_total"] += 1
         unconverged[m]["refit_fits"] += int(not grp["converged"].iloc[0])
     pred = pred.sort_values(["model", "horizon", "fold", "date"], kind="mergesort").reset_index(drop=True)
     assert_pre_p(pd.DatetimeIndex(pred["date"]), ctx.cfg)
-    return pred, {"selection": selection, "unconverged": unconverged}
+    return pred, {"selection": selection, "unconverged": unconverged, "timing": timing,
+                  "warnings": summarize_warnings(caught)}
 
 
 # ---------------------------------------------------------------- metrics
@@ -627,21 +741,30 @@ def default_run_id(batch: int) -> str:
 def _config_copy(baseline_path: Path, splits_path: Path) -> str:
     parts = []
     for p in (baseline_path, splits_path):
-        parts.append(f"# verbatim copy of {p.name} (sha256 {mf.sha256_file(p)})\n"
+        parts.append(f"# verbatim copy of {p.name} (sha256_lf {mf.sha256_lf(p)})\n"
                      + p.read_text(encoding="utf-8").rstrip("\n") + "\n")
     return "---\n".join(parts)
 
 
 def _seeds(ctx: RunContext) -> dict:
-    cfg_seeds = {m: sorted({int(c["seed"]) for c in ctx.grids[m] if "seed" in c}) for m in ctx.models}
-    return {"bootstrap": BOOT_SEED, "config_seeds": cfg_seeds}
+    """Seeds per model: the seed-averaged list (lgbm, xgb), else the configs' fixed seed, else [] (no RNG)."""
+    # REQ: SPEC-§9-06, SPEC-§8.2-11
+    models = {}
+    for m in ctx.models:
+        if m in ctx.seeds:
+            models[m] = [int(s) for s in ctx.seeds[m]]
+        else:
+            models[m] = sorted({int(c["seed"]) for c in ctx.grids[m] if "seed" in c})
+    return {"bootstrap": BOOT_SEED, "models": models}
 
 
 def run_p0(*, snapshot: str = "s0_v3", batch: int = 1, models: Sequence[str] | None = None,
            run_id: str | None = None, n_jobs: int | None = None,
            baseline_path: str | Path = DEFAULT_BASELINE, splits_path: str | Path = DEFAULT_SPLITS,
-           data_root: str | Path = DEFAULT_DATA_ROOT, out_root: str | Path = DEFAULT_OUT_ROOT) -> Path:
+           data_root: str | Path = DEFAULT_DATA_ROOT, out_root: str | Path = DEFAULT_OUT_ROOT,
+           argv: Sequence[str] | None = None) -> Path:
     started_at = mf.utc_now()
+    argv = list(sys.argv) if argv is None else [str(a) for a in argv]
     run_id = run_id or default_run_id(int(batch))
     out_root = Path(out_root)
     final = out_root / run_id
@@ -654,7 +777,11 @@ def run_p0(*, snapshot: str = "s0_v3", batch: int = 1, models: Sequence[str] | N
     ctx = prepare_context(snapshot=snapshot, batch=batch, models=models, baseline_path=baseline_path,
                           splits_path=splits_path, data_root=data_root)
     git = mf.git_info()
+    log.info("P0 run %s started: snapshot=%s batch=%s models=%s folds=%d n_jobs=%d", run_id, snapshot, batch,
+             ctx.models, len(ctx.folds), int(n_jobs))
     pred, extra = execute(ctx, int(n_jobs))
+    for m, t in extra["timing"].items():
+        log.info("model %s: fit+predict %.1f s", m, t["total_seconds"])
     metrics = compute_metrics(pred, ctx)
 
     out_root.mkdir(parents=True, exist_ok=True)
@@ -685,9 +812,11 @@ def run_p0(*, snapshot: str = "s0_v3", batch: int = 1, models: Sequence[str] | N
                       for f in ctx.folds],
             "unconverged": extra["unconverged"], "selection": extra["selection"],
             "feature_count": len(ctx.feature_columns),
+            # REQ: SPEC-§9-06 — argv, clock (fit+predict wall seconds), warnings, LF-normalized config hashes
+            "argv": argv, "timing": extra["timing"], "warnings": extra["warnings"],
             "config_files": {"baseline": {"path": _rel(ctx.baseline_path),
-                                          "sha256": mf.sha256_file(ctx.baseline_path)},
-                             "splits": {"path": _rel(ctx.splits_path), "sha256": mf.sha256_file(ctx.splits_path)}},
+                                          "sha256_lf": mf.sha256_lf(ctx.baseline_path)},
+                             "splits": {"path": _rel(ctx.splits_path), "sha256_lf": mf.sha256_lf(ctx.splits_path)}},
         }
         manifest["finished_at"] = mf.utc_now()
         mf.write_json(tmp / "manifest.json", manifest)
@@ -697,6 +826,7 @@ def run_p0(*, snapshot: str = "s0_v3", batch: int = 1, models: Sequence[str] | N
     except BaseException:
         shutil.rmtree(tmp, ignore_errors=True)
         raise
+    log.info("P0 run %s finished: %s", run_id, final)
     return final
 
 
@@ -712,12 +842,14 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--data-root", default=str(DEFAULT_DATA_ROOT))
     ap.add_argument("--out-root", default=str(DEFAULT_OUT_ROOT))
     a = ap.parse_args(argv)
+    if not logging.getLogger().handlers:
+        logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     # Call through the importable module so pool workers unpickle functions by module path, not __main__.
     from src.tchin.train import run_p0 as runner
 
     out = runner.run_p0(snapshot=a.snapshot, batch=a.batch, models=a.models, run_id=a.run_id, n_jobs=a.n_jobs,
                  baseline_path=a.baseline_config, splits_path=a.splits, data_root=a.data_root,
-                 out_root=a.out_root)
+                 out_root=a.out_root, argv=list(sys.argv) if argv is None else ["run_p0", *argv])
     print(f"P0 run written to {out}")
     return 0
 

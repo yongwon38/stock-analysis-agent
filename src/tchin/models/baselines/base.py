@@ -18,7 +18,7 @@ Predict contract (Task 9's runner relies on it):
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 from typing import Protocol, Sequence, runtime_checkable
@@ -34,6 +34,7 @@ MASK_SUFFIX = "__mask"
 AGE_SUFFIX = "__age"
 TARGET_RET = "kr_005930_close__ret"  # Samsung daily log return feature (log P_t / P_{t-1})
 BATCH1: tuple[str, ...] = ("rw", "hist_mean", "elastic_net", "arimax", "var", "garch_t", "lgbm", "xgb")
+SEEDED_MODELS: tuple[str, ...] = ("lgbm", "xgb")  # stochastic (row/column subsampling) tree models
 DEFAULT_CONFIG_PATH = Path(__file__).resolve().parents[4] / "configs" / "baseline.yaml"
 DF_MIN, DF_MAX = 2.05, 1000.0
 WINSOR_Q_LO, WINSOR_Q_HI = 0.005, 0.995  # REQ: SPEC-§1.2-06, PAPER-§2.2-04 (train-fold winsorization)
@@ -65,6 +66,8 @@ class BaselineConfig:
     lookback: int
     lags: tuple[int, ...]
     models: dict[str, list[dict]]
+    # REQ: SPEC-§8.2-11 — models trained with several seeds (point forecast = mean over seeds)
+    seeds: dict[str, tuple[int, ...]] = field(default_factory=dict)
 
 
 def load_baseline_config(path: str | Path | None = None) -> BaselineConfig:
@@ -74,9 +77,17 @@ def load_baseline_config(path: str | Path | None = None) -> BaselineConfig:
         lookback=int(raw["lookback"]),
         lags=tuple(int(x) for x in raw["lags"]),
         models={k: [dict(c or {}) for c in v] for k, v in raw["models"].items()},
+        seeds={k: tuple(int(s) for s in v) for k, v in (raw.get("seeds") or {}).items()},
     )
     if min(cfg.lags) < 0 or max(cfg.lags) >= cfg.lookback:
         raise ValueError("lags must lie inside the lookback window [0, L)")
+    for name, seeds in cfg.seeds.items():
+        if name not in SEEDED_MODELS:
+            raise ValueError(f"seeds given for {name!r}; only {SEEDED_MODELS} take a seed list")
+        if not seeds or len(set(seeds)) != len(seeds):
+            raise ValueError(f"seed list for {name!r} must be non-empty and distinct")
+        if any("seed" in c for c in cfg.models.get(name, [])):
+            raise ValueError(f"{name!r} has a seed list; its configs must not also set 'seed'")
     return cfg
 
 
@@ -292,6 +303,19 @@ class ResidualT:
     def n_iter_(self):
         return self.model.n_iter_
 
+    @property
+    def seeds(self) -> tuple[int, ...]:
+        """Seeds used by the point model: () for deterministic models without a seed."""
+        if hasattr(self.model, "seeds"):
+            return tuple(self.model.seeds)
+        return (int(self.model.seed),) if hasattr(self.model, "seed") else ()
+
+    def predict_seed_points(self, X: pd.DataFrame) -> np.ndarray | None:
+        """(n_seeds, n_rows) per-seed point forecasts for seed-averaged models, else None."""
+        if hasattr(self.model, "predict_seed_points"):
+            return self.model.predict_seed_points(X)
+        return None
+
     def fit(self, X: pd.DataFrame, y: pd.Series) -> None:
         self.model.fit(X, y)
         yv = y.reindex(X.index).to_numpy(dtype=float)
@@ -311,6 +335,46 @@ class ResidualT:
         return Dist("t", loc=loc, scale=np.full(n, self.scale_), df=np.full(n, self.df_))
 
 
+# ---------------------------------------------------------------- seed averaging
+
+
+class SeedAveraged:
+    """One config fit once per seed on the same rows; the point forecast is the mean of the seed forecasts.
+
+    # REQ: SPEC-§8.2-11 (at least 3 seeds). Selection scores, residuals and the residual-t fit all use the
+    mean forecast (they go through ``predict_point``). ``converged_`` is True only if every seed converged.
+    """
+
+    def __init__(self, factory, seeds: Sequence[int]):
+        self.seeds = tuple(int(s) for s in seeds)
+        if not self.seeds:
+            raise ValueError("SeedAveraged needs at least one seed")
+        self.members = [factory(s) for s in self.seeds]
+        self.name = self.members[0].name
+
+    @property
+    def input_columns_(self) -> list[str]:
+        return self.members[0].input_columns_
+
+    @property
+    def converged_(self) -> bool:
+        return all(bool(m.converged_) for m in self.members)
+
+    @property
+    def n_iter_(self) -> int:
+        return int(max(int(m.n_iter_) for m in self.members))
+
+    def fit(self, X: pd.DataFrame, y: pd.Series) -> None:
+        for m in self.members:
+            m.fit(X, y)
+
+    def predict_seed_points(self, X: pd.DataFrame) -> np.ndarray:
+        return np.vstack([np.asarray(m.predict_point(X), dtype=float) for m in self.members])
+
+    def predict_point(self, X: pd.DataFrame) -> np.ndarray:
+        return self.predict_seed_points(X).mean(axis=0)
+
+
 # ---------------------------------------------------------------- factory
 
 
@@ -322,6 +386,17 @@ def build_baseline(name: str, params: dict) -> Baseline:
     horizon = params.pop("horizon", None)
     if name in ("elastic_net", "lgbm", "xgb"):
         lags = tuple(params.pop("lags", _default_config().lags))
+    seeds = params.pop("seeds", None)
+    if seeds is not None and name not in SEEDED_MODELS:
+        raise ValueError(f"{name!r} does not take a seed list")
+    if name in SEEDED_MODELS:
+        if seeds is not None and "seed" in params:
+            raise ValueError("pass either 'seed' or 'seeds', not both")
+        if seeds is None and "seed" not in params:  # REQ: SPEC-§8.2-11 — default: the configured seed list
+            seeds = _default_config().seeds.get(name)
+        if seeds is not None:
+            cls = trees.LGBMLag if name == "lgbm" else trees.XGBLag
+            return ResidualT(SeedAveraged(lambda s: cls(lags=lags, seed=s, **params), seeds))
     if name == "rw":
         return ResidualT(naive.RandomWalk(**params))
     if name == "hist_mean":

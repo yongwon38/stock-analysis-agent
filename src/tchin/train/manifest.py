@@ -1,5 +1,7 @@
 """Experiment manifest helpers: code version, environment, hashes (design §7, SPEC-§9-01 experiment records).
 
+# REQ: SPEC-§9-06 (config/hash/source snapshot/seed/clock/code version in the run manifest)
+
 Every run directory ``experiments/<run_id>/`` gets a ``manifest.json`` built from these pieces so a result can
 be traced to its data snapshot (sha256), code commit, seeds and package versions.
 """
@@ -25,6 +27,15 @@ def sha256_file(path: str | Path) -> str:
         for chunk in iter(lambda: fh.read(1 << 20), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+def sha256_lf(path: str | Path) -> str:
+    """sha256 of a text file after normalizing line endings to LF (CRLF and lone CR -> LF).
+
+    # REQ: SPEC-§9-06 — config hashes must not depend on the working copy's line endings (git autocrlf).
+    """
+    data = Path(path).read_bytes().replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def utc_now() -> str:

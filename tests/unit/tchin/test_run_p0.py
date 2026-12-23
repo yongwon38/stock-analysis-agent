@@ -46,9 +46,12 @@ models:
   garch_t:
     - {p: 1, q: 1}
   lgbm:
-    - {num_leaves: 7, learning_rate: 0.1, n_estimators: 20, min_child_samples: 20, seed: 0}
+    - {num_leaves: 7, learning_rate: 0.1, n_estimators: 20, min_child_samples: 20, subsample: 0.7}
   xgb:
-    - {max_depth: 2, learning_rate: 0.1, n_estimators: 20, min_child_weight: 1, seed: 0}
+    - {max_depth: 2, learning_rate: 0.1, n_estimators: 20, min_child_weight: 1}
+seeds:
+  lgbm: [0, 1, 2]
+  xgb: [0, 1, 2]
 """
 
 
@@ -142,7 +145,7 @@ def test_run_p0_end_to_end_synthetic(serial_run):
     required = ["run_id", "git_commit", "git_dirty", "snapshot_version", "snapshot_sha256", "seeds", "python",
                 "packages", "started_at", "finished_at", "models", "batch", "predictions_sha256",
                 "metrics_sha256", "selection_criterion", "block_len_rule", "n_jobs", "fold_count", "folds",
-                "unconverged", "feature_count"]
+                "unconverged", "feature_count", "argv", "timing", "warnings"]
     for key in required:
         assert key in m, key
         assert m[key] not in (None, "", [], {}), key
@@ -365,3 +368,98 @@ def test_refit_samples_use_confirm_start_cutoff(ctx):
         # every train ∪ search row with a finite label ending before confirm start is included
         expect = [p for p in np.concatenate([tr, se]) if p + h < c0 and np.isfinite(y[p])]
         assert pos.tolist() == expect
+
+
+# ---------------------------------------------------------------- Task 10a: selection, seeds, run record
+
+
+def test_selection_skips_unconverged_config():
+    # the best-scoring config did not converge on the search fit -> the best converged config is chosen
+    ci, all_unconv = rp.select_config([0.1, 0.3, 0.2, 0.5], [False, True, True, True])
+    assert ci == 2 and all_unconv is False
+    ci, all_unconv = rp.select_config([0.1, 0.3, 0.3], [False, True, True])
+    assert ci == 1 and all_unconv is False  # ties among converged configs -> earliest
+
+
+def test_selection_all_unconverged_flag():
+    ci, all_unconv = rp.select_config([0.4, 0.1, 0.2], [False, False, False])
+    assert ci == 1 and all_unconv is True  # falls back to every config, flagged
+
+
+def test_selection_records_search_scores(serial_run):
+    m = json.loads((serial_run / "manifest.json").read_text(encoding="utf-8"))
+    sel = m["selection"]
+    assert sel
+    for rec in sel:
+        assert rec["all_unconverged"] in (True, False)
+        scores = rec["search_scores"]
+        assert [s["config_index"] for s in scores] == list(range(len(scores)))
+        assert all(set(s) == {"config_index", "score", "converged"} for s in scores)
+        assert 0 <= rec["config_index"] < len(scores)
+    en = [r for r in sel if r["model"] == "elastic_net"]
+    assert en and all(len(r["search_scores"]) == 2 for r in en)
+    # the recorded choice is reproduced from the recorded scores by the rule
+    for rec in sel:
+        s = [float("inf") if x["score"] is None else x["score"] for x in rec["search_scores"]]
+        c = [x["converged"] for x in rec["search_scores"]]
+        assert rp.select_config(s, c) == (rec["config_index"], rec["all_unconverged"])
+
+
+def test_run_record_argv_timing_warnings(serial_run):
+    m = json.loads((serial_run / "manifest.json").read_text(encoding="utf-8"))
+    assert isinstance(m["argv"], list)
+    for model in MODELS:
+        t = m["timing"][model]
+        assert t["total_seconds"] >= 0 and len(t["per_fold_seconds"]) == m["fold_count"]
+        assert t["total_seconds"] == pytest.approx(sum(t["per_fold_seconds"]))
+    w = m["warnings"]
+    assert set(w) == {"total", "by_category"}
+    for cat, rec in w["by_category"].items():
+        assert rec["count"] >= 1 and 1 <= len(rec["first_messages"]) <= 5
+        assert len(set(rec["first_messages"])) == len(rec["first_messages"])
+    for key in ("baseline", "splits"):
+        entry = m["config_files"][key]
+        assert set(entry) == {"path", "sha256_lf"}
+
+
+def test_warnings_collected_in_worker():
+    import warnings as _w
+
+    def noisy(ctx, k):
+        for i in range(7):
+            _w.warn(f"msg {i % 6}", RuntimeWarning)
+        _w.warn("other", UserWarning)
+        return k * 2
+
+    res, caught = rp._recorded(noisy, None, 21)
+    assert res == 42
+    summary = rp.summarize_warnings(caught)
+    assert summary["total"] == 8
+    assert summary["by_category"]["RuntimeWarning"]["count"] == 7
+    assert summary["by_category"]["RuntimeWarning"]["first_messages"] == [f"msg {i}" for i in range(5)]
+    assert summary["by_category"]["UserWarning"] == {"count": 1, "first_messages": ["other"]}
+
+
+def test_config_hash_ignores_crlf(tmp_path):
+    from src.tchin.train import manifest as mf
+
+    lf, crlf = tmp_path / "lf.yaml", tmp_path / "crlf.yaml"
+    lf.write_bytes(b"a: 1\nb: [2, 3]\n")
+    crlf.write_bytes(b"a: 1\r\nb: [2, 3]\r\n")
+    assert mf.sha256_lf(lf) == mf.sha256_lf(crlf) == hashlib.sha256(b"a: 1\nb: [2, 3]\n").hexdigest()
+    assert mf.sha256_file(lf) != mf.sha256_file(crlf)
+
+
+def test_tree_seed_predictions_recorded(env):
+    # REQ: SPEC-§8.2-11 — lgbm forecasts = mean of 3 seed forecasts, kept per seed; single-seed models NaN
+    out = _run(env, "seeds", n_jobs=1, models=["lgbm"])
+    pred = pd.read_parquet(out / "predictions.parquet")
+    cols = ["loc_seed0", "loc_seed1", "loc_seed2"]
+    lg = pred[pred["model"] == "lgbm"]
+    np.testing.assert_allclose(lg["loc"].to_numpy(), lg[cols].to_numpy().mean(axis=1), rtol=1e-12)
+    assert np.isfinite(lg[cols].to_numpy()).all()
+    assert pred.loc[pred["model"] == "hist_mean", cols].isna().all().all()
+    m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
+    assert m["seeds"]["models"]["lgbm"] == [0, 1, 2]
+    assert m["seeds"]["models"]["hist_mean"] == []
+    assert m["seeds"]["bootstrap"] == 0

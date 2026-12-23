@@ -1,7 +1,7 @@
 # REQ: SPEC-§8.2-01, PAPER-§7.1-08 (P0 baselines, same input / cutoff / period / horizon)
 # Fixed before any run (design §6, §8.5). Grids are chosen on internal search segments only, never on P.
 # Equal tuning budget: every tunable model has exactly 6 configs; rw and hist_mean have none (1 config).
-# Seeds are fixed inside the configs.
+# Seeds: elastic_net fixes its seed inside the configs; lgbm/xgb use the `seeds` list below (Task 10a).
 
 lookback: 60                         # L: lookback window (trading days)
 lags: [0, 1, 2, 4, 9, 19, 39, 59]    # lag positions within the L window used by the tabular "lag" models
@@ -46,16 +46,23 @@ models:
     - {p: 1, q: 3}
     - {p: 3, q: 1}
   lgbm:
-    - {num_leaves: 7, learning_rate: 0.03, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
-    - {num_leaves: 7, learning_rate: 0.1, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
-    - {num_leaves: 15, learning_rate: 0.03, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
-    - {num_leaves: 15, learning_rate: 0.1, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
-    - {num_leaves: 31, learning_rate: 0.03, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
-    - {num_leaves: 31, learning_rate: 0.1, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
+    - {num_leaves: 7, learning_rate: 0.03, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5}
+    - {num_leaves: 7, learning_rate: 0.1, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5}
+    - {num_leaves: 15, learning_rate: 0.03, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5}
+    - {num_leaves: 15, learning_rate: 0.1, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5}
+    - {num_leaves: 31, learning_rate: 0.03, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5}
+    - {num_leaves: 31, learning_rate: 0.1, n_estimators: 300, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.5}
   xgb:
-    - {max_depth: 2, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
-    - {max_depth: 2, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
-    - {max_depth: 4, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
-    - {max_depth: 4, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
-    - {max_depth: 6, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
-    - {max_depth: 6, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5, seed: 0}
+    - {max_depth: 2, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
+    - {max_depth: 2, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
+    - {max_depth: 4, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
+    - {max_depth: 4, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
+    - {max_depth: 6, learning_rate: 0.03, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
+    - {max_depth: 6, learning_rate: 0.1, n_estimators: 300, min_child_weight: 50, subsample: 0.8, colsample_bytree: 0.5}
+
+# REQ: SPEC-§8.2-11 ("최소 3개 seed는 pilot 기준"). The stochastic tree models (row/column subsampling) are fit
+# once per seed with the same config and rows; their point forecast is the mean of the seed forecasts (used for
+# search selection, residuals and the residual-t fit). Other models are deterministic: one seed (elastic_net: 0).
+seeds:
+  lgbm: [0, 1, 2]
+  xgb: [0, 1, 2]

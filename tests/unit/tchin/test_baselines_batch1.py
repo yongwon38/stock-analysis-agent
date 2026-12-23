@@ -167,6 +167,43 @@ def test_prepare_x_clip_bounds_train_only():
         assert a[key] == b[key], key
 
 
+@pytest.mark.parametrize("name,params", [
+    ("lgbm", {"num_leaves": 7, "learning_rate": 0.1, "n_estimators": 30, "min_child_samples": 20,
+              "subsample": 0.7, "colsample_bytree": 0.5}),
+    ("xgb", {"max_depth": 2, "learning_rate": 0.1, "n_estimators": 30, "min_child_weight": 1,
+             "subsample": 0.7, "colsample_bytree": 0.5}),
+])
+def test_tree_models_average_three_seeds(name, params):
+    # REQ: SPEC-§8.2-11 (at least 3 seeds): the model's point forecast is the mean of the per-seed forecasts
+    X, y = _train_test(5)
+    model = build_baseline(name, {**params, "seeds": [0, 1, 2]})
+    model.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
+    loc = model.predict(X).loc
+    singles = []
+    for s in (0, 1, 2):
+        m = build_baseline(name, {**params, "seed": s})
+        m.fit(slice_block(X, 0, N_TRAIN), y.iloc[:N_TRAIN])
+        singles.append(m.predict(X).loc)
+    singles = np.vstack(singles)
+    assert not np.allclose(singles[0], singles[1], equal_nan=True)  # seeds really differ
+    np.testing.assert_allclose(loc, singles.mean(axis=0), rtol=1e-12, atol=1e-15)
+    np.testing.assert_allclose(model.predict_seed_points(X), singles, rtol=1e-12, atol=1e-15)
+    assert model.seeds == (0, 1, 2)
+    assert model.converged_ is True
+
+
+def test_tree_models_default_to_config_seeds():
+    cfg = load_baseline_config()
+    assert cfg.seeds == {"lgbm": (0, 1, 2), "xgb": (0, 1, 2)}
+    for name in ("lgbm", "xgb"):
+        assert all("seed" not in c for c in cfg.models[name])
+        assert build_baseline(name, cfg.models[name][0]).seeds == (0, 1, 2)
+    assert build_baseline("elastic_net", cfg.models["elastic_net"][0]).seeds == (0,)
+    assert build_baseline("rw", {}).seeds == ()
+    with pytest.raises(ValueError):
+        build_baseline("lgbm", {**cfg.models["lgbm"][0], "seed": 0, "seeds": [0, 1]})
+
+
 def test_same_feature_matrix_for_all():
     X, y = _train_test(5)
     cfg = load_baseline_config()
