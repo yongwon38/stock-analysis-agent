@@ -133,10 +133,41 @@ class RunContext:
     seeds: dict[str, tuple[int, ...]] = field(default_factory=dict)  # seed-averaged models only
     seed_columns: list[str] = field(default_factory=list)            # loc_seed{i} columns of predictions
     token: str = field(default_factory=lambda: uuid.uuid4().hex)
+    refit_days: tuple[int, ...] = ()  # extra refit schedules (configs/refit.yaml); () = one refit per fold
+
+    @property
+    def report_models(self) -> list[str]:
+        """Models of the result tables: every model, then the same model under each extra refit schedule."""
+        return [refit_name(m, d) for d in (0, *self.refit_days) for m in self.models]
 
     @property
     def horizons(self) -> tuple[int, ...]:
         return self.cfg.horizons
+
+
+def refit_name(model: str, days: int) -> str:
+    return f"{model}_refit{days}" if days else model
+
+
+def sub_folds(fold: Fold, days: int) -> list[Fold]:
+    """The confirm segment cut into ``days``-long pieces; the days before a piece join its fitting rows.
+
+    The config stays the one chosen on the fold's own search segment. ``refit_mask`` on a piece keeps only
+    labels that end before the piece starts, so each forecast uses what was known by then. 0 = the fold itself.
+    """
+    # REQ: SPEC-§8.1-01 (expanding), SPEC-§8.1-02, SPEC-§8.1-03, PAPER-§7.2-02
+    if not days:
+        return [fold]
+    return [Fold(fold.fold_id, fold.train, fold.search.append(fold.confirm[:i]), fold.confirm[i : i + days])
+            for i in range(0, len(fold.confirm), days)]
+
+
+def _load_refit_days(baseline_path: Path) -> tuple[int, ...]:
+    raw = yaml.safe_load(Path(baseline_path).read_text(encoding="utf-8")).get("refit_days") or []
+    days = tuple(int(d) for d in raw)
+    if any(d <= 0 for d in days) or len(set(days)) != len(days):
+        raise ValueError(f"refit_days must be distinct positive integers: {raw}")
+    return days
 
 
 def cut_pre_p(frame: pd.DataFrame, cfg: SplitsConfig) -> pd.DataFrame:
@@ -233,6 +264,7 @@ def prepare_context(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence
                   "data_path": _rel(data_path), "rows_total": int(len(raw)), "rows_pre_p": int(len(frame))},
         baseline_path=baseline_path, splits_path=splits_path,
         seeds=seeds, seed_columns=[f"loc_seed{i}" for i in range(n_seed_cols)],
+        refit_days=_load_refit_days(baseline_path),
     )
 
 
@@ -264,7 +296,7 @@ def _prepared(ctx: RunContext, fold: Fold, kind: str, winsorize: bool = True) ->
 
     ``winsorize=False`` only for models with ``winsorize_input = False`` (garch_t)."""
     # REQ: SPEC-§1.2-06, PAPER-§2.2-04 (stats from the fitting rows only); SPEC-§8.2-01 (garch_t unclipped)
-    key = (ctx.token, fold.fold_id, kind, bool(winsorize))
+    key = (ctx.token, fold.fold_id, kind, bool(winsorize), len(fold.search))
     if key not in _X_CACHE:
         while len(_X_CACHE) >= 2:
             _X_CACHE.pop(next(iter(_X_CACHE)))
@@ -310,7 +342,7 @@ def _deep_fit(ctx: RunContext, model: str, ci: int, fold: Fold, phase: str) -> d
     # REQ: SPEC-§8.1-01, SPEC-§8.1-02, SPEC-§8.1-03, SPEC-§1.2-02
     from src.tchin.models.baselines import deep
 
-    key = (ctx.token, model, ci, fold.fold_id, phase)
+    key = (ctx.token, model, ci, fold.fold_id, phase, *([fold.confirm[0]] if phase == "refit" else []))
     if key in _DEEP_CACHE:
         return {**_DEEP_CACHE[key], "new_seconds": 0.0}
     t0 = time.perf_counter()
@@ -347,7 +379,7 @@ def _tchin_fit(ctx: RunContext, model: str, ci: int, fold: Fold, phase: str) -> 
     from src.tchin.models.baselines.deep import resolve_device
     from src.tchin.train.fit import fit_tchin
 
-    key = (ctx.token, model, ci, fold.fold_id, phase)
+    key = (ctx.token, model, ci, fold.fold_id, phase, *([fold.confirm[0]] if phase == "refit" else []))
     if key in _DEEP_CACHE:
         return {**_DEEP_CACHE[key], "new_seconds": 0.0}
     t0 = time.perf_counter()
@@ -473,16 +505,20 @@ def refit_mask(ctx: RunContext, fold: Fold, h: int) -> np.ndarray:
             & label_mask(ctx.dates, h, pd.Timestamp(ctx.cfg.p_start)) & np.isfinite(y))
 
 
-def phase_b_unit(ctx: RunContext, unit: tuple[str, int],
+def phase_b_unit(ctx: RunContext, unit: tuple[str, int, int],
                  chosen: list[tuple[int, list[float]]]) -> tuple[list[dict], list[float]]:
     """Refit the chosen config per fold on train ∪ search and predict the confirm segment.
 
+    With a refit schedule (unit[2] = days > 0) this is done for each piece of the confirm segment in turn.
+
     Returns (prediction rows, fit+predict wall seconds per fold)."""
     # REQ: SPEC-§8.1-01 (only confirm rows are reported), SPEC-§8.1-02, SPEC-§8.1-03
-    model_name, h = unit
+    model_name, h, days = unit
     y = ctx.frame[f"y_h{h}"].to_numpy(dtype=float)
     rows, seconds = [], []
-    for fold, (ci, resid) in zip(ctx.folds, chosen, strict=True):
+    pieces = [(sub, ci, resid) for fold, (ci, resid) in zip(ctx.folds, chosen, strict=True)
+              for sub in sub_folds(fold, days)]
+    for fold, ci, resid in pieces:
         params = ctx.grids[model_name][ci]
         tr, se, cf = _pos(ctx, fold.train), _pos(ctx, fold.search), _pos(ctx, fold.confirm)
         a, c, e = int(tr[0]), int(se[-1]) + 1, int(cf[-1]) + 1
@@ -520,6 +556,8 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int],
             seconds.append(time.perf_counter() - t0)
             dist_source, converged, n_iter = model.dist_source, model.converged_, model.n_iter_
         keep = np.flatnonzero(masks["confirm"] & np.isfinite(y))
+        if keep.size == 0 and days:  # the last pieces before P have no label for the long horizons
+            continue
         if keep.size == 0 or keep.min() < int(cf[0]) or keep.max() >= e:
             raise RuntimeError(f"confirm rows outside the confirm segment (fold {fold.fold_id})")
         loc, scale, df = _dist_rows(dist, keep - a)
@@ -536,7 +574,7 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int],
                 raise RuntimeError(f"{model_name}: loc is not the mean of the seed forecasts")
         for j, p in enumerate(keep):
             rows.append({
-                "model": model_name, "horizon": int(h), "fold": int(fold.fold_id), "date": ctx.dates[p],
+                "model": refit_name(model_name, days), "horizon": int(h), "fold": int(fold.fold_id), "date": ctx.dates[p],
                 "y": float(y[p]), "loc": float(loc[j]), "scale": float(scale[j]),
                 "df": float("nan") if df is None else float(df[j]), "family": dist.family,
                 "dist_source": dist_source, "residual_source": residual_source,
@@ -544,7 +582,8 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int],
                 "converged": bool(converged), "n_iter": int(n_iter),
                 **{col: float(seed_loc[k, j]) for k, col in enumerate(ctx.seed_columns)},
             })
-    return rows, seconds
+    return rows, [sum(s for (sub, _, _), s in zip(pieces, seconds, strict=True) if sub.fold_id == f.fold_id)
+                  for f in ctx.folds]
 
 
 # ---------------------------------------------------------------- execution (serial or process pool)
@@ -675,12 +714,13 @@ def execute(ctx: RunContext, n_jobs: int) -> tuple[pd.DataFrame, dict]:
                                            "score": float(r["score"]) if np.isfinite(r["score"]) else None,
                                            "converged": bool(r["converged"])} for j, r in enumerate(recs)],
                         "n_nonfinite_search": [r["n_nonfinite"] for r in recs]})
-                units_b.append((m, h))
-                chosen_all.append(chosen)
+                for days in (0, *ctx.refit_days):
+                    units_b.append((m, h, days))
+                    chosen_all.append(chosen)
         out_b = run(phase_b_unit, [(u, ch) for u, ch in zip(units_b, chosen_all, strict=True)])
         caught += [w for _, ws in out_b for w in ws]
         log.info("refit + confirm done for %d units", len(units_b))
-    for (m, _h), ((_rows, secs), _ws) in zip(units_b, out_b, strict=True):
+    for (m, _h, _days), ((_rows, secs), _ws) in zip(units_b, out_b, strict=True):
         for k, sec in enumerate(secs):
             timing[m]["per_fold_seconds"][k] += sec
             timing[m]["refit_confirm_seconds"] += sec
@@ -688,7 +728,9 @@ def execute(ctx: RunContext, n_jobs: int) -> tuple[pd.DataFrame, dict]:
         t["total_seconds"] = float(sum(t["per_fold_seconds"]))
     rows = [r for ((unit_rows, _secs), _ws) in out_b for r in unit_rows]
     pred = pd.DataFrame(rows)
-    for (m, _h, _f), grp in pred.groupby(["model", "horizon", "fold"], sort=False):
+    base = {refit_name(m, d): m for m in ctx.models for d in (0, *ctx.refit_days)}
+    for (name, _h, _f), grp in pred.groupby(["model", "horizon", "fold"], sort=False):
+        m = base[name]
         unconverged[m]["refit_total"] += 1
         unconverged[m]["refit_fits"] += int(not grp["converged"].iloc[0])
     pred = pred.sort_values(["model", "horizon", "fold", "date"], kind="mergesort").reset_index(drop=True)
@@ -750,7 +792,7 @@ def compute_metrics(pred: pd.DataFrame, ctx: RunContext) -> pd.DataFrame:
         sub = set(non_overlapping_subsample(confirm_grid, int(h)))  # every h-th trading day of the confirm grid
         bdist = _dist(bench)
         yb = bench["y"].to_numpy()
-        for m in ctx.models:
+        for m in ctx.report_models:
             g = pred[(pred["model"] == m) & (pred["horizon"] == h)].sort_values("date", kind="mergesort")
             # benchmark on the same fold, row and horizon (ruling R3)
             if not g[key].reset_index(drop=True).equals(bench[key].reset_index(drop=True)):
@@ -784,6 +826,26 @@ def compute_metrics(pred: pd.DataFrame, ctx: RunContext) -> pd.DataFrame:
             out.append(row)
     metrics = pd.DataFrame(out)
     return metrics.sort_values(["model", "horizon"], kind="mergesort").reset_index(drop=True)
+
+
+def compare_refits(pred: pd.DataFrame, ctx: RunContext) -> pd.DataFrame:
+    """Each extra refit schedule minus the same model refitted once per fold, on the same rows (negative = better)."""
+    # REQ: SPEC-§8.1-06, SPEC-§8.1-07, SPEC-§8.1-08, SPEC-§8.1-10
+    out = []
+    for m in ctx.models:
+        for h in ctx.horizons:
+            side = {d: pred[(pred["model"] == refit_name(m, d)) & (pred["horizon"] == h)].sort_values("date")
+                    for d in (0, *ctx.refit_days)}
+            y = side[0]["y"].to_numpy()
+            for d in ctx.refit_days:
+                if not np.array_equal(side[d]["date"].to_numpy(), side[0]["date"].to_numpy()):
+                    raise RuntimeError(f"refit schedules cover different rows: {m} h={h} days={d}")
+                row = {"model": m, "refit_days": d, "horizon": int(h), "n": len(y)}
+                sq = [(y - side[k]["loc"].to_numpy()) ** 2 for k in (d, 0)]
+                ll = [_row_nll(y, _dist(side[k])) for k in (d, 0)]
+                out.append({**row, **_differential_cols("se_diff", sq[0] - sq[1], h),
+                            **_differential_cols("nll_diff", ll[0] - ll[1], h)})
+    return pd.DataFrame(out)
 
 
 # ---------------------------------------------------------------- summary (generated from metrics.csv only)
@@ -930,6 +992,8 @@ def run_p0(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence[str] | N
         (tmp / "config.yaml").write_text(_config_copy(ctx.baseline_path, ctx.splits_path), encoding="utf-8")
         pred.to_parquet(tmp / "predictions.parquet", index=False)
         metrics.to_csv(tmp / "metrics.csv", index=False)
+        if ctx.refit_days:
+            compare_refits(pred, ctx).to_csv(tmp / "refit_comparison.csv", index=False)
         (tmp / "summary.md").write_text(render_summary(tmp / "metrics.csv", run_id, int(batch)),
                                         encoding="utf-8")
         env = mf.environment()
@@ -938,6 +1002,7 @@ def run_p0(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence[str] | N
             "snapshot_version": snapshot, "snapshot_sha256": ctx.snapshot["sha256"], "snapshot": ctx.snapshot,
             "seeds": _seeds(ctx), "python": env["python"], "platform": env["platform"],
             "packages": env["packages"], "started_at": started_at, "models": ctx.models, "batch": int(batch),
+            "refit_days": list(ctx.refit_days),
             "horizons": list(ctx.horizons), "p_start": ctx.cfg.p_start.isoformat(),
             "predictions_sha256": mf.sha256_file(tmp / "predictions.parquet"),
             "metrics_sha256": mf.sha256_file(tmp / "metrics.csv"),
