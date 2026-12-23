@@ -1113,6 +1113,8 @@ def run_p0(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence[str] | N
             "horizons": list(ctx.horizons), "p_start": ctx.cfg.p_start.isoformat(),
             "predictions_sha256": mf.sha256_file(tmp / "predictions.parquet"),
             "metrics_sha256": mf.sha256_file(tmp / "metrics.csv"),
+            **({"panel_predictions_sha256": mf.sha256_file(tmp / "panel_predictions.parquet")}
+               if (tmp / "panel_predictions.parquet").exists() else {}),
             "selection_criterion": SELECTION_CRITERION, "block_len_rule": BLOCK_LEN_RULE,
             "n_boot": N_BOOT, "n_jobs": int(n_jobs), "fold_count": len(ctx.folds),
             "folds": [{"fold": f.fold_id,

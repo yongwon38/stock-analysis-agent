@@ -216,6 +216,19 @@ def _flat(view: str, table: list[dict]) -> list[dict]:
             for p in table for r in (*p["rows"], *({"model": "benchmark", **b} for b in p["benchmark"]))]
 
 
+def write_page(page: dict, path: Path) -> None:
+    """``path`` holds the first view; the others go to ``views/<id>.json`` beside it and load when chosen."""
+    def dump(x: dict, to: Path) -> None:
+        to.parent.mkdir(parents=True, exist_ok=True)
+        to.write_text(json.dumps(x, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n",
+                      encoding="utf-8", newline="\n")
+        print(f"{to}: {to.stat().st_size / 1e6:.2f} MB")
+    first, *others = page["views"]
+    dump({**page, "view_ids": [first, *others], "views": {first: page["views"][first]}}, path)
+    for v in others:
+        dump({"periods": page["views"][v]}, path.parent / "views" / f"{v}.json")
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Quant-style evaluation and performance page data")
     ap.add_argument("--single", nargs="+", type=Path, required=True)
@@ -242,10 +255,7 @@ def main(argv: list[str] | None = None) -> int:
     page = {"runs": [m["run_id"] for m in mans], "snapshot": mans[0]["snapshot_version"],
             "locked_from": mans[0]["p_start"], "costs": list(pf.COSTS), "start_capital": pf.START_CAPITAL,
             "views": {v: _tidy(t) for v, t in views.items()}}
-    a.page.parent.mkdir(parents=True, exist_ok=True)
-    a.page.write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":"), allow_nan=False) + "\n",
-                      encoding="utf-8", newline="\n")
-    print(f"{a.page}: {a.page.stat().st_size / 1e6:.2f} MB, views {list(views)}")
+    write_page(page, a.page)
     return 0
 
 

@@ -28,6 +28,7 @@ data/reports/
 
 # Experiment predictions (large); config/manifest/metrics/summary are committed
 experiments/**/predictions.parquet
+experiments/**/panel_predictions.parquet
 
 # Local databases / logs
 *.db

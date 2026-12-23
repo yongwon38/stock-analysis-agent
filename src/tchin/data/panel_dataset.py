@@ -7,12 +7,17 @@ Universe: at the first trading day of each year, stocks are ranked by mean trade
 days; the top N are members for that year (delisted names included until their last trade). Nothing after the
 ranking day is used, so a stock is never in the panel because it later survived or grew.
 
+A stock counts only from its KOSPI listing date: names that moved over from KOSDAQ later are not members before the
+move, because today's KOSPI list would otherwise bring in stocks for having grown.
+
 The sources restate old prices for a later capital reduction, but Naver does not restate the volumes, so price x
 volume before the reduction is inflated many times by an event that had not happened yet. Such a reduction leaves a
 long trading halt after which the volume level falls by the same multiple; ``restated_factor`` finds it and the
 traded value before it is divided by that multiple. The stock is corrected, not dropped: dropping it would remove
 names because they later got into trouble. The factor is used for the ranking only, never as a feature. A few names
-with several reductions stay ranked too high.
+with several reductions stay ranked too high. Yahoo restates volumes too (checked on 465 recorded splits and
+reductions: the volume level does not move with the ratio), so its stocks are never corrected; a volume fall there is
+real, mostly a holding company after a spin-off.
 
 Two source errors: Naver cuts restated prices at 1,000,000 KRW (those days count as days without a price), and Yahoo
 has impossible volumes for two stocks before 2004/2008 (a stock whose past-year value is over 5 times Samsung's is
@@ -90,6 +95,18 @@ def restated_factor(volume: pd.Series, days: pd.DatetimeIndex) -> pd.Series:
     return pd.Series(out, index=idx).reindex(volume.index).ffill().bfill()
 
 
+def ranking_value(f: pd.DataFrame, days: pd.DatetimeIndex, listing_date: str | None) -> pd.Series:
+    """Traded value per KRX day for the yearly ranking; NaN without a trade and before the KOSPI listing."""
+    # REQ: SPEC-§1.2-07
+    idx = pd.DatetimeIndex(f["trade_date"])
+    v = pd.Series((f["close"] * f["volume"]).where(f["volume"] > 0).to_numpy(float), index=idx)
+    if f["source"].iloc[0] == "naver":
+        v = v / restated_factor(pd.Series(f["volume"].to_numpy(float), index=idx), days)
+    if listing_date:
+        v = v.where(idx >= pd.Timestamp(listing_date))
+    return v.reindex(days)
+
+
 def yearly_ranks(value: pd.DataFrame, holdout: pd.Series) -> pd.DataFrame:
     """[year, symbol, rank, rank_train] from traded value [day x symbol] (NaN = no trade), past days only.
 
@@ -130,9 +147,7 @@ def build(panel: str, snapshot: str, horizons=(1, 5, 20, 60, 120)) -> tuple[pd.D
         if f.empty:
             continue
         prices[s] = f
-        v = (f["close"] * f["volume"]).where(f["volume"] > 0)
-        volume = pd.Series(f["volume"].to_numpy(float), index=pd.DatetimeIndex(f["trade_date"]))
-        value[s] = pd.Series(v.to_numpy(float) / restated_factor(volume, days).to_numpy(), index=volume.index).reindex(days)
+        value[s] = ranking_value(f, days, info[s]["listing_date"])
     ranks = yearly_ranks(pd.DataFrame(value), pd.Series({s: is_holdout(s) for s in prices}))
     ranks = ranks[(ranks["rank"] <= MAX_RANK) | (ranks["rank_train"] <= MAX_RANK)].reset_index(drop=True)
     sectors = sorted({info[s]["industry"] or "" for s in use})

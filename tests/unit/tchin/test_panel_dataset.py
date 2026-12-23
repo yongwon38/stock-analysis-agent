@@ -76,3 +76,24 @@ def test_traded_value_inflated_by_a_later_reduction_is_undone():
     vol.iloc[215:] = 900.0                           # an ordinary halt changes nothing
     assert (pds.restated_factor(vol, days) == 1).all()
     assert (pds.restated_factor(vol.drop(days[200:215]), days) == 1).all()
+
+
+def _traded(n, source):
+    days = pd.bdate_range("2010-01-04", periods=n)
+    return days, pd.DataFrame({"trade_date": days, "close": 100.0, "volume": 1000.0, "source": source})
+
+
+def test_a_stock_does_not_count_before_its_kospi_listing():
+    days, f = _traded(600, "yahoo")
+    v = pds.ranking_value(f, days, str(days[400].date()))
+    assert v.iloc[:400].isna().all() and (v.iloc[400:] == 100_000).all()
+    assert pds.ranking_value(f, days, None).notna().all()
+
+
+def test_only_the_source_with_unadjusted_volumes_is_corrected():
+    for source, before in (("naver", 10_000), ("yahoo", 100_000)):
+        days, f = _traded(600, source)
+        f.loc[300:, "volume"] = 100.0
+        f = f.drop(index=range(290, 300)).reset_index(drop=True)  # a halt, then a tenth of the volume
+        v = pds.ranking_value(f, days, None)
+        assert v.iloc[100] == pytest.approx(before) and v.iloc[500] == pytest.approx(10_000)

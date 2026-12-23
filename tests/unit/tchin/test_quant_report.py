@@ -83,3 +83,10 @@ def test_costs_only_lower_the_result():
     for r in qr.single_stock(forecasts(px), px, px["close"])[0]["rows"]:
         money = [c["final_krw"] for c in r["costs"]]
         assert len(money) == len(pf.COSTS) and money == sorted(money, reverse=True)
+
+
+def test_page_is_split_by_view(tmp_path):
+    qr.write_page({"runs": ["r"], "views": {"samsung": [{"id": "all"}], "n20": [{"id": "2024"}]}}, tmp_path / "p.json")
+    first = json.loads((tmp_path / "p.json").read_text(encoding="utf-8"))
+    assert first["view_ids"] == ["samsung", "n20"] and list(first["views"]) == ["samsung"]
+    assert json.loads((tmp_path / "views" / "n20.json").read_text(encoding="utf-8")) == {"periods": [{"id": "2024"}]}

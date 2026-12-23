@@ -36,12 +36,6 @@
    "name": "SK텔레콤",
    "status": "live"
   },
-  "032390": {
-   "sector": 136,
-   "holdout": false,
-   "name": "KTF",
-   "status": "delisted"
-  },
   "000220": {
    "sector": 103,
    "holdout": true,
@@ -52,12 +46,6 @@
    "sector": 119,
    "holdout": false,
    "name": "한국전력",
-   "status": "live"
-  },
-  "035720": {
-   "sector": 112,
-   "holdout": true,
-   "name": "카카오",
    "status": "live"
   },
   "016360": {
@@ -83,12 +71,6 @@
    "holdout": false,
    "name": "LG데이콤",
    "status": "delisted"
-  },
-  "026940": {
-   "sector": 1,
-   "holdout": false,
-   "name": "부국철강",
-   "status": "live"
   },
   "005940": {
    "sector": 24,
@@ -131,6 +113,12 @@
    "holdout": false,
    "name": "세신",
    "status": "delisted"
+  },
+  "009180": {
+   "sector": 36,
+   "holdout": false,
+   "name": "한솔로지스틱스",
+   "status": "live"
   },
   "004000": {
    "sector": 29,
@@ -180,6 +168,12 @@
    "name": "HD한국조선해양",
    "status": "live"
   },
+  "001040": {
+   "sector": 31,
+   "holdout": true,
+   "name": "CJ",
+   "status": "live"
+  },
   "005760": {
    "sector": 94,
    "holdout": false,
@@ -204,12 +198,6 @@
    "name": "신세계",
    "status": "live"
   },
-  "020560": {
-   "sector": 142,
-   "holdout": false,
-   "name": "아시아나항공",
-   "status": "live"
-  },
   "014820": {
    "sector": 140,
    "holdout": false,
@@ -220,6 +208,12 @@
    "sector": 133,
    "holdout": false,
    "name": "아이티센씨티에스",
+   "status": "live"
+  },
+  "001740": {
+   "sector": 38,
+   "holdout": false,
+   "name": "SK네트웍스",
    "status": "live"
   },
   "004150": {
@@ -252,12 +246,6 @@
    "name": "한성기업",
    "status": "live"
   },
-  "034120": {
-   "sector": 134,
-   "holdout": false,
-   "name": "SBS",
-   "status": "live"
-  },
   "012330": {
    "sector": 109,
    "holdout": false,
@@ -276,6 +264,12 @@
    "name": "제일기획",
    "status": "live"
   },
+  "000700": {
+   "sector": 147,
+   "holdout": false,
+   "name": "유수홀딩스",
+   "status": "live"
+  },
   "006260": {
    "sector": 31,
    "holdout": true,
@@ -287,6 +281,12 @@
    "holdout": false,
    "name": "케이엠에이치",
    "status": "delisted"
+  },
+  "003580": {
+   "sector": 126,
+   "holdout": false,
+   "name": "HLB글로벌",
+   "status": "live"
   },
   "005250": {
    "sector": 147,
@@ -336,6 +336,12 @@
    "name": "엑시큐어하이트론",
    "status": "live"
   },
+  "009810": {
+   "sector": 38,
+   "holdout": false,
+   "name": "MDS스피어",
+   "status": "live"
+  },
   "017170": {
    "sector": 106,
    "holdout": true,
@@ -348,10 +354,10 @@
    "name": "HMM",
    "status": "live"
   },
-  "032560": {
-   "sector": 0,
+  "000240": {
+   "sector": 31,
    "holdout": false,
-   "name": "황금에스티",
+   "name": "한국앤컴퍼니",
    "status": "live"
   },
   "006360": {
@@ -408,12 +414,6 @@
    "name": "대상",
    "status": "live"
   },
-  "009180": {
-   "sector": 36,
-   "holdout": false,
-   "name": "한솔로지스틱스",
-   "status": "live"
-  },
   "009720": {
    "sector": 60,
    "holdout": false,
@@ -438,6 +438,12 @@
    "name": "현대지에프홀딩스",
    "status": "live"
   },
+  "011760": {
+   "sector": 65,
+   "holdout": false,
+   "name": "현대코퍼레이션",
+   "status": "live"
+  },
   "010950": {
    "sector": 69,
    "holdout": true,
@@ -454,6 +460,12 @@
    "sector": 137,
    "holdout": false,
    "name": "휴니드",
+   "status": "live"
+  },
+  "020120": {
+   "sector": 112,
+   "holdout": true,
+   "name": "키다리스튜디오",
    "status": "live"
   },
   "009830": {
@@ -576,10 +588,16 @@
    "name": "SK디스커버리",
    "status": "live"
   },
-  "063160": {
+  "009970": {
+   "sector": 31,
+   "holdout": true,
+   "name": "영원무역홀딩스",
+   "status": "live"
+  },
+  "001630": {
    "sector": 103,
    "holdout": false,
-   "name": "종근당바이오",
+   "name": "종근당홀딩스",
    "status": "live"
   },
   "004830": {
@@ -588,10 +606,10 @@
    "name": "덕성",
    "status": "live"
   },
-  "007810": {
-   "sector": 121,
-   "holdout": true,
-   "name": "코리아써키트",
+  "005810": {
+   "sector": 31,
+   "holdout": false,
+   "name": "풍산홀딩스",
    "status": "live"
   },
   "001620": {
@@ -612,6 +630,12 @@
    "name": "삼영전자",
    "status": "live"
   },
+  "014160": {
+   "sector": 16,
+   "holdout": false,
+   "name": "대영포장",
+   "status": "live"
+  },
   "004410": {
    "sector": 35,
    "holdout": false,
@@ -630,6 +654,12 @@
    "name": "에넥스",
    "status": "live"
   },
+  "007860": {
+   "sector": 31,
+   "holdout": false,
+   "name": "서연",
+   "status": "live"
+  },
   "001200": {
    "sector": 24,
    "holdout": false,
@@ -642,11 +672,23 @@
    "name": "AP우주통신",
    "status": "delisted"
   },
+  "001520": {
+   "sector": 76,
+   "holdout": false,
+   "name": "동양",
+   "status": "live"
+  },
   "005280": {
    "sector": 96,
    "holdout": false,
    "name": "부산은행",
    "status": "delisted"
+  },
+  "006200": {
+   "sector": 31,
+   "holdout": false,
+   "name": "한국전자홀딩스",
+   "status": "live"
   },
   "004020": {
    "sector": 1,
@@ -660,46 +702,10 @@
    "name": "한화투자증권",
    "status": "live"
   },
-  "003580": {
-   "sector": 126,
+  "005950": {
+   "sector": 29,
    "holdout": false,
-   "name": "HLB글로벌",
-   "status": "live"
-  },
-  "010130": {
-   "sector": 0,
-   "holdout": false,
-   "name": "고려아연",
-   "status": "live"
-  },
-  "018880": {
-   "sector": 104,
-   "holdout": false,
-   "name": "한온시스템",
-   "status": "live"
-  },
-  "004370": {
-   "sector": 35,
-   "holdout": false,
-   "name": "농심",
-   "status": "live"
-  },
-  "005830": {
-   "sector": 57,
-   "holdout": false,
-   "name": "DB손해보험",
-   "status": "live"
-  },
-  "003010": {
-   "sector": 26,
-   "holdout": false,
-   "name": "혜인",
-   "status": "live"
-  },
-  "008730": {
-   "sector": 140,
-   "holdout": false,
-   "name": "율촌화학",
+   "name": "이수화학",
    "status": "live"
   },
   "012400": {
@@ -712,12 +718,6 @@
    "sector": 135,
    "holdout": false,
    "name": "남광토건",
-   "status": "live"
-  },
-  "036570": {
-   "sector": 73,
-   "holdout": false,
-   "name": "NC",
    "status": "live"
   },
   "001310": {
@@ -738,10 +738,10 @@
    "name": "한화오션",
    "status": "live"
   },
-  "036530": {
-   "sector": 31,
+  "004090": {
+   "sector": 32,
    "holdout": false,
-   "name": "SNT홀딩스",
+   "name": "한국석유",
    "status": "live"
   },
   "003990": {
@@ -756,22 +756,28 @@
    "name": "성창기업지주",
    "status": "live"
   },
+  "015590": {
+   "sector": 104,
+   "holdout": true,
+   "name": "DKME",
+   "status": "live"
+  },
   "009270": {
    "sector": 58,
    "holdout": false,
    "name": "신원",
    "status": "live"
   },
-  "011760": {
-   "sector": 65,
-   "holdout": false,
-   "name": "현대코퍼레이션",
-   "status": "live"
-  },
   "001070": {
    "sector": 129,
    "holdout": true,
    "name": "대한방직",
+   "status": "live"
+  },
+  "004720": {
+   "sector": 103,
+   "holdout": true,
+   "name": "팜젠사이언스",
    "status": "live"
   },
   "009420": {
@@ -786,10 +792,22 @@
    "name": "두산에너빌리티",
    "status": "live"
   },
+  "005830": {
+   "sector": 57,
+   "holdout": false,
+   "name": "DB손해보험",
+   "status": "live"
+  },
   "003070": {
    "sector": 135,
    "holdout": true,
    "name": "코오롱글로벌",
+   "status": "live"
+  },
+  "004370": {
+   "sector": 35,
+   "holdout": false,
+   "name": "농심",
    "status": "live"
   },
   "008400": {
@@ -834,28 +852,10 @@
    "name": "신성건설",
    "status": "delisted"
   },
-  "007660": {
-   "sector": 121,
-   "holdout": false,
-   "name": "이수페타시스",
-   "status": "live"
-  },
   "003120": {
    "sector": 103,
    "holdout": false,
    "name": "일성아이에스",
-   "status": "live"
-  },
-  "175330": {
-   "sector": 31,
-   "holdout": false,
-   "name": "JB금융지주",
-   "status": "live"
-  },
-  "022100": {
-   "sector": 11,
-   "holdout": false,
-   "name": "포스코DX",
    "status": "live"
   },
   "001290": {
@@ -882,22 +882,16 @@
    "name": "중앙건설",
    "status": "delisted"
   },
-  "024110": {
-   "sector": 97,
-   "holdout": false,
-   "name": "기업은행",
-   "status": "live"
-  },
-  "004090": {
-   "sector": 32,
-   "holdout": false,
-   "name": "한국석유",
-   "status": "live"
-  },
   "012280": {
    "sector": 109,
    "holdout": false,
    "name": "영화금속",
+   "status": "live"
+  },
+  "011330": {
+   "sector": 109,
+   "holdout": false,
+   "name": "유니켐",
    "status": "live"
   },
   "002410": {
@@ -912,16 +906,40 @@
    "name": "SYTS",
    "status": "live"
   },
+  "003010": {
+   "sector": 26,
+   "holdout": false,
+   "name": "혜인",
+   "status": "live"
+  },
+  "002380": {
+   "sector": 41,
+   "holdout": false,
+   "name": "KCC",
+   "status": "live"
+  },
+  "035000": {
+   "sector": 17,
+   "holdout": false,
+   "name": "HS애드",
+   "status": "live"
+  },
+  "010130": {
+   "sector": 0,
+   "holdout": false,
+   "name": "고려아연",
+   "status": "live"
+  },
   "060000": {
    "sector": 96,
    "holdout": false,
    "name": "국민은행",
    "status": "delisted"
   },
-  "035250": {
-   "sector": 93,
-   "holdout": false,
-   "name": "강원랜드",
+  "003620": {
+   "sector": 111,
+   "holdout": true,
+   "name": "KG모빌리티",
    "status": "live"
   },
   "051910": {
@@ -936,11 +954,23 @@
    "name": "외환은행",
    "status": "delisted"
   },
+  "001250": {
+   "sector": 65,
+   "holdout": false,
+   "name": "GS글로벌",
+   "status": "live"
+  },
   "004010": {
    "sector": 94,
    "holdout": true,
    "name": "롯데미도파",
    "status": "delisted"
+  },
+  "013000": {
+   "sector": 38,
+   "holdout": true,
+   "name": "세우글로벌",
+   "status": "live"
   },
   "012990": {
    "sector": 145,
@@ -966,6 +996,12 @@
    "name": "C&우방",
    "status": "delisted"
   },
+  "001380": {
+   "sector": 109,
+   "holdout": true,
+   "name": "SG글로벌",
+   "status": "live"
+  },
   "021240": {
    "sector": 20,
    "holdout": false,
@@ -982,12 +1018,6 @@
    "sector": 1,
    "holdout": false,
    "name": "세아베스틸지주",
-   "status": "live"
-  },
-  "003620": {
-   "sector": 111,
-   "holdout": true,
-   "name": "KG모빌리티",
    "status": "live"
   },
   "006350": {
@@ -1026,22 +1056,10 @@
    "name": "일진홀딩스",
    "status": "live"
   },
-  "002380": {
-   "sector": 41,
-   "holdout": false,
-   "name": "KCC",
-   "status": "live"
-  },
   "010120": {
    "sector": 120,
    "holdout": false,
    "name": "LS ELECTRIC",
-   "status": "live"
-  },
-  "035000": {
-   "sector": 17,
-   "holdout": false,
-   "name": "HS애드",
    "status": "live"
   },
   "018410": {
@@ -1062,6 +1080,12 @@
    "name": "삼익THK",
    "status": "live"
   },
+  "025620": {
+   "sector": 41,
+   "holdout": false,
+   "name": "차AI헬스케어",
+   "status": "live"
+  },
   "047040": {
    "sector": 8,
    "holdout": false,
@@ -1072,12 +1096,6 @@
    "sector": 137,
    "holdout": false,
    "name": "LG전자",
-   "status": "live"
-  },
-  "035420": {
-   "sector": 112,
-   "holdout": false,
-   "name": "NAVER",
    "status": "live"
   },
   "002540": {
@@ -1091,12 +1109,6 @@
    "holdout": false,
    "name": "LG카드",
    "status": "delisted"
-  },
-  "086790": {
-   "sector": 31,
-   "holdout": false,
-   "name": "하나금융지주",
-   "status": "live"
   },
   "042100": {
    "sector": 118,
@@ -1146,6 +1158,12 @@
    "name": "제일모직",
    "status": "delisted"
   },
+  "001020": {
+   "sector": 139,
+   "holdout": false,
+   "name": "페이퍼코리아",
+   "status": "live"
+  },
   "069960": {
    "sector": 126,
    "holdout": false,
@@ -1158,10 +1176,22 @@
    "name": "알앤엘바이오",
    "status": "delisted"
   },
-  "034230": {
-   "sector": 93,
+  "005420": {
+   "sector": 41,
    "holdout": false,
-   "name": "파라다이스",
+   "name": "코스모화학",
+   "status": "live"
+  },
+  "011810": {
+   "sector": 65,
+   "holdout": false,
+   "name": "STX",
+   "status": "live"
+  },
+  "003570": {
+   "sector": 109,
+   "holdout": false,
+   "name": "SNT다이내믹스",
    "status": "live"
   },
   "004980": {
@@ -1170,34 +1200,10 @@
    "name": "성신양회",
    "status": "live"
   },
-  "014160": {
-   "sector": 16,
-   "holdout": false,
-   "name": "대영포장",
-   "status": "live"
-  },
-  "000700": {
-   "sector": 147,
-   "holdout": false,
-   "name": "유수홀딩스",
-   "status": "live"
-  },
-  "036420": {
-   "sector": 86,
-   "holdout": false,
-   "name": "콘텐트리중앙",
-   "status": "live"
-  },
   "005180": {
    "sector": 49,
    "holdout": false,
    "name": "빙그레",
-   "status": "live"
-  },
-  "001020": {
-   "sector": 139,
-   "holdout": false,
-   "name": "페이퍼코리아",
    "status": "live"
   },
   "003600": {
@@ -1212,6 +1218,12 @@
    "name": "삼성물산",
    "status": "delisted"
   },
+  "036570": {
+   "sector": 73,
+   "holdout": false,
+   "name": "NC",
+   "status": "live"
+  },
   "006090": {
    "sector": 74,
    "holdout": true,
@@ -1223,6 +1235,18 @@
    "holdout": false,
    "name": "GBS",
    "status": "delisted"
+  },
+  "005880": {
+   "sector": 144,
+   "holdout": true,
+   "name": "대한해운",
+   "status": "live"
+  },
+  "003960": {
+   "sector": 74,
+   "holdout": false,
+   "name": "사조대림",
+   "status": "live"
   },
   "030720": {
    "sector": 81,
@@ -1242,6 +1266,12 @@
    "name": "사조산업",
    "status": "live"
   },
+  "035250": {
+   "sector": 93,
+   "holdout": false,
+   "name": "강원랜드",
+   "status": "live"
+  },
   "006070": {
    "sector": 99,
    "holdout": false,
@@ -1253,6 +1283,12 @@
    "holdout": false,
    "name": "조인에너지",
    "status": "delisted"
+  },
+  "007660": {
+   "sector": 121,
+   "holdout": false,
+   "name": "이수페타시스",
+   "status": "live"
   },
   "011780": {
    "sector": 29,
@@ -1272,11 +1308,11 @@
    "name": "신라교역",
    "status": "live"
   },
-  "014300": {
-   "sector": 99,
-   "holdout": true,
-   "name": "선진지주",
-   "status": "delisted"
+  "027740": {
+   "sector": 48,
+   "holdout": false,
+   "name": "마니커",
+   "status": "live"
   },
   "000040": {
    "sector": 21,
@@ -1294,12 +1330,6 @@
    "sector": 112,
    "holdout": false,
    "name": "유엔젤",
-   "status": "live"
-  },
-  "003960": {
-   "sector": 74,
-   "holdout": false,
-   "name": "사조대림",
    "status": "live"
   },
   "071050": {
@@ -1350,10 +1380,28 @@
    "name": "영진약품",
    "status": "live"
   },
+  "032390": {
+   "sector": 136,
+   "holdout": false,
+   "name": "KTF",
+   "status": "delisted"
+  },
+  "024110": {
+   "sector": 97,
+   "holdout": false,
+   "name": "기업은행",
+   "status": "live"
+  },
   "078930": {
    "sector": 31,
    "holdout": false,
    "name": "GS",
+   "status": "live"
+  },
+  "003480": {
+   "sector": 84,
+   "holdout": true,
+   "name": "한진중공업홀딩스",
    "status": "live"
   },
   "010520": {
@@ -1386,10 +1434,22 @@
    "name": "금호타이어",
    "status": "live"
   },
+  "024720": {
+   "sector": 31,
+   "holdout": false,
+   "name": "콜마홀딩스",
+   "status": "live"
+  },
   "079160": {
    "sector": 86,
    "holdout": true,
    "name": "CJ CGV",
+   "status": "live"
+  },
+  "023960": {
+   "sector": 135,
+   "holdout": false,
+   "name": "에쓰씨엔지니어링",
    "status": "live"
   },
   "002450": {
@@ -1398,11 +1458,11 @@
    "name": "삼익악기",
    "status": "live"
   },
-  "016420": {
-   "sector": 127,
+  "086790": {
+   "sector": 31,
    "holdout": false,
-   "name": "NH농협증권",
-   "status": "delisted"
+   "name": "하나금융지주",
+   "status": "live"
   },
   "023530": {
    "sector": 126,
@@ -1416,16 +1476,16 @@
    "name": "현대글로비스",
    "status": "live"
   },
-  "001740": {
-   "sector": 38,
-   "holdout": false,
-   "name": "SK네트웍스",
-   "status": "live"
-  },
   "002550": {
    "sector": 55,
    "holdout": true,
    "name": "KB손해보험",
+   "status": "delisted"
+  },
+  "016420": {
+   "sector": 127,
+   "holdout": false,
+   "name": "NH농협증권",
    "status": "delisted"
   },
   "001800": {
@@ -1452,10 +1512,10 @@
    "name": "코리안리",
    "status": "live"
   },
-  "009320": {
-   "sector": 109,
+  "000640": {
+   "sector": 31,
    "holdout": false,
-   "name": "아진전자부품",
+   "name": "동아제약",
    "status": "live"
   },
   "010060": {
@@ -1498,24 +1558,6 @@
    "sector": 104,
    "holdout": true,
    "name": "STX엔진",
-   "status": "live"
-  },
-  "039490": {
-   "sector": 24,
-   "holdout": false,
-   "name": "키움증권",
-   "status": "live"
-  },
-  "001040": {
-   "sector": 31,
-   "holdout": true,
-   "name": "CJ",
-   "status": "live"
-  },
-  "003480": {
-   "sector": 84,
-   "holdout": true,
-   "name": "한진중공업홀딩스",
    "status": "live"
   },
   "012090": {
@@ -1608,10 +1650,10 @@
    "name": "삼성이미징",
    "status": "delisted"
   },
-  "068270": {
-   "sector": 28,
+  "035420": {
+   "sector": 112,
    "holdout": false,
-   "name": "셀트리온",
+   "name": "NAVER",
    "status": "live"
   },
   "006280": {
@@ -1632,17 +1674,17 @@
    "name": "일진전기",
    "status": "live"
   },
-  "022520": {
-   "sector": 94,
-   "holdout": false,
-   "name": "코오롱아이넷",
-   "status": "delisted"
-  },
   "045710": {
    "sector": 106,
    "holdout": false,
    "name": "온미디어",
    "status": "delisted"
+  },
+  "002020": {
+   "sector": 31,
+   "holdout": false,
+   "name": "코오롱",
+   "status": "live"
   },
   "117930": {
    "sector": 89,
@@ -1666,6 +1708,12 @@
    "sector": 31,
    "holdout": false,
    "name": "SK",
+   "status": "live"
+  },
+  "020560": {
+   "sector": 142,
+   "holdout": false,
+   "name": "아시아나항공",
    "status": "live"
   },
   "051600": {
@@ -1734,6 +1782,18 @@
    "name": "삼성생명",
    "status": "live"
   },
+  "060980": {
+   "sector": 31,
+   "holdout": false,
+   "name": "HL홀딩스",
+   "status": "live"
+  },
+  "082740": {
+   "sector": 104,
+   "holdout": false,
+   "name": "한화엔진",
+   "status": "live"
+  },
   "020150": {
    "sector": 121,
    "holdout": false,
@@ -1746,12 +1806,6 @@
    "name": "넥센타이어",
    "status": "live"
   },
-  "108320": {
-   "sector": 53,
-   "holdout": false,
-   "name": "LX세미콘",
-   "status": "live"
-  },
   "103130": {
    "sector": 118,
    "holdout": false,
@@ -1762,12 +1816,6 @@
    "sector": 11,
    "holdout": false,
    "name": "한전산업",
-   "status": "live"
-  },
-  "060980": {
-   "sector": 31,
-   "holdout": false,
-   "name": "HL홀딩스",
    "status": "live"
   },
   "013570": {
@@ -1804,12 +1852,6 @@
    "sector": 26,
    "holdout": false,
    "name": "메타케어",
-   "status": "live"
-  },
-  "004720": {
-   "sector": 103,
-   "holdout": true,
-   "name": "팜젠사이언스",
    "status": "live"
   },
   "004770": {
@@ -1878,6 +1920,12 @@
    "name": "이마트",
    "status": "live"
   },
+  "018880": {
+   "sector": 104,
+   "holdout": false,
+   "name": "한온시스템",
+   "status": "live"
+  },
   "044820": {
    "sector": 31,
    "holdout": false,
@@ -1900,12 +1948,6 @@
    "sector": 1,
    "holdout": false,
    "name": "대한제강",
-   "status": "live"
-  },
-  "093050": {
-   "sector": 58,
-   "holdout": false,
-   "name": "LF",
    "status": "live"
   },
   "161390": {
@@ -2022,6 +2064,12 @@
    "name": "GS리테일",
    "status": "live"
   },
+  "084680": {
+   "sector": 19,
+   "holdout": false,
+   "name": "이월드",
+   "status": "live"
+  },
   "028260": {
    "sector": 38,
    "holdout": false,
@@ -2088,16 +2136,22 @@
    "name": "삼성제약",
    "status": "live"
   },
+  "123690": {
+   "sector": 67,
+   "holdout": true,
+   "name": "한국화장품",
+   "status": "live"
+  },
   "001060": {
    "sector": 103,
    "holdout": false,
    "name": "JW중외제약",
    "status": "live"
   },
-  "002020": {
-   "sector": 31,
+  "071950": {
+   "sector": 3,
    "holdout": false,
-   "name": "코오롱",
+   "name": "코아스",
    "status": "live"
   },
   "185750": {
@@ -2178,40 +2232,22 @@
    "name": "삼성바이오로직스",
    "status": "live"
   },
-  "003670": {
-   "sector": 107,
-   "holdout": true,
-   "name": "포스코퓨처엠",
-   "status": "live"
-  },
-  "090460": {
-   "sector": 121,
-   "holdout": false,
-   "name": "비에이치",
-   "status": "live"
-  },
   "069730": {
    "sector": 1,
    "holdout": false,
    "name": "DSR제강",
    "status": "live"
   },
-  "178920": {
-   "sector": 140,
-   "holdout": false,
-   "name": "PI첨단소재",
-   "status": "live"
-  },
-  "025620": {
-   "sector": 41,
-   "holdout": false,
-   "name": "차AI헬스케어",
-   "status": "live"
-  },
   "004990": {
    "sector": 31,
    "holdout": false,
    "name": "롯데지주",
+   "status": "live"
+  },
+  "155660": {
+   "sector": 0,
+   "holdout": true,
+   "name": "DSR",
    "status": "live"
   },
   "000990": {
@@ -2232,16 +2268,22 @@
    "name": "삼부토건",
    "status": "live"
   },
-  "066970": {
-   "sector": 107,
-   "holdout": false,
-   "name": "엘앤에프",
-   "status": "live"
-  },
   "005740": {
    "sector": 31,
    "holdout": false,
    "name": "크라운해태홀딩스",
+   "status": "live"
+  },
+  "068270": {
+   "sector": 28,
+   "holdout": false,
+   "name": "셀트리온",
+   "status": "live"
+  },
+  "035720": {
+   "sector": 112,
+   "holdout": true,
+   "name": "카카오",
    "status": "live"
   },
   "033180": {
@@ -2328,6 +2370,30 @@
    "name": "비케이탑스",
    "status": "delisted"
   },
+  "005070": {
+   "sector": 41,
+   "holdout": false,
+   "name": "코스모신소재",
+   "status": "live"
+  },
+  "004310": {
+   "sector": 103,
+   "holdout": false,
+   "name": "현대약품",
+   "status": "live"
+  },
+  "007630": {
+   "sector": 94,
+   "holdout": false,
+   "name": "폴루스바이오팜",
+   "status": "delisted"
+  },
+  "000520": {
+   "sector": 103,
+   "holdout": false,
+   "name": "삼일제약",
+   "status": "live"
+  },
   "007460": {
    "sector": 103,
    "holdout": true,
@@ -2358,6 +2424,12 @@
    "name": "화천기계",
    "status": "live"
   },
+  "267850": {
+   "sector": 133,
+   "holdout": false,
+   "name": "아시아나IDT",
+   "status": "live"
+  },
   "068290": {
    "sector": 68,
    "holdout": false,
@@ -2368,12 +2440,6 @@
    "sector": 80,
    "holdout": true,
    "name": "보해양조",
-   "status": "live"
-  },
-  "027740": {
-   "sector": 48,
-   "holdout": false,
-   "name": "마니커",
    "status": "live"
   },
   "012610": {
@@ -2388,12 +2454,6 @@
    "name": "신성통상",
    "status": "delisted"
   },
-  "084680": {
-   "sector": 19,
-   "holdout": false,
-   "name": "이월드",
-   "status": "live"
-  },
   "081000": {
    "sector": 41,
    "holdout": false,
@@ -2404,12 +2464,6 @@
    "sector": 71,
    "holdout": false,
    "name": "신세계인터내셔날",
-   "status": "live"
-  },
-  "097520": {
-   "sector": 85,
-   "holdout": false,
-   "name": "엠씨넥스",
    "status": "live"
   },
   "004270": {
@@ -2490,6 +2544,12 @@
    "name": "제일약품",
    "status": "live"
   },
+  "003670": {
+   "sector": 107,
+   "holdout": true,
+   "name": "포스코퓨처엠",
+   "status": "live"
+  },
   "192650": {
    "sector": 121,
    "holdout": true,
@@ -2502,10 +2562,10 @@
    "name": "솔루스첨단소재",
    "status": "live"
   },
-  "007860": {
-   "sector": 31,
+  "063160": {
+   "sector": 103,
    "holdout": false,
-   "name": "서연",
+   "name": "종근당바이오",
    "status": "live"
   },
   "112610": {
@@ -2526,12 +2586,6 @@
    "name": "IPARK현대산업개발",
    "status": "live"
   },
-  "004310": {
-   "sector": 103,
-   "holdout": false,
-   "name": "현대약품",
-   "status": "live"
-  },
   "000910": {
    "sector": 76,
    "holdout": false,
@@ -2550,16 +2604,16 @@
    "name": "더존비즈온",
    "status": "delisted"
   },
-  "005070": {
-   "sector": 41,
-   "holdout": false,
-   "name": "코스모신소재",
-   "status": "live"
-  },
   "037270": {
    "sector": 112,
    "holdout": false,
    "name": "YG PLUS",
+   "status": "live"
+  },
+  "001780": {
+   "sector": 0,
+   "holdout": false,
+   "name": "알루코",
    "status": "live"
   },
   "352820": {
@@ -2736,18 +2790,6 @@
    "name": "일동홀딩스",
    "status": "live"
   },
-  "001250": {
-   "sector": 65,
-   "holdout": false,
-   "name": "GS글로벌",
-   "status": "live"
-  },
-  "005420": {
-   "sector": 41,
-   "holdout": false,
-   "name": "코스모화학",
-   "status": "live"
-  },
   "383220": {
    "sector": 58,
    "holdout": false,
@@ -2790,16 +2832,16 @@
    "name": "대한제당",
    "status": "live"
   },
+  "195870": {
+   "sector": 121,
+   "holdout": false,
+   "name": "해성디에스",
+   "status": "live"
+  },
   "006740": {
    "sector": 16,
    "holdout": false,
    "name": "블루산업개발",
-   "status": "live"
-  },
-  "011810": {
-   "sector": 65,
-   "holdout": false,
-   "name": "STX",
    "status": "live"
   },
   "161000": {
@@ -2824,12 +2866,6 @@
    "sector": 41,
    "holdout": false,
    "name": "한농화성",
-   "status": "live"
-  },
-  "005950": {
-   "sector": 29,
-   "holdout": false,
-   "name": "이수화학",
    "status": "live"
   },
   "006110": {
@@ -2892,10 +2928,22 @@
    "name": "이구산업",
    "status": "live"
   },
+  "108320": {
+   "sector": 53,
+   "holdout": false,
+   "name": "LX세미콘",
+   "status": "live"
+  },
   "012030": {
    "sector": 133,
    "holdout": false,
    "name": "DB",
+   "status": "live"
+  },
+  "011230": {
+   "sector": 85,
+   "holdout": false,
+   "name": "삼화전자",
    "status": "live"
   }
  },
@@ -2903,6 +2951,6 @@
  "raw_sha256": "96818452d5b090d83e0f57574054c2590e8084e59b18a0fbbf0d2a96b1b6d13b",
  "snapshot": "s0_v4",
  "p_start": "2024-12-19",
- "own_sha256": "8119accef2b387ec6052b7bab7d1abbcfd5f87feb4c4f0521f2d7fd50d630847",
- "ranks_sha256": "790b308deb28fc062a6dc5387a5d79c9a37cc7e184ba410e879f05775ca8a532"
+ "own_sha256": "35fd11bf3e1c97b367125bba214d04e636ba93e6af6edd20a42d3bb3d8dfcafc",
+ "ranks_sha256": "906def5fd3a4f8967d14303d740204f444a79fe2519f54e5bb092e5c2f8fc62e"
 }
