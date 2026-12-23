@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from src.tchin.evaluation.backtest import evaluate, simulate
+from src.tchin.evaluation.backtest import START_CAPITAL, evaluate, evaluate_year, simulate
 
 O = np.array([10.0, 10.0, 11.0, 12.0, 9.0, 9.9])
 C = np.array([10.0, 10.5, 11.5, 11.0, 9.5, 9.9])
@@ -71,3 +71,18 @@ def test_evaluate_uses_one_common_window():
     assert t["final_krw"].nunique() == 1 or np.allclose(t["final_krw"], t["final_krw"].iloc[0])
     with pytest.raises(ValueError):
         evaluate(pred[pred["horizon"] == 1].assign(date=d[-38:]), px)
+
+
+def test_year_restarts_with_the_start_capital_and_drops_incomplete_horizons():
+    idx = pd.bdate_range("2023-01-02", "2024-12-18")
+    price = np.linspace(200.0, 100.0, len(idx))
+    px = pd.DataFrame({"open": price, "close": price}, index=idx)
+    pred = pd.concat([pd.DataFrame({"model": m, "horizon": h, "date": idx[: len(idx) - h], "loc": v})
+                      for h in (1, 60) for m, v in (("up", 1.0), ("down", -1.0))])
+    curves = {}
+    t, info = evaluate_year(pred, px, 2024, curves)
+    t = t.set_index(["model", "horizon"])
+    assert info["start"][:4] == "2024" and set(t.index) == {("buy_and_hold", 0), ("up", 1), ("down", 1)}
+    assert t.loc[("down", 1), "final_krw"] == START_CAPITAL
+    assert t.loc[("up", 1), "final_krw"] == t.loc[("buy_and_hold", 0), "final_krw"] < START_CAPITAL
+    assert 60 in set(evaluate_year(pred, px, 2023)[0]["horizon"])

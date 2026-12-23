@@ -602,3 +602,15 @@ tbody tr:hover {
     font-size: 18px;
   }
 }
+
+.periodBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 16px 0;
+}
+
+.periodBar label {
+  font-weight: 600;
+}

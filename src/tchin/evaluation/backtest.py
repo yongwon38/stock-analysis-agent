@@ -115,7 +115,26 @@ def evaluate(pred: pd.DataFrame, px: pd.DataFrame, cost_per_side: float = 0.0,
         end += 1
     if end >= len(w):
         raise ValueError("no open after the last signal inside the allowed period")
-    w = w.iloc[: end + 1]
+    return run_window(pred, w.iloc[: end + 1], cost_per_side, curves)
+
+
+def evaluate_year(pred: pd.DataFrame, px: pd.DataFrame, year: int, curves: dict | None = None,
+                  min_share: float = 0.9) -> tuple[pd.DataFrame, dict]:
+    """The same rules restarted with the start capital on the first trading day of ``year``.
+
+    A horizon is left out when forecasts exist for less than ``min_share`` of the year's days (saved forecasts
+    stop h days before P, so the last year has no complete 60- and 120-day results).
+    """
+    w = px[px.index.year == year]
+    while len(w) and not np.isfinite(w["open"].iloc[-1]):
+        w = w.iloc[:-1]
+    pred = pred[pred["date"].isin(w.index)]
+    days = pred.groupby("horizon")["date"].nunique()
+    return run_window(pred[pred["horizon"].isin(days.index[days >= min_share * len(w)])], w, 0.0, curves)
+
+
+def run_window(pred: pd.DataFrame, w: pd.DataFrame, cost_per_side: float,
+               curves: dict | None) -> tuple[pd.DataFrame, dict]:
     o, c = w["open"].to_numpy(float), w["close"].to_numpy(float)
     bh = simulate(o, c, np.ones(len(w)), 1, cost_per_side)
     rows = [{"model": "buy_and_hold", "horizon": 0, **_summary(bh, bh["equity"], 1)}]

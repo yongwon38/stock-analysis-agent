@@ -45,9 +45,15 @@ function verdict(lo, hi) {
   return { text: "차이 불확실", cls: "" };
 }
 
-export default function PerformanceView({ data, standalone = false }) {
-  const [horizon, setHorizon] = useState(data.horizons[0]);
+export default function PerformanceView({ data: file, standalone = false }) {
+  const years = file.periods.filter((p) => p.id !== "all");
+  const [period, setPeriod] = useState(years[0].id);
+  const data = file.periods.find((p) => p.id === period);
+  const oneYear = period !== "all";
+  const [wanted, setHorizon] = useState(data.horizons[0]);
+  const horizon = data.horizons.includes(wanted) ? wanted : data.horizons[0];
   const [model, setModel] = useState(() => best(data, data.horizons[0]).model);
+  const hidden = file.periods.find((p) => p.id === "all").horizons.filter((h) => !data.horizons.includes(h));
   const hold = data.buy_and_hold;
   const rows = data.rows.filter((r) => r.horizon === horizon).sort((a, b) => b.final_krw - a.final_krw);
   const row = rows.find((r) => r.model === model);
@@ -66,7 +72,20 @@ export default function PerformanceView({ data, standalone = false }) {
 
       <div className="notice">
         과거 자료로 계산한 가상 결과이며 앞으로의 수익을 뜻하지 않습니다. 세금·수수료·슬리피지는 빠져 있어,
-        거래가 많은 모델은 실제보다 좋게 보입니다. 매매 기간은 {data.simulation.start} ~ {data.simulation.end}입니다.
+        거래가 많은 모델은 실제보다 좋게 보입니다. {file.locked_from} 이후는 최종 시험용으로 남겨 둔 기간이라 아직 성적이 없습니다.
+      </div>
+
+      <div className="periodBar">
+        <label htmlFor="period">매매 기간</label>
+        <select id="period" value={period} onChange={(e) => setPeriod(e.target.value)}>
+          {years.map((p, i) => <option key={p.id} value={p.id}>{p.id}년{i ? "" : " (가장 최근)"}</option>)}
+          <option value="all">전체 기간</option>
+        </select>
+        <span>
+          {data.simulation.start} ~ {data.simulation.end}
+          {oneYear ? " · 첫 거래일에 1,000만 원으로 새로 시작" : ""}
+          {hidden.length ? ` · ${hidden.join("일·")}일 예측은 이 해의 결과가 다 나오지 않아 뺐습니다` : ""}
+        </span>
       </div>
 
       <div className="tabs" role="group" aria-label="예측 기간">
@@ -89,13 +108,13 @@ export default function PerformanceView({ data, standalone = false }) {
           </select>
         </div>
         <div className="perfStats">
-          <Stat label={nameOf(model)} value={won(row.final_krw)} sub={`연평균 ${pct(row.cagr)}`} mark="model" />
-          <Stat label="그냥 보유" value={won(hold.final_krw)} sub={`연평균 ${pct(hold.cagr)}`} mark="hold" />
+          <Stat label={nameOf(model)} value={won(row.final_krw)} sub={gain(row, oneYear)} mark="model" />
+          <Stat label="그냥 보유" value={won(hold.final_krw)} sub={gain(hold, oneYear)} mark="hold" />
           <Stat label="최대 손실" value={pct(row.max_drawdown)} sub={`그냥 보유 ${pct(hold.max_drawdown)}`} />
-          <Stat label="보유와 비교" value={v ? v.text : "–"} sub={`매수·매도 ${row.n_trades.toLocaleString("ko-KR")}건`} />
+          <Stat label="보유와 비교" value={oneYear ? diff(row, hold) : v ? v.text : "–"} sub={`매수·매도 ${row.n_trades.toLocaleString("ko-KR")}건`} />
         </div>
-        <EquityChart dates={data.curve_dates} model={data.curves[`${model}|${horizon}`]}
-          hold={data.curves["buy_and_hold|0"]} name={nameOf(model)} />
+        <EquityChart key={period} dates={data.curve_dates} model={data.curves[`${model}|${horizon}`]}
+          hold={data.curves["buy_and_hold|0"]} name={nameOf(model)} oneYear={oneYear} />
       </section>
 
       <section className="tableSection">
@@ -122,7 +141,7 @@ export default function PerformanceView({ data, standalone = false }) {
                       <button type="button" className="rowButton" aria-pressed={r.model === model}>{nameOf(r.model)}</button>
                     </td>
                     <td>{won(r.final_krw)}</td>
-                    <td>{s ? <span className={`status ${s.cls}`}>{s.text}</span> : "–"}</td>
+                    <td>{oneYear ? diff(r, hold) : s ? <span className={`status ${s.cls}`}>{s.text}</span> : "–"}</td>
                     <td>{pct(r.max_drawdown)}</td>
                     <td>{pct(r.dir_hit_rate)}</td>
                     <td>{pct(r.dir_precision_up)}</td>
@@ -150,7 +169,7 @@ export default function PerformanceView({ data, standalone = false }) {
       <section className="tableSection">
         <div className="sectionHeader">
           <div>
-            <h2>모든 기간의 최종 금액</h2>
+            <h2>예측 기간별 최종 금액 · {oneYear ? `${period}년` : "전체 기간"}</h2>
             <span>1,000만 원 시작 · 그냥 보유 {won(hold.final_krw)} · 굵은 글씨는 보유보다 많은 경우</span>
           </div>
         </div>
@@ -159,7 +178,7 @@ export default function PerformanceView({ data, standalone = false }) {
             <thead><tr><th>모델</th>{data.horizons.map((h) => <th key={h}>{h}일</th>)}</tr></thead>
             <tbody>
               {[...new Set(data.rows.map((r) => r.model))].map((m) => (
-                <tr key={m}>
+                <tr key={m} className={m === model ? "selected" : ""}>
                   <td>{nameOf(m)}</td>
                   {data.horizons.map((h) => {
                     const r = data.rows.find((x) => x.model === m && x.horizon === h);
@@ -173,8 +192,10 @@ export default function PerformanceView({ data, standalone = false }) {
         </div>
       </section>
 
+      <YearTable years={years} model={model} horizon={horizon} onPick={setPeriod} />
+
       <p className="provenance">
-        예측 기간 {data.forecast_period.join(" ~ ")} · 데이터 {data.snapshot} · 실행 {data.runs.join(", ")}
+        예측 기간 {file.forecast_period.join(" ~ ")} · 데이터 {file.snapshot} · 실행 {file.runs.join(", ")}
       </p>
     </main>
   );
@@ -182,6 +203,47 @@ export default function PerformanceView({ data, standalone = false }) {
 
 function best(data, h) {
   return data.rows.filter((r) => r.horizon === h).reduce((a, b) => (b.final_krw > a.final_krw ? b : a));
+}
+
+const gain = (r, oneYear) => (oneYear ? `수익률 ${pct(r.final_krw / 1e7 - 1, 1, true)}` : `연평균 ${pct(r.cagr)}`);
+
+function diff(r, hold) {
+  const d = Math.round((r.final_krw - hold.final_krw) / 10000);
+  if (!d) return "보유와 같음";
+  return `${d > 0 ? "+" : "−"}${man(Math.abs(d) * 10000)} 원`;
+}
+
+function YearTable({ years, model, horizon, onPick }) {
+  const rows = years.map((p) => ({ id: p.id, hold: p.buy_and_hold,
+    r: p.rows.find((x) => x.model === model && x.horizon === horizon) }));
+  const full = rows.filter((x) => x.r);
+  const won10k = (x) => Math.round((x.r.final_krw - x.hold.final_krw) / 10000);
+  const wins = full.filter((x) => won10k(x) > 0).length;
+  const losses = full.filter((x) => won10k(x) < 0).length;
+  return (
+    <section className="tableSection">
+      <div className="sectionHeader">
+        <div>
+          <h2>해마다 새로 시작했다면 · {nameOf(model)} · {horizon}일 예측</h2>
+          <span>{full.length}년 중 보유를 이긴 해 {wins}번, 진 해 {losses}번 · 연도를 누르면 그 해가 열립니다</span>
+        </div>
+      </div>
+      <div className="tableWrap">
+        <table className="perfTable">
+          <thead><tr><th>연도</th><th>모델대로 매매</th><th>그냥 보유</th><th>차이</th><th>방향 적중률</th></tr></thead>
+          <tbody>
+            {rows.map(({ id, hold, r }) => (
+              <tr key={id}>
+                <td><button type="button" className="rowButton" onClick={() => onPick(id)}>{id}년</button></td>
+                <td>{won(r?.final_krw)}</td><td>{won(hold.final_krw)}</td>
+                <td>{r ? diff(r, hold) : "–"}</td><td>{pct(r?.dir_hit_rate)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
 }
 
 function Stat({ label, value, sub, mark }) {
@@ -194,7 +256,7 @@ function Stat({ label, value, sub, mark }) {
   );
 }
 
-function EquityChart({ dates, model, hold, name }) {
+function EquityChart({ dates, model, hold, name, oneYear }) {
   const ref = useRef(null);
   const [at, setAt] = useState(null);
   const [W, setW] = useState(1000);
@@ -207,13 +269,17 @@ function EquityChart({ dates, model, hold, name }) {
   const H = 300, L = 72, R = 12, T = 12, B = 28;
   const n = dates.length;
   const rawMax = Math.max(...model, ...hold);
-  const step = [1e7, 2e7, 2.5e7, 5e7, 1e8, 2e8, 5e8].find((s) => rawMax / s <= 5) || 1e9;
+  const rawMin = oneYear ? Math.min(...model, ...hold) : 0; // a single year is drawn around its own range
+  const step = [5e5, 1e6, 2e6, 2.5e6, 5e6, 1e7, 2e7, 2.5e7, 5e7, 1e8, 2e8, 5e8].find((s) => (rawMax - rawMin) / s <= 5) || 1e9;
+  const low = Math.floor(rawMin / step) * step;
   const top = Math.ceil(rawMax / step) * step;
   const x = (i) => L + (i / (n - 1)) * (W - L - R);
-  const y = (v) => H - B - (v / top) * (H - T - B);
+  const y = (v) => H - B - ((v - low) / (top - low)) * (H - T - B);
   const path = (a) => a.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
-  const ticks = Array.from({ length: Math.round(top / step) + 1 }, (_, i) => i * step);
-  const years = dates.map((d, i) => [d, i])
+  const ticks = Array.from({ length: Math.round((top - low) / step) + 1 }, (_, i) => low + i * step);
+  const marks = oneYear ? dates.map((d, i) => [d, i])
+    .filter(([d, i]) => i > 0 && d.slice(0, 7) !== dates[i - 1].slice(0, 7) && Number(d.slice(5, 7)) % (W < 600 ? 3 : 1) === 0)
+    : dates.map((d, i) => [d, i])
     .filter(([d, i]) => i > 0 && d.slice(0, 4) !== dates[i - 1].slice(0, 4) && Number(d.slice(0, 4)) % (W < 600 ? 5 : 2) === 0);
 
   const move = (e) => {
@@ -238,7 +304,7 @@ function EquityChart({ dates, model, hold, name }) {
             <text x={L - 8} y={y(t) + 4} textAnchor="end">{man(t)}</text>
           </g>
         ))}
-        {years.map(([d, i]) => <text key={d} x={x(i)} y={H - 8} textAnchor="middle">{d.slice(0, 4)}</text>)}
+        {marks.map(([d, i]) => <text key={d} x={x(i)} y={H - 8} textAnchor="middle">{oneYear ? `${Number(d.slice(5, 7))}월` : d.slice(0, 4)}</text>)}
         <path className="eqLine hold" d={path(hold)} />
         <path className="eqLine model" d={path(model)} />
         {at !== null ? (
