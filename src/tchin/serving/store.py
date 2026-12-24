@@ -45,6 +45,22 @@ def init(conn) -> None:
                      "for each statement execute function forecast_append_only()")
 
 
+def verify_locked(conn) -> None:
+    """Fails unless every change to a saved record is refused. The triggers fire even when no row matches."""
+    import psycopg
+
+    for t in LOCKED:
+        for q in (f"update {t} set version = version where false" if t != "forecast_outcomes"
+                  else f"update {t} set target_date = target_date where false",
+                  f"delete from {t} where false", f"truncate {t} cascade"):
+            try:
+                with conn.transaction(force_rollback=True):
+                    conn.execute(q)
+            except psycopg.errors.RaiseException:
+                continue
+            raise RuntimeError(f"not append-only: {q}")
+
+
 def register(conn, model: dict) -> None:
     conn.execute("insert into model_versions (version, name, fitted_until, code_commit, artifact_sha256, status) "
                  "values (%s, %s, %s, %s, %s, 'trial') on conflict do nothing",

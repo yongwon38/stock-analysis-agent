@@ -70,8 +70,9 @@ def main(argv: list[str] | None = None) -> int:
     if a.init_db:
         with psycopg.connect(url, prepare_threshold=None, connect_timeout=30) as conn:
             store.init(conn)
+            store.verify_locked(conn)
             store.register(conn, registry.load(registry.load_config()["version"]))
-        print("forecast tables are ready")
+        print("forecast tables are ready and append-only")
         return 0
     try:
         run(url, a.dry_run)
