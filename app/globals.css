@@ -678,6 +678,66 @@ tbody tr:hover {
   stroke-width: 1.5;
 }
 
+.key.actual, .dot.actual { background: #17202a; fill: #17202a; }
+.key.h1, .dot.h1, .eqBand.h1 { background: #257de0; fill: #257de0; }
+.key.h5, .dot.h5, .eqBand.h5 { background: #f47230; fill: #f47230; }
+.key.h20, .dot.h20, .eqBand.h20 { background: #00b894; fill: #00b894; }
+.key.h60, .dot.h60, .eqBand.h60 { background: #f2a600; fill: #f2a600; }
+.key.h120, .dot.h120, .eqBand.h120 { background: #ee7fac; fill: #ee7fac; }
+.eqLine.actual { stroke: #17202a; stroke-width: 2.5; }
+.eqLine.h1 { stroke: #257de0; }
+.eqLine.h5 { stroke: #f47230; }
+.eqLine.h20 { stroke: #00b894; }
+.eqLine.h60 { stroke: #f2a600; }
+.eqLine.h120 { stroke: #ee7fac; }
+
+.eqBand {
+  opacity: 0.14;
+}
+
+.tipRange {
+  color: var(--muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px 4px;
+  font-size: 13px;
+}
+
+.chips button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.chips button[aria-pressed="false"] {
+  color: var(--muted);
+  background: var(--surface-2);
+}
+
+.chips button[aria-pressed="false"] .key {
+  opacity: 0.3;
+}
+
+.chips button:focus-visible {
+  outline: 2px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+.priceTable td small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
 .panelHeader.second {
   border-top: 1px solid var(--line);
 }

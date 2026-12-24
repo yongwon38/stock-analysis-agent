@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
+import LineChart from "./LineChart";
+import PriceSection from "./PriceSection";
 
 const NAMES = {
   hist_mean: "과거 평균",
@@ -144,6 +146,8 @@ export default function PerformanceView({ data: file, standalone = false }) {
           {hidden.length ? ` · ${hidden.join("일·")}일 예측은 이 해의 결과가 다 나오지 않아 뺐습니다` : ""}
         </p>
       </section>
+
+      {view === "samsung" ? <PriceSection model={row.model} label={label} period={period} horizon={horizon} /> : null}
 
       <section className="panel perfChart">
         <div className="panelHeader"><div><h2>누적 수익</h2><p>1,000만 원의 변화</p></div></div>
@@ -366,73 +370,5 @@ function Detail({ rows, view, selected }) {
         )}
       </dl>
     </>
-  );
-}
-
-function LineChart({ dates, series, title, axis, format, height: H, oneYear, fromZero }) {
-  const ref = useRef(null);
-  const [at, setAt] = useState(null);
-  const [W, setW] = useState(1000);
-  useEffect(() => {
-    const svg = ref.current.querySelector("svg");
-    const watch = new ResizeObserver(([e]) => setW(Math.max(280, Math.round(e.contentRect.width))));
-    watch.observe(svg);
-    return () => watch.disconnect();
-  }, []);
-  const L = 72, R = 12, T = 12, B = 28;
-  const n = dates.length;
-  const every = series.flatMap((s) => s.values);
-  const rawMax = Math.max(...every, ...(fromZero ? [0] : []));
-  const rawMin = Math.min(...every, ...(fromZero ? [0] : []));
-  const span = rawMax - rawMin || 0.01;
-  const unit = 10 ** Math.floor(Math.log10(span / 4));
-  const step = [1, 2, 2.5, 5, 10].map((k) => k * unit).find((s) => span / s <= 5);
-  const low = Math.floor(rawMin / step + 1e-9) * step;
-  const top = Math.ceil(rawMax / step - 1e-9) * step;
-  const x = (i) => L + (i / (n - 1)) * (W - L - R);
-  const y = (v) => H - B - ((v - low) / (top - low)) * (H - T - B);
-  const path = (a) => a.map((v, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
-  const ticks = Array.from({ length: Math.round((top - low) / step) + 1 }, (_, i) => low + i * step);
-  const cut = oneYear ? 7 : 4;
-  const spacing = oneYear ? (W < 600 ? 3 : 1) : (W < 600 ? 5 : 2);
-  const marks = dates.map((d, i) => [d, i]).filter(([d, i]) => i > 0 && d.slice(0, cut) !== dates[i - 1].slice(0, cut)
-    && Number(oneYear ? d.slice(5, 7) : d.slice(0, 4)) % spacing === 0);
-  const clamp = (i) => Math.min(n - 1, Math.max(0, i));
-  const move = (e) => {
-    const box = ref.current.querySelector("svg").getBoundingClientRect();
-    setAt(clamp(Math.round(((((e.clientX - box.left) / box.width) * W - L) / (W - L - R)) * (n - 1))));
-  };
-  const key = (e) => {
-    const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-    if (!d) return;
-    e.preventDefault();
-    setAt((i) => clamp((i ?? n - 1) + d));
-  };
-  return (
-    <div className="equity" ref={ref} onPointerMove={move} onPointerDown={move} onPointerLeave={() => setAt(null)}>
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" tabIndex={0} onKeyDown={key} onBlur={() => setAt(null)}
-        aria-label={`${title}: ${series.map((s) => s.name).join(", ")}. 좌우 화살표로 날짜를 옮깁니다.`}>
-        {ticks.map((t) => (
-          <g key={t}>
-            <line className="gridLine" x1={L} x2={W - R} y1={y(t)} y2={y(t)} />
-            <text x={L - 8} y={y(t) + 4} textAnchor="end">{axis(t)}</text>
-          </g>
-        ))}
-        {marks.map(([d, i]) => <text key={d} x={x(i)} y={H - 8} textAnchor="middle">{oneYear ? `${Number(d.slice(5, 7))}월` : d.slice(0, 4)}</text>)}
-        {[...series].reverse().map((s) => <path key={s.cls} className={`eqLine ${s.cls}`} d={path(s.values)} />)}
-        {at !== null ? (
-          <g>
-            <line className="cross" x1={x(at)} x2={x(at)} y1={T} y2={H - B} />
-            {series.map((s) => <circle key={s.cls} className={`dot ${s.cls}`} cx={x(at)} cy={y(s.values[at])} r="5" />)}
-          </g>
-        ) : null}
-      </svg>
-      {at !== null ? (
-        <div className={`tip ${at > n / 2 ? "left" : ""}`} style={{ left: `${16 + x(at)}px` }} role="status">
-          <b>{dates[at]}</b>
-          {series.map((s) => <span key={s.cls}><i className={`key ${s.cls}`} />{s.name} {format(s.values[at])}</span>)}
-        </div>
-      ) : null}
-    </div>
   );
 }
