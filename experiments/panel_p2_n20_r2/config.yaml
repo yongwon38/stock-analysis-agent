@@ -1,0 +1,80 @@
+# verbatim copy of panel.yaml (sha256_lf 2422fdf10abbdddab6df5b0579b4e22e1ef4e77c24d00749467d90b13affa81b)
+# T-CHIN trained on many KOSPI stocks (P1 and P2), once per fold as in configs/pure.yaml.
+# REQ: SPEC-§7-01, SPEC-§7-04~07, SPEC-§8.2-09 (panel from P1~P2, so data and architecture effects stay apart)
+# Run: python -m src.tchin.train.run_p0 --batch 3 --baseline-config configs/panel.yaml
+#
+# Same folds, days, labels, inputs, metrics and grid as configs/pure.yaml; only the training rows change.
+# panel_n: stocks per year (20 / 50 / 100, Samsung included). asset_dim: size of the asset/sector vector e_a.
+# lr: 1e-5..3e-4 were compared on fold 0's search segment only (before 2007-10-05). 3e-5 and 1e-4 were close (1e-4
+# slightly better for most sizes); 3e-5 is kept because it is the single-stock value, so only the data differs.
+lookback: 120
+lags: [0]            # unused here; read by the shared config loader
+panel: panel_v1
+batches:
+  3: [hist_mean, tchin_p1_n20, tchin_p1_n50, tchin_p1_n100, tchin_p2_n20, tchin_p2_n50, tchin_p2_n100]
+models:
+  hist_mean: [{}]
+  tchin_p1_n20:
+    - &a20 {panel_n: 20, asset_dim: 8, lambda_a: 0.1, pairs: false, lookback: 120, q: 8, rank: 8, lr: 3.0e-5, weight_decay: 1.0e-2, batch_size: 128, max_steps: 2000, val_every: 10, patience: 15, seed: 0, lambda_h: 0.1, lambda_2: 0.1, lambda_l: 0.1, lambda_g: 0.1}
+    - &b20 {<<: *a20, lookback: 60}
+    - &c20 {<<: *a20, lookback: 250}
+    - &d20 {<<: *a20, q: 4}
+    - &e20 {<<: *a20, q: 16}
+    - &f20 {<<: *a20, rank: 4}
+    - &g20 {<<: *a20, rank: 16}
+    - &h20 {<<: *a20, lambda_h: 1.0, lambda_2: 1.0, lambda_l: 1.0, lambda_g: 1.0, lambda_a: 1.0}
+  tchin_p1_n50:
+    - {<<: *a20, panel_n: 50}
+    - {<<: *b20, panel_n: 50}
+    - {<<: *c20, panel_n: 50}
+    - {<<: *d20, panel_n: 50}
+    - {<<: *e20, panel_n: 50}
+    - {<<: *f20, panel_n: 50}
+    - {<<: *g20, panel_n: 50}
+    - {<<: *h20, panel_n: 50}
+  tchin_p1_n100:
+    - {<<: *a20, panel_n: 100}
+    - {<<: *b20, panel_n: 100}
+    - {<<: *c20, panel_n: 100}
+    - {<<: *d20, panel_n: 100}
+    - {<<: *e20, panel_n: 100}
+    - {<<: *f20, panel_n: 100}
+    - {<<: *g20, panel_n: 100}
+    - {<<: *h20, panel_n: 100}
+  tchin_p2_n20:
+    - {<<: *a20, panel_n: 20, pairs: true}
+    - {<<: *b20, panel_n: 20, pairs: true}
+    - {<<: *c20, panel_n: 20, pairs: true}
+    - {<<: *d20, panel_n: 20, pairs: true}
+    - {<<: *e20, panel_n: 20, pairs: true}
+    - {<<: *f20, panel_n: 20, pairs: true}
+    - {<<: *g20, panel_n: 20, pairs: true}
+    - {<<: *h20, panel_n: 20, pairs: true}
+  tchin_p2_n50:
+    - {<<: *a20, panel_n: 50, pairs: true}
+    - {<<: *b20, panel_n: 50, pairs: true}
+    - {<<: *c20, panel_n: 50, pairs: true}
+    - {<<: *d20, panel_n: 50, pairs: true}
+    - {<<: *e20, panel_n: 50, pairs: true}
+    - {<<: *f20, panel_n: 50, pairs: true}
+    - {<<: *g20, panel_n: 50, pairs: true}
+    - {<<: *h20, panel_n: 50, pairs: true}
+  tchin_p2_n100:
+    - {<<: *a20, panel_n: 100, pairs: true}
+    - {<<: *b20, panel_n: 100, pairs: true}
+    - {<<: *c20, panel_n: 100, pairs: true}
+    - {<<: *d20, panel_n: 100, pairs: true}
+    - {<<: *e20, panel_n: 100, pairs: true}
+    - {<<: *f20, panel_n: 100, pairs: true}
+    - {<<: *g20, panel_n: 100, pairs: true}
+    - {<<: *h20, panel_n: 100, pairs: true}
+---
+# verbatim copy of splits.yaml (sha256_lf f4c3cf2cdf36cde70d1cdb8ba01a24fd4d8aee1c6ff04823e5a64fabe8d9dc2d)
+# REQ: SPEC-§8.1-01, SPEC-§8.1-04
+# 숫자는 시작값이며 실행 전에 고정한다.
+p_start: 2024-12-19
+horizons: [1, 5, 20, 60, 120]
+min_train_days: 1500
+search_days: 250
+confirm_days: 250
+step_days: 250
