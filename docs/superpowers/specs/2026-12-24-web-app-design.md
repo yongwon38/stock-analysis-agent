@@ -2,6 +2,8 @@
 
 - 상태: 초안. 2026-12-24 사용자가 페이지 구성, "시험 중인 예측" 표시, 내 투자 빈 페이지, Toss 참고를 승인했다. 
   같은 날 이 설계로 내 투자까지 만드는 것을 승인하고, 로그인은 요청할 때까지 미루기로 했다.
+- 2026-12-25 사용자 결정: 매일 예측 모델은 GARCH-t(시험 중), 주소는 `stock-analysis-agent.vercel.app`, 로그인 없이 모든 화면 공개.
+  `samsung-model-performance.vercel.app`은 그대로 둔다. 아래에서 이 결정과 다른 부분은 이 결정을 따른다.
 - 시안: https://claude.ai/artifact/WQysbxn8d4PBAxaphbCWeR (비공개)
 
 ## 1. 목적
@@ -43,7 +45,8 @@
 3. 그 밖에는 "오를 가능성이 더 커요" / "내릴 가능성이 더 커요"로 쓴다.
 4. 가격은 중앙값과 범위만 쓰고 "기대 종가"라고 하지 않는다. (SPEC-§3.2-05, PAPER-§4.3-02)
 5. 기간별 범위는 이어진 경로가 아니라고 함께 적는다. (PAPER-§4.3-03, SPEC-§3.2-06)
-6. 적은 기록으로 적중률을 강조하지 않는다. 항상 횟수와 실제 상승·하락 비율을 함께 보인다.
+6. 적은 기록으로 적중률을 강조하지 않는다. 항상 횟수와 실제 상승·하락 비율을 함께 보인다. 채점이 20번 미만인 기간은 비율과
+   R² 대신 횟수만 보인다. 20은 2026-12-25에 정한 값이고 기록을 보고 바꾸지 않는다.
 
 ### 디자인
 
@@ -67,12 +70,17 @@ Toss에서 참고하는 것은 방식이다: 화면마다 결론 한 문장, 해
 기존 `daily-wide-market-data` 작업(매일 18:30 KST)이 끝난 뒤 실행한다: 데이터 점검 → 예측 → 저장 → 지난 예측 채점.
 점검에 실패하면 예측을 저장하지 않고 실패 사유를 남긴다.
 
-새 표만 추가하고 기존 표는 바꾸지 않는다.
+기준일의 18:00 이후, 다음 거래일 09:00 전에만 저장한다. 지난 날짜의 예측은 소급해 만들지 않는다. 그날 18:00 이후에 다시
+받은 종가만 확정으로 보고, 확정되지 않은 날은 예측에도 채점에도 쓰지 않는다. 목표일은 거래일 달력으로 세고, 중간에 빈 날이나
+제한폭을 넘는 가격 변화가 있으면 채점을 미룬다. GitHub 예약 작업은 기본
+브랜치에서만 돌므로 master에 병합해야 자동으로 실행된다. 설정은 `configs/serving.yaml`, 코드는 `src/tchin/serving/`이다.
+
+새 표만 추가하고 기존 표는 바꾸지 않는다. `portfolio_items`는 로그인을 만들 때 추가한다.
 
 | 표 | 주요 열 | 규칙 |
 |---|---|---|
 | `model_versions` | version, name, trained_until, code_commit, artifact_sha256, status | status는 trial / adopted / retired |
-| `forecasts` | version, symbol, as_of_date, horizon, base_price, loc, scale, df, prob_up, created_at | (version, symbol, as_of_date, horizon)은 하나뿐. 수정·삭제를 DB에서 막는다 |
+| `forecasts` | version, symbol, as_of_date, horizon, base_price, loc, scale, df, prob_up, 가격 중앙값·범위, opinion(그날 규칙으로 정한 의견), created_at | (version, symbol, as_of_date, horizon)은 하나뿐. 수정·삭제를 DB에서 막는다 |
 | `forecast_outcomes` | forecast 식별자, target_date, realized_return, scored_at | 기간이 끝난 뒤 한 번 추가 |
 | `forecast_runs` | run_id, as_of_date, status, reason, finished_at | 실패도 남긴다 |
 | `portfolio_items` | id, symbol, name, quantity, avg_price, created_at | 사용자가 추가·삭제 |

@@ -1,0 +1,70 @@
+// Words and formats for saved forecasts. The opinion itself is decided and stored by the daily job
+// (configs/serving.yaml: at most 45% down, at least 55% up), so past records keep the rule of their day.
+export const HORIZONS = { 1: "1일 뒤", 5: "5일 뒤", 20: "약 1개월 뒤", 60: "약 3개월 뒤", 120: "약 6개월 뒤" };
+export const OPINIONS = {
+  up: "오를 가능성이 더 커요",
+  down: "내릴 가능성이 더 커요",
+  neutral: "방향이 뚜렷하지 않아요"
+};
+const LATE_DAYS = 5; // a weekend plus holidays
+
+export const won = (v) => `${Math.round(v).toLocaleString("ko-KR")}원`;
+export const percent = (v, digits = 0) => `${(v * 100).toFixed(digits)}%`;
+export const day = (text) => {
+  const [y, m, d] = text.split("-").map(Number);
+  return `${y}년 ${m}월 ${d}일`;
+};
+
+/** Today screen: one sentence and a note. */
+export function headline(latest, now) {
+  const one = latest.find((r) => r.horizon === 1);
+  if (!one) return null;
+  const age = Math.floor((now - new Date(`${one.as_of_date}T00:00:00+09:00`)) / 86400000);
+  const late = age > LATE_DAYS;
+  return {
+    title: late ? "새 예측이 늦어지고 있어요" : `삼성전자, 다음 거래일은 ${OPINIONS[one.opinion]}`,
+    note: `${day(one.as_of_date)} 종가까지 보고 만든 예측이에요.${late ? " 지금은 참고하지 마세요." : ""}`,
+    late
+  };
+}
+
+/** Change of the 1-day probability in percentage points against the previous saved forecast of the same model. */
+export function change(latest, previous) {
+  const a = latest.find((r) => r.horizon === 1);
+  const b = previous.find((r) => r.horizon === 1);
+  if (!a || !b || a.version !== b.version) return null;
+  const diff = Math.round((a.prob_up - b.prob_up) * 1000) / 10;
+  return { from: b.as_of_date, text: diff === 0 ? "변화 없음" : `${diff > 0 ? "+" : "−"}${Math.abs(diff).toFixed(1)}%p` };
+}
+
+/** Rows for one horizon of the summary. Ratios appear only from ``min`` scored forecasts on. */
+export function scores(s, min) {
+  if (!s || !s.n) return [{ label: "채점한 예측", value: "아직 없음" }];
+  const rows = [{ label: "채점한 예측", value: `${s.n}번` }];
+  const ready = s.n >= min;
+  const rate = (hits, n) => (ready && n ? `${percent(hits / n)} (${n}번 중 ${hits}번)` : `${n}번 중 ${hits}번`);
+  rows.push({ label: "예측 범위 안에 들어온 횟수", note: "80%가 목표예요", value: rate(s.in_range, s.n) });
+  rows.push(s.up_calls
+    ? { label: "오른다고 했을 때 맞힘", note: `실제로 오른 날 ${rate(s.actual_up, s.n)}`, value: rate(s.up_hits, s.up_calls) }
+    : { label: "오른다고 한 예측", value: "없음" });
+  rows.push(s.down_calls
+    ? { label: "내린다고 했을 때 맞힘", note: `실제로 내린 날 ${rate(s.actual_down, s.n)}`, value: rate(s.down_hits, s.down_calls) }
+    : { label: "내린다고 한 예측", value: "없음" });
+  rows.push({ label: "예측력 (R²)", note: "0보다 크면 과거평균보다 나아요", value: ready && s.r2 != null ? percent(s.r2, 2) : `${min}번부터 보여드려요` });
+  return rows;
+}
+
+/** Outcome of one saved forecast in words. */
+export function outcome(r) {
+  if (!r.scored) return { text: "결과를 기다리는 중", tone: "muted" };
+  if (r.realized_return === null) return { text: "거래가 없어 채점하지 않음", tone: "muted" };
+  const move = Math.exp(r.realized_return) - 1;
+  const text = `${move > 0 ? "+" : move < 0 ? "−" : ""}${Math.abs(move * 100).toFixed(2)}%`;
+  return { text, tone: move > 0 ? "up" : move < 0 ? "down" : "muted", verdict: verdict(r, move) };
+}
+
+function verdict(r, move) {
+  if (r.opinion !== "neutral") return (r.opinion === "up" ? move > 0 : move < 0) ? "맞음" : "틀림";
+  const end = r.base_price * (1 + move);
+  return end >= r.price_low && end <= r.price_high ? "범위 안" : "범위 밖";
+}

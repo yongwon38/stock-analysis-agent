@@ -24,3 +24,15 @@ function koreaTime(text) {
   const d = new Date(text.replace(" ", "T").replace(/([+-]\d\d)$/, "$1:00"));
   return Number.isNaN(d.getTime()) ? text : d.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" });
 }
+
+const FORECAST = { saved: ["저장함", "good"], exists: ["이미 저장함", "good"], refused: ["저장하지 않음", "warn"], failed: ["실패", "bad"] };
+
+/** Rows for the last forecast run; the reason comes from the job in plain words. */
+export function forecastRun(run) {
+  if (!run) return [{ label: "예측 저장", value: "시작 전", tone: "muted" }, { label: "지난 예측 채점", value: "시작 전", tone: "muted" }];
+  const [value, tone] = FORECAST[run.status] || [run.status, "warn"];
+  return [
+    { label: "예측 저장", note: run.reason || (run.as_of_date ? `${run.as_of_date} 기준` : ""), value, tone },
+    { label: "지난 예측 채점", note: `${koreaTime(run.finished_at)} 실행`, value: `${run.scored}건`, tone: "muted" }
+  ];
+}

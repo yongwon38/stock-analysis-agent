@@ -35,3 +35,10 @@ jobs:
           echo "Running daily wide market data batch with DAYS=${DAYS}"
           uv run python -m pipelines.run_daily_wide_market_data --help
           uv run python -m pipelines.run_daily_wide_market_data --days "${DAYS}"
+
+      # Runs even if one market data source failed: it checks the data itself and records why a day is refused.
+      - name: Save the daily forecast and score earlier ones
+        if: ${{ !cancelled() }}
+        run: >-
+          uv run --with "arch>=7.0" --with "exchange_calendars>=4.5" --with "pyyaml>=6.0"
+          python -m pipelines.run_daily_forecast

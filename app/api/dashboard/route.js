@@ -48,7 +48,7 @@ export async function GET() {
     `),
     query(`
       select run_id, 'wide_market_data' as pipeline_name, scope as batch_name,
-             end_date::text as run_date, status, point_count as row_count, message, finished_at::text
+             end_date::text as run_date, status, point_count as row_count, finished_at::text
       from market_data_ingestion_runs
       order by started_at desc
       limit 8

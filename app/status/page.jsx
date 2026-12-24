@@ -2,10 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { Card, LinkButton, Row, Screen } from "../ui";
-import { summarize } from "./summary";
+import { useApi } from "../useApi";
+import { forecastRun, summarize } from "./summary";
 
 export default function StatusPage() {
   const [state, setState] = useState({ loading: true });
+  const forecast = useApi("/api/forecasts");
 
   useEffect(() => {
     let live = true;
@@ -29,8 +31,7 @@ export default function StatusPage() {
         <LinkButton href="/status/data" quiet>수집한 데이터 자세히 보기</LinkButton>
       </Card>
       <Card title="예측">
-        <Row label="오늘 예측 저장" value="시작 전" tone="muted" />
-        <Row label="지난 예측 채점" value="시작 전" tone="muted" />
+        {(forecast.failed ? [{ label: "예측 상태", value: "확인 못 함", tone: "warn" }] : forecastRun(forecast.data?.run)).map((r) => <Row key={r.label} {...r} />)}
       </Card>
       <Card title="매매">
         <Row label="매매 기능" note="모의투자 단계부터 사용해요" value="아직 없음" tone="muted" />

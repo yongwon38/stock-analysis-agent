@@ -59,3 +59,24 @@
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .problem { grid-column: 1 / -1; }
 }
+.row strong.up { color: #c8102e; }
+.row strong.down { color: #1f5fbf; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ground); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.chips button:hover { background: var(--rule); }
+.chips button[aria-pressed="true"] { background: var(--green); color: #ffffff; font-weight: 700; }
+
+/* The performance and market data pages keep their global classes; inside this app they take its colors and spacing.
+   The public performance site has no .app wrapper, so it does not change. */
+.app { --bg: var(--ground); --surface: var(--card); --surface-2: var(--green-soft); --text: var(--ink); --muted: var(--sub); --line: var(--rule); --accent: var(--green); --accent-2: var(--green); --shadow: none; }
+.app :global(.shell) { max-width: 960px; padding: 10px 16px 24px; }
+.app :global(.topbar) { min-height: 0; padding: 6px 4px 18px; margin: 0; border: 0; }
+.app :global(.topbar) h1 { font-size: 26px; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; }
+.app :global(.navLink) { min-height: 44px; display: flex; align-items: center; font-weight: 700; text-decoration: none; }
+.app :global(.panel), .app :global(.tableSection), .app :global(.metric) { border: 0; border-radius: 20px; overflow: hidden; }
+.app :global(.notice), .app :global(.alert) { border: 0; border-radius: 14px; }
+.app :global(.status) { border-radius: 999px; padding: 0 10px; }
+.app select { height: 48px; border-radius: 12px; font-size: 15px; }
+.app select:focus-visible, .app summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.app :global(.iconButton) { border-radius: 12px; width: 44px; height: 44px; }
+.app :global(.iconButton) svg, .app :global(.panelHeader) > svg { width: 20px; height: 20px; flex: none; }

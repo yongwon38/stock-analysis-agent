@@ -174,7 +174,6 @@ export default function MarketDataPage() {
                 <th>Date</th>
                 <th>Status</th>
                 <th>Rows</th>
-                <th>Message</th>
               </tr>
             </thead>
             <tbody>
@@ -184,7 +183,6 @@ export default function MarketDataPage() {
                   <td>{run.run_date}</td>
                   <td><span className={`status ${run.status}`}>{run.status}</span></td>
                   <td>{numberFormat.format(run.row_count || 0)}</td>
-                  <td>{run.message}</td>
                 </tr>
               ))}
             </tbody>

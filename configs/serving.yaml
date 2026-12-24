@@ -1,0 +1,12 @@
+# Daily forecasts shown on the web (user decision 2026-12-25). Trial model: no model is adopted.
+# REQ: SPEC-§1-02 (horizons), SPEC-§3.2-04 (median, probability, quantiles)
+version: garch_t_v1
+symbol: "005930"
+horizons: [1, 5, 20, 60, 120]
+fitted_until: "2024-12-18"   # the last day before the locked period P; never moved without a new version
+# (p, q) = the choice of the last fold of experiments/p0_b1_20261223T041512 per horizon (arch: p = ARCH, q = GARCH)
+orders_from: experiments/p0_b1_20261223T041512
+range: [0.1, 0.9]
+opinion: {down_at_most: 0.45, up_at_least: 0.55}   # design 2026-12-24 §3; fixed before the first record
+min_scored: 20               # below this only counts are shown; fixed before the first record
+max_daily_move: 0.30         # KRX daily limit; a larger move means a split or a data error
