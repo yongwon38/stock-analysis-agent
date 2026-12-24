@@ -242,3 +242,8 @@ def test_storage_is_append_only_and_closed_to_the_public_address():
     assert "market_data" not in text and "drop " not in text.lower()
     source = Path("src/tchin/serving/store.py").read_text(encoding="utf-8")
     assert source.count("on conflict do nothing") == 3
+
+
+def test_constitution_day_is_closed_from_2026_only():
+    assert pd.Timestamp("2026-07-17") not in DAYS and pd.Timestamp("2025-07-17") in DAYS
+    assert {pd.Timestamp("2026-07-16"), pd.Timestamp("2026-07-20")} <= set(DAYS)

@@ -41,9 +41,11 @@ def prices(raw: pd.DataFrame, symbol: str) -> pd.DataFrame:
 
 
 def sessions() -> pd.DatetimeIndex:
+    """KRX sessions. Constitution Day (July 17) is a holiday again from 2026, which the calendar package lacks."""
     from src.tchin.data.calendar import _xkrx_sessions
 
-    return _xkrx_sessions()
+    d = _xkrx_sessions()
+    return d[~((d.year >= 2026) & (d.month == 7) & (d.day == 17))]
 
 
 def _at(day, t: time) -> datetime:

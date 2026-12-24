@@ -109,6 +109,8 @@ def run_daily_wide_market_data(
 
 
 def main(argv: list[str] | None = None) -> None:
+    load_dotenv(override=False)  # before the parser reads its defaults: else the local SQLite file is written
+    load_dotenv(".env.local", override=False)
     parser = argparse.ArgumentParser(description="Run daily wide-format market data ingestion.")
     parser.add_argument("--days", default=7, type=int, help="Lookback days from the KST run date.")
     parser.add_argument(

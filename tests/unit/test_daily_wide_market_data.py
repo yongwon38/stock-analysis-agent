@@ -74,3 +74,20 @@ def test_daily_runner_continues_after_task_failure(monkeypatch, tmp_path):
         ("yfinance", "fx"),
         ("yfinance", "risk"),
     ]
+
+
+def test_main_reads_the_settings_file_before_the_database_default(monkeypatch):
+    import pipelines.run_daily_wide_market_data as m
+
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("SUPABASE_DB_URL", raising=False)
+    monkeypatch.setattr(m, "load_dotenv", lambda *a, **k: monkeypatch.setenv("SUPABASE_DB_URL", "postgres://example"))
+    seen = {}
+
+    def fake_run(**kwargs):
+        seen.update(kwargs)
+        return m.DailyWideMarketDataResult(date(2026, 6, 22), date(2026, 6, 29), [], [])
+
+    monkeypatch.setattr(m, "run_daily_wide_market_data", fake_run)
+    m.main([])
+    assert seen["database_url"] == "postgres://example"
