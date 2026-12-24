@@ -26,6 +26,7 @@ class TrainConfig:
     rho_l: float = 1e-2    # rho_L ||beta||^2
     rho_e: float = 1e-3    # rho_E sum ||w_jk||, solved by a proximal step (exact zeros)
     rho_m: float = 0.0     # the same penalty on each group's main effect (user-approved, DEVIATIONS.md)
+    rho_g: float = 0.0     # the same penalty on market-dependent slopes; comparison model only (gated_main.py)
     clip: float = 1.0
     loss: str = "mse"      # mse | huber (control)
     max_steps: int = 600
@@ -135,7 +136,7 @@ def fit(cfg: ModelConfig, tc: TrainConfig, data: StageData, target: np.ndarray, 
 
         Group soft-threshold in the metric of the AdamW step, so the fixed point minimizes the penalized loss."""
         for k, rho in (("w", tc.rho_e), ("w3", tc.rho_e), ("main_lin", tc.rho_m),
-                       ("main_quad", tc.rho_m), ("main_out", tc.rho_m)):
+                       ("main_quad", tc.rho_m), ("main_out", tc.rho_m), ("main_ctx", tc.rho_g)):
             if k in leaves and rho > 0:
                 w, st = leaves[k], opt.state[leaves[k]]
                 vhat = st["exp_avg_sq"] / (1 - 0.999 ** float(st["step"]))
