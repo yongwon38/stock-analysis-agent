@@ -1,0 +1,69 @@
+# RA-TCHIN with the reduced 22 variable groups, with foreign and institution net buying of Samsung (28 input series). Approved 2026-12-24 (DEVIATIONS.md).
+# Everything not named here, all evaluation rules included, comes from the base file.
+# REQ: SPEC-§1.1-01 ~ SPEC-§1.1-06, RA-SPEC-§3-10 (reduced inputs, approved change), SPEC-§9-02 (20~40 groups)
+base: configs/ra_tchin.yaml
+name: g22_flow
+snapshot: s0_v4_flow
+price_snapshot: s0_v4
+# Each series is one variable of the model: lags of its own and products with its partners below.
+series:
+  samsung: kr_005930_close__ret
+  samsung_volume: kr_005930_volume__dvol
+  hynix: kr_000660_close__ret
+  hynix_volume: kr_000660_volume__dvol
+  kospi: index_kospi_close__ret
+  kosdaq: index_kosdaq_close__ret
+  sox: index_sox_close__ret
+  sp500: index_sp500_close__ret
+  nasdaq100: index_nasdaq100_close__ret
+  vix: index_vix_close__ret
+  vix_level: index_vix_close
+  nvda: us_nvda_close__ret
+  tsm: us_tsm_close__ret
+  asml: us_asml_close__ret
+  mu: us_mu_close__ret
+  amd: us_amd_close__ret
+  aapl: us_aapl_close__ret
+  usd_krw: fx_usd_krw_close__ret
+  dxy: fx_dxy_close__ret
+  usd_jpy: fx_usd_jpy_close__ret
+  wti: commodity_wti_close__ret
+  gold: commodity_gold_close__ret
+  copper: commodity_copper_close__ret
+  natural_gas: commodity_natural_gas_close__ret
+  ust_10y: rate_us_10y_ust__diff
+  ust_2y10y: rate_us_2y_10y_spread_ust__diff
+  samsung_foreign: kr_005930_flow_foreign__1d
+  samsung_inst: kr_005930_flow_inst__1d
+# The base list with qqq -> nasdaq100, spy -> sp500; the soxl and jpy_krw pairs go with their groups. Flows come last.
+domain_pairs:
+  - [samsung, hynix]
+  - [samsung, nvda]
+  - [samsung, usd_krw]
+  - [samsung, sox]
+  - [samsung, kospi]
+  - [samsung, vix]
+  - [samsung, mu]
+  - [nvda, usd_krw]
+  - [hynix, mu]
+  - [sox, usd_krw]
+  - [samsung, tsm]
+  - [samsung, ust_2y10y]
+  - [samsung, dxy]
+  - [samsung, nasdaq100]
+  - [hynix, nvda]
+  - [hynix, usd_krw]
+  - [sox, vix]
+  - [kospi, usd_krw]
+  - [kospi, vix]
+  - [samsung, aapl]
+  - [nvda, vix]
+  - [mu, usd_krw]
+  - [asml, tsm]
+  - [amd, nvda]
+  - [samsung, wti]
+  - [samsung, copper]
+  - [samsung, kosdaq]
+  - [sp500, usd_krw]
+  - [samsung, samsung_foreign]
+  - [samsung, samsung_inst]

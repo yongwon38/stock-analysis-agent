@@ -1,0 +1,5 @@
+# One-factor comparison to configs/ra_tchin_g22.yaml: a 60-day input (about 3 months).
+# User-approved 2026-12-24, fixed before any result. Rules and trials come from the base files.
+base: configs/ra_tchin_g22.yaml
+name: g22_l60
+lookback: 60

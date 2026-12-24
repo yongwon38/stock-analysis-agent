@@ -1,0 +1,83 @@
+# RA-TCHIN v2.1. Evaluation rules: fixed before any development result was computed (plan approved 2026-12-24).
+# Version 2 (user-approved 2026-12-24) changes `training` and `trials` only, after the synthetic check on fold 16
+# failed: the penalties are solved as written, rho_m is added, training runs up to 3000 steps.
+# Version 3 (user-approved 2026-12-24), after folds 0/4/8/12/16 failed (median recovery 0.21): lag x lag products in
+# a_j(u_j), starting values from a lasso on the training rows (warmstart.py) and a fix
+# of the group penalty under gradient clipping (it was several times too strong). rho_e and rho_m are set around the
+# noise level 2 sqrt(group size) / sqrt(n) = 0.04-0.09, not from the synthetic results. No evaluation rule changed.
+# REQ: RA-SPEC-§10.3 (thresholds, weights and refresh are set before the development run), RA-SPEC-§11 (ranges)
+version: 3
+snapshot: s0_v4
+lookback: 120
+seed: 0                      # one seed by user instruction (DEVIATIONS.md)
+inner_validation_days: 250   # end of the training segment: selection and early stopping
+refresh: per_fold            # one refit per 250-day test window; daily refresh is measured as a cost only
+min_anchor_labels: 250       # matured labels needed before a training row gets its historical mean
+calibration:
+  method: joint              # joint constrained ridge on (linear, CHIN); staged is recorded as well
+  eta: "h * mean(correction^2)"
+  pool: "calibration blocks of this and all earlier folds, labels matured before the test window"
+acceptance:
+  primary: "mean over the 5 horizons of MSE / MSE(hist_mean), equal weights"
+  max_ratio_vs_hist_mean: 1.0
+  must_beat_previous_stage: true
+  min_better_folds: 9        # of 17
+  confirmed_needs: "block bootstrap (block >= h) and Holm-adjusted p < 0.05"
+synthetic:
+  folds: [0, 4, 8, 12, 16]
+  rho: [0.0, 0.01, 0.03, 0.10]
+  # R2 against the noise-free signal, divided by the theoretical R2 (= rho). Realized R2 / realized oracle R2 is
+  # reported next to it. Judged on the calibrated forecast: median over signals 2-5 at rho = 3%.
+  min_recovery_at_3pct: 0.5
+training: {max_steps: 3000, eval_every: 100, patience: 30, clip: 1.0}  # best validation step, no early stop
+# 10 settings per candidate, the same list for every candidate. R1 ignores d, heads, expansion and alpha.
+trials:
+  - {r: 4, rank: 2, budget: 20, dropout: 0.10, lr: 0.001, batch: 32, rho2: 0.003, rho_l: 0.01, rho_e: 0.005, rho_m: 0.04, d: 16, heads: 1, expansion: 1, alpha: 0.2}
+  - {r: 4, rank: 2, budget: 10, dropout: 0.15, lr: 0.0003, batch: 64, rho2: 0.01, rho_l: 0.1, rho_e: 0.05, rho_m: 0.08, d: 16, heads: 1, expansion: 1, alpha: 0.1}
+  - {r: 8, rank: 2, budget: 20, dropout: 0.10, lr: 0.0003, batch: 32, rho2: 0.003, rho_l: 0.03, rho_e: 0.05, rho_m: 0.04, d: 16, heads: 2, expansion: 2, alpha: 0.2}
+  - {r: 4, rank: 4, budget: 30, dropout: 0.05, lr: 0.0006, batch: 32, rho2: 0.003, rho_l: 0.01, rho_e: 0.015, rho_m: 0.12, d: 32, heads: 2, expansion: 2, alpha: 0.2}
+  - {r: 8, rank: 4, budget: 30, dropout: 0.15, lr: 0.001, batch: 64, rho2: 0.01, rho_l: 0.1, rho_e: 0.015, rho_m: 0.08, d: 32, heads: 2, expansion: 1, alpha: 0.5}
+  - {r: 4, rank: 2, budget: 30, dropout: 0.05, lr: 0.001, batch: 64, rho2: 0.001, rho_l: 0.003, rho_e: 0.005, rho_m: 0.12, d: 16, heads: 2, expansion: 1, alpha: 0.5}
+  - {r: 8, rank: 2, budget: 10, dropout: 0.05, lr: 0.0006, batch: 16, rho2: 0.003, rho_l: 0.01, rho_e: 0.005, rho_m: 0.04, d: 32, heads: 1, expansion: 1, alpha: 0.1}
+  - {r: 4, rank: 4, budget: 10, dropout: 0.10, lr: 0.0003, batch: 16, rho2: 0.001, rho_l: 0.03, rho_e: 0.015, rho_m: 0.08, d: 16, heads: 1, expansion: 2, alpha: 0.5}
+  - {r: 8, rank: 4, budget: 20, dropout: 0.10, lr: 0.0006, batch: 64, rho2: 0.01, rho_l: 0.03, rho_e: 0.05, rho_m: 0.12, d: 32, heads: 2, expansion: 2, alpha: 0.1}
+  - {r: 4, rank: 2, budget: 20, dropout: 0.15, lr: 0.0006, batch: 32, rho2: 0.01, rho_l: 0.1, rho_e: 0.005, rho_m: 0.04, d: 32, heads: 1, expansion: 2, alpha: 0.2}
+# Domain pairs in priority order; a budget of 10/20/30 takes the first ones.
+domain_pairs:
+  - [samsung, hynix]
+  - [samsung, nvda]
+  - [samsung, usd_krw]
+  - [samsung, sox]
+  - [samsung, kospi]
+  - [samsung, vix]
+  - [samsung, mu]
+  - [nvda, usd_krw]
+  - [hynix, mu]
+  - [sox, usd_krw]
+  - [samsung, tsm]
+  - [samsung, ust_2y10y]
+  - [samsung, dxy]
+  - [samsung, qqq]
+  - [hynix, nvda]
+  - [hynix, usd_krw]
+  - [sox, vix]
+  - [kospi, usd_krw]
+  - [kospi, vix]
+  - [samsung, aapl]
+  - [samsung, soxl]
+  - [nvda, vix]
+  - [mu, usd_krw]
+  - [asml, tsm]
+  - [amd, nvda]
+  - [samsung, wti]
+  - [samsung, copper]
+  - [samsung, kosdaq]
+  - [spy, usd_krw]
+  - [samsung, jpy_krw]
+# R4 only
+triples:
+  - [samsung, nvda, usd_krw]
+  - [samsung, hynix, usd_krw]
+  - [samsung, sox, vix]
+  - [samsung, kospi, usd_krw]
+  - [samsung, mu, usd_krw]

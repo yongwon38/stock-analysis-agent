@@ -1,0 +1,5 @@
+# One-factor comparison to configs/ra_tchin_g22.yaml: every fit on the last 1250 days (about 5 years); the historical mean stays expanding.
+# User-approved 2026-12-24, fixed before any result. Rules and trials come from the base files.
+base: configs/ra_tchin_g22.yaml
+name: g22_train5y
+train_days: 1250

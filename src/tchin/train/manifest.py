@@ -59,7 +59,7 @@ def git_info() -> dict:
     return {
         "git_commit": head.strip() if head else "unknown",
         "git_dirty": bool(status.strip()) if status is not None else True,
-        "git_changed": status.splitlines()[:50] if status is not None else None,
+        "git_changed": status.splitlines() if status is not None else None,
     }
 
 
