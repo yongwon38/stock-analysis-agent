@@ -72,7 +72,7 @@ def test_one_stock_is_the_single_stock_fit(kw):
     one = fit_tchin(X[:SEARCH], miss[:SEARCH], np.arange(FIT), np.where(fit, y, np.nan)[:SEARCH],
                     np.where(val, y, np.nan)[:SEARCH], LAYOUT, {**KW, **kw}, CPU)
     many = run(s, market, panel_n=1, **kw)
-    assert one.best_step == many.best_step > 0
+    assert one.best_step == many.best_step and max(one.best_step) > 0
     loc, scale, df = one.forecast()
     got = many.forecast(np.arange(len(many.row)))
     days = s.day[many.row]

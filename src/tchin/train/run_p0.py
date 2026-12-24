@@ -68,6 +68,7 @@ from src.tchin.models.baselines import (
     slice_block,
 )
 from src.tchin.models.baselines.base import TARGET_RET, fit_residual_t
+from src.tchin.train import hybrid as hy
 from src.tchin.train import manifest as mf
 from src.tchin.train.walk_forward import Fold, assert_pre_p, label_mask, make_folds, segment_masks
 
@@ -136,6 +137,7 @@ class RunContext:
     panel: object | None = None       # fit_panel.PanelStore (configs/panel.yaml)
     panel_info: dict | None = None
     panel_rows: list = field(default_factory=list)  # confirm forecasts of every member and holdout stock
+    hybrid_rows: list = field(default_factory=list)  # base config, lambda and shift checks per fold and horizon
     refit_days: tuple[int, ...] = ()  # extra refit schedules (configs/refit.yaml); () = one refit per fold
 
     @property
@@ -401,6 +403,7 @@ def _tchin_fit(ctx: RunContext, model: str, ci: int, fold: Fold, phase: str) -> 
         return {**_DEEP_CACHE[key], "new_seconds": 0.0}
     t0 = time.perf_counter()
     params = dict(ctx.grids[model][ci])
+    base_name = params.pop("base", None)
     tr, se, cf = _pos(ctx, fold.train), _pos(ctx, fold.search), _pos(ctx, fold.confirm)
     a, b, c, e = int(tr[0]), int(tr[-1]) + 1, int(se[-1]) + 1, int(cf[-1]) + 1
     refit = phase == "refit"
@@ -420,13 +423,27 @@ def _tchin_fit(ctx: RunContext, model: str, ci: int, fold: Fold, phase: str) -> 
         val_y.append(np.where(masks["search"], y, np.nan)[a:end])
     if refit:
         first = _DEEP_CACHE[(ctx.token, model, ci, fold.fold_id, "search")]
-        params["max_steps"] = first["best_step"]
-    fit = fit_tchin(X, missing, np.arange(basis_end - a), np.column_stack(fit_y),
-                    None if refit else np.column_stack(val_y), load_layout(ctx.feature_columns), params,
-                    resolve_device())
+    fit_y, val_y = np.column_stack(fit_y), np.column_stack(val_y)
+    base = None
+    if base_name:
+        base_ci = first["base_config"] if refit else _choose_base(ctx, base_name, val_y, a, end)
+        base = _base_block(ctx, base_name, base_ci, a, end)
+        fit_y = np.where(np.isfinite(base[0]), fit_y, np.nan)  # cold start: no base forecast, no training row
+    fit = fit_tchin(X, missing, np.arange(basis_end - a), fit_y, None if refit else val_y,
+                    load_layout(ctx.feature_columns), params, resolve_device(),
+                    first["best_step"] if refit else None, base)
     loc, scale, df = fit.forecast()
-    out = {"loc": loc, "scale": scale, "df": df, "best_step": fit.best_step,
-           "converged": first["converged"] if refit else fit.stopped_early}
+    out = {"best_step": fit.best_step, "converged": first["converged"] if refit else fit.stopped_early}
+    if base:
+        # REQ: SPEC-§7-11 — lambda from the search segment only; the refit reuses it
+        ok = np.isfinite(val_y)
+        out["base_config"] = base_ci
+        out["lam"] = first["lam"] if refit else [
+            hy.choose_lambda(*(m[ok[:, k], k] for m in (val_y, base[0], loc, base[1], base[2])))
+            for k in range(len(ctx.horizons))]
+        out["shift"] = _shift_checks(base, fit_y, val_y if not refit else None, basis_end - a)
+        loc, scale, df = hy.corrected(base[0], loc, out["lam"]), base[1], base[2]
+    out.update(loc=loc, scale=scale, df=df)
     _DEEP_CACHE[key] = out
     return {**out, "new_seconds": time.perf_counter() - t0}
 
@@ -449,11 +466,10 @@ def _panel_fit(ctx: RunContext, fold: Fold, params: dict, refit: bool, basis_end
         fit_mask.append(in_seg & label_mask(ctx.dates, h, fold.confirm[0]) & label_mask(ctx.dates, h, p_start)
                         if refit else masks["train"])
         val_mask.append(masks["search"])
-    if refit:
-        params["max_steps"] = first["best_step"]
     fit = fit_panel(ctx.panel, _prepared(ctx, fold, "train_search" if refit else "train")[market].to_numpy(np.float32),
                     ctx.frame[market].isna().to_numpy(), load_layout(own + market), np.column_stack(fit_mask),
-                    None if refit else np.column_stack(val_mask), basis_end, end, params, resolve_device())
+                    None if refit else np.column_stack(val_mask), basis_end, end, params, resolve_device(),
+                    first["best_step"] if refit else None)
     s = ctx.panel
     stock, day = s.stock[fit.row], s.day[fit.row]
     mine = np.flatnonzero(stock == s.target)
@@ -510,8 +526,58 @@ def panel_metrics(rows: pd.DataFrame) -> pd.DataFrame:
 
 
 def _tchin_dist(d: dict, k: int) -> Dist:
-    loc = d["loc"][:, k]
-    return Dist("t", loc=loc, scale=d["scale"][:, k], df=np.full(len(loc), d["df"][k]))
+    loc, df = d["loc"][:, k], d["df"]
+    return Dist("t", loc=loc, scale=d["scale"][:, k], df=df[:, k] if df.ndim == 2 else np.full(len(loc), df[k]))
+
+
+# ---------------------------------------------------------------- hybrid (base forecast + T-CHIN correction)
+
+
+def _base_table(ctx: RunContext, name: str) -> hy.BaseForecasts:
+    """Every config's out-of-fold base forecasts, computed once per run. The base must be a model of the run."""
+    key = (ctx.token, "base", name)
+    if key not in _DEEP_CACHE:
+        if ctx.refit_days:
+            raise ValueError("hybrid models have one refit per fold; refit_days is not supported")
+        if name not in ctx.grids:
+            raise ValueError(f"hybrid base {name!r} must be one of the run's models")
+        own = [int(_pos(ctx, seg)[0]) for f in ctx.folds for seg in (f.search, f.confirm)]
+        _DEEP_CACHE[key] = hy.base_forecasts(ctx.frame, ctx.dates, ctx.feature_columns, name, ctx.grids[name],
+                                             ctx.horizons, hy.block_starts(own, ctx.cfg.step_days), len(ctx.frame))
+    return _DEEP_CACHE[key]
+
+
+def _base_block(ctx: RunContext, name: str, configs: list[int], a: int, end: int) -> tuple[np.ndarray, ...]:
+    t = _base_table(ctx, name)
+    return tuple(np.column_stack([m[c, a:end, k] for k, c in enumerate(configs)]) for m in (t.loc, t.scale, t.df))
+
+
+def _choose_base(ctx: RunContext, name: str, val_y: np.ndarray, a: int, end: int) -> list[int]:
+    """The base config per horizon, by the same rule as the base on its own: search NLL, converged fits first."""
+    # REQ: SPEC-§8.1-01, SPEC-§4.1-06
+    t, out = _base_table(ctx, name), []
+    for k in range(len(ctx.horizons)):
+        ok = np.isfinite(val_y[:, k])
+        rows = [[m[c, a:end, k][ok] for m in (t.loc, t.scale, t.df, t.converged)] for c in range(len(t.loc))]
+        out.append(select_config([nll(val_y[ok, k], Dist("t", *r[:3])) for r in rows], [r[3].all() for r in rows])[0])
+    return out
+
+
+def _shift_checks(base: tuple, fit_y: np.ndarray, val_y: np.ndarray | None, n_fit: int) -> dict:
+    """Base forecasts on training rows vs the rows it serves next. Confirm labels are never used here."""
+    # REQ: SPEC-§7-11, PAPER-§7.1-05
+    loc, scale, df = base
+
+    def mean_nll(y):
+        return [nll(y[ok, k], Dist("t", loc[ok, k], scale[ok, k], df[ok, k]))
+                for k, ok in enumerate(np.isfinite(y).T)]
+
+    return {"cold_start_rows": int(np.isnan(loc[:n_fit, 0]).sum()),
+            "train_rows": np.isfinite(fit_y).sum(0).tolist(),
+            "base_nll_train": mean_nll(fit_y),
+            "base_nll_search": mean_nll(val_y) if val_y is not None else None,
+            "base_scale_train": np.nanmedian(scale[:n_fit], axis=0).tolist(),
+            "base_scale_served": np.nanmedian(scale[n_fit:], axis=0).tolist()}
 
 
 def phase_a_unit(ctx: RunContext, unit: tuple[str, int, int]) -> list[dict]:
@@ -529,8 +595,9 @@ def phase_a_unit(ctx: RunContext, unit: tuple[str, int, int]) -> list[dict]:
         fit_ok = masks["train"] & np.isfinite(y)
         if is_tchin(model_name):
             d = _tchin_fit(ctx, model_name, ci, fold, "search")
-            dist = _tchin_dist(d, ctx.horizons.index(h))
-            dist_source, converged, n_iter, seconds = "native", d["converged"], d["best_step"], d["new_seconds"]
+            k = ctx.horizons.index(h)
+            dist = _tchin_dist(d, k)
+            dist_source, converged, n_iter, seconds = "native", d["converged"][k], d["best_step"][k], d["new_seconds"]
         elif is_deep:
             d = _deep_fit(ctx, model_name, ci, fold, "search")
             loc_all = d["loc"][:, ctx.horizons.index(h)]
@@ -629,7 +696,15 @@ def phase_b_unit(ctx: RunContext, unit: tuple[str, int, int],
             if "others" in d:
                 ctx.panel_rows.append(_panel_rows(ctx, refit_name(model_name, days), h, fold, d, masks["confirm"]))
             dist_source, residual_source, seed_points = "native", "native", None
-            converged, n_iter = d["converged"], d["best_step"]
+            k = ctx.horizons.index(h)
+            converged, n_iter = d["converged"][k], d["best_step"][k]
+            if "lam" in d:
+                s = {**_DEEP_CACHE[(ctx.token, model_name, ci, fold.fold_id, "search")]["shift"], **{
+                    f"refit_{n}": v for n, v in d["shift"].items() if n != "base_nll_search"}}
+                ctx.hybrid_rows.append({"model": model_name, "horizon": h, "fold": fold.fold_id, "config_index": ci,
+                                        "base": params["base"], "base_config": d["base_config"][k],
+                                        "lambda": d["lam"][k], "best_step": n_iter,
+                                        **{n: v[k] if isinstance(v, list) else v for n, v in s.items()}})
             seconds.append(d["new_seconds"])
         elif model_name in DEEP_MODELS:
             d = _deep_fit(ctx, model_name, ci, fold, "refit")
@@ -1099,6 +1174,8 @@ def run_p0(*, snapshot: str = "s0_v4", batch: int = 1, models: Sequence[str] | N
             assert_pre_p(pd.DatetimeIndex(everyone["date"]), ctx.cfg)
             everyone.to_parquet(tmp / "panel_predictions.parquet", index=False)
             panel_metrics(everyone).to_csv(tmp / "panel_metrics.csv", index=False)
+        if ctx.hybrid_rows:
+            pd.DataFrame(ctx.hybrid_rows).to_csv(tmp / "hybrid.csv", index=False)
         if ctx.refit_days:
             compare_refits(pred, ctx).to_csv(tmp / "refit_comparison.csv", index=False)
         (tmp / "summary.md").write_text(render_summary(tmp / "metrics.csv", run_id, int(batch)),

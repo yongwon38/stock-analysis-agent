@@ -1,0 +1,47 @@
+# Hybrid: GARCH-t corrected by T-CHIN, mu = mu_base + lambda_h * delta_mu (P6).
+# REQ: SPEC-§7-10, SPEC-§7-11, SPEC-§7-13, PAPER-§7.1-03~05, SPEC-§8.2-07
+# Run: python -m src.tchin.train.run_p0 --batch 3 --baseline-config configs/hybrid.yaml
+#
+# Fixed before any run: the base (the best P0 model by NLL), its grid (copied from baseline.yaml), the T-CHIN grids
+# (copied from pure.yaml, so base, pure and hybrid have the same budget) and lambda in {0, 0.25, 0.5, 0.75, 1}
+# (src/tchin/train/hybrid.py). Scale and df stay the base's. lambda = 0 is the base itself.
+lookback: 60
+lags: [0]            # unused here; read by the shared config loader
+batches:
+  3: [hist_mean, garch_t, tchin_hybrid_p1, tchin_hybrid_p2, tchin_hybrid_p3]
+models:
+  hist_mean: [{}]
+  garch_t:                           # arch convention: p = ARCH order, q = GARCH order
+    - {p: 1, q: 1}
+    - {p: 1, q: 2}
+    - {p: 2, q: 1}
+    - {p: 2, q: 2}
+    - {p: 1, q: 3}
+    - {p: 3, q: 1}
+  tchin_hybrid_p1:
+    - &p1base {base: garch_t, pairs: false, lookback: 120, q: 8, rank: 8, lr: 3.0e-5, weight_decay: 1.0e-2, batch_size: 128, max_steps: 2000, val_every: 10, patience: 15, seed: 0, lambda_h: 0.1, lambda_2: 0.1, lambda_l: 0.1, lambda_g: 0.1}
+    - {<<: *p1base, lookback: 60}
+    - {<<: *p1base, lookback: 250}
+    - {<<: *p1base, q: 4}
+    - {<<: *p1base, q: 16}
+    - {<<: *p1base, rank: 4}
+    - {<<: *p1base, rank: 16}
+    - {<<: *p1base, lambda_h: 1.0, lambda_2: 1.0, lambda_l: 1.0, lambda_g: 1.0}
+  tchin_hybrid_p2:
+    - &p2base {<<: *p1base, pairs: true}
+    - {<<: *p2base, lookback: 60}
+    - {<<: *p2base, lookback: 250}
+    - {<<: *p2base, q: 4}
+    - {<<: *p2base, q: 16}
+    - {<<: *p2base, rank: 4}
+    - {<<: *p2base, rank: 16}
+    - {<<: *p2base, lambda_h: 1.0, lambda_2: 1.0, lambda_l: 1.0, lambda_g: 1.0}
+  tchin_hybrid_p3:
+    - &p3base {<<: *p2base, gate: signed, n_states: 4}
+    - {<<: *p3base, lookback: 60}
+    - {<<: *p3base, lookback: 250}
+    - {<<: *p3base, q: 4}
+    - {<<: *p3base, q: 16}
+    - {<<: *p3base, rank: 4}
+    - {<<: *p3base, rank: 16}
+    - {<<: *p3base, lambda_h: 1.0, lambda_2: 1.0, lambda_l: 1.0, lambda_g: 1.0}

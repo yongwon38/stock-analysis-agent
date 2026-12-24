@@ -76,6 +76,23 @@ def test_fit_ignores_rows_outside_the_fitting_rows():
     assert torch.equal(z[29:250], z2[29:250])
 
 
+def test_a_series_that_starts_after_the_fit_stays_in_the_fitted_range():
+    X, miss, layout = toy()
+    j = int(torch.nonzero(~torch.as_tensor(layout.is_value))[0])  # a linear (mask or age) column
+    X[:, j], miss[:, j] = 1.0, False
+    X[100:102, j] = 0.0  # almost constant while fitting
+    X[300:, j] = 0.0     # then changed for good
+    basis, z = TemporalBasis.fit(X, miss, torch.arange(300), layout, 30, 8)
+    raw = (basis._convolve(basis.day_values(X, miss)) - basis.z_mean) / basis.z_scale
+    col = basis.column_feature == j
+    top = z[29:300].abs().max()
+    assert raw[330:, col].abs().max() > 2 * raw[29:300, col].abs().max()
+    assert z[300:].abs().max() <= top
+    assert torch.equal(z[29:300], raw[29:300])  # fitting rows are untouched
+    W = X[301:331][None]
+    assert torch.allclose(basis.project_windows(W, miss[301:331][None])[0], z[330])
+
+
 def test_z_uses_only_the_last_l_days():
     X, miss, layout = toy()
     basis, z = TemporalBasis.fit(X, miss, torch.arange(300), layout, 30, 8)

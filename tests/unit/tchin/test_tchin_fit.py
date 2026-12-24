@@ -62,9 +62,26 @@ def test_same_seed_same_forecast_and_refit_runs_the_given_steps():
     a, b = (run(X, miss, layout, fit, val, max_steps=30).forecast()[0] for _ in range(2))
     np.testing.assert_array_equal(a, b)
     refit = run(X, miss, layout, fit, None, max_steps=7)
-    assert refit.best_step == refit.steps_run == 7
+    assert refit.best_step == [7, 7] and refit.steps_run == 7
     base = run(X, miss, layout, fit, None, max_steps=0)  # zero steps: the unconditional distribution
     assert np.nanstd(base.forecast()[0], axis=0).max() < 1e-9
+
+
+def test_each_horizon_keeps_the_parameters_of_its_own_best_step():
+    X, miss, layout, _, fit, val = data()
+    val[:, 1] = np.where(np.isfinite(val[:, 1]), -3 * val[:, 1], np.nan)  # what is learned hurts horizon 1 only
+    both = run(X, miss, layout, fit, val, patience=5, max_steps=300)
+    curve = np.array(both.val_curve)
+    assert both.best_step[0] > both.best_step[1]
+    assert curve[both.best_step[0] // 10, 0] == curve[:, 0].min()
+    refit = fit_tchin(X, miss, np.arange(900), fit, None, layout, SMALL, CPU, [12, 4])
+    assert refit.steps_run == 12 and set(refit.states) == {12, 4}
+    loc, scale, df = refit.forecast()
+    for h, n in enumerate((12, 4)):  # the same numbers as a run that ends at that step
+        one = run(X, miss, layout, fit, None, max_steps=n).forecast()
+        np.testing.assert_array_equal(loc[:, h], one[0][:, h])
+        np.testing.assert_array_equal(scale[:, h], one[1][:, h])
+        assert df[h] == one[2][h]
 
 
 def test_pure_config_covers_the_spec_search_values():

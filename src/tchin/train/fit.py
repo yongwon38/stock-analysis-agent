@@ -5,6 +5,9 @@
 
 Labels are standardized per horizon with the fitting rows' mean and std; loc and scale are mapped back, so the
 reported Student-t is in log-return units.
+
+One training run, but each horizon keeps the parameters of its own best step (``best_step`` has one entry per
+horizon): long horizons overfit at other steps than short ones, and one common step stops some of them too early.
 """
 from __future__ import annotations
 
@@ -15,10 +18,11 @@ import numpy as np
 import torch
 from torch import Tensor
 
+from src.tchin.model.heads import StudentT
 from src.tchin.model.interactions import TCHIN, CoreConfig
 from src.tchin.model.temporal_basis import GroupLayout, TemporalBasis
 from src.tchin.models.baselines.base import fit_residual_t
-from src.tchin.train.losses import Penalty, data_loss, total_penalty
+from src.tchin.train.losses import Penalty, data_loss, masked_horizon_means, student_t_nll, total_penalty
 
 NU_START_MAX = 30.0  # start value only; nu_h is learned
 N_REFERENCE = 512  # evenly spaced fitting rows: the fold reference that centers the gate (SPEC-§2.3-02)
@@ -62,10 +66,12 @@ class TchinFit:
     ref_rows: Tensor
     y_mean: np.ndarray
     y_std: np.ndarray
-    best_step: int
+    best_step: list[int]        # per horizon
     steps_run: int
-    stopped_early: bool
-    val_curve: list[float]
+    stopped_early: list[bool]   # per horizon
+    val_curve: list[list[float]]  # per check, per horizon
+    states: dict[int, dict]     # parameters at each step named in best_step
+    base: StudentT | None = None  # hybrid: the base forecast of every block row, in standardized units
 
     def inputs(self, rows: Tensor) -> tuple[Tensor, Tensor, Tensor | None, Tensor | None]:
         z_ref = self.z[self.ref_rows] if len(self.model.gates) else None
@@ -74,17 +80,40 @@ class TchinFit:
 
     @torch.no_grad()
     def forecast(self, batch: int = 512) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-        """(loc [n, H], scale [n, H], df [H]) in label units; NaN on rows without a full window."""
+        """(loc [n, H], scale [n, H], df [H]) in label units; NaN on rows without a full window.
+
+        Hybrid: loc is the correction delta_mu alone; scale and df are unused."""
         self.model.eval()
         n, first = len(self.z), self.basis.lookback - 1
         loc = np.full((n, len(self.y_mean)), np.nan)
         scale = loc.copy()
-        for rows in torch.arange(first, n, device=self.z.device).split(batch):
-            d = self.model(*self.inputs(rows))
-            at = rows.cpu().numpy()
-            loc[at] = self.y_mean + self.y_std * d.loc.double().cpu().numpy()
-            scale[at] = self.y_std * d.scale.double().cpu().numpy()
-        return loc, scale, d.df.double().cpu().numpy()
+        a, b, df = horizon_forecast(self, torch.arange(first, n, device=self.z.device), batch)
+        loc[first:], scale[first:] = self.y_mean + self.y_std * a, self.y_std * b
+        return loc, scale, df
+
+
+@torch.no_grad()
+def horizon_forecast(out, rows: Tensor, batch: int) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """(loc [n, H], scale [n, H], df [H]) in standardized units, each horizon from its own parameters."""
+    n_h = len(out.best_step)
+    loc, scale, df = np.empty((len(rows), n_h)), np.empty((len(rows), n_h)), np.empty(n_h)
+    for step, state in out.states.items():
+        hs = [h for h, s in enumerate(out.best_step) if s == step]
+        out.model.load_state_dict(state)
+        parts = [out.model(*out.inputs(r)) for r in rows.split(batch)]
+        loc[:, hs] = torch.cat([d.loc[:, hs] for d in parts]).double().cpu().numpy()
+        scale[:, hs] = torch.cat([d.scale[:, hs] for d in parts]).double().cpu().numpy()
+        df[hs] = parts[0].df[hs].double().cpu().numpy()
+    return loc, scale, df
+
+
+def _forecast(out, rows: Tensor) -> StudentT:
+    """The distribution that is trained: T-CHIN's own, or the base's with its location corrected (lambda = 1)."""
+    # REQ: SPEC-§7-10
+    d, base = out.model(*out.inputs(rows)), getattr(out, "base", None)
+    if base is None:
+        return d
+    return StudentT(base.loc[rows] + d.loc, base.log_scale[rows], base.df[rows])
 
 
 def _day_windows(v: Tensor | None, rows: Tensor, lookback: int) -> Tensor | None:
@@ -105,12 +134,15 @@ def _start_at_unconditional(model: TCHIN, y: Tensor) -> None:
 
 
 def fit_tchin(X: np.ndarray, missing: np.ndarray, basis_rows: np.ndarray, Y: np.ndarray, Y_val: np.ndarray | None,
-              layout: GroupLayout, params: dict, device: torch.device) -> TchinFit:
+              layout: GroupLayout, params: dict, device: torch.device, steps: list[int] | None = None,
+              base: tuple[np.ndarray, np.ndarray, np.ndarray] | None = None) -> TchinFit:
     """X [n, d] is one contiguous block (standardized, winsorized); only ``basis_rows`` fit the basis.
 
     ``Y`` [n, H] holds the fitting labels (NaN = masked), ``Y_val`` the search labels. Without ``Y_val`` the model
-    runs exactly ``max_steps`` steps (refit with the step count chosen on the search segment). Forecast rows after
+    is trained for ``steps`` (refit: one count per horizon, chosen on the search segment; default ``max_steps``). Forecast rows after
     the fitting rows may be part of X: they never enter the basis fit, the reference, the batches or the scaling.
+    ``base`` = (loc, scale, df), each [n, H]: T-CHIN learns a correction of this location (hybrid). Labels must be
+    masked where the base has no forecast.
     """
     tc, cc, lam = split_params(params)
     torch.manual_seed(tc.seed)
@@ -125,6 +157,11 @@ def fit_tchin(X: np.ndarray, missing: np.ndarray, basis_rows: np.ndarray, Y: np.
     usable = Y[full]
     mean, std = np.nanmean(usable, axis=0), np.nanstd(usable, axis=0)
     std = np.where(std > 0, std, 1.0)
+    if base is not None:
+        mean = np.zeros_like(mean)  # the base already carries the level
+        for labels in (Y, Y_val):
+            if labels is not None and not all(np.isfinite(b[np.isfinite(labels)]).all() for b in base):
+                raise ValueError("a labelled row has no base forecast")
 
     def side(y):
         rows = np.flatnonzero(np.isfinite(y).any(axis=1) & full)
@@ -134,56 +171,70 @@ def fit_tchin(X: np.ndarray, missing: np.ndarray, basis_rows: np.ndarray, Y: np.
     rows, yt = side(Y)
     ref = rows[torch.linspace(0, len(rows) - 1, min(N_REFERENCE, len(rows)), device=device).round().long()]
     model = TCHIN(basis, Y.shape[1], cc)
-    _start_at_unconditional(model, yt)
-    out = TchinFit(model, basis, z, v, ref, mean, std, 0, 0, False, [])
-    return optimize(out, rows, yt, side(Y_val) if Y_val is not None else None, tc, lam, rng)
+    out = TchinFit(model, basis, z, v, ref, mean, std, [], 0, [], [], {})
+    if base is None:
+        _start_at_unconditional(model, yt)
+    else:  # step 0 is the base itself: every T-CHIN coefficient starts at 0
+        out.base = StudentT(*(torch.as_tensor(b, dtype=torch.float32, device=device)
+                              for b in (base[0] / std, np.log(base[1] / std), base[2])))
+    return optimize(out, rows, yt, side(Y_val) if Y_val is not None else None, tc, lam, rng, steps)
 
 
 def optimize(out, rows: Tensor, yt: Tensor, val: tuple[Tensor, Tensor] | None, tc: TrainConfig, lam: Penalty,
-             rng: torch.Generator):
-    """AdamW on batches of ``rows`` (indices understood by ``out.inputs``) with labels ``yt``; early stopping on
-    ``val`` = (rows, labels), or exactly ``max_steps`` steps without it. ``out`` is filled in and returned."""
-    model, basis, device = out.model, out.basis, yt.device
+             rng: torch.Generator, steps: list[int] | None = None):
+    """AdamW on batches of ``rows`` (indices understood by ``out.inputs``) with labels ``yt``. With ``val`` =
+    (rows, labels) each horizon stops on its own NLL; without it horizon h takes the parameters after ``steps[h]``
+    steps. ``out`` is filled in and returned."""
+    model, basis, device, n_h = out.model, out.basis, yt.device, yt.shape[1]
     decay = [p for n, p in model.named_parameters() if not n.startswith(("bias", "raw_df"))]
     plain = [p for n, p in model.named_parameters() if n.startswith(("bias", "raw_df"))]
     opt = torch.optim.AdamW([{"params": decay, "weight_decay": tc.weight_decay},
                              {"params": plain, "weight_decay": 0.0}], lr=tc.lr)
-    weights = torch.ones(yt.shape[1], device=device)  # w_h fixed in advance: equal
+    weights = torch.ones(n_h, device=device)  # w_h fixed in advance: equal
+    if val is None:
+        out.best_step = list(steps) if steps is not None else [tc.max_steps] * n_h
+        last = max(out.best_step)
+    else:
+        out.best_step, last = [0] * n_h, tc.max_steps
+    best, bad = [float("inf")] * n_h, [0] * n_h
 
-    @torch.no_grad()
-    def val_loss() -> float:  # pure NLL, no penalty
-        return float(data_loss(val[1], model(*out.inputs(val[0])), weights) / len(weights))
+    def check(step: int) -> None:
+        """Keep the parameters if this is a step that some horizon uses; drop those no horizon uses any more."""
+        if val is not None:
+            with torch.no_grad():  # pure NLL, no penalty
+                ok = torch.isfinite(val[1])
+                nll = student_t_nll(torch.where(ok, val[1], torch.zeros_like(val[1])), _forecast(out, val[0]))
+                score = masked_horizon_means(nll, ok).tolist()
+            out.val_curve.append(score)
+            for h in range(n_h):
+                if bad[h] >= tc.patience:
+                    continue  # this horizon has stopped
+                if score[h] < best[h]:
+                    best[h], out.best_step[h], bad[h] = score[h], step, 0
+                else:
+                    bad[h] += 1
+        if step in out.best_step:
+            out.states[step] = copy.deepcopy(model.state_dict())
+        if val is not None:
+            out.states = {s: v for s, v in out.states.items() if s in out.best_step}
 
-    best, best_state, bad, step, at = float("inf"), None, 0, 0, 0
+    step, at = 0, 0
     order = torch.randperm(len(rows), generator=rng)
-    if val is not None:  # step 0 is a candidate: the unconditional forecast
-        best, best_state = val_loss(), copy.deepcopy(model.state_dict())
-        out.val_curve.append(best)
-    while step < tc.max_steps:
+    check(0)  # step 0 is a candidate: the unconditional forecast
+    while step < last and (val is None or min(bad) < tc.patience):
         if at >= len(order):
             order, at = torch.randperm(len(rows), generator=rng), 0
         pick = order[at : at + tc.batch_size].to(device)
         at += tc.batch_size
         opt.zero_grad(set_to_none=True)
-        loss = data_loss(yt[pick], model(*out.inputs(rows[pick])), weights, tc.objective, tc.point_weight)
+        loss = data_loss(yt[pick], _forecast(out, rows[pick]), weights, tc.objective, tc.point_weight)
         (loss + total_penalty(model, basis, lam)).backward()
         opt.step()
         step += 1
-        if val is not None and (step % tc.val_every == 0 or step == tc.max_steps):
-            score = val_loss()
-            out.val_curve.append(score)
-            if score < best:
-                best, out.best_step, bad = score, step, 0
-                best_state = copy.deepcopy(model.state_dict())
-            else:
-                bad += 1
-                if bad >= tc.patience:
-                    break
-    if val is not None:
-        if not np.isfinite(best):
-            raise RuntimeError("T-CHIN: no finite validation loss")
-        model.load_state_dict(best_state)
-    else:
-        out.best_step = step
-    out.steps_run, out.stopped_early = step, step < tc.max_steps
+        if val is None or step % tc.val_every == 0 or step == last:
+            check(step)
+    if val is not None and not np.isfinite(best).all():
+        raise RuntimeError("T-CHIN: no finite validation loss")
+    out.steps_run = step
+    out.stopped_early = [b >= tc.patience for b in bad] if val is not None else [s < tc.max_steps for s in out.best_step]
     return out

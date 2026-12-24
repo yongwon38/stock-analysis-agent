@@ -13,6 +13,9 @@ Choices the source leaves open:
 - values: cubic B-splines, d_b = 8 (the SPEC-§5 example), interior knots at fitting-row quantiles;
 - masks and ages enter as one linear centered column each (a mask is binary);
 - a missing value contributes 0 after centering (the reference); its mask column carries the missingness;
+- a path outside the range seen on the fitting rows is held at that range (``z_lo``, ``z_hi``): the splines already
+  clamp x, but mask and age columns are linear, and one that is constant for years and then changes (a series that
+  starts late) would reach many times its fitting maximum and be multiplied up in the interactions;
 - lags: B-splines in log(1 + l) with knots at the scale limits 5 and 20 days (SPEC-§2.1-07) plus further
   integer-day knots in the widest log gaps; degree 1 for q = 4 (the two limits already use every knot), else 3.
 """
@@ -134,6 +137,8 @@ class TemporalBasis:
     v_scale: Tensor
     z_mean: Tensor | None = None
     z_scale: Tensor | None = None
+    z_lo: Tensor | None = None  # range of the normalized z on the fitting rows
+    z_hi: Tensor | None = None
 
     @property
     def q(self) -> int:
@@ -185,7 +190,12 @@ class TemporalBasis:
         """Center and scale of the paths from the rows ``full`` (complete windows); returns the normalized z."""
         self.z_mean = z[full].mean(0)
         self.z_scale = self._pooled(z[full].var(0, unbiased=False)).clamp(min=MIN_SCALE)
-        return (z - self.z_mean) / self.z_scale
+        fitted = (z[full] - self.z_mean) / self.z_scale
+        self.z_lo, self.z_hi = fitted.amin(0), fitted.amax(0)
+        return self._normalize(z)
+
+    def _normalize(self, z: Tensor) -> Tensor:
+        return ((z - self.z_mean) / self.z_scale).clamp(self.z_lo, self.z_hi)
 
     @staticmethod
     def concat(first: TemporalBasis, second: TemporalBasis, layout: GroupLayout) -> TemporalBasis:
@@ -196,7 +206,8 @@ class TemporalBasis:
             layout, first.lookback, first.psi, first.psi_norm,
             {**first.knots, **{j + k: v for j, v in second.knots.items()}}, cf,
             torch.as_tensor(layout.feature_group, device=cf.device)[cf],
-            *(torch.cat([getattr(first, n), getattr(second, n)]) for n in ("v_mean", "v_scale", "z_mean", "z_scale")))
+            *(torch.cat([getattr(first, n), getattr(second, n)]) 
+              for n in ("v_mean", "v_scale", "z_mean", "z_scale", "z_lo", "z_hi")))
 
     def _pooled(self, var: Tensor) -> Tensor:
         """RMS std over the basis columns of each feature, broadcast back to the columns."""
@@ -229,12 +240,12 @@ class TemporalBasis:
 
     def project(self, X: Tensor, missing: Tensor) -> Tensor:
         """z for every day of a contiguous block (cached path)."""
-        return (self._convolve(self.day_values(X, missing)) - self.z_mean) / self.z_scale
+        return self._normalize(self._convolve(self.day_values(X, missing)))
 
     def project_windows(self, W: Tensor, missing: Tensor) -> Tensor:
-        """z from explicit windows [B, L, d] (oldest day first); differentiable in W."""
+        """z from explicit windows [B, L, d] (oldest day first); differentiable in W within the fitted range."""
         z = torch.einsum("blc,la->bca", self.day_values(W, missing), self.psi.flip(0))
-        return (z - self.z_mean) / self.z_scale
+        return self._normalize(z)
 
     def lag_coefficients(self, W: Tensor) -> Tensor:
         """Coefficients [C, q, R] of the raw (un-normalized) lag B-splines, for the lag smoothness penalty."""

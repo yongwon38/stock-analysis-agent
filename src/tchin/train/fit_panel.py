@@ -16,7 +16,7 @@ Choices the source leaves open:
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -30,7 +30,7 @@ from src.tchin.model.interactions import TCHIN
 from src.tchin.model.temporal_basis import MIN_SCALE, GroupLayout, TemporalBasis
 from src.tchin.models.baselines.base import prepare_X
 from src.tchin.train import manifest as mf
-from src.tchin.train.fit import N_REFERENCE, _start_at_unconditional, optimize, split_params
+from src.tchin.train.fit import N_REFERENCE, _start_at_unconditional, horizon_forecast, optimize, split_params
 
 SHRINK_ROWS = 250
 CHUNK = 32768
@@ -111,10 +111,11 @@ class PanelFit:
     y_mean: np.ndarray   # [K, H] per-stock label mean and std
     y_std: np.ndarray
     start: tuple[np.ndarray, np.ndarray]  # (scale, df) of step 0: the unconditional Student-t, the benchmark
-    best_step: int = 0
+    best_step: list[int] = field(default_factory=list)  # as in ``TchinFit``
     steps_run: int = 0
-    stopped_early: bool = False
-    val_curve: list[float] | None = None
+    stopped_early: list[bool] = field(default_factory=list)
+    val_curve: list[list[float]] = field(default_factory=list)
+    states: dict[int, dict] = field(default_factory=dict)
 
     def _z(self, rows: Tensor) -> Tensor:
         return torch.cat([self.z_own[rows], self.z_day[self.day[rows]]], dim=1)
@@ -127,10 +128,8 @@ class PanelFit:
     def forecast(self, at: np.ndarray, batch: int = 512) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
         """(loc [n, H], scale [n, H], df [H]) in label units for the kept rows ``at``."""
         self.model.eval()
-        parts = [self.model(*self.inputs(r)) for r in torch.as_tensor(at, device=self.z_own.device).split(batch)]
-        loc = torch.cat([d.loc for d in parts]).double().cpu().numpy()
-        scale = torch.cat([d.scale for d in parts]).double().cpu().numpy()
-        return (self.y_mean[at] + self.y_std[at] * loc, self.y_std[at] * scale, parts[0].df.double().cpu().numpy())
+        loc, scale, df = horizon_forecast(self, torch.as_tensor(at, device=self.z_own.device), batch)
+        return self.y_mean[at] + self.y_std[at] * loc, self.y_std[at] * scale, df
 
 
 def _label_stats(s: PanelStore, y: np.ndarray, pool_rows: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
@@ -161,6 +160,10 @@ def _normalize_paths(basis: TemporalBasis, z: Tensor, fit: Tensor) -> None:
     basis.z_scale = basis._pooled(var.to(z.dtype)).clamp(min=MIN_SCALE)
     for i in range(0, len(z), CHUNK):
         z[i : i + CHUNK].sub_(basis.z_mean).div_(basis.z_scale)
+    basis.z_lo = torch.stack([z[p].amin(0) for p in parts]).amin(0)
+    basis.z_hi = torch.stack([z[p].amax(0) for p in parts]).amax(0)
+    for i in range(0, len(z), CHUNK):
+        torch.clamp(z[i : i + CHUNK], basis.z_lo, basis.z_hi, out=z[i : i + CHUNK])
 
 
 def _sub_layout(layout: GroupLayout, part: slice) -> GroupLayout:
@@ -169,7 +172,8 @@ def _sub_layout(layout: GroupLayout, part: slice) -> GroupLayout:
 
 
 def fit_panel(s: PanelStore, X_day: np.ndarray, missing_day: np.ndarray, layout: GroupLayout, fit_mask: np.ndarray,
-              val_mask: np.ndarray | None, basis_end: int, end: int, params: dict, device: torch.device) -> PanelFit:
+              val_mask: np.ndarray | None, basis_end: int, end: int, params: dict, device: torch.device,
+              steps: list[int] | None = None) -> PanelFit:
     """``layout`` covers the own columns followed by the market columns ``X_day`` [D, d] (already standardized).
 
     ``fit_mask`` / ``val_mask`` [D, H]: days whose label may be fitted / scored. Days before ``basis_end`` fit
@@ -250,9 +254,9 @@ def fit_panel(s: PanelStore, X_day: np.ndarray, missing_day: np.ndarray, layout:
     out = PanelFit(model, basis, z, z_day, *(torch.as_tensor(v, device=device) for v in (
         s.day[kept], index[s.stock[kept]], s.sector[s.stock[kept]])), ref, kept, mean[s.stock[kept]],
         std[s.stock[kept]], (model.bias["s"].detach().exp().double().cpu().numpy(),
-                             degrees_of_freedom(model.raw_df.detach()).double().cpu().numpy()), val_curve=[])
+                             degrees_of_freedom(model.raw_df.detach()).double().cpu().numpy()))
     val = None
     if val_mask is not None:
         y_val = np.where(val_mask[s.day], s.y, np.nan)
         val = side(y_val, is_target & np.isfinite(y_val).any(axis=1))
-    return optimize(out, at, yt, val, tc, lam, rng)
+    return optimize(out, at, yt, val, tc, lam, rng, steps)
