@@ -1,0 +1,61 @@
+.app {
+  --ink: #17201d; --sub: #56625d; --rule: #e6ebe8; --ground: #f3f6f4; --card: #ffffff;
+  --green: #0b6b50; --green-soft: #e3f2ec; --amber: #7a4a00; --amber-soft: #fdf1da; --red: #b42318;
+  min-height: 100vh; background: var(--ground); color: var(--ink); word-break: keep-all;
+  font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+.body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 8px; max-width: 960px; margin: 0 auto; padding: 12px 16px 0; }
+.stage { font-size: 13px; font-weight: 700; color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 6px 12px; }
+.topLink { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+
+.nav { position: fixed; inset: auto 0 0 0; z-index: 10; display: flex; background: var(--card); border-top: 1px solid var(--rule); padding: 0 6px env(safe-area-inset-bottom); }
+.nav a { flex: 1; min-height: 60px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; color: var(--sub); text-decoration: none; }
+.nav a[aria-current="page"] { color: var(--green); font-weight: 700; }
+
+.screen { max-width: 960px; margin: 0 auto; padding: 10px 16px 24px; }
+.title { padding: 6px 4px 18px; display: grid; gap: 8px; }
+.title h1 { font-size: 26px; line-height: 1.35; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.title p { font-size: 15px; line-height: 1.55; color: var(--sub); }
+.cards { display: grid; gap: 14px; align-items: start; }
+.card { background: var(--card); border-radius: 20px; padding: 22px 20px; display: grid; gap: 14px; }
+.card h2 { font-size: 18px; line-height: 1.4; font-weight: 700; }
+.card p { font-size: 15px; line-height: 1.6; color: var(--sub); }
+.card p.small { font-size: 13px; }
+
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 48px; }
+.row > div { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+.row span { font-size: 16px; font-weight: 500; }
+.row small { font-size: 13px; color: var(--sub); }
+.row strong { font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.row strong.muted { color: var(--sub); font-weight: 500; }
+.row strong.good { color: var(--green); }
+.row strong.warn { color: var(--amber); }
+.row strong.bad { color: var(--red); }
+
+.button { min-height: 52px; border: 0; border-radius: 14px; background: var(--green); color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.button:hover { background: #084f3b; }
+.quiet { background: var(--green-soft); color: var(--green); }
+.quiet:hover { background: #d2e9df; }
+.plain { background: var(--ground); color: var(--ink); }
+.plain:hover { background: var(--rule); }
+.textButton { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--green); font-size: 14px; font-weight: 700; cursor: pointer; flex: none; }
+
+.form { display: grid; gap: 14px; }
+.form label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.form input { height: 52px; width: 100%; border: 1px solid #7d8a84; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--ink); background: var(--card); }
+.form input[aria-invalid="true"] { border-color: var(--red); }
+.fieldError { color: var(--red); font-size: 14px; }
+.problem { padding: 14px 16px; border-radius: 14px; background: var(--amber-soft); color: var(--amber); font-size: 14px; line-height: 1.55; }
+.undo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 8px 4px 14px; border-radius: 12px; background: var(--ground); font-size: 14px; }
+
+.app a:focus-visible, .app button:focus-visible, .app input:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+
+@media (min-width: 960px) {
+  .body { padding: 0 0 32px 200px; }
+  .nav { inset: 0 auto 0 0; width: 200px; flex-direction: column; border-top: 0; border-right: 1px solid var(--rule); padding: 24px 12px; gap: 4px; }
+  .nav a { flex: none; min-height: 48px; justify-content: flex-start; padding: 0 16px; border-radius: 12px; font-size: 16px; }
+  .nav a[aria-current="page"] { background: var(--green-soft); }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .problem { grid-column: 1 / -1; }
+}

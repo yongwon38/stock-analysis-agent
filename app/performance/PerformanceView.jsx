@@ -98,7 +98,7 @@ export default function PerformanceView({ data: file, standalone = false }) {
           <p className="eyebrow">검증 중인 모델 · 과거 가상 매매</p>
           <h1>모델 성능</h1>
         </div>
-        {standalone ? null : <Link className="navLink" href="/">시장 데이터</Link>}
+        {standalone ? null : <Link className="navLink" href="/status/data">시장 데이터</Link>}
       </header>
 
       <div className="perfFilters">
