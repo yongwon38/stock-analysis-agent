@@ -1,0 +1,29 @@
+# Trading Samsung only when the saved forecast exceeds the cost (research evaluation, stage S0, no orders).
+# Written on 2026-12-25 before any result of this rule. Already known then: with "hold when the forecast is above zero",
+# R0 at 1 day beats holding without cost and falls far below it at 0.15% per side (docs/research/s0/hr_chin_results.md).
+predictions: experiments/hr_chin_real/artifacts/predictions_long.parquet
+panel_config: configs/hr_chin.yaml
+window: outer test windows only, 2007-10-05 to 2024-12-18; the locked period P is never read
+
+rule: >
+  After the close of day t: buy when the forecast log return is above +band, sell to cash when it is below -band, otherwise
+  keep the position. Filled at the next open. A day without a forecast keeps the position. Starts in cash.
+round_trip: 0.003       # 2 x 0.15%; band = multiple x round_trip, the same band at every evaluated cost
+costs_per_side: [0.0, 0.0015, 0.003]
+tax: not included (user instruction 2026-12-23)
+start_krw: 10000000
+
+primary: {model: R0, horizon: 1, multiple: 1, cost: 0.0015}
+judgement: >
+  The primary passes when, after cost, its log return beats holding Samsung with a 95% date-block bootstrap interval above
+  zero. Everything else is exploratory. The same development windows were used many times, so a pass would still need
+  forecasts made from now on before adoption.
+
+grid:
+  models: [R0, R0+H2, R0+H1+H3, H0, H1]
+  horizons: [1, 5, 20]
+  multiples: [0, 0.5, 1, 2]    # 0 = trade on the sign, the rule used so far
+sensitivity:
+  start_held: true             # start with the stock instead of cash
+  prices: data/raw/panel_v1_naver/005930.parquet   # Naver prices instead of s0_v4 (docs/research/s0/data_checks.md §5)
+  blocks: [20, 60, 250]

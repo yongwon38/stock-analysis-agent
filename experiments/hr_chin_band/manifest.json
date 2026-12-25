@@ -1,0 +1,133 @@
+{
+  "code_sha256": {
+    "src/tchin/evaluation/portfolio.py": "69658bbd599bb8b534247b25fe6549f409bc47ae03b3a14eea7a9dc1c9c2f436",
+    "src/tchin/hr/band.py": "0230116f453db3b589aaa96e9866071080cc378f9fd309fdbae7de94ea99eff8"
+  },
+  "config": {
+    "costs_per_side": [
+      0.0,
+      0.0015,
+      0.003
+    ],
+    "grid": {
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "models": [
+        "R0",
+        "R0+H2",
+        "R0+H1+H3",
+        "H0",
+        "H1"
+      ],
+      "multiples": [
+        0,
+        0.5,
+        1,
+        2
+      ]
+    },
+    "judgement": "The primary passes when, after cost, its log return beats holding Samsung with a 95% date-block bootstrap interval above zero. Everything else is exploratory. The same development windows were used many times, so a pass would still need forecasts made from now on before adoption.\n",
+    "panel_config": "configs/hr_chin.yaml",
+    "predictions": "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+    "primary": {
+      "cost": 0.0015,
+      "horizon": 1,
+      "model": "R0",
+      "multiple": 1
+    },
+    "round_trip": 0.003,
+    "rule": "After the close of day t: buy when the forecast log return is above +band, sell to cash when it is below -band, otherwise keep the position. Filled at the next open. A day without a forecast keeps the position. Starts in cash.\n",
+    "sensitivity": {
+      "blocks": [
+        20,
+        60,
+        250
+      ],
+      "prices": "data/raw/panel_v1_naver/005930.parquet",
+      "start_held": true
+    },
+    "start_krw": 10000000,
+    "tax": "not included (user instruction 2026-12-23)",
+    "window": "outer test windows only, 2007-10-05 to 2024-12-18; the locked period P is never read"
+  },
+  "config_sha256": "b749fd9ac0092903bb0bd345a69163aef8c67a00d9eaa0773c45a576edae6604",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "first": "2007-10-05",
+  "git_changed": [
+    " M src/tchin/hr/__init__.py",
+    " M tests/unit/tchin/test_hr_chin.py",
+    "?? configs/hr_chin_band.yaml",
+    "?? experiments/hr_chin_band/",
+    "?? src/tchin/hr/band.py"
+  ],
+  "git_commit": "a23cac3a4f0f71a88b02806cf48e2aaad444f441",
+  "git_dirty": true,
+  "last": "2024-12-18",
+  "p_start": "2024-12-19",
+  "predictions_sha256": "b9cfb8e8d6bec22e09525cfa29cb3873c1ab150a7c8d674fdaf20722420c290b",
+  "scope": "development windows only; the locked period P is not used",
+  "verdict": {
+    "naver": {
+      "blocks": {
+        "20": [
+          -0.05554127755308047,
+          0.0925255805109442
+        ],
+        "60": [
+          -0.05945109125017016,
+          0.09613359295480643
+        ],
+        "250": [
+          -0.03718027931618162,
+          0.07141050807169343
+        ]
+      },
+      "excess_per_year": 0.01712825432126716,
+      "passes": false
+    },
+    "s0_v4": {
+      "blocks": {
+        "20": [
+          -0.05554169394930088,
+          0.09208304646181495
+        ],
+        "60": [
+          -0.059636606331419845,
+          0.09599945436813545
+        ],
+        "250": [
+          -0.037208837492002565,
+          0.07141790150435014
+        ]
+      },
+      "excess_per_year": 0.017133053509292246,
+      "passes": false
+    }
+  },
+  "written_at": "2026-12-25T11:43:10+00:00"
+}

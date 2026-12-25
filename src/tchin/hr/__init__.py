@@ -13,4 +13,5 @@
     representation  how much of each planted signal a basis can hold
     panel_report    comparisons of the panel stages
     pick            buying the best ranked members of the panel, after costs
+    band            trading one stock only when the forecast exceeds the cost
 """

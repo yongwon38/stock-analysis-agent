@@ -462,3 +462,24 @@ def test_equal_weight_waits_for_the_first_day_with_prices():
     w = pick.yearly(live, np.array([2021, 2022, 2022, 2022]))
     assert np.allclose(w[0], [0.5, 0.5, 0]) and np.allclose(w[2], [0, 0.5, 0.5])
     assert np.isnan(w[[1, 3]]).all()  # the hole trades nothing and the year is renewed once
+
+
+def test_band_trades_only_beyond_the_cost_and_uses_no_later_forecast():
+    from src.tchin.hr import band
+
+    mu = np.array([0.002, 0.004, 0.001, -0.002, np.nan, -0.004, 0.0, 0.0031])
+    assert band.positions(mu, 0.003).tolist() == [0, 1, 1, 1, 1, 0, 0, 1]
+    assert band.positions(mu, 0.003, held=True).tolist() == [1, 1, 1, 1, 1, 0, 0, 1]
+    assert band.positions(mu, 0.0).tolist() == [1, 1, 1, 0, 0, 0, 0, 1]
+    later = mu.copy()
+    later[5:] = 1.0
+    assert (band.positions(later, 0.003)[:5] == band.positions(mu, 0.003)[:5]).all()
+
+
+def test_band_cost_is_paid_once_per_change_of_position():
+    from src.tchin.hr import band
+
+    days = pd.bdate_range("2020-01-01", periods=8)
+    m = band.market(pd.DataFrame({"open": 100.0, "close": 100.0}, index=days))
+    end = band.run(m, np.array([0, 1, 1, 0, 0, 0, 0, 0.0]), 0.01)["equity"][-1]
+    assert np.isclose(end, 0.99 * 0.99, atol=2e-4)  # bought once, sold once
