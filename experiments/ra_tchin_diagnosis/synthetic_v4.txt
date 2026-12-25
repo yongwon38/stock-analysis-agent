@@ -1,0 +1,48 @@
+raw recovery
+fold                   0     4     8     12    16
+task                                             
+linear5|0.03        -5.84  0.90  0.42 -0.62  0.90
+nonlinear_lag|0.03 -11.47  0.28  0.04  0.55  0.55
+nonlinear_lag|0.1   -4.91  0.50  0.45  0.70  0.71
+nvda_x_fx|0.03      -0.93  0.40  0.38 -1.88  0.77
+nvda_x_fx|0.1        0.34  0.67  0.66  0.25  0.91
+regime_sign|0.03    -5.17  0.15  0.00 -1.70  0.08
+cal recovery
+fold                  0     4     8     12    16
+task                                            
+linear5|0.03        0.92  0.92  0.86  0.95  0.95
+nonlinear_lag|0.03 -1.65  0.14  0.15  0.39  0.25
+nonlinear_lag|0.1  -3.53  0.41  0.36  0.65  0.56
+nvda_x_fx|0.03      0.04  0.39  0.37 -0.63  0.64
+nvda_x_fx|0.1       0.38  0.69  0.64  0.20  0.93
+regime_sign|0.03    0.03  0.08  0.09  0.18  0.06
+lam_c
+fold                  0     4     8     12    16
+task                                            
+linear5|0.03        0.02  0.00  0.14  0.15  0.08
+nonlinear_lag|0.03  0.40  0.28  0.38  0.33  0.37
+nonlinear_lag|0.1   0.86  0.61  0.59  0.61  0.68
+null|0              0.00  0.12  0.24  0.24  0.25
+nvda_x_fx|0.03      0.08  0.58  0.54  0.52  0.59
+nvda_x_fx|0.1       0.53  1.00  1.00  0.97  0.96
+regime_sign|0.03    0.13  0.15  0.27  0.30  0.35
+null: variance learned (1=target var) lin/chin fold       0      4      8      12     16
+linear  0.001  0.001  0.000  0.001  0.001
+chin    0.210  0.000  0.007  0.047  0.000
+chosen trial per fold for null [6, 8, 6, 2, 5]
+share of squared error from the worst 1% of days
+nonlinear_lag|0.03 0.19 max |corr| 2.16
+nonlinear_lag|0.1 0.17 max |corr| 2.22
+nvda_x_fx|0.03 0.27 max |corr| 1.18
+null|0 0.22 max |corr| 2.1
+validation mse: zero correction vs each trial, null and nvda, per fold
+0 null: gain% of each trial over no correction [0.1, 0.5, 1.3, 0.0, 0.0, 0.0, 1.3, 0.4, 0.6, 0.2]
+   nvda [0.0, 0.3, 1.1, 0.3, 0.5, 0.0, 2.3, 1.0, 0.9, 0.0]
+4 null: gain% of each trial over no correction [0.1, 0.0, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.1, 0.1]
+   nvda [5.0, 3.8, 2.7, 4.7, 2.9, 5.0, 3.0, 4.5, 2.7, 4.5]
+8 null: gain% of each trial over no correction [0.0, 0.0, 0.3, 0.0, 0.2, 0.0, 0.7, 0.1, 0.1, 0.1]
+   nvda [0.1, 0.1, 0.4, 0.1, 0.4, 0.1, 0.7, 0.4, 0.3, 0.1]
+12 null: gain% of each trial over no correction [0.0, 0.1, 0.9, 0.0, 0.3, 0.1, 0.2, 0.2, 0.0, 0.0]
+   nvda [2.4, 2.2, 3.0, 2.4, 2.6, 2.4, 2.5, 2.4, 1.9, 2.1]
+16 null: gain% of each trial over no correction [0.2, 0.4, 0.0, 0.3, 0.0, 0.5, 0.0, 0.5, 0.3, 0.2]
+   nvda [1.3, 1.4, 1.1, 1.3, 0.0, 1.5, 1.0, 1.4, 0.9, 1.3]

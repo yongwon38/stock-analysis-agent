@@ -1,0 +1,51 @@
+a. pooled R2 % by stage of use: calibration segment (first unseen year) then test, raw
+R0 h         1     5     20    60    120
+segment                              
+cal      1.27  0.84 -0.17  0.17 -1.40
+test     1.02  0.40 -2.16 -3.35 -5.36
+old h         1     5     20    60    120
+segment                              
+cal     -0.29  0.00 -0.18  1.80  2.02
+test    -0.28  0.03 -0.02 -0.25  2.97
+new h         1     5     20    60    120
+segment                              
+cal     -0.29  0.00  0.26  1.58 -2.55
+test    -0.28  0.03  0.18  1.13 -1.06
+b. validation gain of the chosen setting (R2 % on the selection year)
+R0 (5, 10) [[0.51, 0.507, 0.505], [0.495, 0.491, 0.488], [0.492, 0.484, 0.477], [0.529, 0.501, 0.479], [0.163, 0.169, 0.178]]
+R0 median best val mse by h [0.723 0.661 0.664 0.577 0.456]
+new (5, 6) [[0.502, 0.502, 0.503], [0.487, 0.487, 0.487], [0.46, 0.46, 0.46], [0.644, 0.644, 0.643], [0.352, 0.352, 0.841]]
+new median best val mse by h [0.722 0.662 0.658 0.648 0.601]
+c. halves of the period, calibrated R2 %
+R0 h            1     5     20    60    120
+half                                    
+folds 0-7   1.50  1.14 -0.15  2.53  5.01
+folds 8-16  0.37 -0.49 -0.84 -5.92 -8.92
+new h           1    5     20    60    120
+half                                  
+folds 0-7   0.0  0.0  0.00  4.69 -4.06
+folds 8-16  0.0  0.0  0.09 -2.66  0.00
+d. leave-one-fold-out range of pooled R2 %
+R0 1 1.02 min 0.7 without fold 3 max 1.23 without fold 4
+R0 5 0.41 min 0.26 without fold 10 max 0.61 without fold 12
+R0 20 -0.49 min -0.54 without fold 7 max -0.37 without fold 9
+R0 60 -1.56 min -2.45 without fold 6 max -0.09 without fold 8
+R0 120 -1.98 min -3.39 without fold 1 max 0.93 without fold 8
+new 1 0.0 min 0.0 without fold 0 max 0.0 without fold 0
+new 5 0.0 min 0.0 without fold 0 max 0.0 without fold 0
+new 20 0.05 min -0.2 without fold 10 max 0.22 without fold 12
+new 60 1.13 min -0.56 without fold 1 max 2.03 without fold 10
+new 120 -2.03 min -2.31 without fold 0 max 0.0 without fold 3
+e. smallest R2 detectable at 2 SE with non-overlapping outcomes (=4/n)
+1 4220 0.09
+5 842 0.47
+20 209 1.91
+60 69 5.77
+120 34 11.72
+f. which lags/vars: R0 1-day correlation of forecast with previous-day SOX/NVDA return
+index_sox_close__ret with forecast 0.15 with y 0.002
+us_nvda_close__ret with forecast 0.13 with y 0.003
+index_sp500_close__ret with forecast 0.1 with y 0.01
+kr_005930_close__ret with forecast 0.34 with y 0.031
+index_vix_close__ret with forecast -0.09 with y -0.036
+fx_usd_krw_close__ret with forecast 0.14 with y -0.011
