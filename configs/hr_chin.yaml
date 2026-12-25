@@ -1,0 +1,74 @@
+# HR-CHIN v1.0. Every rule below was written before any HR-CHIN result (synthetic or real) was computed.
+# REQ: HR-SPEC-§4~§12. Source: docs/research/tchin_v2/HR-CHIN_v1.0_개발및실험명세.md and the draft paper.
+version: 1
+inputs: configs/ra_tchin_g22.yaml     # same snapshot, L=120 and 22 groups as the saved R0 / R1-sparse runs (§3)
+seed: 0                               # one seed by user instruction 2026-12-25 (DEVIATIONS.md)
+grid:
+  first_block: 659                    # first out-of-fold block; warm-up days before it are not used as residuals
+  step: 250                           # block length and refresh frequency (the 17 outer windows start at day 1909)
+  first_test: 1909
+  min_rows: 200
+anchor_min_labels: 250
+selection:
+  calibration_blocks: 3               # train -> selection -> 3 calibration blocks -> outer test, purged at each edge
+  min_blocks: 3                       # fewer valid past blocks -> the fixed setting
+  block_days: {1: 250, 5: 250, 20: 250, 60: 500, 120: 500}
+  weighting: mean_of_block_ratios     # q_k is averaged with equal weights
+  primary: se1                        # J = mean(q) + 1 * SE_block. Controls: fixed, original, se0, one_se
+calibration:
+  eta: h * mean(d^2)                  # controls: eta = 0; bootstrap guard on E[ed]
+  guard_level: 0.05
+  # Added 2026-12-25 after the first results (spec review): a control only, no primary rule reads it.
+  target_shares: [0.1, 0.3, 1.0]      # eta grid control: share * h * mean(e^2), beside 0, h * mean(d^2) and lambda = 0
+fixed:                                # single settings used without selection: ridge 0.3 per observation, 10 pairs, narrow heads
+  alpha: 0.3
+l2_grid: [0.03, 0.1, 0.3, 1.0, 3.0]   # with one structural axis of 2 values: 10 trials per family
+pair_budget: [10, 20]
+spline_width: [4, 8]
+lag_rank: [2, 4]                      # 2: windows 5, 20; 4: windows 1, 5, 20, 120
+representative_window: 5              # the scalar u of a group: its 5-day window (middle of the preserved 1/5/20)
+pairs:                                # the domain list of the 22 groups in its order; samsung x vix_level is added
+  - [samsung, hynix]
+  - [samsung, nvda]
+  - [samsung, usd_krw]
+  - [samsung, sox]
+  - [samsung, kospi]
+  - [samsung, vix]
+  - [samsung, mu]
+  - [nvda, usd_krw]
+  - [hynix, mu]
+  - [samsung, vix_level]
+  - [sox, usd_krw]
+  - [samsung, tsm]
+  - [samsung, ust_2y10y]
+  - [samsung, dxy]
+  - [samsung, nasdaq100]
+  - [hynix, nvda]
+  - [hynix, usd_krw]
+  - [sox, vix]
+  - [kospi, usd_krw]
+  - [kospi, vix]
+neural: {lr: 1.0e-3, batch: 128, max_steps: 600, eval_every: 25, patience: 6, dropout: 0.1, early_stop_share: 0.15}
+decay: {uniform: null, half5y: 1250, half3y: 750, roll5y: 1250}
+synthetic:
+  windows: [0, 4, 8, 12, 16]          # the five windows of the earlier report; all 17 are reported beside them
+  rho: [0.01, 0.03, 0.10]
+  gate_rho: 0.03
+  gate_recovery: 0.5                  # median over the four judged signals, R2_model / R2_oracle (HR-SPEC §9.2)
+  judged: [linear5, nvda_x_fx, regime_sign, nonlinear_lag]
+  # regime_centered (added 2026-12-25 after the spec review) is reported beside the judged signals and never judged
+  oracle_floor: 0.005                 # realized oracle R2 below this: recovery is undefined
+expansion:                            # H4, H5 on real data, then A1, A2
+  needs: "H2 or H3 has a pooled 1-day R2_add > 0 against its lower stage on real data, and the synthetic gate holds"
+roles: {primary: [1], secondary: [5, 20], exploratory: [60, 120]}
+panel:
+  sizes: [20, 50]
+  primary_size: 50
+  scale_floor: 0.5                    # of the cross-section median of the training scales
+  common_grid: [0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0]
+  partial_common: [0.03, 0.1, 0.3, 1.0, 3.0]
+  # Korean ETFs as further targets (added 2026-12-25 after the spec review; robustness beside the stock-only panel).
+  # 1x domestic equity ETFs listed before 2010 with a free price history; leveraged and foreign ones are left out.
+  etfs: ["069500", "069660", "102110", "091160", "091170", "091180", "091220", "091230", "102780", "102960", "102970",
+         "117460", "117680", "117700"]
+  partial_own: [0.1, 1.0]             # rho_b relative to an asset with an average share of the days

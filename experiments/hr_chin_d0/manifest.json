@@ -1,0 +1,50 @@
+{
+  "configs": {
+    "g22": "1845d164a4d8f4153b449f15f00a6b76906c59c760e804fea6ee43ab8e107695",
+    "g33": "5bcaa7ac501254d91a6036e85844826c7518561b24e71485d9a9360d828a171e"
+  },
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    " M docs/research/tchin_v2/DEVIATIONS.md",
+    " M src/tchin/CLAUDE.md",
+    "?? configs/hr_chin.yaml",
+    "?? data/manifests/etf_v1.json",
+    "?? docs/research/tchin_v2/REQUIREMENTS_HR.md",
+    "?? experiments/hr_chin_d0/",
+    "?? experiments/hr_chin_panel/",
+    "?? experiments/hr_chin_r1_selection/",
+    "?? experiments/hr_chin_real/",
+    "?? experiments/hr_chin_synthetic/",
+    "?? src/tchin/hr/",
+    "?? tests/unit/tchin/test_hr_chin.py"
+  ],
+  "git_commit": "c99a636d3b83e0129977485b44aae2848ad74920",
+  "git_dirty": true,
+  "saved": {
+    "g22": "experiments/ra_tchin_g22",
+    "g33": "experiments/ra_tchin"
+  },
+  "written_at": "2026-12-25T04:29:22+00:00"
+}

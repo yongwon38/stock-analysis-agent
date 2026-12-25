@@ -1,0 +1,510 @@
+{
+  "code_sha256": {
+    "src/tchin/hr/__init__.py": "dbb4b82b549a5c89f4a5d1119539facb2aa22d403161b2d42e20fe1448d64331",
+    "src/tchin/hr/audit.py": "a244031280f96f0f9d81083a4309f29c76f9a14646d213d839cb32a7651d5ab5",
+    "src/tchin/hr/core.py": "79f9ba20c480c00c8901c39c11f4c65b875fb893ebac3ef265c8dd2e224640e3",
+    "src/tchin/hr/etf.py": "db7f5454496946ebd3f264944ed07d25d228985d4f3c97b6fdc6755e9c188cb7",
+    "src/tchin/hr/evaluate.py": "98bff6b16aea46a9d2532c4f7d69368be007a05f088d86b2a7c722d10ed7ce0f",
+    "src/tchin/hr/features.py": "6e5d9b1b82950df3a3564a8dc30dbdd6e18952669f88faf3a5dc8b6abbb993a5",
+    "src/tchin/hr/neural.py": "37d98ec6235be7bd4c2817533118b0d497543d1d69a8d08022a26a02288ed149",
+    "src/tchin/hr/panel.py": "6e4f5516234a2d637469cb704bebadd6f137e668ab017d168d38fc137d0b239d",
+    "src/tchin/hr/panel_report.py": "26c70675ec9d5907c516521fcaac51c44adeb71551ed9b0159ec2f495d1c19d1",
+    "src/tchin/hr/r1_selection.py": "eaef8f4f5305d056420adc42b3315b7a75fe8192c9f7f3d74a944cdcfb11c336",
+    "src/tchin/hr/representation.py": "e558611430a05d6c08b60906451133faf509ebc80474496efdf0af80ec7b6e02",
+    "src/tchin/hr/reproduce.py": "de474180c684335be5207c51a3c45cfad42e02e7780a674181c873b9c86b26ec",
+    "src/tchin/hr/single.py": "2ecb8de2514d2d986a985e17f17bb7413a0267ba4885579431fdb5196d57d339",
+    "src/tchin/hr/solvers.py": "3fbd6e65a0192a46a5bc51bbdce097fc59663ff02851b2b06efc7ecf184a2fbb",
+    "src/tchin/hr/synthetic.py": "a397637dbd6387d667891d28323ef02acac5966cac239df6f4907c35f68fdffa"
+  },
+  "config": {
+    "anchor_min_labels": 250,
+    "calibration": {
+      "eta": "h * mean(d^2)",
+      "guard_level": 0.05,
+      "target_shares": [
+        0.1,
+        0.3,
+        1.0
+      ]
+    },
+    "decay": {
+      "half3y": 750,
+      "half5y": 1250,
+      "roll5y": 1250,
+      "uniform": null
+    },
+    "expansion": {
+      "needs": "H2 or H3 has a pooled 1-day R2_add > 0 against its lower stage on real data, and the synthetic gate holds"
+    },
+    "fixed": {
+      "alpha": 0.3
+    },
+    "grid": {
+      "first_block": 659,
+      "first_test": 1909,
+      "min_rows": 200,
+      "step": 250
+    },
+    "inputs": "configs/ra_tchin_g22.yaml",
+    "l2_grid": [
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0
+    ],
+    "lag_rank": [
+      2,
+      4
+    ],
+    "neural": {
+      "batch": 128,
+      "dropout": 0.1,
+      "early_stop_share": 0.15,
+      "eval_every": 25,
+      "lr": 0.001,
+      "max_steps": 600,
+      "patience": 6
+    },
+    "pair_budget": [
+      10,
+      20
+    ],
+    "pairs": [
+      [
+        "samsung",
+        "hynix"
+      ],
+      [
+        "samsung",
+        "nvda"
+      ],
+      [
+        "samsung",
+        "usd_krw"
+      ],
+      [
+        "samsung",
+        "sox"
+      ],
+      [
+        "samsung",
+        "kospi"
+      ],
+      [
+        "samsung",
+        "vix"
+      ],
+      [
+        "samsung",
+        "mu"
+      ],
+      [
+        "nvda",
+        "usd_krw"
+      ],
+      [
+        "hynix",
+        "mu"
+      ],
+      [
+        "samsung",
+        "vix_level"
+      ],
+      [
+        "sox",
+        "usd_krw"
+      ],
+      [
+        "samsung",
+        "tsm"
+      ],
+      [
+        "samsung",
+        "ust_2y10y"
+      ],
+      [
+        "samsung",
+        "dxy"
+      ],
+      [
+        "samsung",
+        "nasdaq100"
+      ],
+      [
+        "hynix",
+        "nvda"
+      ],
+      [
+        "hynix",
+        "usd_krw"
+      ],
+      [
+        "sox",
+        "vix"
+      ],
+      [
+        "kospi",
+        "usd_krw"
+      ],
+      [
+        "kospi",
+        "vix"
+      ]
+    ],
+    "panel": {
+      "common_grid": [
+        0.003,
+        0.01,
+        0.03,
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0,
+        30.0,
+        100.0
+      ],
+      "etfs": [
+        "069500",
+        "069660",
+        "102110",
+        "091160",
+        "091170",
+        "091180",
+        "091220",
+        "091230",
+        "102780",
+        "102960",
+        "102970",
+        "117460",
+        "117680",
+        "117700"
+      ],
+      "partial_common": [
+        0.03,
+        0.1,
+        0.3,
+        1.0,
+        3.0
+      ],
+      "partial_own": [
+        0.1,
+        1.0
+      ],
+      "primary_size": 50,
+      "scale_floor": 0.5,
+      "sizes": [
+        20,
+        50
+      ]
+    },
+    "representative_window": 5,
+    "roles": {
+      "exploratory": [
+        60,
+        120
+      ],
+      "primary": [
+        1
+      ],
+      "secondary": [
+        5,
+        20
+      ]
+    },
+    "seed": 0,
+    "selection": {
+      "block_days": {
+        "1": 250,
+        "5": 250,
+        "20": 250,
+        "60": 500,
+        "120": 500
+      },
+      "calibration_blocks": 3,
+      "min_blocks": 3,
+      "primary": "se1",
+      "weighting": "mean_of_block_ratios"
+    },
+    "spline_width": [
+      4,
+      8
+    ],
+    "synthetic": {
+      "gate_recovery": 0.5,
+      "gate_rho": 0.03,
+      "judged": [
+        "linear5",
+        "nvda_x_fx",
+        "regime_sign",
+        "nonlinear_lag"
+      ],
+      "oracle_floor": 0.005,
+      "rho": [
+        0.01,
+        0.03,
+        0.1
+      ],
+      "windows": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "version": 1
+  },
+  "config_file_sha256": "47976b4536f912818c41430c11f99bd488f85e06647c212a8f420c0cf40126b4",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "fit_seconds": 3510.0,
+  "fit_seconds_per_block": {
+    "1159": 116.0,
+    "1409": 133.0,
+    "1659": 162.0,
+    "1909": 170.0,
+    "2159": 159.0,
+    "2409": 190.0,
+    "2659": 176.0,
+    "2909": 175.0,
+    "3159": 166.0,
+    "3409": 196.0,
+    "3659": 190.0,
+    "3909": 180.0,
+    "4159": 160.0,
+    "4409": 177.0,
+    "4659": 164.0,
+    "4909": 171.0,
+    "5159": 164.0,
+    "5409": 168.0,
+    "5659": 167.0,
+    "5909": 169.0,
+    "909": 157.0
+  },
+  "git_changed": [
+    " M docs/research/tchin_v2/DEVIATIONS.md",
+    " M src/tchin/CLAUDE.md",
+    "?? configs/hr_chin.yaml",
+    "?? data/manifests/etf_v1.json",
+    "?? docs/research/tchin_v2/REQUIREMENTS_HR.md",
+    "?? experiments/hr_chin_d0/",
+    "?? experiments/hr_chin_panel/",
+    "?? experiments/hr_chin_r1_selection/",
+    "?? experiments/hr_chin_real/",
+    "?? experiments/hr_chin_synthetic/",
+    "?? src/tchin/hr/",
+    "?? tests/unit/tchin/test_hr_chin.py"
+  ],
+  "git_commit": "c99a636d3b83e0129977485b44aae2848ad74920",
+  "git_dirty": true,
+  "groups": 33,
+  "horizon": 1,
+  "p_start": "2024-12-19",
+  "r1_config_sha256": "75ed0aab373078d5fa4eb329c2a5fc98d012dcbf135faff5ebbb05e118da6202",
+  "seconds": 3.8522855000046548,
+  "seed": 0,
+  "series": [
+    "null|0|iid",
+    "linear5|0.03|iid",
+    "nvda_x_fx|0.03|iid",
+    "regime_sign|0.03|iid",
+    "nonlinear_lag|0.03|iid",
+    "incremental|0.03|iid"
+  ],
+  "snapshot": {
+    "data_path": "data/clean/s0_v4/dataset.parquet",
+    "manifest_path": "data/manifests/s0_v4.json",
+    "rows_pre_p": 6159,
+    "rows_total": 6645,
+    "sha256": "3d085abeb48c806167fdd80a75d9fea21e04eadb9f7e10ca6b0758a8ef361595",
+    "version": "s0_v4"
+  },
+  "split": "blocks of 250 days from day 659; tests from day 1909",
+  "targets_key": "fb19720d77ac6677c763c266c2b21dacb635885aed06205aa62c0c6c903d5f0b",
+  "trials": [
+    {
+      "alpha": 0.2,
+      "batch": 32,
+      "budget": 20,
+      "d": 16,
+      "dropout": 0.1,
+      "expansion": 1,
+      "heads": 1,
+      "lr": 0.0003,
+      "r": 4,
+      "rank": 2,
+      "rho2": 0.003,
+      "rho_e": 0.05,
+      "rho_l": 0.01,
+      "rho_m": 0.4
+    },
+    {
+      "alpha": 0.1,
+      "batch": 64,
+      "budget": 10,
+      "d": 16,
+      "dropout": 0.15,
+      "expansion": 1,
+      "heads": 1,
+      "lr": 0.0003,
+      "r": 4,
+      "rank": 2,
+      "rho2": 0.01,
+      "rho_e": 0.1,
+      "rho_l": 0.1,
+      "rho_m": 0.2
+    },
+    {
+      "alpha": 0.2,
+      "batch": 32,
+      "budget": 20,
+      "d": 16,
+      "dropout": 0.1,
+      "expansion": 2,
+      "heads": 2,
+      "lr": 0.0003,
+      "r": 8,
+      "rank": 2,
+      "rho2": 0.003,
+      "rho_e": 0.1,
+      "rho_l": 0.03,
+      "rho_m": 0.4
+    },
+    {
+      "alpha": 0.2,
+      "batch": 32,
+      "budget": 30,
+      "d": 32,
+      "dropout": 0.05,
+      "expansion": 2,
+      "heads": 2,
+      "lr": 0.0003,
+      "r": 4,
+      "rank": 4,
+      "rho2": 0.003,
+      "rho_e": 0.025,
+      "rho_l": 0.01,
+      "rho_m": 0.8
+    },
+    {
+      "alpha": 0.5,
+      "batch": 64,
+      "budget": 30,
+      "d": 32,
+      "dropout": 0.15,
+      "expansion": 1,
+      "heads": 2,
+      "lr": 0.0003,
+      "r": 8,
+      "rank": 4,
+      "rho2": 0.01,
+      "rho_e": 0.025,
+      "rho_l": 0.1,
+      "rho_m": 0.2
+    },
+    {
+      "alpha": 0.5,
+      "batch": 64,
+      "budget": 30,
+      "d": 16,
+      "dropout": 0.05,
+      "expansion": 1,
+      "heads": 2,
+      "lr": 0.0003,
+      "r": 4,
+      "rank": 2,
+      "rho2": 0.001,
+      "rho_e": 0.05,
+      "rho_l": 0.003,
+      "rho_m": 0.8
+    },
+    {
+      "alpha": 0.1,
+      "batch": 16,
+      "budget": 10,
+      "d": 32,
+      "dropout": 0.05,
+      "expansion": 1,
+      "heads": 1,
+      "lr": 0.0003,
+      "r": 8,
+      "rank": 2,
+      "rho2": 0.003,
+      "rho_e": 0.05,
+      "rho_l": 0.01,
+      "rho_m": 0.4
+    },
+    {
+      "alpha": 0.5,
+      "batch": 16,
+      "budget": 10,
+      "d": 16,
+      "dropout": 0.1,
+      "expansion": 2,
+      "heads": 1,
+      "lr": 0.0003,
+      "r": 4,
+      "rank": 4,
+      "rho2": 0.001,
+      "rho_e": 0.025,
+      "rho_l": 0.03,
+      "rho_m": 0.2
+    },
+    {
+      "alpha": 0.1,
+      "batch": 64,
+      "budget": 20,
+      "d": 32,
+      "dropout": 0.1,
+      "expansion": 2,
+      "heads": 2,
+      "lr": 0.0003,
+      "r": 8,
+      "rank": 4,
+      "rho2": 0.01,
+      "rho_e": 0.1,
+      "rho_l": 0.03,
+      "rho_m": 0.8
+    },
+    {
+      "alpha": 0.2,
+      "batch": 32,
+      "budget": 20,
+      "d": 32,
+      "dropout": 0.15,
+      "expansion": 2,
+      "heads": 1,
+      "lr": 0.0003,
+      "r": 4,
+      "rank": 2,
+      "rho2": 0.01,
+      "rho_e": 0.05,
+      "rho_l": 0.1,
+      "rho_m": 0.4
+    }
+  ],
+  "written_at": "2026-12-25T04:29:29+00:00"
+}

@@ -1,0 +1,4 @@
+,correlation
+ret_1d vs 1-day window,0.9999972928842288
+ret_5d vs 5-day window,0.9938966627527985
+ret_20d vs 20-day window,0.994945736643059

@@ -5,6 +5,7 @@
 - 기준 원문: `docs/research/tchin_v2/T-CHIN_v2_개발및실험명세.md`, `docs/research/tchin_v2/T-CHIN_v2_논문초안.pdf`
 - 요구사항 ID와 원문 인용: `docs/research/tchin_v2/REQUIREMENTS.md`
 - RA-TCHIN v2.1(`RA-SPEC`, `RA-PAPER`)의 요구사항 ID와 원문 인용: `docs/research/tchin_v2/REQUIREMENTS_RA.md`
+- HR-CHIN v1.0(`HR-SPEC`)의 요구사항 ID와 원문 인용: `docs/research/tchin_v2/REQUIREMENTS_HR.md`
 - "원문" 열에는 REQUIREMENTS.md의 인용을 글자 그대로 옮긴다. 승인 전에는 원문대로 구현한다.
 
 | 요구사항 ID | 원문 | 변경 내용 | 이유 | 사용자 승인 일자 |
@@ -50,3 +51,5 @@
 | RA-SPEC-§5.1-01 | $X\in\mathbb R^{B\times L\times F}$에서 변수별 그룹 j=1…p(p=33), 시간 patch q=1…T를 구성한다. | 기본 입력을 22개 그룹(26개 계열)으로 바꾼다. 이 입력에서는 R0와 R1-희소만 실행할 수 있다. R1(AdamW), R2, R3, R4는 33개 그룹 설정(`configs/ra_tchin.yaml`)에서만 실행된다. | RA-SPEC-§3-10의 22개 그룹 항목과 같다. 사용자 승인(2026-12-24): "응 고쳐서 다시 돌리고 기록한 다음 커밋하고 푸시해줘." | 2026-12-24 |
 | RA-SPEC-§7-07 | - R=4/8, pair rank R_q=2/4 초기. p=33의 528개 pair 중 10~30개 후보. 도메인 기반 고정 후보 및 train OOF residual 기반 screening. screening 없는 대조군도 비교. | 22개 그룹 입력에서는 계열마다 변수 하나로 두고(26개, 수급 포함 28개) 도메인 쌍 28개(수급 포함 30개)를 쓴다. QQQ와 SPY는 나스닥100과 S&P500 지수로 바꾸고 SOXL, 엔/원 쌍은 뺀다. 설정값 30은 있는 쌍까지만 쓴다. | RA-SPEC-§3-10의 22개 그룹 항목과 같다. 사용자 승인(2026-12-24): "응 고쳐서 다시 돌리고 기록한 다음 커밋하고 푸시해줘." | 2026-12-24 |
 | RA-SPEC-§7-06 | $$<br>f_{\theta,h}=b_h+\sum_j a_{j,h}(u_j)+\sum_{(j,k)\in\mathcal E}<br>g_{jk,h}(c_t)\sum_{r=1}^{R_q}w_{jk,h,r}(v_{j,r}^\top u_j)(v_{k,r}^\top u_k).<br>$$ | 별도 비교 모델(`src/tchin/ra/gated_main.py`)에서만 주효과를 a_j(u_j) + Σ_k tanh(c_k) d_jk·u_j로 둔다. c는 시장 국면 요약이고, 새 계수에는 (변수, 국면 값)마다 그룹 벌점 rho_g를 준다. 합성 자료 시험에만 쓴다. 논문 모델(`chin.py`)은 원문 식 그대로다. | 원문 식의 주효과에는 gate가 없어 한 변수의 효과가 국면에 따라 뒤집히는 신호를 표현하지 못한다. 사용자 지시(2026-12-25): "단독 효과에도 시장 상황을 반영한 비교용 모델을 따로 만들어 가짜 자료로 먼저 시험해줘". | 2026-12-25 |
+| HR-SPEC-§9.2-03 | Seed 최소 8개 권장(연산 부족 시 4개 사전 고정 후 확대), 5개 chronological window, dataset/noise/init seeds 분리하고 모든 모델 동일 seed. 기존 five-window와 동일한 origin set 사용. Fixed vs robust selection을 nested 비교. 3% 신호 회수율 중앙값 50%는 초기 heuristic gate; DGP별 실패/분산도 보고해 한 쉬운 linear DGP가 어려운 interaction 실패를 감추지 않게 한다. Null raw 및 calibrated R²/activation도 함께 검토. 통과가 실제 수익률 우위를 보장하지 않으며 실패 시 구조 확대를 보류. | 학습 시드 1개(seed 0), 신호마다 잡음 1벌로 실행한다. 다섯 구간은 원문대로다. 시드에 따른 변동은 재지 못한다. | 사용자 지시(2026-12-25): "다만 시드 여러개 돌리는 것은 제외하고 비교모델로 다른 모델들 사용하는건 기존의 결과를 활용해." | 2026-12-25 |
+| HR-SPEC-§12-04 | - [ ] 여러 seed, 같은 outer dates, nested selection/calibration purge. | 시드 1개로 실행한다. 바깥 날짜, 과거만 쓰는 선택과 보정, purge는 원문대로다. | 사용자 지시(2026-12-25): "다만 시드 여러개 돌리는 것은 제외하고 비교모델로 다른 모델들 사용하는건 기존의 결과를 활용해." | 2026-12-25 |
