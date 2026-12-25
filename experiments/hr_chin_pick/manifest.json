@@ -1,0 +1,172 @@
+{
+  "code_sha256": {
+    "src/tchin/evaluation/portfolio.py": "69658bbd599bb8b534247b25fe6549f409bc47ae03b3a14eea7a9dc1c9c2f436",
+    "src/tchin/hr/panel.py": "fe3b3837566eb587b5468734df34b3093e892ac14207f94af5769298eb62de52",
+    "src/tchin/hr/pick.py": "1dccc51849f31be3a7f84ef9ebd173bb6fa0d3b6f5e1153862d690a11810ce2c"
+  },
+  "config": {
+    "buffer": 2,
+    "control_horizon": 5,
+    "costs_per_side": [
+      0.0,
+      0.0015,
+      0.003
+    ],
+    "execution": {
+      "fill": "open of the next trading day; a stock without an open is not traded",
+      "price": "split-adjusted close and open, dividends not included",
+      "signal": "forecasts after the close of day t (cutoff 18:00 KST)",
+      "start_krw": 10000000
+    },
+    "grid": {
+      "controls": [
+        "mean",
+        "reversal",
+        "momentum",
+        "P0-S"
+      ],
+      "horizons": [
+        1,
+        5,
+        20,
+        60,
+        120
+      ],
+      "models": [
+        "P0-A",
+        "P0-B",
+        "P1"
+      ],
+      "picks": [
+        5,
+        10
+      ],
+      "rules": [
+        "tranche",
+        "buffer"
+      ]
+    },
+    "judgement": "The primary passes when, after cost, its log return beats holding all members in equal weight with a 95% date-block bootstrap interval above zero. Everything else in the table is exploratory and carries a deflated Sharpe ratio.\n",
+    "min_priced_share": 0.9,
+    "panel_config": "configs/hr_chin.yaml",
+    "primary": {
+      "cost": 0.0015,
+      "horizon": 5,
+      "model": "P0-B",
+      "picks": 10,
+      "rule": "tranche"
+    },
+    "scores": "experiments/hr_chin_panel/artifacts/scores.parquet",
+    "sensitivity": {
+      "blocks": [
+        20,
+        60,
+        250
+      ],
+      "delisting": "the last price of a stock that is delisted while held becomes zero (lower bound)"
+    },
+    "tax": "not included (user instruction 2026-12-23); the Korean sales tax would lower every result with turnover",
+    "universe": "the 50 trainable KOSPI stocks of each year by past traded value (panel_v1), delisted stocks until their last trade",
+    "window": "outer test windows only, 2007-10-05 to 2024-12-18; the locked period P is never read"
+  },
+  "config_sha256": "1e14f23ce466da6d14a733f3e994791f9482b271fc0ea9510400790eed498c13",
+  "days_without_prices": [
+    "2017-09-04",
+    "2017-09-22",
+    "2017-09-26",
+    "2017-12-20",
+    "2020-03-09",
+    "2020-03-12",
+    "2022-01-03",
+    "2022-01-26",
+    "2022-01-28",
+    "2022-02-08",
+    "2022-02-09",
+    "2022-02-21",
+    "2022-02-22",
+    "2022-02-23",
+    "2022-02-28",
+    "2022-03-04",
+    "2022-03-10",
+    "2022-03-11",
+    "2022-03-15",
+    "2022-03-16",
+    "2022-03-17",
+    "2022-03-21",
+    "2022-05-09"
+  ],
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "first": "2007-10-05",
+  "git_changed": [
+    " M src/tchin/hr/__init__.py",
+    " M src/tchin/hr/panel.py",
+    " M tests/unit/tchin/test_hr_chin.py",
+    "?? configs/hr_chin_select.yaml",
+    "?? experiments/hr_chin_pick/",
+    "?? src/tchin/hr/pick.py"
+  ],
+  "git_commit": "abdd1f6bb978413d384272b222a93c19619e6b13",
+  "git_dirty": true,
+  "kospi_final_krw": 12446856.4860008,
+  "last": "2024-12-18",
+  "p_start": "2024-12-19",
+  "scope": "development windows only; the locked period P is not used",
+  "scores_sha256": "9d870cb4fa800f9a3d15a83b07e056bb40d581b1f7d177a6e0fc04ee18b6a2ff",
+  "seed": 0,
+  "stocks": 179,
+  "verdict": {
+    "blocks": {
+      "20": [
+        -0.03973114697314749,
+        0.07912533857479999
+      ],
+      "60": [
+        -0.040134090487442556,
+        0.07812756347497303
+      ],
+      "250": [
+        -0.037480677126541115,
+        0.07378079655539921
+      ]
+    },
+    "excess_per_year": 0.019387047467804622,
+    "interval": [
+      -0.03973114697314749,
+      0.07912533857479999
+    ],
+    "largest_order_krw": 295910.6077158387,
+    "luck_adjusted": 0.003977916815319708,
+    "passes": false,
+    "primary": {
+      "cost": 0.0015,
+      "horizon": 5,
+      "model": "P0-B",
+      "picks": 10,
+      "rule": "tranche"
+    },
+    "smallest_daily_value_krw_of_a_pick": 33386100.0
+  },
+  "written_at": "2026-12-25T08:16:52+00:00"
+}

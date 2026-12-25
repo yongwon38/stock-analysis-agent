@@ -391,12 +391,33 @@ def planted(wk: Work, cfg: dict) -> dict[str, tuple[np.ndarray, np.ndarray]]:
     return {k: (np.where(live, np.sqrt(r) * q + np.sqrt(1 - r) * noise, np.nan), np.sqrt(r) * q) for k, (q, r) in s.items()}
 
 
+def write_scores(wk: Work, ctx, cfg: dict, test: np.ndarray) -> int:
+    """Forecasts of all member days. The evaluation files hold only days whose label was observed later, and picking
+    stocks from those would use the knowledge that a stock is still traded h days ahead."""
+    # REQ: SPEC-§1.2-02
+    out, i, t = [], *np.nonzero(wk.member & test)
+    for h in ctx.horizons:
+        res, level = run(wk, wk.p.y[h], h, cfg)
+        for name in ("P0-S", "P0-A", "P0-B", "P1"):
+            out.append(pd.DataFrame({"model": name, "h": h, "asset_id": np.array(wk.p.symbols)[i], "pos": t, "m": level[i, t],
+                                     "mu": res[name]["served"][i, t]}).astype({"model": "category", "asset_id": "category"}))
+        print("scores", h, flush=True)
+    d = pd.concat([q.astype({"model": str, "asset_id": str}) for q in out], ignore_index=True)
+    old = pd.read_parquet(OUT / "artifacts" / "predictions.parquet", columns=["size", "model", "h", "asset_id", "pos", "mu"])
+    old = old[old["size"] == wk.size].astype({"model": str, "asset_id": str}).drop(columns="size")
+    both = d.merge(old, on=["model", "h", "asset_id", "pos"], suffixes=("", "_saved"))
+    print("rows", len(d), "also in the evaluation file", len(both), "largest difference", (both["mu"] - both["mu_saved"]).abs().max())
+    d.to_parquet(OUT / "artifacts" / "scores.parquet", index=False)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--decay", action="store_true", help="W0 for the pooled ridges, primary size")
     ap.add_argument("--mains", action="store_true", help="pooled spline mains and the pairs on top of them, primary size")
     ap.add_argument("--etf", action="store_true", help="the pooled stages with Korean ETFs as further targets, primary size")
+    ap.add_argument("--scores", action="store_true", help="forecasts of every member day, primary size, for src/tchin/hr/pick.py")
     a = ap.parse_args(argv)
     cfg = rr.load_config(CONFIG)
     rc = rr.load_config(Path(cfg["inputs"]))
@@ -409,6 +430,8 @@ def main(argv: list[str] | None = None) -> int:
     first, n = cfg["grid"]["first_test"], len(ctx.dates)
     test = np.zeros(n, bool)
     test[first:] = True
+    if a.scores:
+        return write_scores(Work(pan, ds, cfg["panel"]["primary_size"], cfg), ctx, cfg, test)
     rows, log, saved = [], {}, []
     for size in [cfg["panel"]["primary_size"]] if a.synthetic or a.decay or a.mains or a.etf else cfg["panel"]["sizes"]:
         wk = Work(pan, ds, size, cfg)

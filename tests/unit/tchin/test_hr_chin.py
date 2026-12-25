@@ -413,3 +413,52 @@ def test_daily_ledger_file_adds_up_to_the_forecast(planted, ds, cfg, tmp_path):
     assert {"oof_sd", "refit_sd", "warmup_share"} <= set(shift)
     move = audit.perturbation(fit, res, ds, cfg, N, {}, {}).set_index(["stage", "group"])["mean_abs_bp"]
     assert move["H2", "nvda"] > 5 * move["H2", "gold"]
+
+
+def test_picks_use_only_scores_of_the_day_and_the_buffer_saves_trades():
+    from src.tchin.hr import pick
+    rng = np.random.default_rng(0)
+    s, member = rng.normal(size=(60, 20)), np.ones((60, 20), bool)
+    s[10, 3] = np.nan
+    late = s.copy()
+    late[40:] = rng.normal(size=(20, 20))
+    for f in (lambda a: pick.top(a, 5), lambda a: pick.buffered(a, member, 5, 2)):
+        np.testing.assert_array_equal(f(s)[:40], f(late)[:40])
+    a = pick.top(s, 5)
+    assert np.allclose(a.sum(1), 1) and ((a > 0).sum(1) == 5).all() and a[10, 3] == 0
+    b = pd.DataFrame(pick.buffered(s, member, 5, 2)).ffill().to_numpy()
+    assert ((b > 0).sum(1) == 5).all()
+    assert np.abs(np.diff(b, axis=0)).sum() < np.abs(np.diff(a, axis=0)).sum()
+    best = np.argsort(-s, axis=1)[:, :10]
+    assert all(np.isin(np.flatnonzero(b[t]), best[t]).all() for t in range(60) if t != 10)
+
+
+def test_buffer_keeps_a_halted_member_and_drops_one_that_left():
+    from src.tchin.hr import pick
+    s = np.tile(np.arange(6.0), (4, 1))
+    member = np.ones((4, 6), bool)
+    s[1, 5] = np.nan  # halted for a day
+    s[2:, 4], member[2:, 4] = np.nan, False  # out of the universe
+    w = pd.DataFrame(pick.buffered(s, member, 2, 2)).ffill().to_numpy()
+    assert [set(np.flatnonzero(x)) for x in w] == [{5, 4}, {5, 4}, {5, 3}, {5, 3}]
+
+
+def test_delisting_bound_takes_the_whole_position():
+    from src.tchin.evaluation import portfolio as pf
+    from src.tchin.hr import pick
+    d = pd.bdate_range("2020-01-01", periods=6)
+    close = pd.DataFrame({"a": [1.0] * 6, "b": [1.0, 1, 1, np.nan, np.nan, np.nan]}, index=d)
+    m = pf.make_market(close, close)
+    target = np.full((6, 2), 0.5)
+    target[1:] = np.nan
+    assert pf.simulate(m, target, 1)["equity"][-1] == pytest.approx(1)
+    assert pf.simulate(pick.lose_at_delisting(m, ["b"]), target, 1)["equity"][-1] == pytest.approx(0.5)
+
+
+def test_equal_weight_waits_for_the_first_day_with_prices():
+    from src.tchin.hr import pick
+
+    live = np.array([[1, 1, 0], [0, 0, 0], [0, 1, 1], [1, 1, 1]], bool)
+    w = pick.yearly(live, np.array([2021, 2022, 2022, 2022]))
+    assert np.allclose(w[0], [0.5, 0.5, 0]) and np.allclose(w[2], [0, 0.5, 0.5])
+    assert np.isnan(w[[1, 3]]).all()  # the hole trades nothing and the year is renewed once

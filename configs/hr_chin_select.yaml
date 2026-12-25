@@ -1,0 +1,37 @@
+# Stock picking with the saved panel forecasts of HR-CHIN (research evaluation, stage S0, no orders).
+# Written on 2026-12-25 before any portfolio result. Already known then: the daily rank correlations of the panel models
+# (experiments/hr_chin_panel/stocks.csv), positive at 1 and 5 days and negative from 20 days on.
+panel_config: configs/hr_chin.yaml
+universe: the 50 trainable KOSPI stocks of each year by past traded value (panel_v1), delisted stocks until their last trade
+scores: experiments/hr_chin_panel/artifacts/scores.parquet   # every traded member day, whether or not its label was observed later
+window: outer test windows only, 2007-10-05 to 2024-12-18; the locked period P is never read
+
+execution:
+  signal: forecasts after the close of day t (cutoff 18:00 KST)
+  fill: open of the next trading day; a stock without an open is not traded
+  price: split-adjusted close and open, dividends not included
+  start_krw: 10000000
+# Correction of 2026-12-25, made AFTER the first result: the source lacks most prices of 23 days (2022-01-03 among them), so
+# the equal-weight benchmark held 2 stocks through 2022 and picks were made from a handful. No rule above or below changed.
+min_priced_share: 0.9   # with fewer priced members a day gives no signal: every portfolio keeps its position
+costs_per_side: [0.0, 0.0015, 0.003]   # fees and slippage together; 0.0015 is the judged level, 0.003 a stress
+tax: not included (user instruction 2026-12-23); the Korean sales tax would lower every result with turnover
+
+primary: {model: P0-B, horizon: 5, picks: 10, rule: tranche, cost: 0.0015}
+judgement: >
+  The primary passes when, after cost, its log return beats holding all members in equal weight with a 95% date-block
+  bootstrap interval above zero. Everything else in the table is exploratory and carries a deflated Sharpe ratio.
+
+grid:
+  models: [P0-A, P0-B, P1]
+  controls: [mean, reversal, momentum, P0-S]   # historical mean, minus the last 5-day return, 12-1 month momentum, Samsung-only coefficients
+  horizons: [1, 5, 20, 60, 120]
+  picks: [5, 10]
+  rules: [tranche, buffer]
+# tranche: h equal parts, one is renewed each day and kept for h days
+# buffer: one portfolio checked every day; a stock is sold only when it leaves the best (buffer x picks), then the best free stock is bought
+buffer: 2
+control_horizon: 5   # the holding time of the controls that have no forecast horizon
+sensitivity:
+  delisting: the last price of a stock that is delisted while held becomes zero (lower bound)
+  blocks: [20, 60, 250]
