@@ -1,7 +1,7 @@
 # Daily record of R0 beside the shown model (user decision 2026-12-25). Trial model: no model is adopted, no order is sent.
 # REQ: SPEC-§1-02 (horizons), SPEC-§9-06
 version: r0_v1
-save: false                  # true only after the public pages read one model version (configs/serving.yaml) and are deployed
+save: true                   # on since 2026-12-26 (user decision), after the pages were deployed reading configs/serving.yaml only
 symbol: "005930"
 horizons: [1, 5, 20, 60, 120]
 fitted_until: "2024-12-18"   # the last day before the locked period P; never moved without a new version
