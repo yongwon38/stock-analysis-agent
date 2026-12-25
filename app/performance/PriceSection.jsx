@@ -27,6 +27,7 @@ export default function PriceSection({ model, label, period, horizon }) {
   const days = chartDays(actual.dates, period);
   const toggle = (h) => setShown((s) => (s.includes(h) ? s.filter((x) => x !== h) : HORIZONS.filter((x) => x === h || s.includes(x))));
   const rows = data?.metrics[period];
+  const ranged = data ? data.horizons[horizon].half.some((v) => v !== null) : false; // a mean-only model has no range
 
   return (
     <section className="panel perfChart">
@@ -44,10 +45,12 @@ export default function PriceSection({ model, label, period, horizon }) {
           <LineChart key={`price${period}`} dates={pick(actual.dates, days)} oneYear={oneYear} title="실제 종가와 예측 가격"
             series={[{ name: "실제 종가", cls: "actual", values: pick(actual.close, days) },
               ...shown.map((h) => ({ name: `${h}일 전 예측`, cls: `h${h}`, values: pick(data.horizons[h].median, days) }))]}
-            band={shown.includes(horizon) ? { cls: `h${horizon}`, name: `${horizon}일 전 예측 범위`, ...bandOf(data.horizons[horizon], days) } : null}
+            band={ranged && shown.includes(horizon) ? { cls: `h${horizon}`, name: `${horizon}일 전 예측 범위`, ...bandOf(data.horizons[horizon], days) } : null}
             axis={(v) => won(v)} format={won} height={340} />
           <p className="perfNote">
-            선은 예측 가격의 중앙값, 옅은 띠는 {horizon}일 전 예측의 10~90% 범위입니다(위의 “예측 기간”에서 바꿉니다).
+            {ranged
+              ? `선은 예측 가격의 중앙값, 옅은 띠는 ${horizon}일 전 예측의 10~90% 범위입니다(위의 “예측 기간”에서 바꿉니다).`
+              : "선은 예측 수익률로 환산한 가격입니다. 이 모델은 예측 범위를 계산하지 않습니다."}
             {oneYear ? "" : " 전체 기간은 5거래일마다 한 점씩 그렸고, 아래 표는 모든 날로 계산했습니다."}
             {" "}예측은 그때의 종가에서 출발하므로, 선이 실제 종가를 며칠 늦게 따라가는 모양은 맞힌 것이 아닙니다. 맞혔는지는 표로 봐 주세요.
           </p>
@@ -66,7 +69,7 @@ export default function PriceSection({ model, label, period, horizon }) {
                       <td>{r.n_up ? pct(r.up_precision) : "상승 예측 없음"}<small>{r.n_up ? `${r.n_up.toLocaleString("ko-KR")}번 · ` : ""}실제 상승 {pct(r.up_rate)}</small></td>
                       <td>{r.n_down ? pct(r.down_precision) : "하락 예측 없음"}<small>{r.n_down ? `${r.n_down.toLocaleString("ko-KR")}번 · ` : ""}실제 하락 {pct(r.down_rate)}</small></td>
                       <td>{pct(r.error)}<small>가격이 그대로라고 할 때 {pct(r.error_same)}</small></td>
-                      <td>{pct(r.inside)}<small>목표 80%</small></td>
+                      <td>{r.inside === null ? "범위 없음" : <>{pct(r.inside)}<small>목표 80%</small></>}</td>
                     </tr>
                   );
                 })}

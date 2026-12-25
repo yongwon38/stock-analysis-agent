@@ -140,8 +140,11 @@ def single_stock(pred: pd.DataFrame, px: pd.DataFrame, kospi: pd.Series) -> list
     for (name, h), g in pred.groupby(["model", "horizon"], sort=False):
         g = g.set_index("date").reindex(m.dates)
         has = g["loc"].notna().to_numpy()
-        weight = pf.mean_variance_weight(g["loc"], g["scale"], g["df"].fillna(np.inf).clip(upper=1e6))
-        for rule, w in (("switch", np.where(has, (g["loc"] > 0).astype(float), np.nan)), ("weight", weight)):
+        rules = [("switch", np.where(has, (g["loc"] > 0).astype(float), np.nan))]
+        if g["scale"].notna().any():  # a mean-only model has no variance to weight by
+            rules.append(("weight", pf.mean_variance_weight(g["loc"], g["scale"],
+                                                            g["df"].fillna(np.inf).clip(upper=1e6))))
+        for rule, w in rules:
             if has.sum() != np.isfinite(w).sum():
                 raise ValueError(f"{name} h={h}: weight undefined for a saved forecast")
             strategies.append(Strategy(name, int(h), rule, np.asarray(w)[:, None], has))

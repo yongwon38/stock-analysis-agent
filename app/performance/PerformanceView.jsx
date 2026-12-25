@@ -20,8 +20,12 @@ const NAMES = {
   tchin_p1: "T-CHIN P1 (변수별 효과)",
   tchin_p2: "T-CHIN P2 (변수 간 관계)",
   tchin_p3: "T-CHIN P3 (시장 상황 반영)",
+  ra_tchin_sparse: "RA-TCHIN (R1-희소)",
   momentum: "단순 전략: 최근 1년 많이 오른 종목",
   own_mean: "단순 전략: 과거 평균이 높은 종목"
+};
+const MODEL_NOTES = {
+  ra_tchin_sparse: "개발 구간에서 검증한 결과입니다. RA-TCHIN의 첫 단계를 간단하게 바꾼 판이고, 어텐션을 쓰는 뒷단계는 아직 실제 자료로 학습하지 않았습니다. 이 모델은 평균 수익률만 예측해서 “비중 조절” 매매와 예측 범위가 없습니다. 1일·5일 예측은 모든 날에서 과거 평균과 같습니다."
 };
 const HORIZON_NOTE = { 1: "다음 거래일", 5: "약 1주", 20: "약 1개월", 60: "약 3개월", 120: "약 6개월" };
 const RULES = { switch: "전부/전무", weight: "비중 조절", top: "상위 20% 매수" };
@@ -145,6 +149,7 @@ export default function PerformanceView({ data: file, standalone = false }) {
           {oneYear ? " · 첫 거래일에 1,000만 원으로 새로 시작" : ""}
           {hidden.length ? ` · ${hidden.join("일·")}일 예측은 이 해의 결과가 다 나오지 않아 뺐습니다` : ""}
         </p>
+        {MODEL_NOTES[row.model] ? <p className="perfNote">{MODEL_NOTES[row.model]}</p> : null}
       </section>
 
       {view === "samsung" ? <PriceSection model={row.model} label={label} period={period} horizon={horizon} /> : null}

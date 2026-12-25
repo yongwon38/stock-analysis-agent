@@ -53,3 +53,14 @@ def test_locked_days_and_other_price_definitions_are_refused(case):
         pv.build(pred, close.iloc[:-1], ["r"])
     with pytest.raises(ValueError, match="price definition"):
         pv.build(pred, close * np.linspace(1, 2, len(close)), ["r"])
+
+
+def test_a_mean_only_model_has_no_range(case):
+    pred, close = case
+    pred.loc[pred["model"] == "wrong", ["scale", "df"]] = np.nan
+    _, models = pv.build(pred, close, ["r"])
+    assert models["wrong"]["metrics"]["all"]["1"]["inside"] is None
+    assert set(models["wrong"]["horizons"]["1"]["half"]) == {None}
+    pred.loc[pred.index[pred["model"] == "oracle"][0], "scale"] = np.nan
+    with pytest.raises(ValueError, match="some forecasts only"):
+        pv.build(pred, close, ["r"])

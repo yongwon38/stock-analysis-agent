@@ -39,6 +39,9 @@ def targets(pred: pd.DataFrame, close: pd.Series) -> pd.DataFrame:
         raise ValueError("the saved returns and the closes use different price definitions")
     df = d["df"].fillna(np.inf).clip(upper=1e6).to_numpy(float)
     d["half"] = d["scale"].to_numpy(float) * stats.t.ppf(RANGE, df)  # half width of the range in log price
+    by_model = d["half"].isna().groupby(d["model"])
+    if (by_model.any() & ~by_model.all()).any():
+        raise ValueError("a model has a range for some forecasts only")
     d["base"], d["real"], d["median"] = base, real, base * np.exp(d["loc"].to_numpy(float))
     return d
 
@@ -57,7 +60,7 @@ def metrics(g: pd.DataFrame, bench: pd.DataFrame, h: int) -> dict:
            "up_rate": float(up.mean()), "down_rate": float(1 - up.mean()),
            "error": float(np.mean(np.abs(g["median"] / g["real"] - 1))),
            "error_same": float(np.mean(np.abs(g["base"] / g["real"] - 1))),
-           "inside": float(np.mean(np.abs(y - loc) <= g["half"]))}
+           "inside": float(np.mean(np.abs(y - loc) <= g["half"])) if g["half"].notna().all() else None}
     return {k: clean(v) for k, v in out.items()}
 
 
@@ -74,7 +77,7 @@ def build(pred: pd.DataFrame, close: pd.Series, runs: list[str]) -> tuple[dict, 
         for h, g in m.groupby("horizon"):
             median, half = [None] * len(days), [None] * len(days)
             for p, v, w in zip(g["pos"] - first, g["median"], g["half"], strict=True):
-                median[p], half[p] = round(float(v)), round(float(w) * 1000)
+                median[p], half[p] = round(float(v)), None if np.isnan(w) else round(float(w) * 1000)
             out["horizons"][str(h)] = {"median": median, "half": half}
             for period, rows in [("all", g), *((str(y), r) for y, r in g.groupby(year[g["pos"]]))]:
                 out["metrics"].setdefault(period, {})[str(h)] = metrics(rows, bench[h], int(h))

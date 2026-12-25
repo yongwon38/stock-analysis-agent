@@ -1,0 +1,39 @@
+{
+  "run_id": "ra_tchin_sparse_page",
+  "snapshot_version": "s0_v4",
+  "snapshot_sha256": "3d085abeb48c806167fdd80a75d9fea21e04eadb9f7e10ca6b0758a8ef361595",
+  "p_start": "2024-12-19",
+  "models": [
+    "ra_tchin_sparse"
+  ],
+  "seed": 0,
+  "note": "format conversion of a saved development result; loc = mu_calibrated, no scale was estimated",
+  "source": {
+    "folder": "experiments/ra_tchin_codex_inner_preprocessing/real",
+    "performed_by": "Codex (OpenAI)",
+    "written_at": "2026-12-24T16:17:11+00:00",
+    "config_hash": "79a570ebb5be03f6",
+    "code_sha256": {
+      "src/tchin/ra/__init__.py": "7eb87e8a4d955831d95beddd0a79a3e2493f64afab46b980e47c2434e51c210f",
+      "src/tchin/ra/axial.py": "524e96a70d98417f973a80a5393563f701f932e55674894dfee1b57357b244c1",
+      "src/tchin/ra/basis.py": "3716e235c482b2e1a19d381a7d6e8b2eb06e01e003e0d96c324789f8c3898ee5",
+      "src/tchin/ra/chin.py": "afa39b884ada6a5e258363d9eb5601e959f80a7256963cd7362034a121e24d80",
+      "src/tchin/ra/cost.py": "233a5477b62eceda2cc8302443ce3d1f08af9e111f0f436c7c30e9b46004821e",
+      "src/tchin/ra/diagnose.py": "d051494f86515669df67d1b4553a59bf44f8f9016c1fdb29bd200268ca50c0b2",
+      "src/tchin/ra/evaluate.py": "c5ccb4e4a089b1dca5f774cedc56f7ef1383bffac9f095d313f2609546190205",
+      "src/tchin/ra/features.py": "66ec7390cd415db7abe5b8e6416c37b998e24467d04b432275fd1d44c5c071a3",
+      "src/tchin/ra/ledger.py": "f453e50fc79c2fd91b2dc359e64aecd5ac42e3986ccb4fe647ccb4da495e2595",
+      "src/tchin/ra/linear.py": "c2fbfb6dbcf2f205f840660ad3976f6ad9b59df07fa9494fa764b765c5fcb4e2",
+      "src/tchin/ra/run.py": "50dbcdcf5322d411b93b69da83c67cb66dad62f46ad74b68fc302bec61c7f71d",
+      "src/tchin/ra/scale.py": "0bae8eb63c0e2722ba3c57725e5507cdc03096eb189750b4e8305c387f170fd4",
+      "src/tchin/ra/serving.py": "095643b6a907dd948d9ed41da96d2e73e83c63889e5c2c1353ba3d07eaeea62c",
+      "src/tchin/ra/shrinkage.py": "8ed666b6bd97907f2e4f366b287d0efb3ea7411a4db6bf31f8dcc952b9a215c3",
+      "src/tchin/ra/synthetic.py": "2516025d3b0135f9c9c314424aa2e595a5574466f74199c987c22f273d4baa57",
+      "src/tchin/ra/training.py": "d2eed2fe408bf4371893c88adac697aed55e98d151d7091af8a0b1379a6f6537",
+      "src/tchin/ra/warmstart.py": "f842580d42b3e64471f582f235314f8a3c34d14183cd2ac362914dd0245e279c"
+    },
+    "predictions_sha256": "4eb642c4ffc791bac202698427ebbbef208a4e1ba511ca2bdf446c68ce6e4a24",
+    "manifest_sha256": "aac268631369b22e25c3b318e59edc8fb24ef3b3b621e21b2e12d83ae03ffd4f"
+  },
+  "predictions_sha256": "2c4a3ea8b2df9e54ed371dc86ba9b8ee33a35c01be602eecd0f7b1db418841aa"
+}

@@ -10,6 +10,6 @@ export const pick = (values, days) => days.map((i) => values[i]);
 
 /** 10% to 90% range: the median times exp(-+ half), half saved in thousandths of log price. */
 export function bandOf({ median, half }, days) {
-  const edge = (sign) => days.map((i) => (median[i] === null ? null : median[i] * Math.exp((sign * half[i]) / 1000)));
+  const edge = (sign) => days.map((i) => (median[i] === null || half[i] === null ? null : median[i] * Math.exp((sign * half[i]) / 1000)));
   return { low: edge(-1), high: edge(1) };
 }
