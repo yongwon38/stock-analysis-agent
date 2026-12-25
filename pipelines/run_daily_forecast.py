@@ -11,34 +11,44 @@ import argparse
 import json
 import os
 from datetime import datetime
+from pathlib import Path
 
 from dotenv import load_dotenv
 
 from src.tchin.data.source import read_wide_table
-from src.tchin.serving import predict, registry, store
+from src.tchin.serving import predict, r0, registry, store
 
 
-def run(url: str, dry_run: bool = False, now: datetime | None = None) -> str:
+CONFIGS = (registry.CONFIG, Path("configs/serving_r0.yaml"))  # each model runs on its own; the first is the one shown
+
+
+def run(url: str, dry_run: bool = False, now: datetime | None = None, config: Path = registry.CONFIG) -> str:
     import psycopg
 
-    cfg = registry.load_config()
-    model, symbol = registry.load(cfg["version"]), cfg["symbol"]
+    cfg = registry.load_config(config)
+    model, symbol, linear = registry.load(cfg["version"]), cfg["symbol"], "inputs_from" in cfg
     now = now or datetime.now(predict.KST)
     day, status, reason, rows = None, "saved", None, []
     days, move = predict.sessions(), cfg["max_daily_move"]
     with psycopg.connect(url, prepare_threshold=None, connect_timeout=30) as conn:
         runs = store.collections(conn, symbol)
-    d = predict.prices(read_wide_table(url, predict.columns(symbol)), symbol)
-    d = predict.settled(d, now, days, runs)
+        index_runs = store.index_collections(conn, r0.KOSPI) if linear else None
+    raw = read_wide_table(url, r0.columns(symbol) if linear else predict.columns(symbol))
+    d = predict.settled(predict.prices(raw, symbol), now, days, runs)
     try:
         day = predict.as_of_day(now, days)
         predict.check(d, day, days, model["fitted_until"], move)
-        rows = predict.forecast(model, d, day, cfg)
+        if linear:
+            r0.check(raw, day, days, index_runs)
+        rows = predict.forecast(registry.load(model["spread_from"]) if linear else model, d, day, cfg)
+        if linear:
+            rows = r0.forecast(model, raw, day, cfg, rows)
     except predict.Refused as e:
         status, reason = "refused", str(e)
     if dry_run:
-        print(json.dumps({"as_of": str(day), "status": status, "reason": reason, "last_confirmed": str(d.index[-1].date()) if len(d) else None,
-                          "rows": rows}, ensure_ascii=False, indent=1, default=str))
+        print(json.dumps({"version": cfg["version"], "as_of": str(day), "status": status, "reason": reason,
+                          "last_confirmed": str(d.index[-1].date()) if len(d) else None, "rows": rows},
+                         ensure_ascii=False, indent=1, default=str))
         return status
     with psycopg.connect(url, prepare_threshold=None, connect_timeout=30) as conn:
         store.register(conn, model)
@@ -51,8 +61,32 @@ def run(url: str, dry_run: bool = False, now: datetime | None = None) -> str:
         summary = predict.summarize(saved[saved["target_date"].notna()], model, d, saved[saved["horizon"] == 1], cfg)
         reason = " ".join([*([reason] if reason else []), *dict.fromkeys(problems)]) or None
         store.log_run(conn, model["version"], symbol, day.date() if day is not None else None, status, reason, n, summary)
-    print(f"{status}: as of {day.date() if day is not None else '-'}, {len(rows)} horizons, {n} scored. {reason or ''}")
+    print(f"{cfg['version']} {status}: as of {day.date() if day is not None else '-'}, {len(rows)} horizons, {n} scored. {reason or ''}")
     return status
+
+
+def run_all(url: str, dry_run: bool = False) -> int:
+    """Every model whose saving is on (a dry run prints all). One failure never stops the others."""
+    import psycopg
+
+    failed = 0
+    for config in CONFIGS:
+        cfg = registry.load_config(config)
+        if not (dry_run or cfg.get("save", True)):
+            print(f"{cfg['version']}: saving is off")
+            continue
+        try:
+            run(url, dry_run, config=config)
+        except Exception as e:  # the reason is stored without connection details
+            failed = 1
+            print(f"{cfg['version']} failed: {type(e).__name__}")
+            if not dry_run:
+                try:
+                    with psycopg.connect(url, prepare_threshold=None, connect_timeout=30) as conn:
+                        store.log_run(conn, cfg["version"], cfg["symbol"], None, "failed", "예측을 만드는 중 오류가 났어요.", 0, None)
+                except Exception as again:
+                    print(f"the failure was not recorded: {type(again).__name__}")
+    return failed
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -74,16 +108,7 @@ def main(argv: list[str] | None = None) -> int:
             store.register(conn, registry.load(registry.load_config()["version"]))
         print("forecast tables are ready and append-only")
         return 0
-    try:
-        run(url, a.dry_run)
-    except Exception as e:  # the reason is stored without connection details
-        print(f"forecast failed: {type(e).__name__}")
-        if not a.dry_run:
-            cfg = registry.load_config()
-            with psycopg.connect(url, prepare_threshold=None, connect_timeout=30) as conn:
-                store.log_run(conn, cfg["version"], cfg["symbol"], None, "failed", "예측을 만드는 중 오류가 났어요.", 0, None)
-        return 1
-    return 0
+    return run_all(url, a.dry_run)
 
 
 if __name__ == "__main__":

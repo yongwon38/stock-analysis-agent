@@ -232,3 +232,12 @@ def load_panel_market(raw: Path, moves: Path, symbols: list[str], dates: pd.Date
         if d in flat.index:
             flat.loc[d, s] = True
     return make_market(open_, close, flat)
+
+
+def positions(mu: np.ndarray, band: float, held: bool = False) -> np.ndarray:
+    """0/1 after each close: 1 above +band, 0 below -band, otherwise as before. NaN forecast keeps the position."""
+    out, now = np.empty(len(mu)), float(held)
+    for t, x in enumerate(mu):
+        now = 1.0 if x > band else 0.0 if x < -band else now
+        out[t] = now
+    return out

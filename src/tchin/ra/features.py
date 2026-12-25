@@ -15,9 +15,8 @@ from torch import Tensor
 from src.tchin.model.temporal_basis import GroupLayout, load_layout
 from src.tchin.models.baselines.base import prepare_X
 from src.tchin.ra import basis as rb
+from src.tchin.ra.shortcuts import MARKET, SECTOR, TARGET, anchor, rolling, shortcuts, standardize  # noqa: F401
 
-TARGET = "kr_005930_close__ret"
-SECTOR, MARKET = "index_sox_close__ret", "index_kospi_close__ret"
 SLOT_ROLES = ("value", "value_mask", "level", "mask", "age", "vol", "vol_vmask", "vol_mask", "vol_age")
 PRIMARY = {"samsung": "kr_005930_close", "ust_2y10y": "rate_us_10y_ust"}
 TOKENS = {"patch5": ((5, 24),), "daily": ((1, 120),), "recent": ((5, 23), (1, 5))}  # each covers L = 120
@@ -67,38 +66,6 @@ def series_layout(series: dict[str, str], columns: list[str]) -> tuple[list[str]
     layout = GroupLayout(names, np.array(owner), np.array([not c.endswith(("__mask", "__age")) for c in used]), (),
                          {j: frozenset({j}) for j in range(len(names))})
     return used, layout, np.array([r + [-1] * (width - len(r)) for r in rows])
-
-
-def rolling(x: np.ndarray, w: int, how: str, min_obs: int) -> np.ndarray:
-    r = pd.Series(x).rolling(w, min_periods=min_obs)
-    return (r.sum() if how == "sum" else r.std(ddof=0)).to_numpy()
-
-
-def shortcuts(frame: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
-    """Exact lags and statistics in raw units; a missing return stays missing, never a zero return."""
-    def obs(col):
-        x = frame[col].to_numpy(float).copy()
-        if col + "__mask" in columns:
-            x[frame[col + "__mask"].to_numpy(float) > 0] = np.nan
-        return x
-
-    r = obs(TARGET)
-    out = {f"ret_lag{k}": pd.Series(r).shift(k).to_numpy() for k in range(5)}
-    out |= {f"ret_{w}d": rolling(r, w, "sum", 1) for w in (1, 5, 20)}
-    out |= {f"vol_{w}d": rolling(r, w, "std", 3) for w in (5, 20)}
-    for name, col in (("sector", SECTOR), ("market", MARKET)):
-        out |= {f"{name}_{w}d": rolling(obs(col), w, "sum", 1) for w in (1, 5, 20)}
-    out = pd.DataFrame(out)
-    return out.drop(columns="ret_1d")  # identical to ret_lag0
-
-
-def standardize(x: np.ndarray, fit: slice) -> np.ndarray:
-    """Winsorize at the 0.5/99.5% points, scale and impute with statistics of the fitting rows."""
-    t = x[fit]
-    lo, hi = np.nanquantile(t, [0.005, 0.995], axis=0)
-    y = np.clip(x, lo, hi)
-    mean, sd = np.nanmean(y[fit], axis=0), np.nanstd(y[fit], axis=0)
-    return np.nan_to_num((y - mean) / np.where(sd > 1e-12, sd, 1.0), nan=0.0)
 
 
 @dataclass
@@ -189,11 +156,3 @@ class Inputs:
         frac = pd.DataFrame(seen).mean(axis=1).rolling(self.lookback, min_periods=1).mean().to_numpy()
         return StageData(to(standardize(self.raw_z.to_numpy(float), fit)), {r: to(a) for r, a in us.items()},
                          to(market), tokens, oks, list(self.raw_z.columns), frac)
-
-
-def anchor(y: np.ndarray, h: int, min_labels: int = 250, window: int | None = None) -> np.ndarray:
-    """m_t = mean of y_s with s + h <= t (expanding, or the last ``window`` such labels); NaN until ``min_labels``."""
-    # REQ: RA-SPEC-§4 — the training target uses only the baseline that was known on day t
-    known = pd.Series(y).shift(h)
-    r = known.expanding(min_labels) if window is None else known.rolling(window, min_periods=min_labels)
-    return r.mean().to_numpy()

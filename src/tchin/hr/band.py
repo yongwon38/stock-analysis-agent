@@ -17,19 +17,11 @@ import pandas as pd
 from src.tchin.evaluation import portfolio as pf
 from src.tchin.evaluation.backtest import load_prices
 from src.tchin.evaluation.bootstrap import block_bootstrap_ci
+from src.tchin.evaluation.portfolio import positions
 from src.tchin.ra import run as rr
 from src.tchin.train import manifest as mf
 
 CONFIG, OUT = Path("configs/hr_chin_band.yaml"), Path("experiments/hr_chin_band")
-
-
-def positions(mu: np.ndarray, band: float, held: bool = False) -> np.ndarray:
-    """0/1 after each close: 1 above +band, 0 below -band, otherwise as before. NaN forecast keeps the position."""
-    out, now = np.empty(len(mu)), float(held)
-    for t, x in enumerate(mu):
-        now = 1.0 if x > band else 0.0 if x < -band else now
-        out[t] = now
-    return out
 
 
 def signal_precision(g: pd.DataFrame, bands: list[float]) -> pd.DataFrame:

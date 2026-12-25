@@ -101,6 +101,14 @@ def collections(conn, symbol: str) -> pd.DataFrame:
         "where column_name = %s)", (f"kr_{symbol}_close",)))
 
 
+def index_collections(conn, column: str) -> pd.DataFrame:
+    """The same for one index column."""
+    return _frame(conn.execute(
+        "select started_at, start_date, end_date, status from market_data_ingestion_runs "
+        "where scope in ('indexes', 'all') and provider = (select primary_provider from market_data_column_map "
+        "where column_name = %s)", (column,)))
+
+
 def add_outcomes(conn, rows: list[dict]) -> int:
     return sum(conn.execute("insert into forecast_outcomes (forecast_id, target_date, realized_return) "
                             "values (%s, %s, %s) on conflict do nothing",

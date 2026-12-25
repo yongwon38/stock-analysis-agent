@@ -11,7 +11,7 @@ import pandas as pd
 from scipy import stats
 
 from src.tchin.data.calendar import krx_trading_days
-from src.tchin.evaluation.portfolio import START_CAPITAL, make_market, mean_variance_weight, simulate
+from src.tchin.evaluation.portfolio import START_CAPITAL, make_market, mean_variance_weight, positions, simulate
 from src.tchin.models.baselines.econometric import GARCHT
 from src.tchin.serving.registry import matrix
 
@@ -118,6 +118,18 @@ def check(d: pd.DataFrame, day: pd.Timestamp, days: pd.DatetimeIndex, fitted_unt
         raise Refused(why)
 
 
+def row(h: int, base: float, loc: float, scale: float, df: float, cfg: dict) -> dict:
+    """The stored numbers of one horizon from its Student-t distribution."""
+    if not np.isfinite([loc, scale, df]).all():
+        raise Refused("모델이 숫자를 만들지 못했어요.")
+    up = float(stats.t.sf(-loc / scale, df))
+    low, high = (base * float(np.exp(loc + scale * stats.t.ppf(q, df))) for q in cfg["range"])
+    o = cfg["opinion"]
+    return {"horizon": h, "base_price": base, "loc": loc, "scale": scale, "df": df, "prob_up": up,
+            "price_median": base * float(np.exp(loc)), "price_low": low, "price_high": high,
+            "opinion": "up" if up >= o["up_at_least"] else "down" if up <= o["down_at_most"] else "neutral"}
+
+
 def forecast(model: dict, d: pd.DataFrame, day: pd.Timestamp, cfg: dict) -> list[dict]:
     """One row per horizon. Only rows up to ``day`` are read."""
     ret = d.loc[model["first_day"]:day, "ret"]
@@ -130,14 +142,7 @@ def forecast(model: dict, d: pd.DataFrame, day: pd.Timestamp, cfg: dict) -> list
         m.params_ = pd.Series(spec["params"])
         dist = m.predict(X)
         loc, scale, df = (float(np.asarray(v)[-1]) for v in (dist.loc, dist.scale, dist.df))
-        if not np.isfinite([loc, scale, df]).all():
-            raise Refused("모델이 숫자를 만들지 못했어요.")
-        up = float(stats.t.sf(-loc / scale, df))
-        low, high = (base * float(np.exp(loc + scale * stats.t.ppf(q, df))) for q in cfg["range"])
-        o = cfg["opinion"]
-        out.append({"horizon": h, "base_price": base, "loc": loc, "scale": scale, "df": df, "prob_up": up,
-                    "price_median": base * float(np.exp(loc)), "price_low": low, "price_high": high,
-                    "opinion": "up" if up >= o["up_at_least"] else "down" if up <= o["down_at_most"] else "neutral"})
+        out.append(row(h, base, loc, scale, df, cfg))
     return out
 
 
@@ -188,20 +193,42 @@ def summarize(done: pd.DataFrame, model: dict, d: pd.DataFrame, first: pd.DataFr
             base = ((y - model["horizons"][str(h)]["hist_mean"]) ** 2).sum()
             r["r2"] = 1 - float(((y - g["loc"].to_numpy(float)) ** 2).sum() / base)
         out[str(h)] = r
-    return {"horizons": out, "min_scored": cfg["min_scored"], "money": money(first, d)}
+    out = {"horizons": out, "min_scored": cfg["min_scored"], "money": money(first, d, cfg.get("band"))}
+    if cfg.get("band"):
+        out["position"] = position(first, d, cfg["band"])
+    return out
 
 
-def money(first: pd.DataFrame, d: pd.DataFrame) -> dict | None:
-    """The performance page's weighting rule on the live 1-day forecasts, against holding from the same day."""
+def _by_day(first: pd.DataFrame) -> pd.DataFrame:
+    return first.assign(day=pd.to_datetime(first["as_of_date"])).set_index("day").sort_index()
+
+
+def position(first: pd.DataFrame, d: pd.DataFrame, band: float) -> dict | None:
+    """The virtual position decided after the last close; a day without a forecast keeps it. No order is sent."""
     if first.empty:
         return None
-    f = first.assign(day=pd.to_datetime(first["as_of_date"])).set_index("day").sort_index()
+    loc = _by_day(first)["loc"]
+    loc = loc.reindex(d.loc[loc.index[0]:].index.union(loc.index))
+    p = positions(loc.to_numpy(float), band)
+    moved = np.flatnonzero(np.diff(p, prepend=0.0))
+    return {"held": bool(p[-1]), "as_of": str(loc.index[-1].date()), "band": band, "trades": len(moved),
+            "last_change": str(loc.index[moved[-1]].date()) if len(moved) else None}
+
+
+def money(first: pd.DataFrame, d: pd.DataFrame, band: float | None = None) -> dict | None:
+    """The live 1-day forecasts traded by the performance page's weights, or 0/1 beyond ``band``, against holding."""
+    if first.empty:
+        return None
+    f = _by_day(first)
     w = d.loc[f.index[0]:]
     if len(w) < 3:  # decide, buy at the next open, value at a later open
         return None
     ok = w["traded"]
     m = make_market(w[["open"]].where(ok, axis=0), w[["close"]].where(ok, axis=0))
-    weight = pd.Series(mean_variance_weight(f["loc"], f["scale"], f["df"]), index=f.index).reindex(w.index)
+    if band is None:
+        weight = pd.Series(mean_variance_weight(f["loc"], f["scale"], f["df"]), index=f.index).reindex(w.index)
+    else:
+        weight = pd.Series(positions(f["loc"].reindex(w.index).to_numpy(float), band), index=w.index)
     run = lambda t, c: float(simulate(m, t, 1, c)["equity"][-1] * START_CAPITAL)
     target, hold = weight.to_numpy(float)[:, None], np.ones((len(w), 1))
     return {"start": START_CAPITAL, "from": str(w.index[0].date()), "to": str(w.index[-1].date()),

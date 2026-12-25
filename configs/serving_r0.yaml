@@ -1,0 +1,17 @@
+# Daily record of R0 beside the shown model (user decision 2026-12-25). Trial model: no model is adopted, no order is sent.
+# REQ: SPEC-§1-02 (horizons), SPEC-§9-06
+version: r0_v1
+save: false                  # true only after the public pages read one model version (configs/serving.yaml) and are deployed
+symbol: "005930"
+horizons: [1, 5, 20, 60, 120]
+fitted_until: "2024-12-18"   # the last day before the locked period P; never moved without a new version
+inputs_from: configs/ra_tchin_g22.yaml
+results_from: experiments/ra_tchin_g22
+spread_from: garch_t_v1      # R0 is a mean only: scale and df of the same day come from this served model
+range: [0.1, 0.9]
+opinion: {down_at_most: 0.45, up_at_least: 0.55}
+min_scored: 20
+max_daily_move: 0.30
+# Virtual position from the 1-day forecast: buy above +band, sell below -band, else keep; starts in cash.
+# Fixed in configs/hr_chin_band.yaml before the test on the development windows.
+band: 0.003
