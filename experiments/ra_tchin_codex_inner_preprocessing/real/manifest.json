@@ -1,0 +1,596 @@
+{
+  "code_sha256": {
+    "src/tchin/ra/__init__.py": "7eb87e8a4d955831d95beddd0a79a3e2493f64afab46b980e47c2434e51c210f",
+    "src/tchin/ra/axial.py": "524e96a70d98417f973a80a5393563f701f932e55674894dfee1b57357b244c1",
+    "src/tchin/ra/basis.py": "3716e235c482b2e1a19d381a7d6e8b2eb06e01e003e0d96c324789f8c3898ee5",
+    "src/tchin/ra/chin.py": "afa39b884ada6a5e258363d9eb5601e959f80a7256963cd7362034a121e24d80",
+    "src/tchin/ra/cost.py": "233a5477b62eceda2cc8302443ce3d1f08af9e111f0f436c7c30e9b46004821e",
+    "src/tchin/ra/diagnose.py": "d051494f86515669df67d1b4553a59bf44f8f9016c1fdb29bd200268ca50c0b2",
+    "src/tchin/ra/evaluate.py": "c5ccb4e4a089b1dca5f774cedc56f7ef1383bffac9f095d313f2609546190205",
+    "src/tchin/ra/features.py": "66ec7390cd415db7abe5b8e6416c37b998e24467d04b432275fd1d44c5c071a3",
+    "src/tchin/ra/ledger.py": "f453e50fc79c2fd91b2dc359e64aecd5ac42e3986ccb4fe647ccb4da495e2595",
+    "src/tchin/ra/linear.py": "c2fbfb6dbcf2f205f840660ad3976f6ad9b59df07fa9494fa764b765c5fcb4e2",
+    "src/tchin/ra/run.py": "50dbcdcf5322d411b93b69da83c67cb66dad62f46ad74b68fc302bec61c7f71d",
+    "src/tchin/ra/scale.py": "0bae8eb63c0e2722ba3c57725e5507cdc03096eb189750b4e8305c387f170fd4",
+    "src/tchin/ra/serving.py": "095643b6a907dd948d9ed41da96d2e73e83c63889e5c2c1353ba3d07eaeea62c",
+    "src/tchin/ra/shrinkage.py": "8ed666b6bd97907f2e4f366b287d0efb3ea7411a4db6bf31f8dcc952b9a215c3",
+    "src/tchin/ra/synthetic.py": "2516025d3b0135f9c9c314424aa2e595a5574466f74199c987c22f273d4baa57",
+    "src/tchin/ra/training.py": "d2eed2fe408bf4371893c88adac697aed55e98d151d7091af8a0b1379a6f6537",
+    "src/tchin/ra/warmstart.py": "f842580d42b3e64471f582f235314f8a3c34d14183cd2ac362914dd0245e279c"
+  },
+  "comparison_source": "experiments/ra_tchin_g22",
+  "config": {
+    "acceptance": {
+      "confirmed_needs": "block bootstrap (block >= h) and Holm-adjusted p < 0.05",
+      "max_ratio_vs_hist_mean": 1.0,
+      "min_better_folds": 9,
+      "must_beat_previous_stage": true,
+      "primary": "mean over the 5 horizons of MSE / MSE(hist_mean), equal weights"
+    },
+    "calibration": {
+      "eta": "h * mean(correction^2)",
+      "method": "joint",
+      "pool": "calibration blocks of this and all earlier folds, labels matured before the test window"
+    },
+    "domain_pairs": [
+      [
+        "samsung",
+        "hynix"
+      ],
+      [
+        "samsung",
+        "nvda"
+      ],
+      [
+        "samsung",
+        "usd_krw"
+      ],
+      [
+        "samsung",
+        "sox"
+      ],
+      [
+        "samsung",
+        "kospi"
+      ],
+      [
+        "samsung",
+        "vix"
+      ],
+      [
+        "samsung",
+        "mu"
+      ],
+      [
+        "nvda",
+        "usd_krw"
+      ],
+      [
+        "hynix",
+        "mu"
+      ],
+      [
+        "sox",
+        "usd_krw"
+      ],
+      [
+        "samsung",
+        "tsm"
+      ],
+      [
+        "samsung",
+        "ust_2y10y"
+      ],
+      [
+        "samsung",
+        "dxy"
+      ],
+      [
+        "samsung",
+        "nasdaq100"
+      ],
+      [
+        "hynix",
+        "nvda"
+      ],
+      [
+        "hynix",
+        "usd_krw"
+      ],
+      [
+        "sox",
+        "vix"
+      ],
+      [
+        "kospi",
+        "usd_krw"
+      ],
+      [
+        "kospi",
+        "vix"
+      ],
+      [
+        "samsung",
+        "aapl"
+      ],
+      [
+        "nvda",
+        "vix"
+      ],
+      [
+        "mu",
+        "usd_krw"
+      ],
+      [
+        "asml",
+        "tsm"
+      ],
+      [
+        "amd",
+        "nvda"
+      ],
+      [
+        "samsung",
+        "wti"
+      ],
+      [
+        "samsung",
+        "copper"
+      ],
+      [
+        "samsung",
+        "kosdaq"
+      ],
+      [
+        "sp500",
+        "usd_krw"
+      ]
+    ],
+    "inner_validation_days": 250,
+    "lookback": 120,
+    "min_anchor_labels": 250,
+    "name": "g22",
+    "price_snapshot": "s0_v4",
+    "refresh": "per_fold",
+    "seed": 0,
+    "series": {
+      "aapl": "us_aapl_close__ret",
+      "amd": "us_amd_close__ret",
+      "asml": "us_asml_close__ret",
+      "copper": "commodity_copper_close__ret",
+      "dxy": "fx_dxy_close__ret",
+      "gold": "commodity_gold_close__ret",
+      "hynix": "kr_000660_close__ret",
+      "hynix_volume": "kr_000660_volume__dvol",
+      "kosdaq": "index_kosdaq_close__ret",
+      "kospi": "index_kospi_close__ret",
+      "mu": "us_mu_close__ret",
+      "nasdaq100": "index_nasdaq100_close__ret",
+      "natural_gas": "commodity_natural_gas_close__ret",
+      "nvda": "us_nvda_close__ret",
+      "samsung": "kr_005930_close__ret",
+      "samsung_volume": "kr_005930_volume__dvol",
+      "sox": "index_sox_close__ret",
+      "sp500": "index_sp500_close__ret",
+      "tsm": "us_tsm_close__ret",
+      "usd_jpy": "fx_usd_jpy_close__ret",
+      "usd_krw": "fx_usd_krw_close__ret",
+      "ust_10y": "rate_us_10y_ust__diff",
+      "ust_2y10y": "rate_us_2y_10y_spread_ust__diff",
+      "vix": "index_vix_close__ret",
+      "vix_level": "index_vix_close",
+      "wti": "commodity_wti_close__ret"
+    },
+    "snapshot": "s0_v4",
+    "synthetic": {
+      "folds": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "min_recovery_at_3pct": 0.5,
+      "rho": [
+        0.0,
+        0.01,
+        0.03,
+        0.1
+      ]
+    },
+    "training": {
+      "clip": 1.0,
+      "eval_every": 100,
+      "max_steps": 3000,
+      "patience": 30
+    },
+    "trials": [
+      {
+        "alpha": 0.2,
+        "batch": 32,
+        "budget": 20,
+        "d": 16,
+        "dropout": 0.1,
+        "expansion": 1,
+        "heads": 1,
+        "lr": 0.001,
+        "r": 4,
+        "rank": 2,
+        "rho2": 0.003,
+        "rho_e": 0.005,
+        "rho_l": 0.01,
+        "rho_m": 0.04
+      },
+      {
+        "alpha": 0.1,
+        "batch": 64,
+        "budget": 10,
+        "d": 16,
+        "dropout": 0.15,
+        "expansion": 1,
+        "heads": 1,
+        "lr": 0.0003,
+        "r": 4,
+        "rank": 2,
+        "rho2": 0.01,
+        "rho_e": 0.05,
+        "rho_l": 0.1,
+        "rho_m": 0.08
+      },
+      {
+        "alpha": 0.2,
+        "batch": 32,
+        "budget": 20,
+        "d": 16,
+        "dropout": 0.1,
+        "expansion": 2,
+        "heads": 2,
+        "lr": 0.0003,
+        "r": 8,
+        "rank": 2,
+        "rho2": 0.003,
+        "rho_e": 0.05,
+        "rho_l": 0.03,
+        "rho_m": 0.04
+      },
+      {
+        "alpha": 0.2,
+        "batch": 32,
+        "budget": 30,
+        "d": 32,
+        "dropout": 0.05,
+        "expansion": 2,
+        "heads": 2,
+        "lr": 0.0006,
+        "r": 4,
+        "rank": 4,
+        "rho2": 0.003,
+        "rho_e": 0.015,
+        "rho_l": 0.01,
+        "rho_m": 0.12
+      },
+      {
+        "alpha": 0.5,
+        "batch": 64,
+        "budget": 30,
+        "d": 32,
+        "dropout": 0.15,
+        "expansion": 1,
+        "heads": 2,
+        "lr": 0.001,
+        "r": 8,
+        "rank": 4,
+        "rho2": 0.01,
+        "rho_e": 0.015,
+        "rho_l": 0.1,
+        "rho_m": 0.08
+      },
+      {
+        "alpha": 0.5,
+        "batch": 64,
+        "budget": 30,
+        "d": 16,
+        "dropout": 0.05,
+        "expansion": 1,
+        "heads": 2,
+        "lr": 0.001,
+        "r": 4,
+        "rank": 2,
+        "rho2": 0.001,
+        "rho_e": 0.005,
+        "rho_l": 0.003,
+        "rho_m": 0.12
+      },
+      {
+        "alpha": 0.1,
+        "batch": 16,
+        "budget": 10,
+        "d": 32,
+        "dropout": 0.05,
+        "expansion": 1,
+        "heads": 1,
+        "lr": 0.0006,
+        "r": 8,
+        "rank": 2,
+        "rho2": 0.003,
+        "rho_e": 0.005,
+        "rho_l": 0.01,
+        "rho_m": 0.04
+      },
+      {
+        "alpha": 0.5,
+        "batch": 16,
+        "budget": 10,
+        "d": 16,
+        "dropout": 0.1,
+        "expansion": 2,
+        "heads": 1,
+        "lr": 0.0003,
+        "r": 4,
+        "rank": 4,
+        "rho2": 0.001,
+        "rho_e": 0.015,
+        "rho_l": 0.03,
+        "rho_m": 0.08
+      },
+      {
+        "alpha": 0.1,
+        "batch": 64,
+        "budget": 20,
+        "d": 32,
+        "dropout": 0.1,
+        "expansion": 2,
+        "heads": 2,
+        "lr": 0.0006,
+        "r": 8,
+        "rank": 4,
+        "rho2": 0.01,
+        "rho_e": 0.05,
+        "rho_l": 0.03,
+        "rho_m": 0.12
+      },
+      {
+        "alpha": 0.2,
+        "batch": 32,
+        "budget": 20,
+        "d": 32,
+        "dropout": 0.15,
+        "expansion": 2,
+        "heads": 1,
+        "lr": 0.0006,
+        "r": 4,
+        "rank": 2,
+        "rho2": 0.01,
+        "rho_e": 0.005,
+        "rho_l": 0.1,
+        "rho_m": 0.04
+      }
+    ],
+    "triples": [
+      [
+        "samsung",
+        "nvda",
+        "usd_krw"
+      ],
+      [
+        "samsung",
+        "hynix",
+        "usd_krw"
+      ],
+      [
+        "samsung",
+        "sox",
+        "vix"
+      ],
+      [
+        "samsung",
+        "kospi",
+        "usd_krw"
+      ],
+      [
+        "samsung",
+        "mu",
+        "usd_krw"
+      ]
+    ],
+    "version": 3
+  },
+  "config_file": "configs/ra_tchin_g22.yaml",
+  "config_file_sha256": "1845d164a4d8f4153b449f15f00a6b76906c59c760e804fea6ee43ab8e107695",
+  "config_hash": "79a570ebb5be03f6",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "experiment": "R1-sparse: preprocessing fitted before each inner validation block",
+  "git_changed": [
+    " M src/tchin/ra/run.py",
+    " M src/tchin/ra/warmstart.py",
+    " M tests/unit/tchin/test_ra_support.py",
+    "?? experiments/ra_tchin_codex_inner_preprocessing/"
+  ],
+  "git_commit": "529a5d64ee5c873b117cd28a6a29280651d6a311",
+  "git_dirty": true,
+  "last_origin": "2024-12-18",
+  "p_start": "2024-12-19",
+  "performed_by": "Codex (OpenAI)",
+  "rules_file_sha256": "5bcaa7ac501254d91a6036e85844826c7518561b24e71485d9a9360d828a171e",
+  "runs": {
+    "R1-sparse": {
+      "choice": [
+        [
+          3,
+          0,
+          0,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          3
+        ],
+        [
+          2,
+          0,
+          5,
+          2,
+          0
+        ],
+        [
+          5,
+          3,
+          0,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          5,
+          5
+        ],
+        [
+          0,
+          1,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          1,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          4,
+          2
+        ],
+        [
+          2,
+          0,
+          0,
+          4,
+          1
+        ],
+        [
+          0,
+          0,
+          3,
+          5,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          5,
+          4
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          3
+        ],
+        [
+          5,
+          0,
+          2,
+          4,
+          0
+        ],
+        [
+          0,
+          1,
+          3,
+          5,
+          5
+        ]
+      ],
+      "config_hash": [
+        "79a570ebb5be03f6"
+      ],
+      "folds": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "seconds": 342.3
+    }
+  },
+  "scope": "development folds only; the locked period P is not used",
+  "seed": 0,
+  "snapshot": {
+    "data_path": "data/clean/s0_v4/dataset.parquet",
+    "manifest_path": "data/manifests/s0_v4.json",
+    "rows_pre_p": 6159,
+    "rows_total": 6645,
+    "sha256": "3d085abeb48c806167fdd80a75d9fea21e04eadb9f7e10ca6b0758a8ef361595",
+    "version": "s0_v4"
+  },
+  "written_at": "2026-12-24T16:17:11+00:00"
+}

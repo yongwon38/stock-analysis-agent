@@ -5,6 +5,8 @@ A product of small random factors (w * v_j * v_k) learns a weak pair too slowly.
 """
 from __future__ import annotations
 
+from collections.abc import Callable
+
 import numpy as np
 import torch
 from torch import Tensor
@@ -50,13 +52,15 @@ def _lasso(x: Tensor, y: Tensor, keep: Tensor, alphas: Tensor) -> Tensor:
     return w
 
 
-def lasso_cv(z: Tensor | None, u: Tensor, pairs: Tensor, y: Tensor, days: np.ndarray, h: int) -> Tensor:
+def lasso_cv(z: Tensor | None, u: Tensor, pairs: Tensor, y: Tensor, days: np.ndarray, h: int, *,
+             inner_features: Callable[[int], tuple[Tensor | None, Tensor]] | None = None) -> Tensor:
     """Coefficients [d] of ``design(z, u, pairs)``; rows are in time order.
 
     Alpha is chosen as a fraction of the smallest all-zero alpha. The rows are cut into contiguous blocks; every
     block after the first is forecast by a fit on the earlier rows whose label ends before the block starts, with
     centers, scales and the alpha scale of those rows only. Blocks with fewer than MIN_FIT such rows are skipped.
-    The outlier bounds inside ``z`` and ``u`` come from the whole fitting segment, as in every other model.
+    For the sparse model, inner_features fits preprocessing on dates before each block's first origin
+    and returns features aligned with days. The supplied z and u are used for the final fit.
     """
     # REQ: RA-SPEC-§10.3-01, RA-SPEC-§10.3-02 (chronological, immature labels purged at the inner boundary)
     def scaled(x: Tensor | None, fit: Tensor) -> Tensor | None:
@@ -70,10 +74,12 @@ def lasso_cv(z: Tensor | None, u: Tensor, pairs: Tensor, y: Tensor, days: np.nda
     ladder = torch.logspace(0, -1.7, ALPHAS, device=y.device, dtype=y.dtype)
     err, used = torch.zeros_like(ladder), 0
     for part in np.array_split(np.arange(len(days)), BLOCKS)[1:]:
-        past = torch.as_tensor(days + h < days[part[0]], device=y.device)
+        cutoff = int(days[part[0]])
+        past = torch.as_tensor(days + h < cutoff, device=y.device)
         if int(past.sum()) < MIN_FIT:
             continue
-        x, t, w = fitted(design(scaled(z, past), scaled(u, past), pairs), past)
+        inner_z, inner_u = (z, u) if inner_features is None else inner_features(cutoff)
+        x, t, w = fitted(design(scaled(inner_z, past), scaled(inner_u, past), pairs), past)
         at = torch.as_tensor(part, device=y.device)
         err, used = err + (t[at, None] - x[at] @ w).square().sum(0), used + 1
     if not used:

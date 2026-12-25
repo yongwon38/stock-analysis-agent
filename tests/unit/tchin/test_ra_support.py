@@ -223,6 +223,36 @@ def test_sparse_forecasts_ignore_labels_that_mature_after_the_origin(real):
     assert a["chin"].notna().all() and (a["pos"] >= s0).all()
 
 
+def test_sparse_inner_preprocessing_ignores_future_blocks(real, monkeypatch):
+    from src.tchin.ra import run as rr, warmstart as ws
+
+    cfg, ctx, inp = real
+    cfg = cfg | {"trials": cfg["trials"][:1]}
+    fold = ctx.folds[0]
+    task = rr.real_tasks(ctx)[0]
+    outer_end = rr.bounds(fold, cfg)[0]
+    rows = rr.segment([task], outer_end, cfg).rows[0]
+    cutoff = next(part[0] for part in np.array_split(rows, ws.BLOCKS)[1:]
+                  if (rows + task.h < part[0]).sum() >= ws.MIN_FIT)
+    changed = ctx.frame.copy()
+    changed.loc[changed.index[cutoff:outer_end], inp.rep] = 50.0
+    other = Inputs(changed, ctx.feature_columns, inp.lookback, "cpu")
+
+    fits = []
+
+    def capture(x, y, keep, alphas):
+        if not fits:
+            fits.append(x[keep])
+        return x.new_zeros(x.shape[1], alphas.numel())
+
+    monkeypatch.setattr(ws, "_lasso", capture)
+    first_fits = []
+    for inputs in (inp, other):
+        rr.run_sparse(rr.VARIANTS["R1-sparse"], inputs, [task], fold, cfg)
+        first_fits.append(fits.pop())
+    torch.testing.assert_close(*first_fits, rtol=0, atol=0)
+
+
 # ---------------------------------------------------------------- reduced inputs (approved 2026-12-24)
 
 

@@ -17,6 +17,7 @@ import json
 import sys
 import time
 from dataclasses import dataclass
+from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
@@ -295,12 +296,21 @@ def run_sparse(v: Variant, inp: Inputs, tasks: list[Task], fold: Fold, cfg: dict
     # the distinct (lag basis, pair budget) settings of the common trial list; alpha is chosen inside the training rows, past to future
     grid = list(dict.fromkeys((t["r"], t["budget"]) for t in cfg["trials"]))
 
+    @lru_cache(maxsize=32)
+    def inner_stage(fit_start: int, cutoff: int) -> StageData:
+        return inp.stage(cutoff, fit_start=fit_start)
+
     def solve(seg: Segment, data: StageData, i: int, g: tuple[int, int], rows: np.ndarray):
         pairs = torch.as_tensor(pair_table(v, g[1], g[0], inp, data, seg, tasks[i:i + 1], cfg, [])[0],
                                 device=inp.device)
         x, r = design(data.z, data.u[g[0]], pairs), seg.rows[i]
         y = torch.as_tensor(seg.target[i, r], dtype=x.dtype, device=x.device)
-        b, nz = lasso_cv(data.z[r], data.u[g[0]][r], pairs, y, r, tasks[i].h), data.z.shape[1]
+        def inner_features(cutoff: int) -> tuple[torch.Tensor, torch.Tensor]:
+            inner = inner_stage(window_start(seg.end, cfg), cutoff)
+            return inner.z[r], inner.u[g[0]][r]
+
+        b = lasso_cv(data.z[r], data.u[g[0]][r], pairs, y, r, tasks[i].h, inner_features=inner_features)
+        nz = data.z.shape[1]
         lin = x[rows, :nz] @ b[:nz]
         f = (x[rows, nz:] - x[r, nz:].mean(0)) @ b[nz:]  # b_h centers the products: no terms, no correction
         k = [nz, inp.p * g[0], inp.p * g[0] * (g[0] + 1) // 2, len(pairs) * g[0] ** 2]
