@@ -1,0 +1,45 @@
+label,model,clipped,value,lo_hi,rho
+real,ridge,False,-0.0026402789431935626,"[-0.00876, 0.00153]",
+real,ridge,True,-0.0021457095972272247,"[-0.00706, 0.00158]",
+real,hierarchical,False,-0.004526350355135362,"[-0.0133, 0.00133]",
+real,hierarchical,True,-0.0025712521562663558,"[-0.00818, 0.00139]",
+leadlag,ridge,False,0.20534639402633476,,0.01
+leadlag,ridge,True,0.3016259478719063,,0.01
+leadlag,hierarchical,False,0.44007669912173314,,0.01
+leadlag,hierarchical,True,0.5930083690439257,,0.01
+leadlag,ridge,False,0.3168259743055495,,0.03
+leadlag,ridge,True,0.4498321794447847,,0.03
+leadlag,hierarchical,False,0.6172560888495352,,0.03
+leadlag,hierarchical,True,0.7340755283302783,,0.03
+shock,ridge,False,0.0784365869293016,,0.01
+shock,ridge,True,0.19799399530593315,,0.01
+shock,hierarchical,False,0.5555752796986497,,0.01
+shock,hierarchical,True,0.6943725853407154,,0.01
+shock,ridge,False,0.23151549604534877,,0.03
+shock,ridge,True,0.41697547108581134,,0.03
+shock,hierarchical,False,0.6763170356046097,,0.03
+shock,hierarchical,True,0.8144681361531001,,0.03
+dependence,ridge,False,0.060771309206097086,,0.01
+dependence,ridge,True,0.1129789305207569,,0.01
+dependence,hierarchical,False,0.2929916692772896,,0.01
+dependence,hierarchical,True,0.488626970602901,,0.01
+dependence,ridge,False,0.1684298079282952,,0.03
+dependence,ridge,True,0.31665548412395456,,0.03
+dependence,hierarchical,False,0.7397857892414336,,0.03
+dependence,hierarchical,True,0.7487440315361685,,0.03
+diffuse,ridge,False,0.11075867970970742,,0.01
+diffuse,ridge,True,0.2485779886788363,,0.01
+diffuse,hierarchical,False,0.39866252757187604,,0.01
+diffuse,hierarchical,True,0.5797593290378289,,0.01
+diffuse,ridge,False,0.2673338853532505,,0.03
+diffuse,ridge,True,0.4094751906245225,,0.03
+diffuse,hierarchical,False,0.5134837782798582,,0.03
+diffuse,hierarchical,True,0.7172982486145907,,0.03
+regime,ridge,False,-0.028937476111891375,,0.01
+regime,ridge,True,0.002977395881635437,,0.01
+regime,hierarchical,False,-0.5275435046803783,,0.01
+regime,hierarchical,True,-0.2227899790212927,,0.01
+regime,ridge,False,0.03707455724698987,,0.03
+regime,ridge,True,0.0598570350750159,,0.03
+regime,hierarchical,False,0.09685239198665892,,0.03
+regime,hierarchical,True,0.20066037778266976,,0.03

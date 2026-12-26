@@ -181,3 +181,16 @@ def test_short_list_has_one_group_per_product_and_uses_the_past_only(series):
     moved = {k: np.where(np.arange(1100) > 800, v * 3 + 1, v) for k, v in series.items()}
     b = dictionary(B.build(moved, CFG, STARTS).prim, own)
     np.testing.assert_allclose(a.design(700)[:801], b.design(700)[:801], atol=1e-10)
+
+
+def test_sign_test_ignores_shared_size_and_finds_a_planted_mean():
+    from src.tchin.rb.diagnose import clipped, sign_test
+
+    rng = np.random.default_rng(3)
+    size = np.exp(rng.standard_normal(3000))                     # days on which inputs and errors are large together
+    x, e = rng.standard_normal((3000, 10)) * size[:, None], rng.standard_normal(3000) * size
+    assert sign_test(e, x, rng, 400)["p"] > 0.05
+    assert sign_test(e + 0.5 * x[:, 0], x, rng, 400)["p"] < 0.01
+    late = np.where(np.arange(3000)[:, None] >= 2000, x * 100, x)  # limits come from the training rows only
+    np.testing.assert_array_equal(clipped(x, np.arange(2000))[:2000], clipped(late, np.arange(2000))[:2000])
+    assert np.abs(clipped(late, np.arange(2000))).max() <= np.abs(x[:2000]).max()
