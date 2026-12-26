@@ -1,0 +1,29 @@
+# Does a layered model on top of GARCH-t predict the size of the coming moves of 50 stocks better than GARCH models? No direction is predicted.
+# Fixed on 2026-12-26 with the approval of the user, before any result of this test was computed.
+base: configs/rb_hr_chin.yaml          # data snapshot, windows, panel files. The locked period from 2024-12-19 on is not in it
+panel: {size: 50, min_days: 1000}      # yearly members by past traded value, delisted names included; at least 1000 past returns
+windows: 17                            # 250 days each, 2007-10 .. 2024-12-18; every model refitted before each window
+horizons: [1, 5, 20]
+decision_horizon: 5                    # 1 and 20 are reported only
+target: mean of the squared close-to-close returns of the next h days
+loss: qlike                            # y/f - log(y/f) - 1, y at least 1e-6. Mean over the stocks of a day, then over days
+references: [GARCH-t, GJR-t, EGARCH-t] # (1,1), per stock; EGARCH beyond one day by 1000 simulated paths
+layers:                                # log f = log GARCH-t + intercept + sum of terms, refitted jointly for every layer
+  V1: [range1, range5, range22, fall1, fall5]          # log of high-low variance (1, 5, 22 days) minus log GARCH-t; own falls of 1 and 5 days / GARCH-t sd
+  V2: [market1, market5, market22, sox5, sox22, vix]   # log of the mean high-low variance of the members; Philadelphia semiconductors; VIX known at the close
+  V3: [vix*fall1, vix*fall5, market5*fall1, market5*range5, sox5*range5, vix*range1]
+  V4: stock deviations of the intercept and the V1 terms, shrunk to the shared values
+shared_coefficients: V1, V2, V3        # one coefficient for all stocks
+fit: {loss: qlike, clip: [0.005, 0.995], penalties: [0.001, 0.01, 0.1, 1.0], deviation_penalties: [0.01, 0.1, 1.0, 10.0], inner_days: 250}
+                                       # penalties chosen on the last 250 training days, then refitted on all training rows
+limits: [0.5, 2.0]                     # every forecast of every model stays within 0.5 x lowest .. 2 x highest 22-day variance of the stock's past
+broken_high_low: missing
+bootstrap: {block_days: 20, also: [40, 60]}
+seed: 0
+gates:                                 # 5 days. No change after the result
+  first: {layer: V1, against: each reference, loss_reduction_at_least: 0.01, ci95_above_zero: true}
+  next: {each_layer_against: the layer before, ci95_above_zero: true, stop_at_first_failure: true}
+  halves: the highest layer reached is better than every reference in both halves of the test days
+  samsung: the highest layer reached is not worse than any reference on Samsung alone
+  otherwise: GARCH-t stays
+reported_only: [GARCH-t with one shared level correction (V0), squared correlation of log sizes, coverage and width of the 80% range]

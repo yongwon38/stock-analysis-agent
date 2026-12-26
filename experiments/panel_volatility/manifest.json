@@ -1,0 +1,263 @@
+{
+  "config": {
+    "base": "configs/rb_hr_chin.yaml",
+    "bootstrap": {
+      "also": [
+        40,
+        60
+      ],
+      "block_days": 20
+    },
+    "broken_high_low": "missing",
+    "decision_horizon": 5,
+    "fit": {
+      "clip": [
+        0.005,
+        0.995
+      ],
+      "deviation_penalties": [
+        0.01,
+        0.1,
+        1.0,
+        10.0
+      ],
+      "inner_days": 250,
+      "loss": "qlike",
+      "penalties": [
+        0.001,
+        0.01,
+        0.1,
+        1.0
+      ]
+    },
+    "gates": {
+      "first": {
+        "against": "each reference",
+        "ci95_above_zero": true,
+        "layer": "V1",
+        "loss_reduction_at_least": 0.01
+      },
+      "halves": "the highest layer reached is better than every reference in both halves of the test days",
+      "next": {
+        "ci95_above_zero": true,
+        "each_layer_against": "the layer before",
+        "stop_at_first_failure": true
+      },
+      "otherwise": "GARCH-t stays",
+      "samsung": "the highest layer reached is not worse than any reference on Samsung alone"
+    },
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "layers": {
+      "V1": [
+        "range1",
+        "range5",
+        "range22",
+        "fall1",
+        "fall5"
+      ],
+      "V2": [
+        "market1",
+        "market5",
+        "market22",
+        "sox5",
+        "sox22",
+        "vix"
+      ],
+      "V3": [
+        "vix*fall1",
+        "vix*fall5",
+        "market5*fall1",
+        "market5*range5",
+        "sox5*range5",
+        "vix*range1"
+      ],
+      "V4": "stock deviations of the intercept and the V1 terms, shrunk to the shared values"
+    },
+    "limits": [
+      0.5,
+      2.0
+    ],
+    "loss": "qlike",
+    "panel": {
+      "min_days": 1000,
+      "size": 50
+    },
+    "references": [
+      "GARCH-t",
+      "GJR-t",
+      "EGARCH-t"
+    ],
+    "reported_only": [
+      "GARCH-t with one shared level correction (V0)",
+      "squared correlation of log sizes",
+      "coverage and width of the 80% range"
+    ],
+    "seed": 0,
+    "shared_coefficients": "V1, V2, V3",
+    "target": "mean of the squared close-to-close returns of the next h days",
+    "windows": 17
+  },
+  "config_sha256": "32c4d76d6b0ae69d0b30f9c1dc353f81a4910764e70bd358472a33fbf990e327",
+  "decision": {
+    "V1": {
+      "EGARCH-t": {
+        "hi": 0.08977844789626165,
+        "lo": 0.06572336477831985,
+        "reduction": 0.07725880227930769
+      },
+      "GARCH-t": {
+        "hi": 0.05858502157948639,
+        "lo": 0.03244957966733689,
+        "reduction": 0.04347322213032426
+      },
+      "GJR-t": {
+        "hi": 0.05644555070980922,
+        "lo": 0.036795528191853076,
+        "reduction": 0.04574118129772147
+      }
+    },
+    "V2": {
+      "V1": {
+        "hi": 0.02045580598983004,
+        "lo": 0.0027342652967993117,
+        "reduction": 0.010861534745151408
+      },
+      "tested": true
+    },
+    "V3": {
+      "V2": {
+        "hi": 0.01274412574702792,
+        "lo": 0.0005271486753618505,
+        "reduction": 0.005157145437606283
+      },
+      "tested": true
+    },
+    "V4": {
+      "V3": {
+        "hi": 0.0018285978936723292,
+        "lo": -0.0013360861142546255,
+        "reduction": 0.00032308260231977173
+      },
+      "tested": true
+    },
+    "adopted": "V3",
+    "halves": [
+      {
+        "EGARCH-t": 0.09387281105368836,
+        "GARCH-t": 0.05953261634443297,
+        "GJR-t": 0.06164302815675905
+      },
+      {
+        "EGARCH-t": 0.09057879340685193,
+        "GARCH-t": 0.05815189974715369,
+        "GJR-t": 0.06047432025575108
+      }
+    ],
+    "reached": "V3",
+    "samsung": {
+      "EGARCH-t": {
+        "hi": 0.0767448243979471,
+        "lo": -0.0158873645706014,
+        "reduction": 0.028296978264523338
+      },
+      "GARCH-t": {
+        "hi": 0.09845993908869755,
+        "lo": -0.0019769905712335063,
+        "reduction": 0.04441972902323332
+      },
+      "GJR-t": {
+        "hi": 0.08273596973270839,
+        "lo": -0.010184757178726245,
+        "reduction": 0.03391597331116187
+      }
+    }
+  },
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "first_day": "2007-10-05",
+  "git_changed": [
+    "?? configs/panel_volatility.yaml",
+    "?? experiments/panel_volatility/",
+    "?? src/tchin/rb/panel_volatility.py",
+    "?? tests/unit/tchin/test_panel_volatility.py"
+  ],
+  "git_commit": "5807067f56b5e4f9f08cfef3e52041fbde636180",
+  "git_dirty": true,
+  "last_day": "2024-12-17",
+  "other_block_lengths": {
+    "40": {
+      "V1": {
+        "hi": 0.05950312832018112,
+        "lo": 0.03126047370254526,
+        "reduction": 0.04347322213032426
+      },
+      "V2": {
+        "hi": 0.07955416078004837,
+        "lo": 0.0349887251745831,
+        "reduction": 0.053862570962823465
+      },
+      "V3": {
+        "hi": 0.09073068980537541,
+        "lo": 0.036516710437565825,
+        "reduction": 0.058741939288331074
+      },
+      "V4": {
+        "hi": 0.09120457264988917,
+        "lo": 0.036553036417788516,
+        "reduction": 0.059046043392040275
+      }
+    },
+    "60": {
+      "V1": {
+        "hi": 0.05998417386022803,
+        "lo": 0.03121617243239856,
+        "reduction": 0.04347322213032426
+      },
+      "V2": {
+        "hi": 0.08001531619434926,
+        "lo": 0.03478823941166212,
+        "reduction": 0.053862570962823465
+      },
+      "V3": {
+        "hi": 0.09169436544844377,
+        "lo": 0.03666082039899193,
+        "reduction": 0.058741939288331074
+      },
+      "V4": {
+        "hi": 0.09247680316945105,
+        "lo": 0.03677221517063998,
+        "reduction": 0.059046043392040275
+      }
+    }
+  },
+  "scope": "development days only; the locked period P is not used",
+  "seconds": 136.49519149999833,
+  "snapshot_sha256": "b27ccd6704bf533b063e98d228f4ec6086a53cecd5a92a10eef1110a3fb4a2be",
+  "symbols": 162,
+  "written_at": "2026-12-26T12:24:25+00:00"
+}
