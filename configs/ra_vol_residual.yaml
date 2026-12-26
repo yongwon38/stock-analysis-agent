@@ -1,0 +1,40 @@
+# Does learning on volatility-standardized residuals help RA-TCHIN (13 groups) find weak lagged products?
+# Fixed on 2026-12-26 with the approval of the user, before any result of this test was computed.
+# Development days only; the locked period from 2024-12-19 on is not used.
+inputs: configs/ra_tchin_g13.yaml      # same 16 series, 14 candidate pairs, lag bases, selection rows and calibration rule
+models:
+  R0: linear model, unchanged, all training days
+  R0-W: R0 fitted and selected with weights 1 / sd^2
+  B0: R0 + lasso on its out-of-fold residual (own lags, lag x lag, candidate pairs)
+  B1: as B0, weights 1 / sd^2; the correction stays in return units
+  B2: as B0, target residual / sd; the correction is multiplied by min(sd, largest sd of the training days)
+sd:                                    # expected sd of the next h days, made only from the past of each day
+  model: HAR on Samsung's own high-low variance (1, 5, 22 days), QLIKE
+  first: 500                           # days before are not used by R0-W, B0, B1, B2
+  refit_every: 250
+  penalty: 0.001
+  limits: [0.5, 2.0]                   # x lowest / highest 22-day variance of the past
+synthetic:
+  noise: real next-day returns, one random sign per day (keeps size and volatility, removes every real mean signal)
+  windows: [0, 4, 8, 12, 16]
+  seeds: [1, 2, 3, 4, 5]               # approved for the synthetic part only; real data keeps one seed
+  signals: [[sox, usd_krw], [kospi, vix], [samsung, sox]]   # product of the 5-day terms
+  strength: [0.01, 0.03]
+  size: [constant, proportional]       # proportional: x trailing 60-day sd of returns (not HAR)
+  null_labels: 1                       # 3 x 2 x 2 + 1 = 13 labels per seed
+  recovery: 1 - sum((s - f)^2) / sum(s^2), f = uncalibrated correction on top of R0, pooled over the windows of a label
+  gates:                               # each of B1, B2 on its own. No change after the result
+    finds: {strength: 0.01, over_B0_at_least: 0.10, seeds_positive: 4}
+    quiet: {variance_of_correction_at_most: 0.0005}
+    harmless: {over_B0_at_least: -0.05, for: every size x strength}
+  next: both fail -> stop. Both pass -> the one with the higher recovery at strength 0.01 is the candidate
+real:
+  windows: 17
+  decision_horizon: 1
+  horizons: [1, 5]                     # 5 is reported only
+  width: HAR of experiments/ra_har for every model
+  block_days: 20
+  confirmed: {nll_ci95_above_zero_against: [R0, R0-W], r2_above: [R0, R0-W, B0], better_windows_than_R0: 9}
+  promising: r2 and NLL better than R0, R0-W and B0, intervals include zero
+  otherwise: stop
+  reported_only: [5 days, precision with actual shares, money at cost 0 and 0.15%, without crisis and COVID windows, GARCH-t instead of HAR as sd]

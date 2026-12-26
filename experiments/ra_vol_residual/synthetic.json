@@ -1,0 +1,174 @@
+{
+  "code_sha256": "482002405f4e7d11d03ac707c0065ddab89330f46fc70e66fd173184a6534158",
+  "config": {
+    "inputs": "configs/ra_tchin_g13.yaml",
+    "models": {
+      "B0": "R0 + lasso on its out-of-fold residual (own lags, lag x lag, candidate pairs)",
+      "B1": "as B0, weights 1 / sd^2; the correction stays in return units",
+      "B2": "as B0, target residual / sd; the correction is multiplied by min(sd, largest sd of the training days)",
+      "R0": "linear model, unchanged, all training days",
+      "R0-W": "R0 fitted and selected with weights 1 / sd^2"
+    },
+    "real": {
+      "block_days": 20,
+      "confirmed": {
+        "better_windows_than_R0": 9,
+        "nll_ci95_above_zero_against": [
+          "R0",
+          "R0-W"
+        ],
+        "r2_above": [
+          "R0",
+          "R0-W",
+          "B0"
+        ]
+      },
+      "decision_horizon": 1,
+      "horizons": [
+        1,
+        5
+      ],
+      "otherwise": "stop",
+      "promising": "r2 and NLL better than R0, R0-W and B0, intervals include zero",
+      "reported_only": [
+        "5 days",
+        "precision with actual shares",
+        "money at cost 0 and 0.15%",
+        "without crisis and COVID windows",
+        "GARCH-t instead of HAR as sd"
+      ],
+      "width": "HAR of experiments/ra_har for every model",
+      "windows": 17
+    },
+    "sd": {
+      "first": 500,
+      "limits": [
+        0.5,
+        2.0
+      ],
+      "model": "HAR on Samsung's own high-low variance (1, 5, 22 days), QLIKE",
+      "penalty": 0.001,
+      "refit_every": 250
+    },
+    "synthetic": {
+      "gates": {
+        "finds": {
+          "over_B0_at_least": 0.1,
+          "seeds_positive": 4,
+          "strength": 0.01
+        },
+        "harmless": {
+          "for": "every size x strength",
+          "over_B0_at_least": -0.05
+        },
+        "quiet": {
+          "variance_of_correction_at_most": 0.0005
+        }
+      },
+      "next": "both fail -> stop. Both pass -> the one with the higher recovery at strength 0.01 is the candidate",
+      "noise": "real next-day returns, one random sign per day (keeps size and volatility, removes every real mean signal)",
+      "null_labels": 1,
+      "recovery": "1 - sum((s - f)^2) / sum(s^2), f = uncalibrated correction on top of R0, pooled over the windows of a label",
+      "seeds": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "signals": [
+        [
+          "sox",
+          "usd_krw"
+        ],
+        [
+          "kospi",
+          "vix"
+        ],
+        [
+          "samsung",
+          "sox"
+        ]
+      ],
+      "size": [
+        "constant",
+        "proportional"
+      ],
+      "strength": [
+        0.01,
+        0.03
+      ],
+      "windows": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    }
+  },
+  "config_sha256": "a962281de7f38374108872a5ebc7877880925f6b7d692d9ee476d4505063db77",
+  "decision": {
+    "B1": {
+      "finds": false,
+      "harmless": true,
+      "is_quiet": true,
+      "over_B0": 0.025394147423128434,
+      "passed": false,
+      "quiet": 6.132751653367582e-05,
+      "quiet_B0": 0.00038878216870616146,
+      "recovery": 0.12567809192777046,
+      "recovery_B0": 0.10028394450464202,
+      "seeds_positive": 3,
+      "worst_cell_over_B0": -0.03272208958343205
+    },
+    "B2": {
+      "finds": false,
+      "harmless": true,
+      "is_quiet": true,
+      "over_B0": 0.04022521349697692,
+      "passed": false,
+      "quiet": 0.0001183702319272556,
+      "quiet_B0": 0.00038878216870616146,
+      "recovery": 0.14050915800161895,
+      "recovery_B0": 0.10028394450464202,
+      "seeds_positive": 3,
+      "worst_cell_over_B0": 0.026699012787796406
+    },
+    "candidate": null
+  },
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    "?? configs/ra_vol_residual.yaml",
+    "?? experiments/ra_vol_residual/",
+    "?? src/tchin/rb/vol_residual.py",
+    "?? tests/unit/tchin/test_vol_residual.py"
+  ],
+  "git_commit": "1ee831a2a49c60f05257c8d1097ee3eac1d59409",
+  "git_dirty": true,
+  "scope": "development days only; the locked period P is not used",
+  "seconds": 1019.8922023773193,
+  "written_at": "2026-12-26T14:52:21+00:00"
+}
