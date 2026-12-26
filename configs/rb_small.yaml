@@ -1,0 +1,14 @@
+# Hierarchical Bayesian products on a short fixed list. Written on 2026-12-26 before any result of this list was computed.
+# The 60-product results on the same windows were already known. The list therefore comes from sentences of the spec only,
+# not from those results: lags where the spec names them, otherwise the latest value; momentum is the 5-day return.
+base: configs/rb_hr_chin.yaml     # blocks, selection, calibration, prior scale, sampler, seed and trading rule are unchanged
+products:                         # [a, token, b, [token]]; l = rows ago, w = cumulative window, x = level
+  - [nvda, l1, usd_krw, [l5]]            # §7 lead-lag
+  - [shock_nvda, l0, usd_krw, [l0]]      # §3.4 shock x FX
+  - [sox, l0, rel_ss_kospi, [l0]]        # §3.2 SOX x relative return of Samsung
+  - [own_vol, x, hynix, [l0]]            # §3.2 SK hynix x Samsung volatility
+  - [vix_level, x, samsung, [w5]]        # §3.2 market volatility x target momentum
+  - [usd_krw, l0, wti, [l0]]             # §3.2 FX x oil
+  - [drho_ss_sox, x, samsung, [w5]]      # §7 relation change x return
+primary: {target: CC, model: small-hier, against: R0}   # adopted only if the lower end of the 95% interval of the added R2 is above 0
+controls: [small-ridge, small-mode, hier-60]            # same list with ridge; plug-in scales; the earlier 60 products

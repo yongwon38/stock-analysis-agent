@@ -1,0 +1,135 @@
+{
+  "base_config_sha256": "ec27ecdf9d8717bacbb787c3559ef503d831c9b1cec95796d7e0aeca494153f7",
+  "code_sha256": {
+    "src/tchin/rb/__init__.py": "a8895d7962e6af06b154e60c5dad4e1dd3603dce2d754804e79247a6a311cf36",
+    "src/tchin/rb/bank.py": "ec00724485190580c69c4fff93001b2fbae7b6048337d7a6821fa7dede3ae61b",
+    "src/tchin/rb/bayes.py": "a51b2914b39f3415d9d99d93541ede0b08cd91a9896f8dcbc39567dfde094130",
+    "src/tchin/rb/evaluate.py": "b2483fd3741c6ca88678c5a13770815c9ef84e225e355c4d66c25406d4ffb55e",
+    "src/tchin/rb/pairs.py": "0c253878afdbc25bd76ba9f2fe04de500b5eab6bc6c6d66d66b6da8494cf36a7",
+    "src/tchin/rb/small.py": "8581ccc11b6bc297b26055d1efc55277ebcce782030a31215c8ec5ef1f2c5fc3",
+    "src/tchin/rb/stages.py": "dd2aedff31139ec42ef08ec1c9c72ff650905d32daeba3549923d538f14e3765",
+    "src/tchin/rb/synthetic.py": "11d9efc3db3257bb0848e34675d775a77882b5fb55dac027389c1610ca5578f2",
+    "src/tchin/rb/transfer.py": "28a28da999256f1a5d05023458ed653566869a4e56b8cc074bb57bb17cca7297"
+  },
+  "config": {
+    "base": "configs/rb_hr_chin.yaml",
+    "controls": [
+      "small-ridge",
+      "small-mode",
+      "hier-60"
+    ],
+    "primary": {
+      "against": "R0",
+      "model": "small-hier",
+      "target": "CC"
+    },
+    "products": [
+      [
+        "nvda",
+        "l1",
+        "usd_krw",
+        [
+          "l5"
+        ]
+      ],
+      [
+        "shock_nvda",
+        "l0",
+        "usd_krw",
+        [
+          "l0"
+        ]
+      ],
+      [
+        "sox",
+        "l0",
+        "rel_ss_kospi",
+        [
+          "l0"
+        ]
+      ],
+      [
+        "own_vol",
+        "x",
+        "hynix",
+        [
+          "l0"
+        ]
+      ],
+      [
+        "vix_level",
+        "x",
+        "samsung",
+        [
+          "w5"
+        ]
+      ],
+      [
+        "usd_krw",
+        "l0",
+        "wti",
+        [
+          "l0"
+        ]
+      ],
+      [
+        "drho_ss_sox",
+        "x",
+        "samsung",
+        [
+          "w5"
+        ]
+      ]
+    ]
+  },
+  "config_sha256": "d2af5a54ef037b24e097b1043dd0cb4bbb6122b94220ee02b91053956742b95a",
+  "decision": {
+    "adopted": false,
+    "against": "R0",
+    "hi": 0.0008664286003246547,
+    "lo": -0.006561249303449393,
+    "model": "small-hier",
+    "n": 4245,
+    "p": 0.28525618963646215,
+    "r2_added": -0.0022790038046764066,
+    "target": "CC"
+  },
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    " M src/tchin/rb/__init__.py",
+    " M tests/unit/tchin/test_rb.py",
+    "?? configs/rb_small.yaml",
+    "?? experiments/rb_small/",
+    "?? src/tchin/rb/small.py"
+  ],
+  "git_commit": "58a051419cd97b1b4fe951d45d3820667d770fed",
+  "git_dirty": true,
+  "scope": "development windows only; the locked period P is not used",
+  "seconds": 166.36787430002005,
+  "seed": 0,
+  "snapshot_sha256": "b27ccd6704bf533b063e98d228f4ec6086a53cecd5a92a10eef1110a3fb4a2be",
+  "worst_rhat": 1.0851089902315803,
+  "written_at": "2026-12-26T02:08:58+00:00"
+}

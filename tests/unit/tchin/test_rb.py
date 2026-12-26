@@ -169,3 +169,15 @@ def test_family_choice_ignores_unknown_losses(real):
 
 def test_locked_period_is_not_loaded(real):
     assert str(real[1].dates[-1].date()) == "2024-12-18"
+
+
+def test_short_list_has_one_group_per_product_and_uses_the_past_only(series):
+    from src.tchin.rb.small import CONFIG, dictionary
+
+    own = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))["products"]
+    a = dictionary(B.build(series, CFG, STARTS).prim, own)
+    assert 5 <= len(a.names) - 1 <= 10 and len(set(a.group)) == len(a.names) and a.diff.shape == (0, len(a.names))
+    np.testing.assert_array_equal(bayes.shape(a.diff, 1.0), np.eye(len(a.names)))
+    moved = {k: np.where(np.arange(1100) > 800, v * 3 + 1, v) for k, v in series.items()}
+    b = dictionary(B.build(moved, CFG, STARTS).prim, own)
+    np.testing.assert_allclose(a.design(700)[:801], b.design(700)[:801], atol=1e-10)
