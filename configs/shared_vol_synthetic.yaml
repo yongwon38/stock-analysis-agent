@@ -1,0 +1,32 @@
+# Does learning on volatility-standardized residuals (B2) repair the shared 50-stock hierarchy? Planted signals only.
+# Fixed on 2026-12-27 with the approval of the user, before any result of this test was computed.
+# SECOND ATTEMPT at this structure: configs/shared_pairs_synthetic.yaml failed on 2026-12-26 and said "no second try". This is a new hypothesis
+# aimed at the cause found there (noise that grows with the inputs), with new noise draws and no gate lowered. Reports must say so.
+base: configs/shared_pairs_synthetic.yaml   # panel, windows, products, priors, sampler, day weight, max_rhat: unchanged
+seeds: [6, 7, 8, 9, 10]
+labels:                                # 22 per seed
+  as_before: 16                        # the planted cells of the base file
+  proportional: {signals: [leadlag, shock, dependence], strength: 0.01, sharing: similar, by: trailing 60-day sd of the stock's own movement}
+  null_labels: 3                              # separate draws of the day signs
+models:
+  S2: shared hierarchy, target residual / sd, correction x min(sd, largest sd of the stock's training days)   # judged
+  S0: shared hierarchy unchanged, on the null labels and the in-list signals at 1% (30 labels)
+  P2: one coefficient for all stocks, with B2
+  P0: one coefficient for all stocks
+  alone: Samsung alone
+  alone_B2: Samsung alone with B2
+sd:
+  model: "log f = b0 + b1 log HL(1) + b5 log HL(5) + b22 log HL(22), one set of coefficients for the 50 stocks, QLIKE"
+  target: squared next-day own movement (the noise the signals are planted in; its random sign has no effect)
+  refit: at every block start of the grid, on labels that ended before it; used for the 250 days that follow
+  penalty: 0.001
+  clip: [0.005, 0.995]
+  limits: [0.5, 2.0]                   # x lowest / highest 22-day variance of the stock's past (250 days needed, else of all stocks: 0.5% and 99.5%)
+gates:                                 # Samsung, S2, all six must hold. No change after the result
+  finds: {strength: 0.01, sharing: similar, signals: in_list, at_least: 0.5}
+  sharing_helps: {minus: alone, at_least: 0.10, seeds_positive: 4}
+  quiet: {variance_of_correction_at_most: 0.0005}
+  harmless: {samsung_only_minus_alone_at_least: -0.10, other_shape_at_least: -0.05}
+  proportional: {at_least: 0.5}
+  not_worse_than_simple: {minus: P2, over: every label with a signal, at_least: 0.0}
+after: {all_pass: rules for the real 50 stocks are written and approved separately, any_fails: this hierarchy ends and is not repaired again}

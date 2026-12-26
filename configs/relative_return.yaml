@@ -1,0 +1,57 @@
+# Relative 20-day returns of 50 Korean stocks with the HR-CHIN panel structure (research evaluation, stage S0, no orders).
+# Written on 2026-12-27 before any result of this target. The structure of the model is unchanged (common + shrunken stock
+# deviations, then signed pairs on what is left); the target, the inputs and the judgement are new. Approved by the user 2026-12-27.
+# Already known: the earlier picking test on absolute returns did not pass (docs/research/s0/hr_chin_pick_results.md), its
+# 20-day forecasts ranked stocks slightly the wrong way round, and one-year winners looked best among the simple rules.
+# The same development windows were therefore seen before: a pass makes a candidate, not an adopted model.
+panel_config: configs/hr_chin.yaml     # snapshot, block grid, selection (se1), calibration, seed 0
+raw: data/raw/panel_v2                 # prices with the holes filled (docs/research/s0/data_checks.md §5)
+clean: data/clean/panel_v2
+universe: {size: 50, min_history: 120} # members of each year by PAST traded value; delisted stocks stay until their last trade
+window: test 2007-10-05 to 2024-12-18; the locked period P is never read
+
+target:
+  hold: 20                             # bought at the open of t+1, sold at the open of t+21
+  definition: (stock return - mean of the members that day) / cross-sectional standard deviation that day
+  clip: 3.0                            # training and model selection only; portfolios use the real returns
+  purge: 21                            # a label is used only when day t+21 lies before the block
+  delisted: last traded price
+  dividends: not included
+
+inputs:                                # past closes and volumes up to day t, as ranks among the members, -1 to 1; missing = 0
+  stock: [ret_5, ret_20, mom_6, mom_12, vol_60, value_change, high_250, range_20, liquidity]
+  # mom_6 and mom_12: 126 and 252 days without the last 21. value_change: traded value of 20 over 120 days.
+  # high_250: price over its 250-day high. range_20: place between the 20-day low and high. liquidity: 60-day traded value.
+  market: [kospi, vix_level, usd_krw, sox, ust_2y10y, dxy]   # 5-day window of the group, standardized on rows before the block
+  market_clip: 3.0
+  pairs: every stock input x every market input (54)         # a market input alone is the same for all stocks and cannot rank
+
+models:
+  CHIN: common ridge + shrunken stock deviations, then ridge on the 54 signed pairs of the residual   # judged
+  main: the first stage of CHIN alone                                                                 # reported
+  linear: one common ridge on the 9 stock inputs, no pairs                                            # comparator
+  lgbm: gradient boosting on the 9 stock and 6 market inputs                                          # comparator
+  momentum: mom_12, no training                                                                       # comparator
+lgbm: {n_estimators: 200, learning_rate: 0.05, num_leaves: 31, min_child_samples: 500, subsample: 0.8, subsample_freq: 1,
+       colsample_bytree: 0.8, reg_lambda: 1.0}               # one fixed setting, no tuning
+no_signal: when calibration sets every correction of a block to zero, the model holds all members equally
+
+portfolio:
+  picks: 10
+  rule: tranche                        # 20 equal parts, one renewed each day and kept 20 days; the holding time of the target
+  other_rule: buffer                   # reported only: sell when a stock leaves the best 20
+  buffer: 2
+  costs_per_side: [0.0, 0.0015, 0.003] # 0.0015 is judged
+  judged_cost: 0.0015
+  min_priced_share: 0.9
+  tax: not included (user instruction 2026-12-23)
+
+judgement:                             # CHIN, tranche, 10 picks, 0.15% per side; all four are needed
+  beats_equal_weight: 95% date-block bootstrap interval (20 days) of the log return over the 50 stocks above zero
+  beats_comparators: higher mean log return than momentum, linear and lgbm under the same rule and cost
+  recent_half: log return over the 50 stocks above zero in the last 9 of the 17 windows
+  real_profit: final value above the 10,000,000 KRW at the start
+report: [daily rank correlation, top minus bottom 20%, blocks of 60 and 250 days, buffer rule, other costs, Samsung held]
+after: >
+  All four hold -> a candidate that must be confirmed by forecasts stored day by day from then on. Any fails -> stop; inputs, holding time,
+  number of picks and settings are not changed afterwards to make it pass.

@@ -1,0 +1,331 @@
+{
+  "against": {
+    "lgbm": {
+      "interval": [
+        -0.03140393403683407,
+        0.06120922189990879
+      ],
+      "per_year": 0.014302278047808665
+    },
+    "linear": {
+      "interval": [
+        -0.04567431423945723,
+        0.06641296488329387
+      ],
+      "per_year": 0.010012324833067061
+    },
+    "main": {
+      "interval": [
+        -0.006658477420206422,
+        0.0575061472775353
+      ],
+      "per_year": 0.024562976291889877
+    },
+    "momentum": {
+      "interval": [
+        -0.06885155338280415,
+        0.0776608545785709
+      ],
+      "per_year": 0.0035943389612164735
+    }
+  },
+  "choice": {
+    "linear": [
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ],
+    "main": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      8,
+      8,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "pairs": [
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+    ]
+  },
+  "code_sha256": {
+    "src/tchin/evaluation/portfolio.py": "0d38b2a3664d182e7ec1197a7d37ce8f266231459c212c795ded020cab9444f2",
+    "src/tchin/hr/core.py": "79f9ba20c480c00c8901c39c11f4c65b875fb893ebac3ef265c8dd2e224640e3",
+    "src/tchin/hr/panel.py": "fe3b3837566eb587b5468734df34b3093e892ac14207f94af5769298eb62de52",
+    "src/tchin/hr/pick.py": "1dccc51849f31be3a7f84ef9ebd173bb6fa0d3b6f5e1153862d690a11810ce2c",
+    "src/tchin/hr/relative.py": "7f08fcf9f28d51759a24d3451a0235781ea8f2f181b15cb7bea29177ce1c9cfb"
+  },
+  "config": {
+    "after": "All four hold -> a candidate that must be confirmed by forecasts stored day by day from then on. Any fails -> stop; inputs, holding time, number of picks and settings are not changed afterwards to make it pass.\n",
+    "clean": "data/clean/panel_v2",
+    "inputs": {
+      "market": [
+        "kospi",
+        "vix_level",
+        "usd_krw",
+        "sox",
+        "ust_2y10y",
+        "dxy"
+      ],
+      "market_clip": 3.0,
+      "pairs": "every stock input x every market input (54)",
+      "stock": [
+        "ret_5",
+        "ret_20",
+        "mom_6",
+        "mom_12",
+        "vol_60",
+        "value_change",
+        "high_250",
+        "range_20",
+        "liquidity"
+      ]
+    },
+    "judgement": {
+      "beats_comparators": "higher mean log return than momentum, linear and lgbm under the same rule and cost",
+      "beats_equal_weight": "95% date-block bootstrap interval (20 days) of the log return over the 50 stocks above zero",
+      "real_profit": "final value above the 10,000,000 KRW at the start",
+      "recent_half": "log return over the 50 stocks above zero in the last 9 of the 17 windows"
+    },
+    "lgbm": {
+      "colsample_bytree": 0.8,
+      "learning_rate": 0.05,
+      "min_child_samples": 500,
+      "n_estimators": 200,
+      "num_leaves": 31,
+      "reg_lambda": 1.0,
+      "subsample": 0.8,
+      "subsample_freq": 1
+    },
+    "models": {
+      "CHIN": "common ridge + shrunken stock deviations, then ridge on the 54 signed pairs of the residual",
+      "lgbm": "gradient boosting on the 9 stock and 6 market inputs",
+      "linear": "one common ridge on the 9 stock inputs, no pairs",
+      "main": "the first stage of CHIN alone",
+      "momentum": "mom_12, no training"
+    },
+    "no_signal": "when calibration sets every correction of a block to zero, the model holds all members equally",
+    "panel_config": "configs/hr_chin.yaml",
+    "portfolio": {
+      "buffer": 2,
+      "costs_per_side": [
+        0.0,
+        0.0015,
+        0.003
+      ],
+      "judged_cost": 0.0015,
+      "min_priced_share": 0.9,
+      "other_rule": "buffer",
+      "picks": 10,
+      "rule": "tranche",
+      "tax": "not included (user instruction 2026-12-23)"
+    },
+    "raw": "data/raw/panel_v2",
+    "report": [
+      "daily rank correlation",
+      "top minus bottom 20%",
+      "blocks of 60 and 250 days",
+      "buffer rule",
+      "other costs",
+      "Samsung held"
+    ],
+    "target": {
+      "clip": 3.0,
+      "definition": "(stock return - mean of the members that day) / cross-sectional standard deviation that day",
+      "delisted": "last traded price",
+      "dividends": "not included",
+      "hold": 20,
+      "purge": 21
+    },
+    "universe": {
+      "min_history": 120,
+      "size": 50
+    },
+    "window": "test 2007-10-05 to 2024-12-18; the locked period P is never read"
+  },
+  "config_sha256": "750e735fdac0d523c64e43a2eeea82d0042f01a506d33537a7ef209ba6e8254b",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "first": "2007-10-05",
+  "git_changed": [
+    "?? configs/relative_return.yaml",
+    "?? configs/shared_vol_synthetic.yaml",
+    "?? experiments/relative_return/",
+    "?? src/tchin/hr/relative.py",
+    "?? src/tchin/rb/shared_vol.py",
+    "?? tests/unit/tchin/test_relative.py",
+    "?? tests/unit/tchin/test_shared_vol.py"
+  ],
+  "git_commit": "ad36f69ca6c18719cba9ad7421ce4cf607c754a2",
+  "git_dirty": true,
+  "lam": {
+    "linear": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.9796,
+      0.895,
+      0.9476,
+      0.4033,
+      0.194,
+      0.1693,
+      0.3362,
+      0.2377,
+      0.3967,
+      0.7752,
+      1.0,
+      1.0,
+      0.7096,
+      0.0,
+      0.0,
+      0.8789,
+      1.0,
+      1.0
+    ],
+    "main": [
+      0.0,
+      0.0,
+      0.0,
+      0.1003,
+      0.1477,
+      0.0801,
+      0.3278,
+      0.3138,
+      0.427,
+      0.2643,
+      0.0832,
+      0.1549,
+      0.1191,
+      0.2558,
+      0.3451,
+      0.2991,
+      0.2125,
+      0.0753,
+      0.256,
+      0.1644,
+      0.123,
+      0.3009
+    ],
+    "pairs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.4376,
+      0.4147,
+      0.7302,
+      0.6013,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      0.5105,
+      0.78,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "last": "2024-12-18",
+  "p_start": "2024-12-19",
+  "ranks_sha256": "3d980113b1baab5e1c81409af5abf07dd47b9e06f270d71d222d49f9e13feca7",
+  "scope": "development windows only; the locked period P is not used",
+  "seconds": {
+    "lgbm": 9.528172399965115,
+    "linear": 1.2338388999924064,
+    "main": 4.36111230001552,
+    "pairs": 9.948577300005127
+  },
+  "seed": 0,
+  "stocks": 224,
+  "verdict": {
+    "beats_comparators": true,
+    "beats_equal_weight": true,
+    "passes": false,
+    "real_profit": false,
+    "recent_half": true
+  },
+  "written_at": "2026-12-26T17:33:57+00:00"
+}
