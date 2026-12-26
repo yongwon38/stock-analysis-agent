@@ -1,0 +1,40 @@
+# Can many stocks together find a weak product that Samsung alone cannot? Planted signals only.
+# Fixed on 2026-12-26 with the approval of the user, before any result of this test was computed.
+base: configs/rb_hr_chin.yaml
+panel: {root: data/clean/panel_v2, size: 50, min_rows: 500}   # yearly members by past traded value, delisted names included
+# Clarified on 2026-12-26 before any result: only 497 usable days exist before window 0, so no stock could reach 500 there and the run stopped.
+# Where fewer than min_rows days exist, a stock needs all of them. The other windows are as approved; results without window 0 are reported too.
+windows: [0, 4, 8, 12, 16]             # test windows, as in the RB specification
+seeds: [1, 2, 3, 4, 5]                 # this test only (user, 2026-12-26); real data keeps one seed
+base_forecast: R0                      # refitted on every planted label; products are fitted to what it leaves
+products: {drop: [hynix, rel_ss_skh], clip: [0.005, 0.995]}   # limits from the training rows, before and after multiplying
+noise: day_sign                        # real returns without market and sector factor, one random sign per day for all stocks:
+                                       # keeps fat tails, volatility and same-day dependence, removes every real mean signal
+strength: [0.005, 0.01]                # share of the variance of a stock's own movement
+signals:
+  in_list: [leadlag, shock, dependence]              # products the model has
+  other_shape: [leadlag_off, threshold, regime]      # lags outside the list; works only beyond one sd of both inputs; sign flips with market volatility
+sharing:
+  similar: {sd: 0.5}                   # main: coefficient of a stock = common x (1 + 0.5 normal); all signals, both strengths
+                                       # Samsung carries exactly the stated strength and lies one sd from the common value (common = Samsung / (1 +- 0.5),
+                                       # sign drawn per label), so it does not sit at the centre that favours sharing
+  semiconductor_only: {signals: [leadlag, dependence], strength: 0.01}
+  samsung_only: {signals: [leadlag, dependence], strength: 0.01}
+null_labels: 1                         # per seed. 12 + 4 + 1 = 17 labels x 5 seeds = 85
+models:
+  shared: {levels: [all, semiconductor_or_not, stock], tau: one per pair for all stocks, sigma_tau: 0.02, chains: 16, steps: 300, burn: 100, leapfrog: 8,
+           spread: 1.0}               # half-normal scale of the sector and stock spread, relative to tau; both are estimated
+    # Computation only, changed on 2026-12-26 before seeds 1-5 were run: the first sampler (random walk, 1000 steps) did not converge in a trial with
+    # seed 99 (rhat 1.6-5.8). Hamiltonian Monte Carlo with 300 steps gives rhat 1.01-1.03 and the means of a run five times as long within 0.3%.
+    # Recovery was not looked at. Model, priors, signals and gates are as approved.
+  samsung_alone: the hierarchical model of RB-HR-CHIN with clipped products
+  pooled_ridge: one coefficient for all stocks, penalty 3.0
+day_weight: kish                       # n / (1 + (n - 1) r), r = same-day correlation of the residuals on training days
+calibration: none                      # estimation alone is measured; the later switch cannot hide a failure
+recovery: 1 - sum((s - f)^2) / sum(s^2)   # s: planted signal, f: correction. No label noise in the measure. 0 = nothing found, below 0 = harmful
+gates:                                 # Samsung, mean over signals and seeds; all four must hold. No change and no second try after the result
+  finds: {strength: 0.01, sharing: similar, signals: in_list, at_least: 0.5}
+  sharing_helps: {same_cells_as: finds, minus: samsung_alone, at_least: 0.10, seeds_positive: 4}
+  quiet: {label: null, variance_of_correction_at_most: 0.0005}
+  harmless: {samsung_only_minus_samsung_alone_at_least: -0.10, other_shape_at_least: -0.05}
+max_rhat: 1.1                          # else the sampler of that block runs once more with twice the steps

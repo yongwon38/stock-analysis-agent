@@ -1,0 +1,279 @@
+{
+ "all windows": {
+  "shared": {
+   "values": {
+    "finds": 0.5678721023067603,
+    "sharing_helps": 0.2617244365980035,
+    "seeds_positive": 5,
+    "quiet": 0.004613254890765157,
+    "samsung_only_minus_alone": -0.367481129901712,
+    "other_shape": 0.0690831751515541
+   },
+   "passed": {
+    "finds": true,
+    "sharing_helps": true,
+    "quiet": false,
+    "harmless": false
+   },
+   "all_passed": false
+  },
+  "pooled_ridge": {
+   "finds": 0.5855783155315772,
+   "sharing_helps": 0.2794306498228203,
+   "seeds_positive": 5,
+   "quiet": 0.0001536968852803821,
+   "samsung_only_minus_alone": -0.27324267581506645,
+   "other_shape": 0.24471608022853697
+  },
+  "samsung_alone": {
+   "finds": 0.30614766570875696,
+   "sharing_helps": 0.0,
+   "seeds_positive": 0,
+   "quiet": 0.0026374307010003594,
+   "samsung_only_minus_alone": 0.0,
+   "other_shape": -0.08432284379850397
+  }
+ },
+ "without window 0": {
+  "shared": {
+   "values": {
+    "finds": 0.500868293704245,
+    "sharing_helps": 0.10219765844004065,
+    "seeds_positive": 3,
+    "quiet": 0.006017581620575361,
+    "samsung_only_minus_alone": -0.5000510305759127,
+    "other_shape": 0.021459738346495092
+   },
+   "passed": {
+    "finds": true,
+    "sharing_helps": false,
+    "quiet": false,
+    "harmless": false
+   },
+   "all_passed": false
+  },
+  "pooled_ridge": {
+   "finds": 0.6077038399429403,
+   "sharing_helps": 0.20903320467873576,
+   "seeds_positive": 5,
+   "quiet": 7.520685212814798e-05,
+   "samsung_only_minus_alone": -0.3633616332465673,
+   "other_shape": 0.2538102213971533
+  },
+  "samsung_alone": {
+   "finds": 0.3986706352642043,
+   "sharing_helps": 0.0,
+   "seeds_positive": 0,
+   "quiet": 0.003141981364894139,
+   "samsung_only_minus_alone": 0.0,
+   "other_shape": -0.11362406888619594
+  }
+ },
+ "window 0": {
+  "shared": {
+   "values": {
+    "finds": 0.7309223365256786,
+    "sharing_helps": 0.6640325850569383,
+    "seeds_positive": 5,
+    "quiet": 0.0010722433974306533,
+    "samsung_only_minus_alone": -0.08193084253415782,
+    "other_shape": 0.16101972462595687
+   },
+   "passed": {
+    "finds": true,
+    "sharing_helps": true,
+    "quiet": false,
+    "harmless": true
+   },
+   "all_passed": false
+  },
+  "pooled_ridge": {
+   "finds": 0.5338638472087094,
+   "sharing_helps": 0.4669740957399691,
+   "seeds_positive": 5,
+   "quiet": 0.00035233025278090876,
+   "samsung_only_minus_alone": -0.05701923025754121,
+   "other_shape": 0.22124452586452778
+  },
+  "samsung_alone": {
+   "finds": 0.06688975146874035,
+   "sharing_helps": 0.0,
+   "seeds_positive": 0,
+   "quiet": 0.0013662708975184308,
+   "samsung_only_minus_alone": 0.0,
+   "other_shape": -0.056271097870086884
+  }
+ },
+ "window 4": {
+  "shared": {
+   "values": {
+    "finds": 0.462840750109114,
+    "sharing_helps": 0.08126306176166152,
+    "seeds_positive": 4,
+    "quiet": 0.006385745582080158,
+    "samsung_only_minus_alone": -0.6224981944047445,
+    "other_shape": 0.05269598433618128
+   },
+   "passed": {
+    "finds": false,
+    "sharing_helps": false,
+    "quiet": false,
+    "harmless": false
+   },
+   "all_passed": false
+  },
+  "pooled_ridge": {
+   "finds": 0.5767342717889155,
+   "sharing_helps": 0.19515658344146292,
+   "seeds_positive": 4,
+   "quiet": 7.449058012318826e-05,
+   "samsung_only_minus_alone": -0.38220902382002614,
+   "other_shape": 0.23337197431848994
+  },
+  "samsung_alone": {
+   "finds": 0.38157768834745254,
+   "sharing_helps": 0.0,
+   "seeds_positive": 0,
+   "quiet": 0.0021094315362618224,
+   "samsung_only_minus_alone": 0.0,
+   "other_shape": -0.054588045605880105
+  }
+ },
+ "window 8": {
+  "shared": {
+   "values": {
+    "finds": 0.5591558239887192,
+    "sharing_helps": 0.1994437311235619,
+    "seeds_positive": 3,
+    "quiet": 0.004108194700269028,
+    "samsung_only_minus_alone": -0.3642875549776078,
+    "other_shape": -0.1023679805284345
+   },
+   "passed": {
+    "finds": true,
+    "sharing_helps": false,
+    "quiet": false,
+    "harmless": false
+   },
+   "all_passed": false
+  },
+  "pooled_ridge": {
+   "finds": 0.6603158372414079,
+   "sharing_helps": 0.3006037443762507,
+   "seeds_positive": 4,
+   "quiet": 5.3919156837471074e-05,
+   "samsung_only_minus_alone": -0.3036258531037016,
+   "other_shape": 0.18551216189846997
+  },
+  "samsung_alone": {
+   "finds": 0.35971209286515726,
+   "sharing_helps": 0.0,
+   "seeds_positive": 0,
+   "quiet": 0.002640909853080812,
+   "samsung_only_minus_alone": 0.0,
+   "other_shape": -0.3650360807176314
+  }
+ },
+ "window 12": {
+  "shared": {
+   "values": {
+    "finds": 0.3411328313683257,
+    "sharing_helps": 0.08163169803231377,
+    "seeds_positive": 2,
+    "quiet": 0.01515833577492488,
+    "samsung_only_minus_alone": -0.5255406230579366,
+    "other_shape": 0.029171665081853048
+   },
+   "passed": {
+    "finds": false,
+    "sharing_helps": false,
+    "quiet": false,
+    "harmless": false
+   },
+   "all_passed": false
+  },
+  "pooled_ridge": {
+   "finds": 0.6140708105101815,
+   "sharing_helps": 0.3545696771741696,
+   "seeds_positive": 4,
+   "quiet": 0.00018497883825459213,
+   "samsung_only_minus_alone": -0.17800335044285104,
+   "other_shape": 0.3428513272143918
+  },
+  "samsung_alone": {
+   "finds": 0.259501133336012,
+   "sharing_helps": 0.0,
+   "seeds_positive": 0,
+   "quiet": 0.009620764731242435,
+   "samsung_only_minus_alone": 0.0,
+   "other_shape": -0.1782497323930486
+  }
+ },
+ "window 16": {
+  "shared": {
+   "values": {
+    "finds": 0.658218196617402,
+    "sharing_helps": 0.03130037069391787,
+    "seeds_positive": 3,
+    "quiet": 0.003089280904834279,
+    "samsung_only_minus_alone": -0.4423344804447654,
+    "other_shape": 0.06763339856613437
+   },
+   "passed": {
+    "finds": true,
+    "sharing_helps": false,
+    "quiet": false,
+    "harmless": false
+   },
+   "all_passed": false
+  },
+  "pooled_ridge": {
+   "finds": 0.612827643792033,
+   "sharing_helps": -0.01409018213145113,
+   "seeds_positive": 2,
+   "quiet": 4.4068860048992445e-05,
+   "samsung_only_minus_alone": -0.5985622922746737,
+   "other_shape": 0.23309554423722695
+  },
+  "samsung_alone": {
+   "finds": 0.6269178259234843,
+   "sharing_helps": 0.0,
+   "seeds_positive": 0,
+   "quiet": 0.0016502556706356499,
+   "samsung_only_minus_alone": 0.0,
+   "other_shape": -0.0062886219663186305
+  }
+ },
+ "noise": [
+  {
+   "block": 1910,
+   "stocks": 54,
+   "true_over_assumed_variance": 1.3264061293967415,
+   "largest_product": 2.6180100706398917
+  },
+  {
+   "block": 2910,
+   "stocks": 72,
+   "true_over_assumed_variance": 1.7475122196223347,
+   "largest_product": 3.0186178848254963
+  },
+  {
+   "block": 3910,
+   "stocks": 83,
+   "true_over_assumed_variance": 1.7086973961285037,
+   "largest_product": 2.892396320569722
+  },
+  {
+   "block": 4910,
+   "stocks": 93,
+   "true_over_assumed_variance": 1.6944712595192444,
+   "largest_product": 3.542222997382848
+  },
+  {
+   "block": 5910,
+   "stocks": 103,
+   "true_over_assumed_variance": 1.7235754730647184,
+   "largest_product": 3.608153493013938
+  }
+ ]
+}
