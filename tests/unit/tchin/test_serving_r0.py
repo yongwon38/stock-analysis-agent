@@ -147,15 +147,10 @@ def test_one_model_failing_never_stops_the_other(monkeypatch):
 
 
 def test_the_pages_read_one_version_only():
-    shown = registry.load_config()["version"]
-    assert f'VERSION = "{shown}"' in Path("app/api/forecastTables.js").read_text(encoding="utf-8")
+    assert f'VERSION = "{CFG["version"]}"' in Path("app/api/forecastTables.js").read_text(encoding="utf-8")
     for f in ("forecasts", "record"):
         s = Path(f"app/api/{f}/route.js").read_text(encoding="utf-8")
-        rule = f == "record"  # the virtual trading record reads the run summary of its own model, never its forecasts
-        assert s.count("symbol = $1") == s.count("version = $2") == 3 + rule and "[SYMBOL]" not in s
-        assert s.count("[SYMBOL, RULE_VERSION]") == rule and s.count("[SYMBOL, version]") == (0 if rule else 2)
-    assert '"/api/forecasts?page=stock"' in Path("app/stocks/[symbol]/StockView.jsx").read_text(encoding="utf-8")
-    assert f'RULE_VERSION = "{CFG["version"]}"' in Path("app/api/forecastTables.js").read_text(encoding="utf-8")
+        assert s.count("symbol = $1") == s.count("version = $2") == 3 and "[SYMBOL]" not in s
 
 
 def test_the_rule_shown_on_the_page_is_the_rule_of_the_job():

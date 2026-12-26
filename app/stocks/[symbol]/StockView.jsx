@@ -7,7 +7,7 @@ import { useApi } from "../../useApi";
 import RangeChart from "./RangeChart";
 
 export default function StockView({ symbol, name, market }) {
-  const { loading, failed, data } = useApi("/api/forecasts?page=stock");
+  const { loading, failed, data } = useApi("/api/forecasts");
   const about = `${symbol} · ${market}`;
   if (loading) return <Screen title={name} note={`${about} · 불러오고 있어요`} />;
   if (failed) return <Screen title={name} note={`${about} · 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.`} />;

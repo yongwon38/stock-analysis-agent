@@ -19,7 +19,7 @@ from src.tchin.data.source import read_wide_table
 from src.tchin.serving import predict, r0, registry, store
 
 
-CONFIGS = (registry.CONFIG, Path("configs/serving_r0.yaml"))  # each model runs on its own; the first is the one shown
+CONFIGS = (registry.CONFIG, Path("configs/serving_r0.yaml"))  # each model runs on its own; the pages show r0_v1
 
 
 def run(url: str, dry_run: bool = False, now: datetime | None = None, config: Path = registry.CONFIG) -> str:

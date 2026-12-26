@@ -1,4 +1,4 @@
-# Daily record of R0 beside the shown model (user decision 2026-12-25). Trial model: no model is adopted, no order is sent.
+# Daily R0 of RA-TCHIN: the model shown on the web since 2026-12-26 (user decision). Trial model: no model is adopted, no order is sent.
 # REQ: SPEC-§1-02 (horizons), SPEC-§9-06
 version: r0_v1
 save: true                   # on since 2026-12-26 (user decision), after the pages were deployed reading configs/serving.yaml only

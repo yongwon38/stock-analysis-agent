@@ -1,4 +1,5 @@
-# Daily forecasts shown on the web (user decision 2026-12-25). Trial model: no model is adopted.
+# Daily GARCH-t record. Shown on the web until 2026-12-26; since then the pages show r0_v1 (configs/serving_r0.yaml, user decision),
+# which takes its spread from this model. Trial model: no model is adopted.
 # REQ: SPEC-§1-02 (horizons), SPEC-§3.2-04 (median, probability, quantiles)
 version: garch_t_v1
 symbol: "005930"
