@@ -1,0 +1,17 @@
+# Direction from RA-TCHIN, size from HAR, fitted apart. Fixed on 2026-12-26 with the approval of the user, before any result.
+# Development days only, one seed; the locked period from 2024-12-19 on is not used.
+direction:
+  new: configs/ra_tchin_g13.yaml
+  old: configs/ra_tchin_g22.yaml       # rerun with today's code: the saved 0.9960 predates the past-only preprocessing fix (now 1.0017)
+  model: R1-sparse
+size:
+  model: "log f = b0 + b1 log HL(1) + b5 log HL(5) + b22 log HL(22)"   # HL: mean high-low (Parkinson) variance of the last 1, 5, 22 days
+  shared: one set of coefficients for the 50 stocks of configs/panel_volatility.yaml
+  fit: QLIKE, rows, clipping, penalties and limits of configs/panel_volatility.yaml
+  tails: Student-t, degrees of freedom by maximum likelihood on Samsung's past returns / forecast sd
+  against: GARCH-t of experiments/panel_volatility (same rows)
+gates:                                  # each stands alone. No change after the result
+  A_fewer_groups: {score_new_minus_old_at_most: 0.002}                 # score: mean over 5 horizons of MSE / MSE(historical mean)
+  B_replaces_R0: the acceptance rule of configs/ra_tchin.yaml, unchanged  # score < 1, below R0, at least 9 of 17 windows better
+  C_size: {center: R0, horizon: 1, nll_gain_ci95_above_zero: true, block_days: 20, coverage80: [0.78, 0.82]}
+reported_only: [horizons 5 and 20 of the size test, R2, up and down precision, final money at cost 0 and 0.15%]

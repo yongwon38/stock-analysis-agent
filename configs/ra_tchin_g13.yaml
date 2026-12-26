@@ -1,0 +1,38 @@
+# RA-TCHIN with 13 variable groups (16 input series): no single foreign stocks, no SK hynix, no DXY, no USD/JPY.
+# Approved by the user on 2026-12-26, before any result (DEVIATIONS.md). Rules and trials come from the base files.
+# REQ: SPEC-§1.1-01 ~ SPEC-§1.1-06, RA-SPEC-§3-10 (reduced inputs, approved change)
+base: configs/ra_tchin_g22.yaml
+name: g13
+series:
+  samsung: kr_005930_close__ret
+  samsung_volume: kr_005930_volume__dvol
+  kospi: index_kospi_close__ret
+  kosdaq: index_kosdaq_close__ret
+  sox: index_sox_close__ret
+  sp500: index_sp500_close__ret
+  nasdaq100: index_nasdaq100_close__ret
+  vix: index_vix_close__ret
+  vix_level: index_vix_close
+  usd_krw: fx_usd_krw_close__ret
+  wti: commodity_wti_close__ret
+  gold: commodity_gold_close__ret
+  copper: commodity_copper_close__ret
+  natural_gas: commodity_natural_gas_close__ret
+  ust_10y: rate_us_10y_ust__diff
+  ust_2y10y: rate_us_2y_10y_spread_ust__diff
+# The 22-group list in its order without the pairs of the groups that left: 14 of 28.
+domain_pairs:
+  - [samsung, usd_krw]
+  - [samsung, sox]
+  - [samsung, kospi]
+  - [samsung, vix]
+  - [sox, usd_krw]
+  - [samsung, ust_2y10y]
+  - [samsung, nasdaq100]
+  - [sox, vix]
+  - [kospi, usd_krw]
+  - [kospi, vix]
+  - [samsung, wti]
+  - [samsung, copper]
+  - [samsung, kosdaq]
+  - [sp500, usd_krw]

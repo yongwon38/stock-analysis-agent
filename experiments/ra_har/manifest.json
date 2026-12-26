@@ -1,0 +1,187 @@
+{
+  "config": {
+    "direction": {
+      "model": "R1-sparse",
+      "new": "configs/ra_tchin_g13.yaml",
+      "old": "configs/ra_tchin_g22.yaml"
+    },
+    "gates": {
+      "A_fewer_groups": {
+        "score_new_minus_old_at_most": 0.002
+      },
+      "B_replaces_R0": "the acceptance rule of configs/ra_tchin.yaml, unchanged",
+      "C_size": {
+        "block_days": 20,
+        "center": "R0",
+        "coverage80": [
+          0.78,
+          0.82
+        ],
+        "horizon": 1,
+        "nll_gain_ci95_above_zero": true
+      }
+    },
+    "reported_only": [
+      "horizons 5 and 20 of the size test",
+      "R2",
+      "up and down precision",
+      "final money at cost 0 and 0.15%"
+    ],
+    "size": {
+      "against": "GARCH-t of experiments/panel_volatility (same rows)",
+      "fit": "QLIKE, rows, clipping, penalties and limits of configs/panel_volatility.yaml",
+      "model": "log f = b0 + b1 log HL(1) + b5 log HL(5) + b22 log HL(22)",
+      "shared": "one set of coefficients for the 50 stocks of configs/panel_volatility.yaml",
+      "tails": "Student-t, degrees of freedom by maximum likelihood on Samsung's past returns / forecast sd"
+    }
+  },
+  "config_sha256": "879ec42bfc87646be357375e9571091575fc06e06b7916600977a0b58c64b229",
+  "decision": {
+    "A_fewer_groups": {
+      "passed": true,
+      "score_13": 0.9941507902840933,
+      "score_22": 1.0017014292943032
+    },
+    "B_replaces_R0": {
+      "better_windows": 9,
+      "passed": true,
+      "score_13": 0.9941507902840933,
+      "score_R0": 1.0051913155766328
+    },
+    "C_size": {
+      "coverage80": 0.7800426641384214,
+      "lower_end": -1.0966510293605516e-05,
+      "nll_gain": 0.006082951723388774,
+      "passed": false
+    }
+  },
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "gains": {
+    "R0, 1d": {
+      "ci95_block20": [
+        -1.0966510293605516e-05,
+        0.012374292040146045
+      ],
+      "ci95_block40": [
+        4.448731031927921e-05,
+        0.012217366361408818
+      ],
+      "ci95_block60": [
+        -0.0004216504851977851,
+        0.012782907795875738
+      ],
+      "nll_gain": 0.006082951723388774
+    },
+    "R0, 20d": {
+      "ci95_block20": [
+        -0.011987739948706668,
+        0.005529873752544122
+      ],
+      "ci95_block40": [
+        -0.01261245767053512,
+        0.006669485112185107
+      ],
+      "ci95_block60": [
+        -0.013360882942713828,
+        0.007106133344259372
+      ],
+      "nll_gain": -0.0030034848973796665
+    },
+    "R0, 5d": {
+      "ci95_block20": [
+        -0.014435714991074445,
+        0.00502488633674397
+      ],
+      "ci95_block40": [
+        -0.014255219244577034,
+        0.005080155612163692
+      ],
+      "ci95_block60": [
+        -0.014301827266717809,
+        0.005575725579273084
+      ],
+      "nll_gain": -0.0040272514515193
+    },
+    "R1-sparse 13, 1d": {
+      "ci95_block20": [
+        0.00020217367893797972,
+        0.012397326933452898
+      ],
+      "ci95_block40": [
+        0.00012203592752898734,
+        0.012280593972613382
+      ],
+      "ci95_block60": [
+        -0.00020754537533856132,
+        0.012657723004346871
+      ],
+      "nll_gain": 0.006124606430349532
+    },
+    "R1-sparse 13, 20d": {
+      "ci95_block20": [
+        -0.011787748177911835,
+        0.0056280065212970356
+      ],
+      "ci95_block40": [
+        -0.012532792198055316,
+        0.0064518613149726275
+      ],
+      "ci95_block60": [
+        -0.013136172994710099,
+        0.007083735774433734
+      ],
+      "nll_gain": -0.002931207864900475
+    },
+    "R1-sparse 13, 5d": {
+      "ci95_block20": [
+        -0.013818211660810606,
+        0.0053207919475120645
+      ],
+      "ci95_block40": [
+        -0.013690134786481688,
+        0.005263071102630608
+      ],
+      "ci95_block60": [
+        -0.013716006002850717,
+        0.005659177576741414
+      ],
+      "nll_gain": -0.0036570240233096767
+    }
+  },
+  "git_changed": [
+    " M docs/research/tchin_v2/DEVIATIONS.md",
+    "?? configs/ra_har.yaml",
+    "?? configs/ra_tchin_g13.yaml",
+    "?? experiments/ra_har/",
+    "?? experiments/ra_tchin_g13/",
+    "?? experiments/ra_tchin_g22_now/",
+    "?? src/tchin/rb/har.py",
+    "?? tests/unit/tchin/test_har.py"
+  ],
+  "git_commit": "670a4f10194fce5e7b860c0e43fc30571d653e24",
+  "git_dirty": true,
+  "scope": "development days only; the locked period P is not used",
+  "written_at": "2026-12-26T13:06:33+00:00"
+}
