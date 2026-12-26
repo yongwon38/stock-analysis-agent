@@ -1,0 +1,80 @@
+# RB-HR-CHIN v1.0. Every rule below was written on 2026-12-26 before any RB-HR-CHIN result (synthetic or real) was computed.
+# Source: docs/research/tchin_v2/RB-HR-CHIN_v1.0_개발및실험명세.md and the draft paper. Teacher-free: no distillation, no
+# pseudo-label. One seed by user instruction (DEVIATIONS.md).
+# Data, blocks, selection, calibration and trading rule come from the base file and are not repeated here.
+base: configs/stdf_net.yaml
+version: 1
+targets: {CC: 1}                       # primary; h5, h20 secondary, h60, h120 exploratory
+lookback: 120                          # fixed; no lookback sweep
+bank:
+  horizons: [1, 5, 20]
+  beta: {days: 120, min: 60, min_short: 45, ridge: 0.05}   # exposure from past days only, never from the days the relation measures
+  relations:                           # family A: own minus benchmark. asof: the US value is the latest confirmed one
+    rel_ss_skh: [samsung, hynix]
+    rel_ss_kospi: [samsung, kospi]
+    rel_ss_sector: [samsung, peer]     # equal-weight Korean semiconductor makers without Samsung
+    rel_nvda_nasdaq: [nvda, nasdaq100]
+    rel_sox_market: [sox, sp500]
+    rel_ss_us_sector_asof: [samsung, sox]
+  lag_series: [nvda, hynix, usd_krw]   # family B, not in R0
+  lag_bins: [[0, 0], [1, 4], [5, 19], [20, 59]]
+  lag_exact: [0, 1, 5, 20]             # control: single days instead of windows
+  corr: {short: 20, long: 60, min_short: 15, min_long: 45}
+  shocks:                              # family D: one-day return minus past exposure x benchmark, over past volatility
+    shock_nvda: [nvda, nasdaq100]
+    shock_sox: [sox, sp500]
+    shock_mu: [mu, sox]
+    shock_hynix: [hynix, kospi]
+    shock_ss: [samsung, kospi]
+    shock_ss_us_asof: [samsung, sox]
+  shock_vol_days: 60
+e5: {alpha: 1.0, control_alpha: 0.0, min_blocks: 3}   # a family enters block v if mean(q - q_R0) + alpha SE < 0 on past blocks
+pairs:                                 # canonical order; lags are aligned rows, w = cumulative window, x = current level
+  lag_a: [0, 1]
+  lag_b: [0, 5]
+  lag:                                 # 12 pairs x 2 x 2 dyads
+    - [nvda, usd_krw]
+    - [shock_nvda, usd_krw]
+    - [sox, rel_ss_kospi]
+    - [usd_krw, rel_sox_market]
+    - [usd_krw, wti]
+    - [samsung, hynix]
+    - [samsung, sox]
+    - [samsung, kospi]
+    - [samsung, vix]
+    - [hynix, mu]
+    - [wti, vix]
+    - [gold, vix]
+  window:                              # typed windows; no smoothness between them
+    - [vix_level, x, samsung, [w1, w5, w20]]       # market volatility x target momentum (H5)
+    - [own_vol, x, samsung, [w1, w5, w20]]
+    - [drho_ss_sox, x, samsung, [w1, w5, w20]]     # relation change x return
+    - [own_dvol, x, rel_ss_skh, [w5]]
+    - [samsung, w1, samsung, [w5, w20]]            # own lags (H4)
+  bins_a: [[0, 0], [1, 4]]             # control dictionary: windows instead of single days
+  bins_b: [[0, 0], [5, 19]]
+product:
+  alphas: [0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0]   # 9 trials
+  fixed_alpha: 3.0                     # about q / (n x 1%), used without enough past blocks
+bayes:                                 # same 9 trials: 3 scales x 3 smoothness values; kappa 0 is the isotropic prior
+  alphas: [0.3, 3.0, 30.0]
+  kappas: [0.0, 1.0, 10.0]
+  vol_days: 60                         # diagonal R from past volatility (control)
+  hier: {sigma_tau: 0.02, kappa: 1.0, chains: 16, steps: 1000, burn: 200, redraw: 4}   # half-normal scale in target sd units
+main: {widths: [4, 8], alphas: [0.1, 1.0, 10.0, 100.0]}   # additive splines on the features of E5
+neural: {lr: 1.0e-3, batch: 128, max_steps: 600, eval_every: 25, patience: 6, dropout: 0.1, early_stop_share: 0.15,
+         widths: [2, 4], nam_widths: [4, 8], l2: [0.001, 0.003, 0.01, 0.03]}
+transfer: {alphas: [1.0, 10.0, 100.0], own: [0.1, 1.0], discount: 2.0}   # E7-2; own = variance of a stock's own part / prior variance
+synthetic:
+  windows: [0, 4, 8, 12, 16]
+  rho: [0.01, 0.03, 0.10]
+  gate_rho: 0.03
+  gate_recovery: 0.5
+  oracle_floor: 0.005
+  null_floor: -0.001
+  gates:                               # at rho 3%, normal noise, five windows
+    relative: [[E1, relative]]
+    interaction: [[E5-P, leadlag], [E5-P, regime]]         # H4 and H5 again; E6-P runs on real data only if this holds
+    products: [[E5-P, leadlag], [E5-P, regime], [E5-P, shock], [E5-P, dependence]]
+    bayes: [[E7-1, leadlag], [E7-1, regime], [E7-1, shock], [E7-1, dependence]]
+adopt: {block: 20, families: [E1, E2, E3, E4]}   # lower end of the 95% interval of the added R2 above 0; Holm over the families

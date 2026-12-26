@@ -1,0 +1,122 @@
+family,feature_id,sources,window_start_lag,window_end_lag,aligned,rule,observed_share,first_date
+A,rel_ss_skh_1d,samsung+hynix,0,0,same exchange,R_i - R_j,0.9992941176470588,2000-01-05
+A-beta,rel_ss_skh_beta_1d,samsung+hynix,120,0,same exchange,R_i - beta(past) R_j,0.9992941176470588,2000-03-31
+A,rel_ss_skh_5d,samsung+hynix,4,0,same exchange,R_i - R_j,1.0,2000-01-05
+A-beta,rel_ss_skh_beta_5d,samsung+hynix,124,0,same exchange,R_i - beta(past) R_j,1.0,2000-04-07
+A,rel_ss_skh_20d,samsung+hynix,19,0,same exchange,R_i - R_j,1.0,2000-01-05
+A-beta,rel_ss_skh_beta_20d,samsung+hynix,139,0,same exchange,R_i - beta(past) R_j,1.0,2000-05-02
+A,rel_ss_kospi_1d,samsung+kospi,0,0,same exchange,R_i - R_j,0.9981176470588236,2000-01-05
+A-beta,rel_ss_kospi_beta_1d,samsung+kospi,120,0,same exchange,R_i - beta(past) R_j,0.9981176470588236,2000-03-31
+A,rel_ss_kospi_5d,samsung+kospi,4,0,same exchange,R_i - R_j,1.0,2000-01-05
+A-beta,rel_ss_kospi_beta_5d,samsung+kospi,124,0,same exchange,R_i - beta(past) R_j,1.0,2000-04-07
+A,rel_ss_kospi_20d,samsung+kospi,19,0,same exchange,R_i - R_j,1.0,2000-01-05
+A-beta,rel_ss_kospi_beta_20d,samsung+kospi,139,0,same exchange,R_i - beta(past) R_j,1.0,2000-05-02
+A,rel_ss_sector_1d,samsung+peer,0,0,same exchange,R_i - R_j,0.9992941176470588,2000-01-05
+A-beta,rel_ss_sector_beta_1d,samsung+peer,120,0,same exchange,R_i - beta(past) R_j,0.9992941176470588,2000-03-31
+A,rel_ss_sector_5d,samsung+peer,4,0,same exchange,R_i - R_j,1.0,2000-01-05
+A-beta,rel_ss_sector_beta_5d,samsung+peer,124,0,same exchange,R_i - beta(past) R_j,1.0,2000-04-07
+A,rel_ss_sector_20d,samsung+peer,19,0,same exchange,R_i - R_j,1.0,2000-01-05
+A-beta,rel_ss_sector_beta_20d,samsung+peer,139,0,same exchange,R_i - beta(past) R_j,1.0,2000-05-02
+A,rel_nvda_nasdaq_1d,nvda+nasdaq100,0,0,same exchange,R_i - R_j,0.9694117647058823,2000-01-05
+A-beta,rel_nvda_nasdaq_beta_1d,nvda+nasdaq100,120,0,same exchange,R_i - beta(past) R_j,0.9694117647058823,2000-04-04
+A,rel_nvda_nasdaq_5d,nvda+nasdaq100,4,0,same exchange,R_i - R_j,1.0,2000-01-05
+A-beta,rel_nvda_nasdaq_beta_5d,nvda+nasdaq100,124,0,same exchange,R_i - beta(past) R_j,1.0,2000-04-11
+A,rel_nvda_nasdaq_20d,nvda+nasdaq100,19,0,same exchange,R_i - R_j,1.0,2000-01-05
+A-beta,rel_nvda_nasdaq_beta_20d,nvda+nasdaq100,139,0,same exchange,R_i - beta(past) R_j,1.0,2000-05-04
+A,rel_sox_market_1d,sox+sp500,0,0,same exchange,R_i - R_j,0.9694117647058823,2000-01-05
+A-beta,rel_sox_market_beta_1d,sox+sp500,120,0,same exchange,R_i - beta(past) R_j,0.9694117647058823,2000-04-04
+A,rel_sox_market_5d,sox+sp500,4,0,same exchange,R_i - R_j,1.0,2000-01-05
+A-beta,rel_sox_market_beta_5d,sox+sp500,124,0,same exchange,R_i - beta(past) R_j,1.0,2000-04-11
+A,rel_sox_market_20d,sox+sp500,19,0,same exchange,R_i - R_j,1.0,2000-01-05
+A-beta,rel_sox_market_beta_20d,sox+sp500,139,0,same exchange,R_i - beta(past) R_j,1.0,2000-05-04
+A,rel_ss_us_sector_asof_1d,samsung+sox,0,0,as-of proxy,R_i - R_j,0.9687058823529412,2000-01-05
+A-beta,rel_ss_us_sector_asof_beta_1d,samsung+sox,120,0,as-of proxy,R_i - beta(past) R_j,0.9687058823529412,2000-04-04
+A,rel_ss_us_sector_asof_5d,samsung+sox,4,0,as-of proxy,R_i - R_j,1.0,2000-01-05
+A-beta,rel_ss_us_sector_asof_beta_5d,samsung+sox,124,0,as-of proxy,R_i - beta(past) R_j,1.0,2000-04-11
+A,rel_ss_us_sector_asof_20d,samsung+sox,19,0,as-of proxy,R_i - R_j,1.0,2000-01-05
+A-beta,rel_ss_us_sector_asof_beta_20d,samsung+sox,139,0,as-of proxy,R_i - beta(past) R_j,1.0,2000-05-04
+A-raw,hynix_1d,hynix,0,0,same exchange,cumulative return,1.0,2000-01-05
+A-raw,hynix_5d,hynix,4,0,same exchange,cumulative return,1.0,2000-01-05
+A-raw,hynix_20d,hynix,19,0,same exchange,cumulative return,1.0,2000-01-05
+A-raw,peer_1d,peer,0,0,same exchange,cumulative return,1.0,2000-01-05
+A-raw,peer_5d,peer,4,0,same exchange,cumulative return,1.0,2000-01-05
+A-raw,peer_20d,peer,19,0,same exchange,cumulative return,1.0,2000-01-05
+A-raw,nvda_1d,nvda,0,0,same exchange,cumulative return,0.9694117647058823,2000-01-05
+A-raw,nvda_5d,nvda,4,0,same exchange,cumulative return,1.0,2000-01-05
+A-raw,nvda_20d,nvda,19,0,same exchange,cumulative return,1.0,2000-01-05
+A-raw,nasdaq100_1d,nasdaq100,0,0,same exchange,cumulative return,0.9694117647058823,2000-01-05
+A-raw,nasdaq100_5d,nasdaq100,4,0,same exchange,cumulative return,1.0,2000-01-05
+A-raw,nasdaq100_20d,nasdaq100,19,0,same exchange,cumulative return,1.0,2000-01-05
+A-raw,sp500_1d,sp500,0,0,same exchange,cumulative return,0.9694117647058823,2000-01-05
+A-raw,sp500_5d,sp500,4,0,same exchange,cumulative return,1.0,2000-01-05
+A-raw,sp500_20d,sp500,19,0,same exchange,cumulative return,1.0,2000-01-05
+B,nvda_mean_0_0,nvda,0,0,same exchange,mean of observed days,0.9694117647058823,2000-01-05
+B,nvda_mean_1_4,nvda,4,1,same exchange,mean of observed days,1.0,2000-01-06
+B,nvda_mean_5_19,nvda,19,5,same exchange,mean of observed days,1.0,2000-01-12
+B,nvda_mean_20_59,nvda,59,20,same exchange,mean of observed days,1.0,2000-02-02
+B-exact,nvda_lag0,nvda,0,0,same exchange,single day,0.9694117647058823,2000-01-05
+B-exact,nvda_lag1,nvda,1,1,same exchange,single day,0.9694117647058823,2000-01-06
+B-exact,nvda_lag5,nvda,5,5,same exchange,single day,0.9694117647058823,2000-01-12
+B-exact,nvda_lag20,nvda,20,20,same exchange,single day,0.9694117647058823,2000-02-02
+B-cum,nvda_1d,nvda,0,0,same exchange,cumulative return,0.9694117647058823,2000-01-05
+B-cum,nvda_5d,nvda,4,0,same exchange,cumulative return,1.0,2000-01-05
+B-cum,nvda_20d,nvda,19,0,same exchange,cumulative return,1.0,2000-01-05
+B,hynix_mean_0_0,hynix,0,0,same exchange,mean of observed days,1.0,2000-01-05
+B,hynix_mean_1_4,hynix,4,1,same exchange,mean of observed days,1.0,2000-01-06
+B,hynix_mean_5_19,hynix,19,5,same exchange,mean of observed days,1.0,2000-01-12
+B,hynix_mean_20_59,hynix,59,20,same exchange,mean of observed days,1.0,2000-02-02
+B-exact,hynix_lag0,hynix,0,0,same exchange,single day,1.0,2000-01-05
+B-exact,hynix_lag1,hynix,1,1,same exchange,single day,1.0,2000-01-06
+B-exact,hynix_lag5,hynix,5,5,same exchange,single day,1.0,2000-01-12
+B-exact,hynix_lag20,hynix,20,20,same exchange,single day,1.0,2000-02-02
+B-cum,hynix_1d,hynix,0,0,same exchange,cumulative return,1.0,2000-01-05
+B-cum,hynix_5d,hynix,4,0,same exchange,cumulative return,1.0,2000-01-05
+B-cum,hynix_20d,hynix,19,0,same exchange,cumulative return,1.0,2000-01-05
+B,usd_krw_mean_0_0,usd_krw,0,0,same exchange,mean of observed days,0.9938823529411764,2003-12-03
+B,usd_krw_mean_1_4,usd_krw,4,1,same exchange,mean of observed days,0.9969411764705882,2003-12-04
+B,usd_krw_mean_5_19,usd_krw,19,5,same exchange,mean of observed days,0.9995294117647059,2003-12-10
+B,usd_krw_mean_20_59,usd_krw,59,20,same exchange,mean of observed days,1.0,2004-01-05
+B-exact,usd_krw_lag0,usd_krw,0,0,same exchange,single day,0.9938823529411764,2003-12-03
+B-exact,usd_krw_lag1,usd_krw,1,1,same exchange,single day,0.9938823529411764,2003-12-04
+B-exact,usd_krw_lag5,usd_krw,5,5,same exchange,single day,0.9938823529411764,2003-12-10
+B-exact,usd_krw_lag20,usd_krw,20,20,same exchange,single day,0.9936470588235294,2004-01-05
+B-cum,usd_krw_1d,usd_krw,0,0,same exchange,cumulative return,0.9938823529411764,2003-12-03
+B-cum,usd_krw_5d,usd_krw,4,0,same exchange,cumulative return,0.9971764705882353,2003-12-03
+B-cum,usd_krw_20d,usd_krw,19,0,same exchange,cumulative return,1.0,2003-12-03
+C,drho_ss_hynix,samsung+hynix,59,0,same exchange,corr 20 - corr 60,1.0,2000-03-09
+C,drho_ss_kospi,samsung+kospi,59,0,same exchange,corr 20 - corr 60,1.0,2000-03-09
+C,drho_ss_sox,samsung+sox,59,0,as-of proxy,corr 20 - corr 60,1.0,2000-03-13
+C,lead_sox_ss_1,sox+samsung,60,0,as-of proxy,corr 60 at lag 1,1.0,2000-03-14
+C,lead_sox_ss_5,sox+samsung,64,0,as-of proxy,corr 60 at lag 5,1.0,2000-03-20
+C,dbeta_ss_kospi,samsung+kospi,119,0,same exchange,beta 60 - beta 120,1.0,2000-03-30
+C,relvol_ss_kospi,samsung+kospi,19,0,same exchange,"log volatility ratio, 20 days",1.0,2000-01-25
+C,spread_z_ss_kospi,samsung+kospi,269,0,same exchange,z of the 20-day relative return,1.0,2000-07-03
+C,relvol_ss_hynix,samsung+hynix,19,0,same exchange,"log volatility ratio, 20 days",1.0,2000-01-25
+C,spread_z_ss_hynix,samsung+hynix,269,0,same exchange,z of the 20-day relative return,1.0,2000-07-03
+C-shrunk,drho_ss_hynix,samsung+hynix,59,0,same exchange,corr 20 - corr 60,1.0,2000-06-30
+C-shrunk,drho_ss_kospi,samsung+kospi,59,0,same exchange,corr 20 - corr 60,1.0,2000-06-30
+C-shrunk,drho_ss_sox,samsung+sox,59,0,as-of proxy,corr 20 - corr 60,1.0,2000-07-07
+C-shrunk,lead_sox_ss_1,sox+samsung,60,0,as-of proxy,corr 60 at lag 1,1.0,2000-03-14
+C-shrunk,lead_sox_ss_5,sox+samsung,64,0,as-of proxy,corr 60 at lag 5,1.0,2000-03-20
+C-shrunk,dbeta_ss_kospi,samsung+kospi,119,0,same exchange,beta 60 - beta 120,1.0,2000-03-30
+C-shrunk,relvol_ss_kospi,samsung+kospi,19,0,same exchange,"log volatility ratio, 20 days",1.0,2000-01-25
+C-shrunk,spread_z_ss_kospi,samsung+kospi,269,0,same exchange,z of the 20-day relative return,1.0,2000-07-03
+C-shrunk,relvol_ss_hynix,samsung+hynix,19,0,same exchange,"log volatility ratio, 20 days",1.0,2000-01-25
+C-shrunk,spread_z_ss_hynix,samsung+hynix,269,0,same exchange,z of the 20-day relative return,1.0,2000-07-03
+D,shock_nvda,nvda+nasdaq100,180,0,same exchange,factor-adjusted residual / past volatility,0.9694117647058823,2000-05-24
+D,shock_sox,sox+sp500,180,0,same exchange,factor-adjusted residual / past volatility,0.9694117647058823,2000-05-24
+D,shock_mu,mu+sox,180,0,same exchange,factor-adjusted residual / past volatility,0.9694117647058823,2000-05-24
+D,shock_hynix,hynix+kospi,180,0,same exchange,factor-adjusted residual / past volatility,0.9988235294117647,2000-05-19
+D,shock_ss,samsung+kospi,180,0,same exchange,factor-adjusted residual / past volatility,0.9981176470588236,2000-05-19
+D,shock_ss_us_asof,samsung+sox,180,0,as-of proxy,factor-adjusted residual / past volatility,0.9687058823529412,2000-05-24
+D-raw,nvda_1d,nvda,0,0,same exchange,one-day return,0.9694117647058823,2000-01-05
+D-raw,nasdaq100_1d,nasdaq100,0,0,same exchange,one-day return,0.9694117647058823,2000-01-05
+D-raw,sp500_1d,sp500,0,0,same exchange,one-day return,0.9694117647058823,2000-01-05
+D-raw,mu_1d,mu,0,0,same exchange,one-day return,0.9694117647058823,2000-01-05
+D-raw,hynix_1d,hynix,0,0,same exchange,one-day return,1.0,2000-01-05
+E-volume,samsung_volume_1d,samsung_volume,0,0,same exchange,cumulative log volume change,0.9992941176470588,2000-01-05
+E-volume,samsung_volume_5d,samsung_volume,4,0,same exchange,cumulative log volume change,1.0,2000-01-05
+E-volume,samsung_volume_20d,samsung_volume,19,0,same exchange,cumulative log volume change,1.0,2000-01-05
+E-volume,hynix_volume_1d,hynix_volume,0,0,same exchange,cumulative log volume change,1.0,2000-01-05
+E-volume,hynix_volume_5d,hynix_volume,4,0,same exchange,cumulative log volume change,1.0,2000-01-05
+E-volume,hynix_volume_20d,hynix_volume,19,0,same exchange,cumulative log volume change,1.0,2000-01-05

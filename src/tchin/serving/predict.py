@@ -17,6 +17,7 @@ from src.tchin.serving.registry import matrix
 
 KST = timezone(timedelta(hours=9))
 CUTOFF, OPEN = time(18, 0), time(9, 0)
+PREOPEN = time(8, 0)  # no Korean trade of the day exists before this (the earliest venue opens at 08:00)
 FIELDS = ("open", "high", "low", "close", "volume")
 
 
@@ -73,13 +74,13 @@ def confirmed(day: pd.Timestamp, runs: pd.DataFrame) -> bool:
     """Was the close of ``day`` collected after 18:00 of that day?
 
     ``runs``: collections of the Korean stocks (started_at, start_date, end_date, status). If a collection also ran
-    earlier on the same day, its intraday price may still be in the table when the evening one returned no row, so
-    that day counts only after a collection on a later date.
+    during the day (08:00 to 18:00), its intraday price may still be in the table when the evening one returned no
+    row, so that day counts only after a collection on a later date.
     """
     # REQ: SPEC-§1.2-02
     cover = runs[(pd.to_datetime(runs["start_date"]) <= day) & (pd.to_datetime(runs["end_date"]) >= day)]
     at = pd.to_datetime(cover["started_at"], utc=True)
-    early = ((at >= _at(day, time(0))) & (at < _at(day, CUTOFF))).any()
+    early = ((at >= _at(day, PREOPEN)) & (at < _at(day, CUTOFF))).any()
     since = _at(day + pd.Timedelta(days=1), time(0)) if early else _at(day, CUTOFF)
     return bool(((at >= since) & (cover["status"] == "success")).any())
 

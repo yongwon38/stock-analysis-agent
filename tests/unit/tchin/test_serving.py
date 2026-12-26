@@ -116,6 +116,8 @@ def test_a_close_counts_only_when_collected_after_18():
     assert not ok((*evening, "failed"))
     assert not ok(("2026-12-19T18:30", "2026-12-19", "2026-12-26"))  # does not cover the day
     assert not ok(noon, evening)  # the noon price may have stayed
+    morning = ("2026-12-18T06:23", "2026-12-11", "2026-12-18")
+    assert ok(morning, evening) and not ok(morning)  # before the market opens there is no price of the day
     assert ok(noon, evening, ("2026-12-19T18:30", "2026-12-12", "2026-12-19"))
 
 

@@ -1,0 +1,92 @@
+# STDF-Net v1.0. Every rule below was written on 2026-12-26 before any STDF-Net result (synthetic or real) was computed.
+# Source: docs/research/tchin_v2/STDF-Net_v1.0_개발및실험명세.md and the draft paper. No teacher, no pseudo-label, no
+# prediction of another model as a training target anywhere (user instruction 2026-12-26).
+version: 1
+snapshot: s0_v5                 # s0_v4 with Samsung and SK hynix prices from one source (Naver); built by stdf/snapshot.py
+before_snapshot: s0_v4          # D0: the same model before the correction
+r0_config: configs/ra_tchin_g22.yaml
+saved_r0: experiments/hr_chin_real/artifacts/predictions_long.parquet
+seed: 0                         # one seed by user instruction (DEVIATIONS.md)
+lookback: 120
+anchor_min_labels: 250
+grid: {first_test_date: "2007-10-05", warm_blocks: 5, step: 250, min_rows: 200}   # blocks start 1,250 days earlier
+targets: {CC: 1, N: 1, D: 1, OO: 2}   # days until the label is known; OO of origin t ends at the open of t+2
+roles: {primary: CC, execution_aligned: [OO, D], secondary: [5, 20], exploratory: [60, 120]}
+cutoffs:
+  close: "KRX close of day t; daily bars dated t, US sessions dated before t"
+  preopen: "08:20 KST of day t+1; adds the US session that closed overnight. The FX, DXY and commodity bars of day t end after 08:20 and are left out"
+selection:                      # HR-CHIN protocol: earlier selection blocks -> 3 calibration blocks -> test block
+  calibration_blocks: 3
+  min_blocks: 3
+  block_days: {1: 250, 2: 250, 5: 250, 20: 250, 60: 500, 120: 500}
+  primary: se1                  # J = mean(q) + 1 SE; se0 (alpha 0) and fixed are controls
+calibration: {guard_level: 0.05, target_shares: [0.1, 0.3, 1.0]}
+bases: [mean, R0]               # b of mu = b + lambda (candidate - b); both reported, "mean" is primary
+fixed_alpha: 1.0                # setting used without selection (penalty per observation on standardized inputs)
+ridge_grid: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0, 300.0]
+lag:
+  r0_series: [samsung, sox, kospi]
+  bins: [[0, 0], [1, 1], [2, 5], [6, 20], [21, 60]]      # L = 60, K = 5 (primary)
+  controls:                                              # one axis at a time
+    L20: [[0, 0], [1, 1], [2, 5], [6, 20]]
+    L120: [[0, 0], [1, 1], [2, 5], [6, 20], [21, 60], [61, 120]]
+  half_lives: [5, 20, 60]                                # control: lag 0, lag 1 and three exponential averages, L = 60
+  alphas: [0.3, 1.0, 3.0, 10.0, 30.0]                    # x {3 series, all 26 series} = 10 trials
+  smooth: [1.0, 10.0]                                    # lambda_s relative to alpha, x 5 alphas, all series
+  ranks: [1, 2]                                          # x 5 alphas, all series
+  # The low-rank fit was corrected after the first real run (2026-12-26): its penalty on the two factors had removed the
+  # lag part completely, so that run had not tested it. L1-rank is in no gate, module or combination.
+drift:                          # 10 trials each, the 15 values of R0 (the earlier reports say 14; the code has 15)
+  rolling: {windows: [750, 1250], alphas: [0.1, 0.3, 1.0, 3.0, 10.0]}
+  rls: {discounts: [0.999, 0.995], alphas: [0.1, 0.3, 1.0, 3.0, 10.0]}
+  dlm: [[1.0, 1.0e-4, 0.3], [1.0, 1.0e-3, 0.3], [1.0, 1.0e-2, 0.3], [1.0, 1.0e-4, 3.0], [1.0, 1.0e-3, 3.0], [1.0, 1.0e-2, 3.0],
+        [0.995, 1.0e-3, 0.3], [0.995, 1.0e-2, 0.3], [0.995, 1.0e-3, 3.0], [0.995, 1.0e-2, 3.0]]   # phi, Q / P0, alpha of P0 = R / (alpha n)
+panel:
+  root: data/clean/panel_v2
+  raw: data/raw/panel_v2/prices
+  industries: data/raw/panel_v2/candidates.parquet   # today's industry names, used for reporting only
+  sizes: [50, 20]
+  primary_size: 50
+  scale_floor: 0.5
+  exposure_days: 250
+  exposure_min: 60
+  exposure_ridge: 0.05
+  factors: [loo, common, kospi]    # primary loo: market without the two semiconductor names; the peer never contains the stock itself
+  factor_models: [mean, ridge]     # ridge penalty 1.0 per observation
+  pooled_alphas: [null, 0.3, 1.0, 3.0, 10.0]    # null: residual mean only. x 2 factor models = 10 trials
+  partial: [[0.3, 0.1], [0.3, 1.0], [1.0, 1.0], [3.0, 0.1], [3.0, 1.0]]    # common, own penalty
+synthetic:
+  windows: [0, 4, 8, 12, 16]
+  rho: [0.01, 0.03, 0.10]
+  gate_rho: 0.03
+  gate_recovery: 0.5
+  oracle_floor: 0.005
+  # Gate of each module, at rho = 0.03 over the five windows, all of: recovery >= 0.5 on every named signal, and an
+  # R2 of at least -0.1% on the null.
+  null_floor: -0.001
+  gates:
+    # Changed after the synthetic run and before any real result: the first version judged SUM on the close-to-close sum,
+    # where the two planted signals nearly cancel (oracle R2 below the floor), so no recovery is defined.
+    session: [[C1-N, session_N], [C1-D, session_D]]
+    lag: [[L0, lag_basis], [L0, lag_delay]]
+    drift: [[K-dlm, drift_piece], [K-dlm, drift_smooth], [K-dlm, stationary]]
+    factor: [[F0, factor]]
+    partial: [[F1, factor], [F1, factor_own]]
+combine:
+  # A module enters T0 only if (1) its synthetic gate holds and (2) its 1-day CC loss is below that of R0 with the lower
+  # end of the 95% block-bootstrap interval (20 days) of the incremental R2 above zero.
+  modules: {session: SUM, lag: L0, drift: K-dlm, factor: F0, partial: F1}
+  block: 20
+  u0: [R0, SUM, L0, K-dlm, F1]     # fixed equal weights, chosen before any result
+  t1: "CHIN / attention only after T0 beats R0 by the same rule"
+economics:                       # the rule of the earlier cost-band test; no threshold is chosen again
+  band: 0.003
+  costs_per_side: [0.0, 0.0015, 0.003]
+  slippage: 0.0005               # sensitivity, on top of the cost
+  unfilled: 0.2                  # sensitivity: share of orders that are not filled that day
+pairs:                           # A against B on the same origins; added after the first real run, a description only
+  CC: [[L1-smooth, L0], [L1-rank, L0], [K-roll, K-fixed], [K-rls, K-fixed], [K-dlm, K-fixed], [K-dlm, K-roll], [K-dlm, K-rls],
+       [F0, direct], [F1, direct-partial], [F1, F0]]
+  D: [[P, R0], [P-wide, C-wide], [F0, direct], [F1, direct-partial]]
+  OO: [[P, R0], [P-wide, C-wide], [F0, direct], [F1, direct-partial]]
+split: "2011-10-01"              # the earlier report's split, a diagnosis only

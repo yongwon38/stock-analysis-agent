@@ -1,0 +1,860 @@
+{
+  "config": {
+    "adopt": {
+      "block": 20,
+      "families": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    "anchor_min_labels": 250,
+    "bank": {
+      "beta": {
+        "days": 120,
+        "min": 60,
+        "min_short": 45,
+        "ridge": 0.05
+      },
+      "corr": {
+        "long": 60,
+        "min_long": 45,
+        "min_short": 15,
+        "short": 20
+      },
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "lag_bins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          5,
+          19
+        ],
+        [
+          20,
+          59
+        ]
+      ],
+      "lag_exact": [
+        0,
+        1,
+        5,
+        20
+      ],
+      "lag_series": [
+        "nvda",
+        "hynix",
+        "usd_krw"
+      ],
+      "relations": {
+        "rel_nvda_nasdaq": [
+          "nvda",
+          "nasdaq100"
+        ],
+        "rel_sox_market": [
+          "sox",
+          "sp500"
+        ],
+        "rel_ss_kospi": [
+          "samsung",
+          "kospi"
+        ],
+        "rel_ss_sector": [
+          "samsung",
+          "peer"
+        ],
+        "rel_ss_skh": [
+          "samsung",
+          "hynix"
+        ],
+        "rel_ss_us_sector_asof": [
+          "samsung",
+          "sox"
+        ]
+      },
+      "shock_vol_days": 60,
+      "shocks": {
+        "shock_hynix": [
+          "hynix",
+          "kospi"
+        ],
+        "shock_mu": [
+          "mu",
+          "sox"
+        ],
+        "shock_nvda": [
+          "nvda",
+          "nasdaq100"
+        ],
+        "shock_sox": [
+          "sox",
+          "sp500"
+        ],
+        "shock_ss": [
+          "samsung",
+          "kospi"
+        ],
+        "shock_ss_us_asof": [
+          "samsung",
+          "sox"
+        ]
+      }
+    },
+    "bases": [
+      "mean",
+      "R0"
+    ],
+    "bayes": {
+      "alphas": [
+        0.3,
+        3.0,
+        30.0
+      ],
+      "hier": {
+        "burn": 200,
+        "chains": 16,
+        "kappa": 1.0,
+        "redraw": 4,
+        "sigma_tau": 0.02,
+        "steps": 1000
+      },
+      "kappas": [
+        0.0,
+        1.0,
+        10.0
+      ],
+      "vol_days": 60
+    },
+    "before_snapshot": "s0_v4",
+    "calibration": {
+      "guard_level": 0.05,
+      "target_shares": [
+        0.1,
+        0.3,
+        1.0
+      ]
+    },
+    "combine": {
+      "block": 20,
+      "modules": {
+        "drift": "K-dlm",
+        "factor": "F0",
+        "lag": "L0",
+        "partial": "F1",
+        "session": "SUM"
+      },
+      "t1": "CHIN / attention only after T0 beats R0 by the same rule",
+      "u0": [
+        "R0",
+        "SUM",
+        "L0",
+        "K-dlm",
+        "F1"
+      ]
+    },
+    "cutoffs": {
+      "close": "KRX close of day t; daily bars dated t, US sessions dated before t",
+      "preopen": "08:20 KST of day t+1; adds the US session that closed overnight. The FX, DXY and commodity bars of day t end after 08:20 and are left out"
+    },
+    "drift": {
+      "dlm": [
+        [
+          1.0,
+          0.0001,
+          0.3
+        ],
+        [
+          1.0,
+          0.001,
+          0.3
+        ],
+        [
+          1.0,
+          0.01,
+          0.3
+        ],
+        [
+          1.0,
+          0.0001,
+          3.0
+        ],
+        [
+          1.0,
+          0.001,
+          3.0
+        ],
+        [
+          1.0,
+          0.01,
+          3.0
+        ],
+        [
+          0.995,
+          0.001,
+          0.3
+        ],
+        [
+          0.995,
+          0.01,
+          0.3
+        ],
+        [
+          0.995,
+          0.001,
+          3.0
+        ],
+        [
+          0.995,
+          0.01,
+          3.0
+        ]
+      ],
+      "rls": {
+        "alphas": [
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0
+        ],
+        "discounts": [
+          0.999,
+          0.995
+        ]
+      },
+      "rolling": {
+        "alphas": [
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0
+        ],
+        "windows": [
+          750,
+          1250
+        ]
+      }
+    },
+    "e5": {
+      "alpha": 1.0,
+      "control_alpha": 0.0,
+      "min_blocks": 3
+    },
+    "economics": {
+      "band": 0.003,
+      "costs_per_side": [
+        0.0,
+        0.0015,
+        0.003
+      ],
+      "slippage": 0.0005,
+      "unfilled": 0.2
+    },
+    "fixed_alpha": 1.0,
+    "grid": {
+      "first_test_date": "2007-10-05",
+      "min_rows": 200,
+      "step": 250,
+      "warm_blocks": 5
+    },
+    "lag": {
+      "alphas": [
+        0.3,
+        1.0,
+        3.0,
+        10.0,
+        30.0
+      ],
+      "bins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          21,
+          60
+        ]
+      ],
+      "controls": {
+        "L120": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            6,
+            20
+          ],
+          [
+            21,
+            60
+          ],
+          [
+            61,
+            120
+          ]
+        ],
+        "L20": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            6,
+            20
+          ]
+        ]
+      },
+      "half_lives": [
+        5,
+        20,
+        60
+      ],
+      "r0_series": [
+        "samsung",
+        "sox",
+        "kospi"
+      ],
+      "ranks": [
+        1,
+        2
+      ],
+      "smooth": [
+        1.0,
+        10.0
+      ]
+    },
+    "lookback": 120,
+    "main": {
+      "alphas": [
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "widths": [
+        4,
+        8
+      ]
+    },
+    "neural": {
+      "batch": 128,
+      "dropout": 0.1,
+      "early_stop_share": 0.15,
+      "eval_every": 25,
+      "l2": [
+        0.001,
+        0.003,
+        0.01,
+        0.03
+      ],
+      "lr": 0.001,
+      "max_steps": 600,
+      "nam_widths": [
+        4,
+        8
+      ],
+      "patience": 6,
+      "widths": [
+        2,
+        4
+      ]
+    },
+    "pairs": {
+      "bins_a": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bins_b": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          19
+        ]
+      ],
+      "lag": [
+        [
+          "nvda",
+          "usd_krw"
+        ],
+        [
+          "shock_nvda",
+          "usd_krw"
+        ],
+        [
+          "sox",
+          "rel_ss_kospi"
+        ],
+        [
+          "usd_krw",
+          "rel_sox_market"
+        ],
+        [
+          "usd_krw",
+          "wti"
+        ],
+        [
+          "samsung",
+          "hynix"
+        ],
+        [
+          "samsung",
+          "sox"
+        ],
+        [
+          "samsung",
+          "kospi"
+        ],
+        [
+          "samsung",
+          "vix"
+        ],
+        [
+          "hynix",
+          "mu"
+        ],
+        [
+          "wti",
+          "vix"
+        ],
+        [
+          "gold",
+          "vix"
+        ]
+      ],
+      "lag_a": [
+        0,
+        1
+      ],
+      "lag_b": [
+        0,
+        5
+      ],
+      "window": [
+        [
+          "vix_level",
+          "x",
+          "samsung",
+          [
+            "w1",
+            "w5",
+            "w20"
+          ]
+        ],
+        [
+          "own_vol",
+          "x",
+          "samsung",
+          [
+            "w1",
+            "w5",
+            "w20"
+          ]
+        ],
+        [
+          "drho_ss_sox",
+          "x",
+          "samsung",
+          [
+            "w1",
+            "w5",
+            "w20"
+          ]
+        ],
+        [
+          "own_dvol",
+          "x",
+          "rel_ss_skh",
+          [
+            "w5"
+          ]
+        ],
+        [
+          "samsung",
+          "w1",
+          "samsung",
+          [
+            "w5",
+            "w20"
+          ]
+        ]
+      ]
+    },
+    "panel": {
+      "exposure_days": 250,
+      "exposure_min": 60,
+      "exposure_ridge": 0.05,
+      "factor_models": [
+        "mean",
+        "ridge"
+      ],
+      "factors": [
+        "loo",
+        "common",
+        "kospi"
+      ],
+      "industries": "data/raw/panel_v2/candidates.parquet",
+      "partial": [
+        [
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          3.0,
+          0.1
+        ],
+        [
+          3.0,
+          1.0
+        ]
+      ],
+      "pooled_alphas": [
+        null,
+        0.3,
+        1.0,
+        3.0,
+        10.0
+      ],
+      "primary_size": 50,
+      "raw": "data/raw/panel_v2/prices",
+      "root": "data/clean/panel_v2",
+      "scale_floor": 0.5,
+      "sizes": [
+        50,
+        20
+      ]
+    },
+    "product": {
+      "alphas": [
+        0.03,
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0,
+        30.0,
+        100.0,
+        300.0
+      ],
+      "fixed_alpha": 3.0
+    },
+    "r0_config": "configs/ra_tchin_g22.yaml",
+    "ridge_grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0,
+      30.0,
+      100.0,
+      300.0
+    ],
+    "roles": {
+      "execution_aligned": [
+        "OO",
+        "D"
+      ],
+      "exploratory": [
+        60,
+        120
+      ],
+      "primary": "CC",
+      "secondary": [
+        5,
+        20
+      ]
+    },
+    "saved_r0": "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+    "seed": 0,
+    "selection": {
+      "block_days": {
+        "1": 250,
+        "2": 250,
+        "5": 250,
+        "20": 250,
+        "60": 500,
+        "120": 500
+      },
+      "calibration_blocks": 3,
+      "min_blocks": 3,
+      "primary": "se1"
+    },
+    "snapshot": "s0_v5",
+    "split": "2011-10-01",
+    "synthetic": {
+      "gate_recovery": 0.5,
+      "gate_rho": 0.03,
+      "gates": {
+        "bayes": [
+          [
+            "E7-1",
+            "leadlag"
+          ],
+          [
+            "E7-1",
+            "regime"
+          ],
+          [
+            "E7-1",
+            "shock"
+          ],
+          [
+            "E7-1",
+            "dependence"
+          ]
+        ],
+        "interaction": [
+          [
+            "E5-P",
+            "leadlag"
+          ],
+          [
+            "E5-P",
+            "regime"
+          ]
+        ],
+        "products": [
+          [
+            "E5-P",
+            "leadlag"
+          ],
+          [
+            "E5-P",
+            "regime"
+          ],
+          [
+            "E5-P",
+            "shock"
+          ],
+          [
+            "E5-P",
+            "dependence"
+          ]
+        ],
+        "relative": [
+          [
+            "E1",
+            "relative"
+          ]
+        ]
+      },
+      "null_floor": -0.001,
+      "oracle_floor": 0.005,
+      "rho": [
+        0.01,
+        0.03,
+        0.1
+      ],
+      "windows": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "targets": {
+      "CC": 1
+    },
+    "transfer": {
+      "alphas": [
+        1.0,
+        10.0,
+        100.0
+      ],
+      "discount": 2.0,
+      "own": [
+        0.1,
+        1.0
+      ]
+    },
+    "version": 1
+  },
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "gates": {
+    "bayes": {
+      "null_r2": [
+        -5.325974289571711e-05
+      ],
+      "passes": false,
+      "recovery": {
+        "E7-1 dependence": 0.21089868335553794,
+        "E7-1 leadlag": 0.22865291395619697,
+        "E7-1 regime": -0.26890336829121675,
+        "E7-1 shock": 0.18802500400048835
+      }
+    },
+    "interaction": {
+      "null_r2": [
+        2.1505024530243944e-05
+      ],
+      "passes": false,
+      "recovery": {
+        "E5-P leadlag": 0.1368894723501491,
+        "E5-P regime": -0.14593641924987205
+      }
+    },
+    "products": {
+      "null_r2": [
+        2.1505024530243944e-05
+      ],
+      "passes": false,
+      "recovery": {
+        "E5-P dependence": 0.05816068884874387,
+        "E5-P leadlag": 0.1368894723501491,
+        "E5-P regime": -0.14593641924987205,
+        "E5-P shock": 0.22726346254544416
+      }
+    },
+    "relative": {
+      "null_r2": [
+        -3.4155145604453097e-05
+      ],
+      "passes": false,
+      "recovery": {
+        "E1 relative": 0.49921479109111794
+      }
+    }
+  },
+  "git_changed": [
+    " M .github/workflows/daily-wide-market-data.yml",
+    " M docs/research/tchin_v2/DEVIATIONS.md",
+    " M pipelines/run_daily_wide_market_data.py",
+    " M src/tchin/CLAUDE.md",
+    " M src/tchin/hr/__init__.py",
+    " M src/tchin/serving/predict.py",
+    " M tests/unit/tchin/test_serving.py",
+    " M tests/unit/test_daily_wide_workflow.py",
+    " M tests/unit/test_tchin_requirements.py",
+    "?? configs/r0_after_hours.yaml",
+    "?? configs/rb_hr_chin.yaml",
+    "?? configs/stdf_net.yaml",
+    "?? data/manifests/s0_v5.json",
+    "?? docs/research/s0/r0_after_hours_results.md",
+    "?? docs/research/s0/stdf_net_results.md",
+    "?? \"docs/research/tchin_v2/RB-HR-CHIN_v1.0_\\352\\260\\234\\353\\260\\234\\353\\260\\217\\354\\213\\244\\355\\227\\230\\353\\252\\205\\354\\204\\270.md\"",
+    "?? \"docs/research/tchin_v2/RB-HR-CHIN_v1.0_\\353\\205\\274\\353\\254\\270\\354\\264\\210\\354\\225\\210.pdf\"",
+    "?? docs/research/tchin_v2/REQUIREMENTS_STDF.md",
+    "?? \"docs/research/tchin_v2/STDF-Net_v1.0_\\352\\260\\234\\353\\260\\234\\353\\260\\217\\354\\213\\244\\355\\227\\230\\353\\252\\205\\354\\204\\270.md\"",
+    "?? \"docs/research/tchin_v2/STDF-Net_v1.0_\\353\\205\\274\\353\\254\\270\\354\\264\\210\\354\\225\\210.pdf\"",
+    "?? experiments/r0_after_hours/",
+    "?? experiments/rb_hr_chin_synthetic/",
+    "?? experiments/stdf_net/",
+    "?? experiments/stdf_net_synthetic/",
+    "?? src/tchin/hr/after_hours.py",
+    "?? src/tchin/rb/",
+    "?? src/tchin/stdf/",
+    "?? tests/unit/tchin/test_after_hours.py",
+    "?? tests/unit/tchin/test_rb.py",
+    "?? tests/unit/tchin/test_stdf.py"
+  ],
+  "git_commit": "7e897bb9ee59c88138238fa093bdd62bea0f3508",
+  "git_dirty": true,
+  "planted": {
+    "dependence": [
+      "drho_ss_sox[x]*samsung[w5]"
+    ],
+    "diffuse": [
+      "nvda[l0]*usd_krw[l0]",
+      "nvda[l0]*usd_krw[l5]",
+      "nvda[l1]*usd_krw[l0]",
+      "nvda[l1]*usd_krw[l5]"
+    ],
+    "leadlag": [
+      "nvda[l1]*usd_krw[l5]"
+    ],
+    "regime": [
+      "vix_level[x]*samsung[w5]"
+    ],
+    "shock": [
+      "shock_nvda[l1]*usd_krw[l0]"
+    ]
+  },
+  "seconds": 1393.920579800004,
+  "snapshot_sha256": "b27ccd6704bf533b063e98d228f4ec6086a53cecd5a92a10eef1110a3fb4a2be",
+  "written_at": "2026-12-26T00:20:07+00:00",
+  "corrections": [
+    "2026-12-26: planted_sign_right of the regime series was scored against a positive sign; the column was inverted for those rows (no coefficient is exactly zero) and synthetic.py was corrected. No recovery, gate or real result depends on it."
+  ]
+}

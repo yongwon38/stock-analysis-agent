@@ -1,0 +1,601 @@
+{
+  "basis_projection_r2": {
+    "drift_piece": 0.42670791217453496,
+    "drift_smooth": 0.5714119127491502,
+    "lag_basis": 0.9968318244292759,
+    "lag_delay": 0.07016385939320646,
+    "stationary": 0.9981676853293424
+  },
+  "config": {
+    "anchor_min_labels": 250,
+    "bases": [
+      "mean",
+      "R0"
+    ],
+    "before_snapshot": "s0_v4",
+    "calibration": {
+      "guard_level": 0.05,
+      "target_shares": [
+        0.1,
+        0.3,
+        1.0
+      ]
+    },
+    "combine": {
+      "block": 20,
+      "modules": {
+        "drift": "K-dlm",
+        "factor": "F0",
+        "lag": "L0",
+        "partial": "F1",
+        "session": "SUM"
+      },
+      "t1": "CHIN / attention only after T0 beats R0 by the same rule",
+      "u0": [
+        "R0",
+        "SUM",
+        "L0",
+        "K-dlm",
+        "F1"
+      ]
+    },
+    "cutoffs": {
+      "close": "KRX close of day t; daily bars dated t, US sessions dated before t",
+      "preopen": "08:20 KST of day t+1; adds the US session that closed overnight. The FX, DXY and commodity bars of day t end after 08:20 and are left out"
+    },
+    "drift": {
+      "dlm": [
+        [
+          1.0,
+          0.0001,
+          0.3
+        ],
+        [
+          1.0,
+          0.001,
+          0.3
+        ],
+        [
+          1.0,
+          0.01,
+          0.3
+        ],
+        [
+          1.0,
+          0.0001,
+          3.0
+        ],
+        [
+          1.0,
+          0.001,
+          3.0
+        ],
+        [
+          1.0,
+          0.01,
+          3.0
+        ],
+        [
+          0.995,
+          0.001,
+          0.3
+        ],
+        [
+          0.995,
+          0.01,
+          0.3
+        ],
+        [
+          0.995,
+          0.001,
+          3.0
+        ],
+        [
+          0.995,
+          0.01,
+          3.0
+        ]
+      ],
+      "rls": {
+        "alphas": [
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0
+        ],
+        "discounts": [
+          0.999,
+          0.995
+        ]
+      },
+      "rolling": {
+        "alphas": [
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0
+        ],
+        "windows": [
+          750,
+          1250
+        ]
+      }
+    },
+    "economics": {
+      "band": 0.003,
+      "costs_per_side": [
+        0.0,
+        0.0015,
+        0.003
+      ],
+      "slippage": 0.0005,
+      "unfilled": 0.2
+    },
+    "fixed_alpha": 1.0,
+    "grid": {
+      "first_test_date": "2007-10-05",
+      "min_rows": 200,
+      "step": 250,
+      "warm_blocks": 5
+    },
+    "lag": {
+      "alphas": [
+        0.3,
+        1.0,
+        3.0,
+        10.0,
+        30.0
+      ],
+      "bins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          21,
+          60
+        ]
+      ],
+      "controls": {
+        "L120": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            6,
+            20
+          ],
+          [
+            21,
+            60
+          ],
+          [
+            61,
+            120
+          ]
+        ],
+        "L20": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            6,
+            20
+          ]
+        ]
+      },
+      "half_lives": [
+        5,
+        20,
+        60
+      ],
+      "r0_series": [
+        "samsung",
+        "sox",
+        "kospi"
+      ],
+      "ranks": [
+        1,
+        2
+      ],
+      "smooth": [
+        1.0,
+        10.0
+      ]
+    },
+    "lookback": 120,
+    "pairs": {
+      "CC": [
+        [
+          "L1-smooth",
+          "L0"
+        ],
+        [
+          "L1-rank",
+          "L0"
+        ],
+        [
+          "K-roll",
+          "K-fixed"
+        ],
+        [
+          "K-rls",
+          "K-fixed"
+        ],
+        [
+          "K-dlm",
+          "K-fixed"
+        ],
+        [
+          "K-dlm",
+          "K-roll"
+        ],
+        [
+          "K-dlm",
+          "K-rls"
+        ],
+        [
+          "F0",
+          "direct"
+        ],
+        [
+          "F1",
+          "direct-partial"
+        ],
+        [
+          "F1",
+          "F0"
+        ]
+      ],
+      "D": [
+        [
+          "P",
+          "R0"
+        ],
+        [
+          "P-wide",
+          "C-wide"
+        ],
+        [
+          "F0",
+          "direct"
+        ],
+        [
+          "F1",
+          "direct-partial"
+        ]
+      ],
+      "OO": [
+        [
+          "P",
+          "R0"
+        ],
+        [
+          "P-wide",
+          "C-wide"
+        ],
+        [
+          "F0",
+          "direct"
+        ],
+        [
+          "F1",
+          "direct-partial"
+        ]
+      ]
+    },
+    "panel": {
+      "exposure_days": 250,
+      "exposure_min": 60,
+      "exposure_ridge": 0.05,
+      "factor_models": [
+        "mean",
+        "ridge"
+      ],
+      "factors": [
+        "loo",
+        "common",
+        "kospi"
+      ],
+      "industries": "data/raw/panel_v2/candidates.parquet",
+      "partial": [
+        [
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          3.0,
+          0.1
+        ],
+        [
+          3.0,
+          1.0
+        ]
+      ],
+      "pooled_alphas": [
+        null,
+        0.3,
+        1.0,
+        3.0,
+        10.0
+      ],
+      "primary_size": 50,
+      "raw": "data/raw/panel_v2/prices",
+      "root": "data/clean/panel_v2",
+      "scale_floor": 0.5,
+      "sizes": [
+        50,
+        20
+      ]
+    },
+    "r0_config": "configs/ra_tchin_g22.yaml",
+    "ridge_grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0,
+      30.0,
+      100.0,
+      300.0
+    ],
+    "roles": {
+      "execution_aligned": [
+        "OO",
+        "D"
+      ],
+      "exploratory": [
+        60,
+        120
+      ],
+      "primary": "CC",
+      "secondary": [
+        5,
+        20
+      ]
+    },
+    "saved_r0": "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+    "seed": 0,
+    "selection": {
+      "block_days": {
+        "1": 250,
+        "2": 250,
+        "5": 250,
+        "20": 250,
+        "60": 500,
+        "120": 500
+      },
+      "calibration_blocks": 3,
+      "min_blocks": 3,
+      "primary": "se1"
+    },
+    "snapshot": "s0_v5",
+    "split": "2011-10-01",
+    "synthetic": {
+      "gate_recovery": 0.5,
+      "gate_rho": 0.03,
+      "gates": {
+        "drift": [
+          [
+            "K-dlm",
+            "drift_piece"
+          ],
+          [
+            "K-dlm",
+            "drift_smooth"
+          ],
+          [
+            "K-dlm",
+            "stationary"
+          ]
+        ],
+        "factor": [
+          [
+            "F0",
+            "factor"
+          ]
+        ],
+        "lag": [
+          [
+            "L0",
+            "lag_basis"
+          ],
+          [
+            "L0",
+            "lag_delay"
+          ]
+        ],
+        "partial": [
+          [
+            "F1",
+            "factor"
+          ],
+          [
+            "F1",
+            "factor_own"
+          ]
+        ],
+        "session": [
+          [
+            "C1-N",
+            "session_N"
+          ],
+          [
+            "C1-D",
+            "session_D"
+          ]
+        ]
+      },
+      "null_floor": -0.001,
+      "oracle_floor": 0.005,
+      "rho": [
+        0.01,
+        0.03,
+        0.1
+      ],
+      "windows": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "targets": {
+      "CC": 1,
+      "D": 1,
+      "N": 1,
+      "OO": 2
+    },
+    "version": 1
+  },
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "gates": {
+    "drift": {
+      "null_r2": [
+        -3.8748703239388504e-06
+      ],
+      "passes": false,
+      "recovery": {
+        "K-dlm drift_piece": 0.2139659911565264,
+        "K-dlm drift_smooth": 0.18441754197666674,
+        "K-dlm stationary": 0.8153107963305996
+      }
+    },
+    "factor": {
+      "null_r2": [
+        0.00043371652685386675
+      ],
+      "passes": true,
+      "recovery": {
+        "F0 factor": 0.6009038129499846
+      }
+    },
+    "lag": {
+      "null_r2": [
+        3.1812445560830405e-05
+      ],
+      "passes": false,
+      "recovery": {
+        "L0 lag_basis": 0.3211510138758211,
+        "L0 lag_delay": 0.005751954841517156
+      }
+    },
+    "partial": {
+      "null_r2": [
+        0.0013984677051980254
+      ],
+      "passes": true,
+      "recovery": {
+        "F1 factor": 0.7188093609644755,
+        "F1 factor_own": 0.6182526504361564
+      }
+    },
+    "session": {
+      "null_r2": [
+        1.5258879482393795e-05,
+        0.0,
+        0.0
+      ],
+      "passes": true,
+      "recovery": {
+        "C1-D session_D": 0.7605341298720939,
+        "C1-N session_N": 0.9348084353151364
+      }
+    }
+  },
+  "git_changed": [
+    " M .github/workflows/daily-wide-market-data.yml",
+    " M docs/research/tchin_v2/DEVIATIONS.md",
+    " M pipelines/run_daily_wide_market_data.py",
+    " M src/tchin/CLAUDE.md",
+    " M src/tchin/serving/predict.py",
+    " M tests/unit/tchin/test_serving.py",
+    " M tests/unit/test_daily_wide_workflow.py",
+    "?? configs/r0_after_hours.yaml",
+    "?? configs/stdf_net.yaml",
+    "?? data/manifests/s0_v5.json",
+    "?? docs/research/s0/r0_after_hours_results.md",
+    "?? \"docs/research/tchin_v2/RB-HR-CHIN_v1.0_\\352\\260\\234\\353\\260\\234\\353\\260\\217\\354\\213\\244\\355\\227\\230\\353\\252\\205\\354\\204\\270.md\"",
+    "?? \"docs/research/tchin_v2/RB-HR-CHIN_v1.0_\\353\\205\\274\\353\\254\\270\\354\\264\\210\\354\\225\\210.pdf\"",
+    "?? docs/research/tchin_v2/REQUIREMENTS_STDF.md",
+    "?? \"docs/research/tchin_v2/STDF-Net_v1.0_\\352\\260\\234\\353\\260\\234\\353\\260\\217\\354\\213\\244\\355\\227\\230\\353\\252\\205\\354\\204\\270.md\"",
+    "?? \"docs/research/tchin_v2/STDF-Net_v1.0_\\353\\205\\274\\353\\254\\270\\354\\264\\210\\354\\225\\210.pdf\"",
+    "?? experiments/r0_after_hours/",
+    "?? experiments/stdf_net/",
+    "?? experiments/stdf_net_synthetic/",
+    "?? src/tchin/hr/after_hours.py",
+    "?? src/tchin/stdf/",
+    "?? tests/unit/tchin/test_after_hours.py",
+    "?? tests/unit/tchin/test_stdf.py"
+  ],
+  "git_commit": "7e897bb9ee59c88138238fa093bdd62bea0f3508",
+  "git_dirty": true,
+  "seconds": 982.1302086000214,
+  "snapshot_sha256": "b27ccd6704bf533b063e98d228f4ec6086a53cecd5a92a10eef1110a3fb4a2be",
+  "written_at": "2026-12-25T17:38:04+00:00"
+}

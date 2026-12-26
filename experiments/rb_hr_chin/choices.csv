@@ -1,0 +1,1541 @@
+target,model,base,block,setting,lambda
+CC,E5-P,E5,660,,0.0
+CC,E5-P,E5,910,,0.0
+CC,E5-P,E5,1160,,0.0
+CC,E5-P,E5,1410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P,E5,1660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P,E5,1910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P,E5,2160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.7134839630426542
+CC,E5-P,E5,2410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P,E5,2660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P,E5,2910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P,E5,3160,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P,E5,3410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P,E5,3660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P,E5,3910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P,E5,4160,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P,E5,4410,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.5685613134251193
+CC,E5-P,E5,4660,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P,E5,4910,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+CC,E5-P,E5,5160,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P,E5,5410,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P,E5,5660,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P,E5,5910,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E7-1,E5,660,,0.0
+CC,E7-1,E5,910,,0.0
+CC,E7-1,E5,1160,,0.0
+CC,E7-1,E5,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.9685113533680468
+CC,E7-1,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1,E5,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1,E5,3160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1,E5,3410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1,E5,3660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1,E5,3910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1,E5,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1,E5,4410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.5685613134251272
+CC,E7-1,E5,4660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1,E5,4910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -30.0), options=())",0.8910109580035142
+CC,E7-1,E5,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -30.0), options=())",0.0
+CC,E7-1,E5,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -30.0), options=())",0.0
+CC,E7-1,E5,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -30.0), options=())",0.0
+CC,E7-1,E5,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+CC,E7-1-hier,E5,660,,0.0
+CC,E7-1-hier,E5,910,,0.0
+CC,E7-1-hier,E5,1160,,0.0
+CC,E7-1-hier,E5,1410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,1660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,1910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,2160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+CC,E7-1-hier,E5,2410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,2660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,2910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,3160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,3410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,3660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,3910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,4160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,4410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.38431848568618077
+CC,E7-1-hier,E5,4660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.35443677171160537
+CC,E7-1-hier,E5,4910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.24944344216589054
+CC,E7-1-hier,E5,5160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.08625363588077409
+CC,E7-1-hier,E5,5410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,5660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier,E5,5910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,660,,0.0
+CC,E7-1-mode,E5,910,,0.0
+CC,E7-1-mode,E5,1160,,0.0
+CC,E7-1-mode,E5,1410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,1660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,1910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,2160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.8552018895290492
+CC,E7-1-mode,E5,2410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,2660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,2910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,3160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,3410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,3660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,3910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,4160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,4410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.2962297763942303
+CC,E7-1-mode,E5,4660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.10018479358232274
+CC,E7-1-mode,E5,4910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.07800492150318378
+CC,E7-1-mode,E5,5160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,5410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,5660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-mode,E5,5910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-0,E5,660,,0.0
+CC,E7-0,E5,910,,0.0
+CC,E7-0,E5,1160,,0.0
+CC,E7-0,E5,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+CC,E7-0,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+CC,E7-0,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+CC,E7-0,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.7134839630426549
+CC,E7-0,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+CC,E7-0,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+CC,E7-0,E5,2910,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+CC,E7-0,E5,3160,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+CC,E7-0,E5,3410,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+CC,E7-0,E5,3660,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+CC,E7-0,E5,3910,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+CC,E7-0,E5,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-0,E5,4410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.5685613134251272
+CC,E7-0,E5,4660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-0,E5,4910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+CC,E7-0,E5,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-0,E5,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-0,E5,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-0,E5,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,660,,0.0
+CC,E7-1-het,E5,910,,0.0
+CC,E7-1-het,E5,1160,,0.0
+CC,E7-1-het,E5,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1-het,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1-het,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1-het,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+CC,E7-1-het,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1-het,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1-het,E5,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1-het,E5,3160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,3410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,3660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,3910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,4410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,4660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,4910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1-het,E5,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -30.0), options=())",0.0
+CC,E5-P-static,E5,660,,0.0
+CC,E5-P-static,E5,910,,0.0
+CC,E5-P-static,E5,1160,,0.0
+CC,E5-P-static,E5,1410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+CC,E5-P-static,E5,1660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+CC,E5-P-static,E5,1910,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+CC,E5-P-static,E5,2160,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.5412843391429663
+CC,E5-P-static,E5,2410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.04292174137758324
+CC,E5-P-static,E5,2660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+CC,E5-P-static,E5,2910,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+CC,E5-P-static,E5,3160,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+CC,E5-P-static,E5,3410,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+CC,E5-P-static,E5,3660,"Setting(design='static', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(18, 1, 17, -30.0), options=())",1.0
+CC,E5-P-static,E5,3910,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.6686966961074841
+CC,E5-P-static,E5,4160,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+CC,E5-P-static,E5,4410,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+CC,E5-P-static,E5,4660,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+CC,E5-P-static,E5,4910,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+CC,E5-P-static,E5,5160,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+CC,E5-P-static,E5,5410,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+CC,E5-P-static,E5,5660,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+CC,E5-P-static,E5,5910,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+CC,E5-P-window,E5,660,,0.0
+CC,E5-P-window,E5,910,,0.0
+CC,E5-P-window,E5,1160,,0.0
+CC,E5-P-window,E5,1410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P-window,E5,1660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P-window,E5,1910,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P-window,E5,2160,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.9861097546580153
+CC,E5-P-window,E5,2410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P-window,E5,2660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P-window,E5,2910,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P-window,E5,3160,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P-window,E5,3410,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P-window,E5,3660,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P-window,E5,3910,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P-window,E5,4160,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P-window,E5,4410,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P-window,E5,4660,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.6493529343633672
+CC,E5-P-window,E5,4910,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+CC,E5-P-window,E5,5160,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P-window,E5,5410,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P-window,E5,5660,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P-window,E5,5910,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+CC,E6-M,E5,660,,0.0
+CC,E6-M,E5,910,,0.0
+CC,E6-M,E5,1160,,0.0
+CC,E6-M,E5,1410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+CC,E6-M,E5,1660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+CC,E6-M,E5,1910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+CC,E6-M,E5,2160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.2706380143435008
+CC,E6-M,E5,2410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.3400614231854432
+CC,E6-M,E5,2660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.2412162686621605
+CC,E6-M,E5,2910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M,E5,3160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+CC,E6-M,E5,3410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M,E5,3660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+CC,E6-M,E5,3910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M,E5,4160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M,E5,4410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M,E5,4660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M,E5,4910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+CC,E6-M,E5,5160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+CC,E6-M,E5,5410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+CC,E6-M,E5,5660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+CC,E6-M,E5,5910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M-all,E5,660,,0.0
+CC,E6-M-all,E5,910,,0.0
+CC,E6-M-all,E5,1160,,0.0
+CC,E6-M-all,E5,1410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+CC,E6-M-all,E5,1660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+CC,E6-M-all,E5,1910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+CC,E6-M-all,E5,2160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.19809897785110012
+CC,E6-M-all,E5,2410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.19687245638970446
+CC,E6-M-all,E5,2660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.08737563239908622
+CC,E6-M-all,E5,2910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M-all,E5,3160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+CC,E6-M-all,E5,3410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.7507319831816384
+CC,E6-M-all,E5,3660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+CC,E6-M-all,E5,3910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M-all,E5,4160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M-all,E5,4410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M-all,E5,4660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M-all,E5,4910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+CC,E6-M-all,E5,5160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+CC,E6-M-all,E5,5410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+CC,E6-M-all,E5,5660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M-all,E5,5910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+CC,E6-M-net,E5,660,,0.0
+CC,E6-M-net,E5,910,,0.0
+CC,E6-M-net,E5,1160,,0.0
+CC,E6-M-net,E5,1410,"Setting(design='nam', solver='nam', alpha=0.003, l1_ratio=1.0, size=(4, 4, 0, -0.003), options=(4,))",0.0
+CC,E6-M-net,E5,1660,"Setting(design='nam', solver='nam', alpha=0.003, l1_ratio=1.0, size=(4, 4, 0, -0.003), options=(4,))",0.0
+CC,E6-M-net,E5,1910,"Setting(design='nam', solver='nam', alpha=0.003, l1_ratio=1.0, size=(4, 4, 0, -0.003), options=(4,))",0.0
+CC,E6-M-net,E5,2160,"Setting(design='nam', solver='nam', alpha=0.003, l1_ratio=1.0, size=(4, 4, 0, -0.003), options=(4,))",0.28407167648455556
+CC,E6-M-net,E5,2410,"Setting(design='nam', solver='nam', alpha=0.003, l1_ratio=1.0, size=(4, 4, 0, -0.003), options=(4,))",0.1990361075246404
+CC,E6-M-net,E5,2660,"Setting(design='nam', solver='nam', alpha=0.003, l1_ratio=1.0, size=(4, 4, 0, -0.003), options=(4,))",0.0
+CC,E6-M-net,E5,2910,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.0
+CC,E6-M-net,E5,3160,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.0
+CC,E6-M-net,E5,3410,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.0
+CC,E6-M-net,E5,3660,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.0
+CC,E6-M-net,E5,3910,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.926749931207335
+CC,E6-M-net,E5,4160,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",1.0
+CC,E6-M-net,E5,4410,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.0
+CC,E6-M-net,E5,4660,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.0
+CC,E6-M-net,E5,4910,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.0
+CC,E6-M-net,E5,5160,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.0
+CC,E6-M-net,E5,5410,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.0
+CC,E6-M-net,E5,5660,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.0
+CC,E6-M-net,E5,5910,"Setting(design='nam', solver='nam', alpha=0.03, l1_ratio=1.0, size=(4, 4, 0, -0.03), options=(4,))",0.0
+CC,E5-P|E0,E0,660,,0.0
+CC,E5-P|E0,E0,910,,0.0
+CC,E5-P|E0,E0,1160,,0.0
+CC,E5-P|E0,E0,1410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P|E0,E0,1660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P|E0,E0,1910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P|E0,E0,2160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.7348036705793689
+CC,E5-P|E0,E0,2410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P|E0,E0,2660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+CC,E5-P|E0,E0,2910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P|E0,E0,3160,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P|E0,E0,3410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P|E0,E0,3660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P|E0,E0,3910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P|E0,E0,4160,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P|E0,E0,4410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.27134108683426233
+CC,E5-P|E0,E0,4660,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P|E0,E0,4910,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+CC,E5-P|E0,E0,5160,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+CC,E5-P|E0,E0,5410,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P|E0,E0,5660,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E5-P|E0,E0,5910,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+CC,E7-1|E0,E0,660,,0.0
+CC,E7-1|E0,E0,910,,0.0
+CC,E7-1|E0,E0,1160,,0.0
+CC,E7-1|E0,E0,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1|E0,E0,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1|E0,E0,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1|E0,E0,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.9954625168534573
+CC,E7-1|E0,E0,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.013383402167081376
+CC,E7-1|E0,E0,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1|E0,E0,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+CC,E7-1|E0,E0,3160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1|E0,E0,3410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1|E0,E0,3660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1|E0,E0,3910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1|E0,E0,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1|E0,E0,4410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+CC,E7-1|E0,E0,4660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+CC,E7-1|E0,E0,4910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -30.0), options=())",0.9473510318589169
+CC,E7-1|E0,E0,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -30.0), options=())",0.0
+CC,E7-1|E0,E0,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -30.0), options=())",0.0
+CC,E7-1|E0,E0,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -30.0), options=())",0.0
+CC,E7-1|E0,E0,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -30.0), options=())",0.0
+CC,E7-1-hier|E0,E0,660,,0.0
+CC,E7-1-hier|E0,E0,910,,0.0
+CC,E7-1-hier|E0,E0,1160,,0.0
+CC,E7-1-hier|E0,E0,1410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,1660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,1910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,2160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+CC,E7-1-hier|E0,E0,2410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,2660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,2910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,3160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,3410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,3660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,3910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,4160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,4410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.4087054902257416
+CC,E7-1-hier|E0,E0,4660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.4217649043726547
+CC,E7-1-hier|E0,E0,4910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.2649317276218328
+CC,E7-1-hier|E0,E0,5160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.13039536238014676
+CC,E7-1-hier|E0,E0,5410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.00010225799461311932
+CC,E7-1-hier|E0,E0,5660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+CC,E7-1-hier|E0,E0,5910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E5-P,E5,660,,0.0
+h5,E5-P,E5,910,,0.0
+h5,E5-P,E5,1160,,0.0
+h5,E5-P,E5,1410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P,E5,1660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P,E5,1910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P,E5,2160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.5809143397390296
+h5,E5-P,E5,2410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.4932407704149197
+h5,E5-P,E5,2660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.5831621442999133
+h5,E5-P,E5,2910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P,E5,3160,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E5-P,E5,3410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E5-P,E5,3660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P,E5,3910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P,E5,4160,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h5,E5-P,E5,4410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.4084381823754054
+h5,E5-P,E5,4660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P,E5,4910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P,E5,5160,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.06110783614263143
+h5,E5-P,E5,5410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E5-P,E5,5660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E5-P,E5,5910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E7-1,E5,660,,0.0
+h5,E7-1,E5,910,,0.0
+h5,E7-1,E5,1160,,0.0
+h5,E7-1,E5,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h5,E7-1,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h5,E7-1,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h5,E7-1,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.8201078869521315
+h5,E7-1,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.9848469506163321
+h5,E7-1,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h5,E7-1,E5,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1,E5,3160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1,E5,3410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1,E5,3660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1,E5,3910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1,E5,4160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1,E5,4410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.6647148641700165
+h5,E7-1,E5,4660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.9159994322282707
+h5,E7-1,E5,4910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1,E5,5160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.23872552362813207
+h5,E7-1,E5,5410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1,E5,5660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1,E5,5910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1-hier,E5,660,,0.0
+h5,E7-1-hier,E5,910,,0.0
+h5,E7-1-hier,E5,1160,,0.0
+h5,E7-1-hier,E5,1410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier,E5,1660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier,E5,1910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier,E5,2160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5024161698444772
+h5,E7-1-hier,E5,2410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.719841192448838
+h5,E7-1-hier,E5,2660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.7054895329361974
+h5,E7-1-hier,E5,2910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.6360894300853042
+h5,E7-1-hier,E5,3160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier,E5,3410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier,E5,3660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.6706052491687122
+h5,E7-1-hier,E5,3910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h5,E7-1-hier,E5,4160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5134899815548685
+h5,E7-1-hier,E5,4410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier,E5,4660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier,E5,4910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.8291268791126281
+h5,E7-1-hier,E5,5160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.2658966153620744
+h5,E7-1-hier,E5,5410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.014408892517385247
+h5,E7-1-hier,E5,5660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier,E5,5910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-mode,E5,660,,0.0
+h5,E7-1-mode,E5,910,,0.0
+h5,E7-1-mode,E5,1160,,0.0
+h5,E7-1-mode,E5,1410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-mode,E5,1660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-mode,E5,1910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-mode,E5,2160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.4617580117995105
+h5,E7-1-mode,E5,2410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5534559216723706
+h5,E7-1-mode,E5,2660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5547344339669521
+h5,E7-1-mode,E5,2910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5019726338485552
+h5,E7-1-mode,E5,3160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-mode,E5,3410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-mode,E5,3660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.574356546466343
+h5,E7-1-mode,E5,3910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h5,E7-1-mode,E5,4160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.46667344675833977
+h5,E7-1-mode,E5,4410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-mode,E5,4660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-mode,E5,4910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.8361918427148531
+h5,E7-1-mode,E5,5160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.3251194247741136
+h5,E7-1-mode,E5,5410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.08190664799996551
+h5,E7-1-mode,E5,5660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-mode,E5,5910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-0,E5,660,,0.0
+h5,E7-0,E5,910,,0.0
+h5,E7-0,E5,1160,,0.0
+h5,E7-0,E5,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h5,E7-0,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h5,E7-0,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h5,E7-0,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.5809143397390293
+h5,E7-0,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.4932407704149217
+h5,E7-0,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.5831621442999151
+h5,E7-0,E5,2910,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",1.0
+h5,E7-0,E5,3160,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+h5,E7-0,E5,3410,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+h5,E7-0,E5,3660,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",1.0
+h5,E7-0,E5,3910,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",1.0
+h5,E7-0,E5,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h5,E7-0,E5,4410,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.40843818237540563
+h5,E7-0,E5,4660,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",1.0
+h5,E7-0,E5,4910,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",1.0
+h5,E7-0,E5,5160,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.061107836142631114
+h5,E7-0,E5,5410,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+h5,E7-0,E5,5660,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+h5,E7-0,E5,5910,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+h5,E7-1-het,E5,660,,0.0
+h5,E7-1-het,E5,910,,0.0
+h5,E7-1-het,E5,1160,,0.0
+h5,E7-1-het,E5,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h5,E7-1-het,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h5,E7-1-het,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h5,E7-1-het,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.9924424900001697
+h5,E7-1-het,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h5,E7-1-het,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h5,E7-1-het,E5,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h5,E7-1-het,E5,3160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.3301073430302215
+h5,E7-1-het,E5,3410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.34355738473954217
+h5,E7-1-het,E5,3660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1-het,E5,3910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1-het,E5,4160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1-het,E5,4410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1-het,E5,4660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1-het,E5,4910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1-het,E5,5160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1-het,E5,5410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.01732994224408244
+h5,E7-1-het,E5,5660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1-het,E5,5910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E5-P-static,E5,660,,0.0
+h5,E5-P-static,E5,910,,0.0
+h5,E5-P-static,E5,1160,,0.0
+h5,E5-P-static,E5,1410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h5,E5-P-static,E5,1660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h5,E5-P-static,E5,1910,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h5,E5-P-static,E5,2160,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.6912950834090763
+h5,E5-P-static,E5,2410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h5,E5-P-static,E5,2660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h5,E5-P-static,E5,2910,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+h5,E5-P-static,E5,3160,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h5,E5-P-static,E5,3410,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.12370746956568376
+h5,E5-P-static,E5,3660,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+h5,E5-P-static,E5,3910,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+h5,E5-P-static,E5,4160,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+h5,E5-P-static,E5,4410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h5,E5-P-static,E5,4660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h5,E5-P-static,E5,4910,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.31430461315138464
+h5,E5-P-static,E5,5160,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.6744725328398767
+h5,E5-P-static,E5,5410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h5,E5-P-static,E5,5660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h5,E5-P-static,E5,5910,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h5,E5-P-window,E5,660,,0.0
+h5,E5-P-window,E5,910,,0.0
+h5,E5-P-window,E5,1160,,0.0
+h5,E5-P-window,E5,1410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P-window,E5,1660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P-window,E5,1910,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P-window,E5,2160,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.8149956727514369
+h5,E5-P-window,E5,2410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.6560085752930708
+h5,E5-P-window,E5,2660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.7788679337009606
+h5,E5-P-window,E5,2910,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.8621522808885838
+h5,E5-P-window,E5,3160,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P-window,E5,3410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P-window,E5,3660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P-window,E5,3910,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E5-P-window,E5,4160,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.9649726156167346
+h5,E5-P-window,E5,4410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P-window,E5,4660,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P-window,E5,4910,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P-window,E5,5160,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P-window,E5,5410,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P-window,E5,5660,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P-window,E5,5910,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E6-M,E5,660,,0.0
+h5,E6-M,E5,910,,0.0
+h5,E6-M,E5,1160,,0.0
+h5,E6-M,E5,1410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h5,E6-M,E5,1660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h5,E6-M,E5,1910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h5,E6-M,E5,2160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.4261684798029537
+h5,E6-M,E5,2410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.6401230879586723
+h5,E6-M,E5,2660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.6195077976589338
+h5,E6-M,E5,2910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h5,E6-M,E5,3160,"Setting(design='spline4', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(4, 1, 0, -10.0), options=())",0.0
+h5,E6-M,E5,3410,"Setting(design='spline4', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(4, 1, 0, -10.0), options=())",0.0
+h5,E6-M,E5,3660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h5,E6-M,E5,3910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.668956285415396
+h5,E6-M,E5,4160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M,E5,4410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M,E5,4660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h5,E6-M,E5,4910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M,E5,5160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M,E5,5410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M,E5,5660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M,E5,5910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M-all,E5,660,,0.0
+h5,E6-M-all,E5,910,,0.0
+h5,E6-M-all,E5,1160,,0.0
+h5,E6-M-all,E5,1410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h5,E6-M-all,E5,1660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h5,E6-M-all,E5,1910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h5,E6-M-all,E5,2160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.13365333150042677
+h5,E6-M-all,E5,2410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.2574278063947829
+h5,E6-M-all,E5,2660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.29878575003623076
+h5,E6-M-all,E5,2910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h5,E6-M-all,E5,3160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.6877383244855068
+h5,E6-M-all,E5,3410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h5,E6-M-all,E5,3660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h5,E6-M-all,E5,3910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h5,E6-M-all,E5,4160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.46416589744976283
+h5,E6-M-all,E5,4410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M-all,E5,4660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h5,E6-M-all,E5,4910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M-all,E5,5160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M-all,E5,5410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M-all,E5,5660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h5,E6-M-all,E5,5910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.09494576049509983
+h5,E5-P|E0,E0,660,,0.0
+h5,E5-P|E0,E0,910,,0.0
+h5,E5-P|E0,E0,1160,,0.0
+h5,E5-P|E0,E0,1410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P|E0,E0,1660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P|E0,E0,1910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h5,E5-P|E0,E0,2160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.5888970660859507
+h5,E5-P|E0,E0,2410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.4770624130858633
+h5,E5-P|E0,E0,2660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.580553658281714
+h5,E5-P|E0,E0,2910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P|E0,E0,3160,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E5-P|E0,E0,3410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E5-P|E0,E0,3660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P|E0,E0,3910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P|E0,E0,4160,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P|E0,E0,4410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.2624766867684138
+h5,E5-P|E0,E0,4660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P|E0,E0,4910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h5,E5-P|E0,E0,5160,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.04410690209453217
+h5,E5-P|E0,E0,5410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E5-P|E0,E0,5660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E5-P|E0,E0,5910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h5,E7-1|E0,E0,660,,0.0
+h5,E7-1|E0,E0,910,,0.0
+h5,E7-1|E0,E0,1160,,0.0
+h5,E7-1|E0,E0,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h5,E7-1|E0,E0,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h5,E7-1|E0,E0,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h5,E7-1|E0,E0,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.826438364013185
+h5,E7-1|E0,E0,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.9311489167850249
+h5,E7-1|E0,E0,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h5,E7-1|E0,E0,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1|E0,E0,3160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1|E0,E0,3410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1|E0,E0,3660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1|E0,E0,3910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1|E0,E0,4160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1|E0,E0,4410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.572322941151032
+h5,E7-1|E0,E0,4660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.7803102281899652
+h5,E7-1|E0,E0,4910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",1.0
+h5,E7-1|E0,E0,5160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.28715370681906827
+h5,E7-1|E0,E0,5410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1|E0,E0,5660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1|E0,E0,5910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h5,E7-1-hier|E0,E0,660,,0.0
+h5,E7-1-hier|E0,E0,910,,0.0
+h5,E7-1-hier|E0,E0,1160,,0.0
+h5,E7-1-hier|E0,E0,1410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier|E0,E0,1660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier|E0,E0,1910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier|E0,E0,2160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5157149635454014
+h5,E7-1-hier|E0,E0,2410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.6868505380058774
+h5,E7-1-hier|E0,E0,2660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.6853663322829928
+h5,E7-1-hier|E0,E0,2910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.6415012439555382
+h5,E7-1-hier|E0,E0,3160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier|E0,E0,3410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier|E0,E0,3660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.7993456843722212
+h5,E7-1-hier|E0,E0,3910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h5,E7-1-hier|E0,E0,4160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.46462853897975753
+h5,E7-1-hier|E0,E0,4410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier|E0,E0,4660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier|E0,E0,4910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.8710194210351242
+h5,E7-1-hier|E0,E0,5160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.2880230672384193
+h5,E7-1-hier|E0,E0,5410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.011784731725801838
+h5,E7-1-hier|E0,E0,5660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h5,E7-1-hier|E0,E0,5910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E5-P,E5,660,,0.0
+h20,E5-P,E5,910,,0.0
+h20,E5-P,E5,1160,,0.0
+h20,E5-P,E5,1410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h20,E5-P,E5,1660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h20,E5-P,E5,1910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h20,E5-P,E5,2160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h20,E5-P,E5,2410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.7951818472612802
+h20,E5-P,E5,2660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.9155129922262457
+h20,E5-P,E5,2910,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P,E5,3160,"Setting(design='lag', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",0.0
+h20,E5-P,E5,3410,"Setting(design='lag', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",0.0
+h20,E5-P,E5,3660,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",0.0
+h20,E5-P,E5,3910,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",0.0
+h20,E5-P,E5,4160,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P,E5,4410,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",0.0
+h20,E5-P,E5,4660,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P,E5,4910,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P,E5,5160,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P,E5,5410,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P,E5,5660,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P,E5,5910,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E7-1,E5,660,,0.0
+h20,E7-1,E5,910,,0.0
+h20,E7-1,E5,1160,,0.0
+h20,E7-1,E5,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h20,E7-1,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h20,E7-1,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h20,E7-1,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.21700948065493422
+h20,E7-1,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h20,E7-1,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h20,E7-1,E5,2910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1,E5,3160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1,E5,3410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1,E5,3660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1,E5,3910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1,E5,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1,E5,4410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1,E5,4660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1,E5,4910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1,E5,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1,E5,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1,E5,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1,E5,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1-hier,E5,660,,0.0
+h20,E7-1-hier,E5,910,,0.0
+h20,E7-1-hier,E5,1160,,0.0
+h20,E7-1-hier,E5,1410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,1660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,1910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,2160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h20,E7-1-hier,E5,2410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5586763063218203
+h20,E7-1-hier,E5,2660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5484075589293326
+h20,E7-1-hier,E5,2910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.3062295351772276
+h20,E7-1-hier,E5,3160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,3410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,3660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,3910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,4160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,4410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,4660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,4910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.13552853352061361
+h20,E7-1-hier,E5,5160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,5410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.4030054569829833
+h20,E7-1-hier,E5,5660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier,E5,5910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,660,,0.0
+h20,E7-1-mode,E5,910,,0.0
+h20,E7-1-mode,E5,1160,,0.0
+h20,E7-1-mode,E5,1410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,1660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,1910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,2160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h20,E7-1-mode,E5,2410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5340621885163924
+h20,E7-1-mode,E5,2660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.528626942591967
+h20,E7-1-mode,E5,2910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.27797225291059263
+h20,E7-1-mode,E5,3160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,3410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,3660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,3910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,4160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,4410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,4660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,4910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.34914696920205174
+h20,E7-1-mode,E5,5160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,5410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.3334558134120768
+h20,E7-1-mode,E5,5660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-mode,E5,5910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-0,E5,660,,0.0
+h20,E7-0,E5,910,,0.0
+h20,E7-0,E5,1160,,0.0
+h20,E7-0,E5,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h20,E7-0,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h20,E7-0,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h20,E7-0,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h20,E7-0,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.7951818472612804
+h20,E7-0,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.915512992226246
+h20,E7-0,E5,2910,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",1.0
+h20,E7-0,E5,3160,"Setting(design='lag', solver='gauss', alpha=100.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -100.0), options=())",0.0
+h20,E7-0,E5,3410,"Setting(design='lag', solver='gauss', alpha=100.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -100.0), options=())",0.0
+h20,E7-0,E5,3660,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",0.0
+h20,E7-0,E5,3910,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",0.0
+h20,E7-0,E5,4160,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",1.0
+h20,E7-0,E5,4410,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",0.0
+h20,E7-0,E5,4660,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",1.0
+h20,E7-0,E5,4910,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",1.0
+h20,E7-0,E5,5160,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",1.0
+h20,E7-0,E5,5410,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",1.0
+h20,E7-0,E5,5660,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",1.0
+h20,E7-0,E5,5910,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",1.0
+h20,E7-1-het,E5,660,,0.0
+h20,E7-1-het,E5,910,,0.0
+h20,E7-1-het,E5,1160,,0.0
+h20,E7-1-het,E5,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h20,E7-1-het,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h20,E7-1-het,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h20,E7-1-het,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.672673918996204
+h20,E7-1-het,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h20,E7-1-het,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h20,E7-1-het,E5,2910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1-het,E5,3160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1-het,E5,3410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1-het,E5,3660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1-het,E5,3910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1-het,E5,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1-het,E5,4410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1-het,E5,4660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1-het,E5,4910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1-het,E5,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1-het,E5,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1-het,E5,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1-het,E5,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E5-P-static,E5,660,,0.0
+h20,E5-P-static,E5,910,,0.0
+h20,E5-P-static,E5,1160,,0.0
+h20,E5-P-static,E5,1410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h20,E5-P-static,E5,1660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h20,E5-P-static,E5,1910,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h20,E5-P-static,E5,2160,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.6612469344103457
+h20,E5-P-static,E5,2410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h20,E5-P-static,E5,2660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h20,E5-P-static,E5,2910,"Setting(design='static', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(18, 1, 17, -100.0), options=())",1.0
+h20,E5-P-static,E5,3160,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+h20,E5-P-static,E5,3410,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+h20,E5-P-static,E5,3660,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+h20,E5-P-static,E5,3910,"Setting(design='static', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(18, 1, 17, -30.0), options=())",0.0
+h20,E5-P-static,E5,4160,"Setting(design='static', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(18, 1, 17, -30.0), options=())",1.0
+h20,E5-P-static,E5,4410,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+h20,E5-P-static,E5,4660,"Setting(design='static', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(18, 1, 17, -30.0), options=())",0.0
+h20,E5-P-static,E5,4910,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+h20,E5-P-static,E5,5160,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+h20,E5-P-static,E5,5410,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+h20,E5-P-static,E5,5660,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+h20,E5-P-static,E5,5910,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+h20,E5-P-window,E5,660,,0.0
+h20,E5-P-window,E5,910,,0.0
+h20,E5-P-window,E5,1160,,0.0
+h20,E5-P-window,E5,1410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h20,E5-P-window,E5,1660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h20,E5-P-window,E5,1910,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h20,E5-P-window,E5,2160,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.22843816682185422
+h20,E5-P-window,E5,2410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.5622346773087897
+h20,E5-P-window,E5,2660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.6800987671488838
+h20,E5-P-window,E5,2910,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P-window,E5,3160,"Setting(design='window', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",0.0
+h20,E5-P-window,E5,3410,"Setting(design='window', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",0.0
+h20,E5-P-window,E5,3660,"Setting(design='window', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",0.0
+h20,E5-P-window,E5,3910,"Setting(design='window', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",0.0
+h20,E5-P-window,E5,4160,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",0.0
+h20,E5-P-window,E5,4410,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",0.0
+h20,E5-P-window,E5,4660,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",0.0
+h20,E5-P-window,E5,4910,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P-window,E5,5160,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P-window,E5,5410,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P-window,E5,5660,"Setting(design='window', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",1.0
+h20,E5-P-window,E5,5910,"Setting(design='window', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",1.0
+h20,E6-M,E5,660,,0.0
+h20,E6-M,E5,910,,0.0
+h20,E6-M,E5,1160,,0.0
+h20,E6-M,E5,1410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h20,E6-M,E5,1660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h20,E6-M,E5,1910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h20,E6-M,E5,2160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.9161972031531725
+h20,E6-M,E5,2410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.43450085758194884
+h20,E6-M,E5,2660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.3458307654596774
+h20,E6-M,E5,2910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.06357064765439839
+h20,E6-M,E5,3160,"Setting(design='spline4', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(4, 1, 0, -10.0), options=())",0.0
+h20,E6-M,E5,3410,"Setting(design='spline4', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(4, 1, 0, -10.0), options=())",0.0
+h20,E6-M,E5,3660,"Setting(design='spline4', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(4, 1, 0, -10.0), options=())",0.0
+h20,E6-M,E5,3910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M,E5,4160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M,E5,4410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M,E5,4660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M,E5,4910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M,E5,5160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h20,E6-M,E5,5410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h20,E6-M,E5,5660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h20,E6-M,E5,5910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M-all,E5,660,,0.0
+h20,E6-M-all,E5,910,,0.0
+h20,E6-M-all,E5,1160,,0.0
+h20,E6-M-all,E5,1410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h20,E6-M-all,E5,1660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h20,E6-M-all,E5,1910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h20,E6-M-all,E5,2160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.28321987095841966
+h20,E6-M-all,E5,2410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.18873125007032635
+h20,E6-M-all,E5,2660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.20501090092019786
+h20,E6-M-all,E5,2910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.9941617158097468
+h20,E6-M-all,E5,3160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h20,E6-M-all,E5,3410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h20,E6-M-all,E5,3660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h20,E6-M-all,E5,3910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M-all,E5,4160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M-all,E5,4410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M-all,E5,4660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M-all,E5,4910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M-all,E5,5160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E6-M-all,E5,5410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h20,E6-M-all,E5,5660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h20,E6-M-all,E5,5910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h20,E5-P|E0,E0,660,,0.0
+h20,E5-P|E0,E0,910,,0.0
+h20,E5-P|E0,E0,1160,,0.0
+h20,E5-P|E0,E0,1410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h20,E5-P|E0,E0,1660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h20,E5-P|E0,E0,1910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h20,E5-P|E0,E0,2160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h20,E5-P|E0,E0,2410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.7991765626805368
+h20,E5-P|E0,E0,2660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.9208154585961672
+h20,E5-P|E0,E0,2910,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P|E0,E0,3160,"Setting(design='lag', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",0.0
+h20,E5-P|E0,E0,3410,"Setting(design='lag', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",0.0
+h20,E5-P|E0,E0,3660,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",0.0
+h20,E5-P|E0,E0,3910,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",0.0
+h20,E5-P|E0,E0,4160,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P|E0,E0,4410,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",0.0
+h20,E5-P|E0,E0,4660,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P|E0,E0,4910,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P|E0,E0,5160,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P|E0,E0,5410,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P|E0,E0,5660,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E5-P|E0,E0,5910,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h20,E7-1|E0,E0,660,,0.0
+h20,E7-1|E0,E0,910,,0.0
+h20,E7-1|E0,E0,1160,,0.0
+h20,E7-1|E0,E0,1410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h20,E7-1|E0,E0,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h20,E7-1|E0,E0,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h20,E7-1|E0,E0,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.21700948065493422
+h20,E7-1|E0,E0,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h20,E7-1|E0,E0,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h20,E7-1|E0,E0,2910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1|E0,E0,3160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -30.0), options=())",0.0
+h20,E7-1|E0,E0,3410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1|E0,E0,3660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1|E0,E0,3910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1|E0,E0,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1|E0,E0,4410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1|E0,E0,4660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1|E0,E0,4910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1|E0,E0,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1|E0,E0,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1|E0,E0,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h20,E7-1|E0,E0,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",0.0
+h20,E7-1-hier|E0,E0,660,,0.0
+h20,E7-1-hier|E0,E0,910,,0.0
+h20,E7-1-hier|E0,E0,1160,,0.0
+h20,E7-1-hier|E0,E0,1410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,1660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,1910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,2160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h20,E7-1-hier|E0,E0,2410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5597271056350887
+h20,E7-1-hier|E0,E0,2660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5508127604137536
+h20,E7-1-hier|E0,E0,2910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.3021249387584015
+h20,E7-1-hier|E0,E0,3160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,3410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,3660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,3910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,4160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,4410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,4660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,4910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.11755024177475004
+h20,E7-1-hier|E0,E0,5160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,5410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.4750951513277273
+h20,E7-1-hier|E0,E0,5660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h20,E7-1-hier|E0,E0,5910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E5-P,E5,660,,0.0
+h60,E5-P,E5,910,,0.0
+h60,E5-P,E5,1160,,0.0
+h60,E5-P,E5,1410,,0.0
+h60,E5-P,E5,1660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P,E5,1910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P,E5,2160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P,E5,2410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.26034575428623613
+h60,E5-P,E5,2660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.26486451624987745
+h60,E5-P,E5,2910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P,E5,3160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.7839002203734976
+h60,E5-P,E5,3410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.3271453643308662
+h60,E5-P,E5,3660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",1.0
+h60,E5-P,E5,3910,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P,E5,4160,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P,E5,4410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h60,E5-P,E5,4660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P,E5,4910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h60,E5-P,E5,5160,"Setting(design='lag', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",1.0
+h60,E5-P,E5,5410,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P,E5,5660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h60,E5-P,E5,5910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.10096246232607643
+h60,E7-1,E5,660,,0.0
+h60,E7-1,E5,910,,0.0
+h60,E7-1,E5,1160,,0.0
+h60,E7-1,E5,1410,,0.0
+h60,E7-1,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.14154379258129812
+h60,E7-1,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.19438487571060037
+h60,E7-1,E5,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1,E5,3160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.7935961764594517
+h60,E7-1,E5,3410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.18250262039303003
+h60,E7-1,E5,3660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h60,E7-1,E5,3910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1,E5,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1,E5,4410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+h60,E7-1,E5,4660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1,E5,4910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1,E5,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1,E5,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1,E5,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1,E5,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1-hier,E5,660,,0.0
+h60,E7-1-hier,E5,910,,0.0
+h60,E7-1-hier,E5,1160,,0.0
+h60,E7-1-hier,E5,1410,,0.0
+h60,E7-1-hier,E5,1660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier,E5,1910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier,E5,2160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier,E5,2410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier,E5,2660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.022187527021346926
+h60,E7-1-hier,E5,2910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.03993239349532941
+h60,E7-1-hier,E5,3160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.3503517911378576
+h60,E7-1-hier,E5,3410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier,E5,3660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.278712179663723
+h60,E7-1-hier,E5,3910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h60,E7-1-hier,E5,4160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.30606432167709013
+h60,E7-1-hier,E5,4410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier,E5,4660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier,E5,4910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.721684452675363
+h60,E7-1-hier,E5,5160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.3539228358966901
+h60,E7-1-hier,E5,5410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.18245540721548856
+h60,E7-1-hier,E5,5660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.07487383535564553
+h60,E7-1-hier,E5,5910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-mode,E5,660,,0.0
+h60,E7-1-mode,E5,910,,0.0
+h60,E7-1-mode,E5,1160,,0.0
+h60,E7-1-mode,E5,1410,,0.0
+h60,E7-1-mode,E5,1660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-mode,E5,1910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-mode,E5,2160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-mode,E5,2410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-mode,E5,2660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.03222359750247019
+h60,E7-1-mode,E5,2910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.032382322667175396
+h60,E7-1-mode,E5,3160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.2084465135555433
+h60,E7-1-mode,E5,3410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-mode,E5,3660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.18401192175073625
+h60,E7-1-mode,E5,3910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h60,E7-1-mode,E5,4160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.44952895955008126
+h60,E7-1-mode,E5,4410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-mode,E5,4660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-mode,E5,4910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5850619349301398
+h60,E7-1-mode,E5,5160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.33815965392558917
+h60,E7-1-mode,E5,5410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.1896240709842634
+h60,E7-1-mode,E5,5660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.08251849665886238
+h60,E7-1-mode,E5,5910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-0,E5,660,,0.0
+h60,E7-0,E5,910,,0.0
+h60,E7-0,E5,1160,,0.0
+h60,E7-0,E5,1410,,0.0
+h60,E7-0,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h60,E7-0,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h60,E7-0,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h60,E7-0,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.2603457542862372
+h60,E7-0,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.2648645162498781
+h60,E7-0,E5,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h60,E7-0,E5,3160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.7839002203734993
+h60,E7-0,E5,3410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.32714536433086666
+h60,E7-0,E5,3660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",1.0
+h60,E7-0,E5,3910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-0,E5,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-0,E5,4410,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+h60,E7-0,E5,4660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h60,E7-0,E5,4910,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",1.0
+h60,E7-0,E5,5160,"Setting(design='lag', solver='gauss', alpha=100.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -100.0), options=())",1.0
+h60,E7-0,E5,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-0,E5,5660,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",1.0
+h60,E7-0,E5,5910,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.10096246232607643
+h60,E7-1-het,E5,660,,0.0
+h60,E7-1-het,E5,910,,0.0
+h60,E7-1-het,E5,1160,,0.0
+h60,E7-1-het,E5,1410,,0.0
+h60,E7-1-het,E5,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1-het,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1-het,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1-het,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.034186400417712856
+h60,E7-1-het,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.08673320373390972
+h60,E7-1-het,E5,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1-het,E5,3160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.9031738148132921
+h60,E7-1-het,E5,3410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1-het,E5,3660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1-het,E5,3910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1-het,E5,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1-het,E5,4410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+h60,E7-1-het,E5,4660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+h60,E7-1-het,E5,4910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1-het,E5,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h60,E7-1-het,E5,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h60,E7-1-het,E5,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1-het,E5,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+h60,E5-P-static,E5,660,,0.0
+h60,E5-P-static,E5,910,,0.0
+h60,E5-P-static,E5,1160,,0.0
+h60,E5-P-static,E5,1410,,0.0
+h60,E5-P-static,E5,1660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h60,E5-P-static,E5,1910,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h60,E5-P-static,E5,2160,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h60,E5-P-static,E5,2410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.29649143881827006
+h60,E5-P-static,E5,2660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.06673566517095662
+h60,E5-P-static,E5,2910,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h60,E5-P-static,E5,3160,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h60,E5-P-static,E5,3410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h60,E5-P-static,E5,3660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h60,E5-P-static,E5,3910,"Setting(design='static', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(18, 1, 17, -30.0), options=())",1.0
+h60,E5-P-static,E5,4160,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",1.0
+h60,E5-P-static,E5,4410,"Setting(design='static', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(18, 1, 17, -10.0), options=())",0.0
+h60,E5-P-static,E5,4660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h60,E5-P-static,E5,4910,"Setting(design='static', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(18, 1, 17, -30.0), options=())",0.0
+h60,E5-P-static,E5,5160,"Setting(design='static', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(18, 1, 17, -300.0), options=())",1.0
+h60,E5-P-static,E5,5410,"Setting(design='static', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(18, 1, 17, -300.0), options=())",1.0
+h60,E5-P-static,E5,5660,"Setting(design='static', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(18, 1, 17, -30.0), options=())",1.0
+h60,E5-P-static,E5,5910,"Setting(design='static', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(18, 1, 17, -30.0), options=())",1.0
+h60,E5-P-window,E5,660,,0.0
+h60,E5-P-window,E5,910,,0.0
+h60,E5-P-window,E5,1160,,0.0
+h60,E5-P-window,E5,1410,,0.0
+h60,E5-P-window,E5,1660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P-window,E5,1910,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P-window,E5,2160,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P-window,E5,2410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.244757439705009
+h60,E5-P-window,E5,2660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.1998184963154131
+h60,E5-P-window,E5,2910,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P-window,E5,3160,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P-window,E5,3410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P-window,E5,3660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.6263251160928515
+h60,E5-P-window,E5,3910,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P-window,E5,4160,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P-window,E5,4410,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+h60,E5-P-window,E5,4660,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h60,E5-P-window,E5,4910,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P-window,E5,5160,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h60,E5-P-window,E5,5410,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P-window,E5,5660,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P-window,E5,5910,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+h60,E6-M,E5,660,,0.0
+h60,E6-M,E5,910,,0.0
+h60,E6-M,E5,1160,,0.0
+h60,E6-M,E5,1410,,0.0
+h60,E6-M,E5,1660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h60,E6-M,E5,1910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h60,E6-M,E5,2160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h60,E6-M,E5,2410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h60,E6-M,E5,2660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h60,E6-M,E5,2910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h60,E6-M,E5,3160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.5385995992477925
+h60,E6-M,E5,3410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.21911741069722596
+h60,E6-M,E5,3660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h60,E6-M,E5,3910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h60,E6-M,E5,4160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h60,E6-M,E5,4410,"Setting(design='spline8', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(8, 1, 0, -100.0), options=())",0.0
+h60,E6-M,E5,4660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h60,E6-M,E5,4910,"Setting(design='spline8', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(8, 1, 0, -100.0), options=())",0.0
+h60,E6-M,E5,5160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h60,E6-M,E5,5410,"Setting(design='spline8', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(8, 1, 0, -100.0), options=())",1.0
+h60,E6-M,E5,5660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h60,E6-M,E5,5910,"Setting(design='spline8', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(8, 1, 0, -100.0), options=())",0.0
+h60,E6-M-all,E5,660,,0.0
+h60,E6-M-all,E5,910,,0.0
+h60,E6-M-all,E5,1160,,0.0
+h60,E6-M-all,E5,1410,,0.0
+h60,E6-M-all,E5,1660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h60,E6-M-all,E5,1910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h60,E6-M-all,E5,2160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h60,E6-M-all,E5,2410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.2775341945505403
+h60,E6-M-all,E5,2660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.2104351552593724
+h60,E6-M-all,E5,2910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.2030876450273978
+h60,E6-M-all,E5,3160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.3413218077170271
+h60,E6-M-all,E5,3410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.3632305338828438
+h60,E6-M-all,E5,3660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h60,E6-M-all,E5,3910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.030355248377214167
+h60,E6-M-all,E5,4160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h60,E6-M-all,E5,4410,"Setting(design='spline8', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(8, 1, 0, -100.0), options=())",0.0
+h60,E6-M-all,E5,4660,"Setting(design='spline8', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(8, 1, 0, -100.0), options=())",0.0
+h60,E6-M-all,E5,4910,"Setting(design='spline8', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(8, 1, 0, -100.0), options=())",0.0
+h60,E6-M-all,E5,5160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h60,E6-M-all,E5,5410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h60,E6-M-all,E5,5660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h60,E6-M-all,E5,5910,"Setting(design='spline8', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(8, 1, 0, -100.0), options=())",0.0
+h60,E5-P|E0,E0,660,,0.0
+h60,E5-P|E0,E0,910,,0.0
+h60,E5-P|E0,E0,1160,,0.0
+h60,E5-P|E0,E0,1410,,0.0
+h60,E5-P|E0,E0,1660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P|E0,E0,1910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P|E0,E0,2160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P|E0,E0,2410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.1910852417937704
+h60,E5-P|E0,E0,2660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.1782231662468453
+h60,E5-P|E0,E0,2910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h60,E5-P|E0,E0,3160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.6137795585732954
+h60,E5-P|E0,E0,3410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.2545631366202994
+h60,E5-P|E0,E0,3660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",1.0
+h60,E5-P|E0,E0,3910,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P|E0,E0,4160,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P|E0,E0,4410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h60,E5-P|E0,E0,4660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h60,E5-P|E0,E0,4910,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P|E0,E0,5160,"Setting(design='lag', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",1.0
+h60,E5-P|E0,E0,5410,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E5-P|E0,E0,5660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h60,E5-P|E0,E0,5910,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h60,E7-1|E0,E0,660,,0.0
+h60,E7-1|E0,E0,910,,0.0
+h60,E7-1|E0,E0,1160,,0.0
+h60,E7-1|E0,E0,1410,,0.0
+h60,E7-1|E0,E0,1660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1|E0,E0,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1|E0,E0,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1|E0,E0,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.04899717411213006
+h60,E7-1|E0,E0,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.07732903361321147
+h60,E7-1|E0,E0,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1|E0,E0,3160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.5513621987977709
+h60,E7-1|E0,E0,3410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.07268686595322786
+h60,E7-1|E0,E0,3660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h60,E7-1|E0,E0,3910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1|E0,E0,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1|E0,E0,4410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",0.0
+h60,E7-1|E0,E0,4660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h60,E7-1|E0,E0,4910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1|E0,E0,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1|E0,E0,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1|E0,E0,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1|E0,E0,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h60,E7-1-hier|E0,E0,660,,0.0
+h60,E7-1-hier|E0,E0,910,,0.0
+h60,E7-1-hier|E0,E0,1160,,0.0
+h60,E7-1-hier|E0,E0,1410,,0.0
+h60,E7-1-hier|E0,E0,1660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier|E0,E0,1910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier|E0,E0,2160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier|E0,E0,2410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier|E0,E0,2660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier|E0,E0,2910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier|E0,E0,3160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.27522161539627144
+h60,E7-1-hier|E0,E0,3410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier|E0,E0,3660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.44644700878260024
+h60,E7-1-hier|E0,E0,3910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h60,E7-1-hier|E0,E0,4160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.42417533085125214
+h60,E7-1-hier|E0,E0,4410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier|E0,E0,4660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h60,E7-1-hier|E0,E0,4910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.760696292593287
+h60,E7-1-hier|E0,E0,5160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.3476820434423381
+h60,E7-1-hier|E0,E0,5410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.1914559734609128
+h60,E7-1-hier|E0,E0,5660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.08167116037563307
+h60,E7-1-hier|E0,E0,5910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E5-P,E5,660,,0.0
+h120,E5-P,E5,910,,0.0
+h120,E5-P,E5,1160,,0.0
+h120,E5-P,E5,1410,,0.0
+h120,E5-P,E5,1660,,0.0
+h120,E5-P,E5,1910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P,E5,2160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P,E5,2410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P,E5,2660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.19733768654475306
+h120,E5-P,E5,2910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P,E5,3160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.4277716782362773
+h120,E5-P,E5,3410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.7986053323964847
+h120,E5-P,E5,3660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.5935244382204363
+h120,E5-P,E5,3910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",1.0
+h120,E5-P,E5,4160,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h120,E5-P,E5,4410,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h120,E5-P,E5,4660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P,E5,4910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P,E5,5160,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h120,E5-P,E5,5410,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h120,E5-P,E5,5660,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h120,E5-P,E5,5910,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h120,E7-1,E5,660,,0.0
+h120,E7-1,E5,910,,0.0
+h120,E7-1,E5,1160,,0.0
+h120,E7-1,E5,1410,,0.0
+h120,E7-1,E5,1660,,0.0
+h120,E7-1,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.2863717832626085
+h120,E7-1,E5,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1,E5,3160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.20338399112969038
+h120,E7-1,E5,3410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.33105821110692574
+h120,E7-1,E5,3660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.04534287420557799
+h120,E7-1,E5,3910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h120,E7-1,E5,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1,E5,4410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-1,E5,4660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-1,E5,4910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-1,E5,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1,E5,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1,E5,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1,E5,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1-hier,E5,660,,0.0
+h120,E7-1-hier,E5,910,,0.0
+h120,E7-1-hier,E5,1160,,0.0
+h120,E7-1-hier,E5,1410,,0.0
+h120,E7-1-hier,E5,1660,,0.0
+h120,E7-1-hier,E5,1910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier,E5,2160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier,E5,2410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier,E5,2660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier,E5,2910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier,E5,3160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier,E5,3410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier,E5,3660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier,E5,3910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h120,E7-1-hier,E5,4160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.8597812260905544
+h120,E7-1-hier,E5,4410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier,E5,4660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier,E5,4910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier,E5,5160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.6196228441274454
+h120,E7-1-hier,E5,5410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.6607842399314847
+h120,E7-1-hier,E5,5660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.440123603738116
+h120,E7-1-hier,E5,5910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.12769243815259634
+h120,E7-1-mode,E5,660,,0.0
+h120,E7-1-mode,E5,910,,0.0
+h120,E7-1-mode,E5,1160,,0.0
+h120,E7-1-mode,E5,1410,,0.0
+h120,E7-1-mode,E5,1660,,0.0
+h120,E7-1-mode,E5,1910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-mode,E5,2160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-mode,E5,2410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-mode,E5,2660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-mode,E5,2910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-mode,E5,3160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-mode,E5,3410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-mode,E5,3660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-mode,E5,3910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h120,E7-1-mode,E5,4160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.8148788762299147
+h120,E7-1-mode,E5,4410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-mode,E5,4660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-mode,E5,4910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-mode,E5,5160,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.6130522102743208
+h120,E7-1-mode,E5,5410,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.6417287633362166
+h120,E7-1-mode,E5,5660,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.36597912965896334
+h120,E7-1-mode,E5,5910,"Setting(design='lag', solver='mode', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-0,E5,660,,0.0
+h120,E7-0,E5,910,,0.0
+h120,E7-0,E5,1160,,0.0
+h120,E7-0,E5,1410,,0.0
+h120,E7-0,E5,1660,,0.0
+h120,E7-0,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-0,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-0,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-0,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.19733768654475226
+h120,E7-0,E5,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-0,E5,3160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.42777167823627876
+h120,E7-0,E5,3410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.7986053323964865
+h120,E7-0,E5,3660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.5935244382204379
+h120,E7-0,E5,3910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",1.0
+h120,E7-0,E5,4160,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",1.0
+h120,E7-0,E5,4410,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",0.0
+h120,E7-0,E5,4660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-0,E5,4910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-0,E5,5160,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",1.0
+h120,E7-0,E5,5410,"Setting(design='lag', solver='gauss', alpha=300.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -300.0), options=())",1.0
+h120,E7-0,E5,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-0,E5,5910,"Setting(design='lag', solver='gauss', alpha=10.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -10.0), options=())",1.0
+h120,E7-1-het,E5,660,,0.0
+h120,E7-1-het,E5,910,,0.0
+h120,E7-1-het,E5,1160,,0.0
+h120,E7-1-het,E5,1410,,0.0
+h120,E7-1-het,E5,1660,,0.0
+h120,E7-1-het,E5,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1-het,E5,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1-het,E5,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1-het,E5,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.43070466796017515
+h120,E7-1-het,E5,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.34456985849646343
+h120,E7-1-het,E5,3160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.017013787972816167
+h120,E7-1-het,E5,3410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.5152908967919744
+h120,E7-1-het,E5,3660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1-het,E5,3910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h120,E7-1-het,E5,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1-het,E5,4410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1-het,E5,4660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-1-het,E5,4910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-1-het,E5,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1-het,E5,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -30.0), options=())",1.0
+h120,E7-1-het,E5,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1-het,E5,5910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=10.0, size=(61, 1, 60, -10.0, -3.0), options=())",0.0
+h120,E5-P-static,E5,660,,0.0
+h120,E5-P-static,E5,910,,0.0
+h120,E5-P-static,E5,1160,,0.0
+h120,E5-P-static,E5,1410,,0.0
+h120,E5-P-static,E5,1660,,0.0
+h120,E5-P-static,E5,1910,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h120,E5-P-static,E5,2160,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h120,E5-P-static,E5,2410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.0
+h120,E5-P-static,E5,2660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.9399665589653582
+h120,E5-P-static,E5,2910,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",0.44573687183180166
+h120,E5-P-static,E5,3160,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h120,E5-P-static,E5,3410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h120,E5-P-static,E5,3660,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h120,E5-P-static,E5,3910,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h120,E5-P-static,E5,4160,"Setting(design='static', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(18, 1, 17, -1.0), options=())",1.0
+h120,E5-P-static,E5,4410,"Setting(design='static', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(18, 1, 17, -1.0), options=())",0.0
+h120,E5-P-static,E5,4660,"Setting(design='static', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(18, 1, 17, -1.0), options=())",0.0
+h120,E5-P-static,E5,4910,"Setting(design='static', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(18, 1, 17, -1.0), options=())",0.0
+h120,E5-P-static,E5,5160,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h120,E5-P-static,E5,5410,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h120,E5-P-static,E5,5660,"Setting(design='static', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(18, 1, 17, -1.0), options=())",0.7136169919012816
+h120,E5-P-static,E5,5910,"Setting(design='static', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(18, 1, 17, -3.0), options=())",1.0
+h120,E5-P-window,E5,660,,0.0
+h120,E5-P-window,E5,910,,0.0
+h120,E5-P-window,E5,1160,,0.0
+h120,E5-P-window,E5,1410,,0.0
+h120,E5-P-window,E5,1660,,0.0
+h120,E5-P-window,E5,1910,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P-window,E5,2160,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P-window,E5,2410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P-window,E5,2660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0755290791981776
+h120,E5-P-window,E5,2910,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P-window,E5,3160,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P-window,E5,3410,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.4556808389317511
+h120,E5-P-window,E5,3660,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.3080027361883911
+h120,E5-P-window,E5,3910,"Setting(design='window', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",1.0
+h120,E5-P-window,E5,4160,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h120,E5-P-window,E5,4410,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",0.0
+h120,E5-P-window,E5,4660,"Setting(design='window', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",0.0
+h120,E5-P-window,E5,4910,"Setting(design='window', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",0.0
+h120,E5-P-window,E5,5160,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h120,E5-P-window,E5,5410,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h120,E5-P-window,E5,5660,"Setting(design='window', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",1.0
+h120,E5-P-window,E5,5910,"Setting(design='window', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h120,E6-M,E5,660,,0.0
+h120,E6-M,E5,910,,0.0
+h120,E6-M,E5,1160,,0.0
+h120,E6-M,E5,1410,,0.0
+h120,E6-M,E5,1660,,0.0
+h120,E6-M,E5,1910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h120,E6-M,E5,2160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h120,E6-M,E5,2410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h120,E6-M,E5,2660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h120,E6-M,E5,2910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h120,E6-M,E5,3160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.613295210879682
+h120,E6-M,E5,3410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.4585723199692171
+h120,E6-M,E5,3660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.18764288600163623
+h120,E6-M,E5,3910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.3486645617464241
+h120,E6-M,E5,4160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h120,E6-M,E5,4410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h120,E6-M,E5,4660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h120,E6-M,E5,4910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h120,E6-M,E5,5160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h120,E6-M,E5,5410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h120,E6-M,E5,5660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.31525502175509773
+h120,E6-M,E5,5910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h120,E6-M-all,E5,660,,0.0
+h120,E6-M-all,E5,910,,0.0
+h120,E6-M-all,E5,1160,,0.0
+h120,E6-M-all,E5,1410,,0.0
+h120,E6-M-all,E5,1660,,0.0
+h120,E6-M-all,E5,1910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h120,E6-M-all,E5,2160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h120,E6-M-all,E5,2410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h120,E6-M-all,E5,2660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h120,E6-M-all,E5,2910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.0
+h120,E6-M-all,E5,3160,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.2715278723856306
+h120,E6-M-all,E5,3410,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.6169731218808294
+h120,E6-M-all,E5,3660,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.224473177458166
+h120,E6-M-all,E5,3910,"Setting(design='spline4', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(4, 1, 0, -1.0), options=())",0.34376278494136375
+h120,E6-M-all,E5,4160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h120,E6-M-all,E5,4410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h120,E6-M-all,E5,4660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h120,E6-M-all,E5,4910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",0.0
+h120,E6-M-all,E5,5160,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h120,E6-M-all,E5,5410,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h120,E6-M-all,E5,5660,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h120,E6-M-all,E5,5910,"Setting(design='spline4', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(4, 1, 0, -100.0), options=())",1.0
+h120,E5-P|E0,E0,660,,0.0
+h120,E5-P|E0,E0,910,,0.0
+h120,E5-P|E0,E0,1160,,0.0
+h120,E5-P|E0,E0,1410,,0.0
+h120,E5-P|E0,E0,1660,,0.0
+h120,E5-P|E0,E0,1910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P|E0,E0,2160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P|E0,E0,2410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P|E0,E0,2660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.3680939153014677
+h120,E5-P|E0,E0,2910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.1327432061882188
+h120,E5-P|E0,E0,3160,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.6057848485996483
+h120,E5-P|E0,E0,3410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",1.0
+h120,E5-P|E0,E0,3660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.2939951527346054
+h120,E5-P|E0,E0,3910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",1.0
+h120,E5-P|E0,E0,4160,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h120,E5-P|E0,E0,4410,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P|E0,E0,4660,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P|E0,E0,4910,"Setting(design='lag', solver='ridge', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -3.0), options=())",0.0
+h120,E5-P|E0,E0,5160,"Setting(design='lag', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(61, 1, 60, -100.0), options=())",1.0
+h120,E5-P|E0,E0,5410,"Setting(design='lag', solver='ridge', alpha=300.0, l1_ratio=1.0, size=(61, 1, 60, -300.0), options=())",1.0
+h120,E5-P|E0,E0,5660,"Setting(design='lag', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(61, 1, 60, -10.0), options=())",1.0
+h120,E5-P|E0,E0,5910,"Setting(design='lag', solver='ridge', alpha=30.0, l1_ratio=1.0, size=(61, 1, 60, -30.0), options=())",1.0
+h120,E7-1|E0,E0,660,,0.0
+h120,E7-1|E0,E0,910,,0.0
+h120,E7-1|E0,E0,1160,,0.0
+h120,E7-1|E0,E0,1410,,0.0
+h120,E7-1|E0,E0,1660,,0.0
+h120,E7-1|E0,E0,1910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1|E0,E0,2160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1|E0,E0,2410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1|E0,E0,2660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.49625135450656455
+h120,E7-1|E0,E0,2910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.19672527058754585
+h120,E7-1|E0,E0,3160,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.4912280596134077
+h120,E7-1|E0,E0,3410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.7745275609366263
+h120,E7-1|E0,E0,3660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",0.0
+h120,E7-1|E0,E0,3910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=1.0, size=(61, 1, 60, -1.0, -3.0), options=())",1.0
+h120,E7-1|E0,E0,4160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1|E0,E0,4410,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-1|E0,E0,4660,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-1|E0,E0,4910,"Setting(design='lag', solver='gauss', alpha=3.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -3.0), options=())",0.0
+h120,E7-1|E0,E0,5160,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1|E0,E0,5410,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1|E0,E0,5660,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1|E0,E0,5910,"Setting(design='lag', solver='gauss', alpha=30.0, l1_ratio=0.0, size=(61, 1, 60, -0.0, -30.0), options=())",1.0
+h120,E7-1-hier|E0,E0,660,,0.0
+h120,E7-1-hier|E0,E0,910,,0.0
+h120,E7-1-hier|E0,E0,1160,,0.0
+h120,E7-1-hier|E0,E0,1410,,0.0
+h120,E7-1-hier|E0,E0,1660,,0.0
+h120,E7-1-hier|E0,E0,1910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier|E0,E0,2160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier|E0,E0,2410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier|E0,E0,2660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.2578179930046816
+h120,E7-1-hier|E0,E0,2910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier|E0,E0,3160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier|E0,E0,3410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier|E0,E0,3660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier|E0,E0,3910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",1.0
+h120,E7-1-hier|E0,E0,4160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.7240549368945332
+h120,E7-1-hier|E0,E0,4410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier|E0,E0,4660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier|E0,E0,4910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.0
+h120,E7-1-hier|E0,E0,5160,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5451632909544373
+h120,E7-1-hier|E0,E0,5410,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.5765970739014058
+h120,E7-1-hier|E0,E0,5660,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.405682592895361
+h120,E7-1-hier|E0,E0,5910,"Setting(design='lag', solver='mcmc', alpha=1.0, l1_ratio=1.0, size=(61, 1, 0, 0), options=())",0.21352290191712758
+CC,E7-2-own,E0,660,,0.0
+CC,E7-2-own,E0,910,,0.0
+CC,E7-2-own,E0,1160,,0.0
+CC,E7-2-own,E0,1410,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,1660,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,1910,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,2160,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",1.0
+CC,E7-2-own,E0,2410,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,2660,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,2910,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,3160,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,3410,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,3660,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,3910,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,4160,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,4410,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.40810873273900855
+CC,E7-2-own,E0,4660,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,4910,"Setting(design='own', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(1, 1, 0, -100.0), options=())",1.0
+CC,E7-2-own,E0,5160,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,5410,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,5660,"Setting(design='own', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-own,E0,5910,"Setting(design='own', solver='ridge', alpha=100.0, l1_ratio=1.0, size=(1, 1, 0, -100.0), options=())",0.0
+CC,E7-2-pooled,E0,660,,0.0
+CC,E7-2-pooled,E0,910,,0.0
+CC,E7-2-pooled,E0,1160,,0.0
+CC,E7-2-pooled,E0,1410,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-pooled,E0,1660,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-pooled,E0,1910,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-pooled,E0,2160,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",1.0
+CC,E7-2-pooled,E0,2410,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",1.0
+CC,E7-2-pooled,E0,2660,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",1.0
+CC,E7-2-pooled,E0,2910,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",1.0
+CC,E7-2-pooled,E0,3160,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-pooled,E0,3410,"Setting(design='pooled', solver='ridge', alpha=1.0, l1_ratio=1.0, size=(1, 1, 0, -1.0), options=())",0.0
+CC,E7-2-pooled,E0,3660,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-pooled,E0,3910,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-pooled,E0,4160,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",1.0
+CC,E7-2-pooled,E0,4410,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",1.0
+CC,E7-2-pooled,E0,4660,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",1.0
+CC,E7-2-pooled,E0,4910,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",1.0
+CC,E7-2-pooled,E0,5160,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",1.0
+CC,E7-2-pooled,E0,5410,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.1594573088602905
+CC,E7-2-pooled,E0,5660,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2-pooled,E0,5910,"Setting(design='pooled', solver='ridge', alpha=10.0, l1_ratio=1.0, size=(1, 1, 0, -10.0), options=())",0.0
+CC,E7-2,E0,660,,0.0
+CC,E7-2,E0,910,,0.0
+CC,E7-2,E0,1160,,0.0
+CC,E7-2,E0,1410,"Setting(design='hier', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2,E0,1660,"Setting(design='hier', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2,E0,1910,"Setting(design='hier', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2,E0,2160,"Setting(design='hier', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.9751040777948444
+CC,E7-2,E0,2410,"Setting(design='hier', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2,E0,2660,"Setting(design='hier', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2,E0,2910,"Setting(design='hier', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2,E0,3160,"Setting(design='hier', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2,E0,3410,"Setting(design='hier', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2,E0,3660,"Setting(design='hier', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2,E0,3910,"Setting(design='hier', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2,E0,4160,"Setting(design='hier', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2,E0,4410,"Setting(design='hier', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",1.0
+CC,E7-2,E0,4660,"Setting(design='hier', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",1.0
+CC,E7-2,E0,4910,"Setting(design='hier', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",1.0
+CC,E7-2,E0,5160,"Setting(design='hier', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2,E0,5410,"Setting(design='hier', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2,E0,5660,"Setting(design='hier', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2,E0,5910,"Setting(design='hier', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2-zero,E0,660,,0.0
+CC,E7-2-zero,E0,910,,0.0
+CC,E7-2-zero,E0,1160,,0.0
+CC,E7-2-zero,E0,1410,"Setting(design='zero', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2-zero,E0,1660,"Setting(design='zero', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2-zero,E0,1910,"Setting(design='zero', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2-zero,E0,2160,"Setting(design='zero', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.9867291751838838
+CC,E7-2-zero,E0,2410,"Setting(design='zero', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2-zero,E0,2660,"Setting(design='zero', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2-zero,E0,2910,"Setting(design='zero', solver='gauss', alpha=10.0, l1_ratio=0.1, size=(2, 1, 0, -10.0), options=())",0.0
+CC,E7-2-zero,E0,3160,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2-zero,E0,3410,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2-zero,E0,3660,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2-zero,E0,3910,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2-zero,E0,4160,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2-zero,E0,4410,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",1.0
+CC,E7-2-zero,E0,4660,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2-zero,E0,4910,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",1.0
+CC,E7-2-zero,E0,5160,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2-zero,E0,5410,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2-zero,E0,5660,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0
+CC,E7-2-zero,E0,5910,"Setting(design='zero', solver='gauss', alpha=100.0, l1_ratio=1.0, size=(2, 1, 0, -100.0), options=())",0.0

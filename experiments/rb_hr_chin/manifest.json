@@ -1,0 +1,1100 @@
+{
+  "artifacts_sha256": {
+    "equity.parquet": "180bfac973e2b7b6921944f52317469dff644c92e2881b42d2304bb1659be232",
+    "predictions.parquet": "9ac39a93748292d5b338b266b1b78b0232de02927de47a3c860ec3d89897adb1"
+  },
+  "checks": {
+    "changed_input_moves_earlier_rows_by": 0.0,
+    "hier_mean_accept": 0.4448585526315789,
+    "hier_worst_rhat": 1.1131254931655172,
+    "isotropic_posterior_vs_ridge": 7.755145101353785e-15,
+    "ledger_largest_gap": 6.938893903907228e-18,
+    "product_coef_cosine_next_block": 0.9320949557167195,
+    "products": 60
+  },
+  "code_sha256": {
+    "src/tchin/rb/__init__.py": "6d0be587852930d847f32a37c8d76db917efd25db65f74192e03dffad33ad5e6",
+    "src/tchin/rb/bank.py": "ec00724485190580c69c4fff93001b2fbae7b6048337d7a6821fa7dede3ae61b",
+    "src/tchin/rb/bayes.py": "a51b2914b39f3415d9d99d93541ede0b08cd91a9896f8dcbc39567dfde094130",
+    "src/tchin/rb/evaluate.py": "b2483fd3741c6ca88678c5a13770815c9ef84e225e355c4d66c25406d4ffb55e",
+    "src/tchin/rb/pairs.py": "0c253878afdbc25bd76ba9f2fe04de500b5eab6bc6c6d66d66b6da8494cf36a7",
+    "src/tchin/rb/stages.py": "dd2aedff31139ec42ef08ec1c9c72ff650905d32daeba3549923d538f14e3765",
+    "src/tchin/rb/synthetic.py": "1b28558d28df2cffb91878d64787194b096167e5650d711ee4ef4a87bc7c4d28",
+    "src/tchin/rb/transfer.py": "28a28da999256f1a5d05023458ed653566869a4e56b8cc074bb57bb17cca7297"
+  },
+  "config": {
+    "adopt": {
+      "block": 20,
+      "families": [
+        "E1",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    "anchor_min_labels": 250,
+    "bank": {
+      "beta": {
+        "days": 120,
+        "min": 60,
+        "min_short": 45,
+        "ridge": 0.05
+      },
+      "corr": {
+        "long": 60,
+        "min_long": 45,
+        "min_short": 15,
+        "short": 20
+      },
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "lag_bins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          5,
+          19
+        ],
+        [
+          20,
+          59
+        ]
+      ],
+      "lag_exact": [
+        0,
+        1,
+        5,
+        20
+      ],
+      "lag_series": [
+        "nvda",
+        "hynix",
+        "usd_krw"
+      ],
+      "relations": {
+        "rel_nvda_nasdaq": [
+          "nvda",
+          "nasdaq100"
+        ],
+        "rel_sox_market": [
+          "sox",
+          "sp500"
+        ],
+        "rel_ss_kospi": [
+          "samsung",
+          "kospi"
+        ],
+        "rel_ss_sector": [
+          "samsung",
+          "peer"
+        ],
+        "rel_ss_skh": [
+          "samsung",
+          "hynix"
+        ],
+        "rel_ss_us_sector_asof": [
+          "samsung",
+          "sox"
+        ]
+      },
+      "shock_vol_days": 60,
+      "shocks": {
+        "shock_hynix": [
+          "hynix",
+          "kospi"
+        ],
+        "shock_mu": [
+          "mu",
+          "sox"
+        ],
+        "shock_nvda": [
+          "nvda",
+          "nasdaq100"
+        ],
+        "shock_sox": [
+          "sox",
+          "sp500"
+        ],
+        "shock_ss": [
+          "samsung",
+          "kospi"
+        ],
+        "shock_ss_us_asof": [
+          "samsung",
+          "sox"
+        ]
+      }
+    },
+    "bases": [
+      "mean",
+      "R0"
+    ],
+    "bayes": {
+      "alphas": [
+        0.3,
+        3.0,
+        30.0
+      ],
+      "hier": {
+        "burn": 200,
+        "chains": 16,
+        "kappa": 1.0,
+        "redraw": 4,
+        "sigma_tau": 0.02,
+        "steps": 1000
+      },
+      "kappas": [
+        0.0,
+        1.0,
+        10.0
+      ],
+      "vol_days": 60
+    },
+    "before_snapshot": "s0_v4",
+    "calibration": {
+      "guard_level": 0.05,
+      "target_shares": [
+        0.1,
+        0.3,
+        1.0
+      ]
+    },
+    "combine": {
+      "block": 20,
+      "modules": {
+        "drift": "K-dlm",
+        "factor": "F0",
+        "lag": "L0",
+        "partial": "F1",
+        "session": "SUM"
+      },
+      "t1": "CHIN / attention only after T0 beats R0 by the same rule",
+      "u0": [
+        "R0",
+        "SUM",
+        "L0",
+        "K-dlm",
+        "F1"
+      ]
+    },
+    "cutoffs": {
+      "close": "KRX close of day t; daily bars dated t, US sessions dated before t",
+      "preopen": "08:20 KST of day t+1; adds the US session that closed overnight. The FX, DXY and commodity bars of day t end after 08:20 and are left out"
+    },
+    "drift": {
+      "dlm": [
+        [
+          1.0,
+          0.0001,
+          0.3
+        ],
+        [
+          1.0,
+          0.001,
+          0.3
+        ],
+        [
+          1.0,
+          0.01,
+          0.3
+        ],
+        [
+          1.0,
+          0.0001,
+          3.0
+        ],
+        [
+          1.0,
+          0.001,
+          3.0
+        ],
+        [
+          1.0,
+          0.01,
+          3.0
+        ],
+        [
+          0.995,
+          0.001,
+          0.3
+        ],
+        [
+          0.995,
+          0.01,
+          0.3
+        ],
+        [
+          0.995,
+          0.001,
+          3.0
+        ],
+        [
+          0.995,
+          0.01,
+          3.0
+        ]
+      ],
+      "rls": {
+        "alphas": [
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0
+        ],
+        "discounts": [
+          0.999,
+          0.995
+        ]
+      },
+      "rolling": {
+        "alphas": [
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0
+        ],
+        "windows": [
+          750,
+          1250
+        ]
+      }
+    },
+    "e5": {
+      "alpha": 1.0,
+      "control_alpha": 0.0,
+      "min_blocks": 3
+    },
+    "economics": {
+      "band": 0.003,
+      "costs_per_side": [
+        0.0,
+        0.0015,
+        0.003
+      ],
+      "slippage": 0.0005,
+      "unfilled": 0.2
+    },
+    "fixed_alpha": 1.0,
+    "grid": {
+      "first_test_date": "2007-10-05",
+      "min_rows": 200,
+      "step": 250,
+      "warm_blocks": 5
+    },
+    "lag": {
+      "alphas": [
+        0.3,
+        1.0,
+        3.0,
+        10.0,
+        30.0
+      ],
+      "bins": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          6,
+          20
+        ],
+        [
+          21,
+          60
+        ]
+      ],
+      "controls": {
+        "L120": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            6,
+            20
+          ],
+          [
+            21,
+            60
+          ],
+          [
+            61,
+            120
+          ]
+        ],
+        "L20": [
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            5
+          ],
+          [
+            6,
+            20
+          ]
+        ]
+      },
+      "half_lives": [
+        5,
+        20,
+        60
+      ],
+      "r0_series": [
+        "samsung",
+        "sox",
+        "kospi"
+      ],
+      "ranks": [
+        1,
+        2
+      ],
+      "smooth": [
+        1.0,
+        10.0
+      ]
+    },
+    "lookback": 120,
+    "main": {
+      "alphas": [
+        0.1,
+        1.0,
+        10.0,
+        100.0
+      ],
+      "widths": [
+        4,
+        8
+      ]
+    },
+    "neural": {
+      "batch": 128,
+      "dropout": 0.1,
+      "early_stop_share": 0.15,
+      "eval_every": 25,
+      "l2": [
+        0.001,
+        0.003,
+        0.01,
+        0.03
+      ],
+      "lr": 0.001,
+      "max_steps": 600,
+      "nam_widths": [
+        4,
+        8
+      ],
+      "patience": 6,
+      "widths": [
+        2,
+        4
+      ]
+    },
+    "pairs": {
+      "bins_a": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "bins_b": [
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          19
+        ]
+      ],
+      "lag": [
+        [
+          "nvda",
+          "usd_krw"
+        ],
+        [
+          "shock_nvda",
+          "usd_krw"
+        ],
+        [
+          "sox",
+          "rel_ss_kospi"
+        ],
+        [
+          "usd_krw",
+          "rel_sox_market"
+        ],
+        [
+          "usd_krw",
+          "wti"
+        ],
+        [
+          "samsung",
+          "hynix"
+        ],
+        [
+          "samsung",
+          "sox"
+        ],
+        [
+          "samsung",
+          "kospi"
+        ],
+        [
+          "samsung",
+          "vix"
+        ],
+        [
+          "hynix",
+          "mu"
+        ],
+        [
+          "wti",
+          "vix"
+        ],
+        [
+          "gold",
+          "vix"
+        ]
+      ],
+      "lag_a": [
+        0,
+        1
+      ],
+      "lag_b": [
+        0,
+        5
+      ],
+      "window": [
+        [
+          "vix_level",
+          "x",
+          "samsung",
+          [
+            "w1",
+            "w5",
+            "w20"
+          ]
+        ],
+        [
+          "own_vol",
+          "x",
+          "samsung",
+          [
+            "w1",
+            "w5",
+            "w20"
+          ]
+        ],
+        [
+          "drho_ss_sox",
+          "x",
+          "samsung",
+          [
+            "w1",
+            "w5",
+            "w20"
+          ]
+        ],
+        [
+          "own_dvol",
+          "x",
+          "rel_ss_skh",
+          [
+            "w5"
+          ]
+        ],
+        [
+          "samsung",
+          "w1",
+          "samsung",
+          [
+            "w5",
+            "w20"
+          ]
+        ]
+      ]
+    },
+    "panel": {
+      "exposure_days": 250,
+      "exposure_min": 60,
+      "exposure_ridge": 0.05,
+      "factor_models": [
+        "mean",
+        "ridge"
+      ],
+      "factors": [
+        "loo",
+        "common",
+        "kospi"
+      ],
+      "industries": "data/raw/panel_v2/candidates.parquet",
+      "partial": [
+        [
+          0.3,
+          0.1
+        ],
+        [
+          0.3,
+          1.0
+        ],
+        [
+          1.0,
+          1.0
+        ],
+        [
+          3.0,
+          0.1
+        ],
+        [
+          3.0,
+          1.0
+        ]
+      ],
+      "pooled_alphas": [
+        null,
+        0.3,
+        1.0,
+        3.0,
+        10.0
+      ],
+      "primary_size": 50,
+      "raw": "data/raw/panel_v2/prices",
+      "root": "data/clean/panel_v2",
+      "scale_floor": 0.5,
+      "sizes": [
+        50,
+        20
+      ]
+    },
+    "product": {
+      "alphas": [
+        0.03,
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0,
+        30.0,
+        100.0,
+        300.0
+      ],
+      "fixed_alpha": 3.0
+    },
+    "r0_config": "configs/ra_tchin_g22.yaml",
+    "ridge_grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0,
+      30.0,
+      100.0,
+      300.0
+    ],
+    "roles": {
+      "execution_aligned": [
+        "OO",
+        "D"
+      ],
+      "exploratory": [
+        60,
+        120
+      ],
+      "primary": "CC",
+      "secondary": [
+        5,
+        20
+      ]
+    },
+    "saved_r0": "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+    "seed": 0,
+    "selection": {
+      "block_days": {
+        "1": 250,
+        "2": 250,
+        "5": 250,
+        "20": 250,
+        "60": 500,
+        "120": 500
+      },
+      "calibration_blocks": 3,
+      "min_blocks": 3,
+      "primary": "se1"
+    },
+    "snapshot": "s0_v5",
+    "split": "2011-10-01",
+    "synthetic": {
+      "gate_recovery": 0.5,
+      "gate_rho": 0.03,
+      "gates": {
+        "bayes": [
+          [
+            "E7-1",
+            "leadlag"
+          ],
+          [
+            "E7-1",
+            "regime"
+          ],
+          [
+            "E7-1",
+            "shock"
+          ],
+          [
+            "E7-1",
+            "dependence"
+          ]
+        ],
+        "interaction": [
+          [
+            "E5-P",
+            "leadlag"
+          ],
+          [
+            "E5-P",
+            "regime"
+          ]
+        ],
+        "products": [
+          [
+            "E5-P",
+            "leadlag"
+          ],
+          [
+            "E5-P",
+            "regime"
+          ],
+          [
+            "E5-P",
+            "shock"
+          ],
+          [
+            "E5-P",
+            "dependence"
+          ]
+        ],
+        "relative": [
+          [
+            "E1",
+            "relative"
+          ]
+        ]
+      },
+      "null_floor": -0.001,
+      "oracle_floor": 0.005,
+      "rho": [
+        0.01,
+        0.03,
+        0.1
+      ],
+      "windows": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "targets": {
+      "CC": 1
+    },
+    "transfer": {
+      "alphas": [
+        1.0,
+        10.0,
+        100.0
+      ],
+      "discount": 2.0,
+      "own": [
+        0.1,
+        1.0
+      ]
+    },
+    "version": 1
+  },
+  "config_sha256": "ec27ecdf9d8717bacbb787c3559ef503d831c9b1cec95796d7e0aeca494153f7",
+  "decision": {
+    "E5": {
+      "against": "E0",
+      "hi": 0.0004038606200366947,
+      "lo": -0.005734271940078114,
+      "model": "E5",
+      "n": 4245,
+      "p": 0.07833619937533162,
+      "r2_added": -0.0025482445677971867,
+      "target": "CC"
+    },
+    "E5-P": {
+      "against": "E0",
+      "hi": 0.001548779787561517,
+      "lo": -0.008851219357484924,
+      "model": "E5-P|E0",
+      "n": 4245,
+      "p": 0.2974986669598506,
+      "passes": false,
+      "r2_added": -0.0026680523993612235,
+      "synthetic": false,
+      "target": "CC"
+    },
+    "E6-M": {
+      "against": "E5",
+      "hi": 0.0020945290578317085,
+      "lo": -0.0009460771857715995,
+      "model": "E6-M",
+      "n": 4245,
+      "p": 0.6058458559239712,
+      "passes": false,
+      "r2_added": 0.00042305873538278844,
+      "synthetic": null,
+      "target": "CC"
+    },
+    "E7-1": {
+      "against": "E0",
+      "hi": 0.0016924611448951331,
+      "lo": -0.008098178062668182,
+      "model": "E7-1|E0",
+      "n": 4245,
+      "p": 0.3789456174816589,
+      "passes": false,
+      "r2_added": -0.002349246085806723,
+      "synthetic": false,
+      "target": "CC"
+    },
+    "E7-1-hier": {
+      "against": "E0",
+      "hi": 0.0013462969259150368,
+      "lo": -0.013437897356469448,
+      "model": "E7-1-hier|E0",
+      "n": 4245,
+      "p": 0.19884264616095493,
+      "passes": false,
+      "r2_added": -0.004573963655052746,
+      "synthetic": false,
+      "target": "CC"
+    },
+    "E7-2": {
+      "against": "E0",
+      "hi": 0.0019093429319813101,
+      "lo": -0.00631776553451163,
+      "model": "E7-2",
+      "n": 4245,
+      "p": 0.45110895726370226,
+      "passes": false,
+      "r2_added": -0.0014603142841978487,
+      "synthetic": null,
+      "target": "CC"
+    },
+    "accepted_base": "E0",
+    "adopted": [],
+    "families": [
+      {
+        "against": "E0",
+        "hi": 0.0028311060586342497,
+        "lo": -0.0026339908638407,
+        "model": "E1",
+        "n": 4245,
+        "p": 0.9081587365279586,
+        "p_holm": 1.0,
+        "passes": false,
+        "r2_added": 0.00017085374513062937,
+        "target": "CC"
+      },
+      {
+        "against": "E0",
+        "hi": 0.003805071342668848,
+        "lo": -0.0037439715820088673,
+        "model": "E2",
+        "n": 4245,
+        "p": 0.9551249248859568,
+        "p_holm": 1.0,
+        "passes": false,
+        "r2_added": 0.00012022931056893369,
+        "target": "CC"
+      },
+      {
+        "against": "E0",
+        "hi": 0.0014024583408008752,
+        "lo": -0.006346882513130208,
+        "model": "E3",
+        "n": 4245,
+        "p": 0.2182419634194641,
+        "p_holm": 0.6547258902583923,
+        "passes": false,
+        "r2_added": -0.0025728860760349075,
+        "target": "CC"
+      },
+      {
+        "against": "E0",
+        "hi": -0.0001992004639480491,
+        "lo": -0.006847061009431755,
+        "model": "E4",
+        "n": 4245,
+        "p": 0.04122307773710858,
+        "p_holm": 0.16489231094843432,
+        "passes": false,
+        "r2_added": -0.0034330470762566046,
+        "target": "CC"
+      }
+    ]
+  },
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "first_origin": "2007-10-05",
+  "gates": {
+    "bayes": {
+      "null_r2": [
+        -5.325974289571711e-05
+      ],
+      "passes": false,
+      "recovery": {
+        "E7-1 dependence": 0.21089868335553794,
+        "E7-1 leadlag": 0.22865291395619697,
+        "E7-1 regime": -0.26890336829121675,
+        "E7-1 shock": 0.18802500400048835
+      }
+    },
+    "interaction": {
+      "null_r2": [
+        2.1505024530243944e-05
+      ],
+      "passes": false,
+      "recovery": {
+        "E5-P leadlag": 0.1368894723501491,
+        "E5-P regime": -0.14593641924987205
+      }
+    },
+    "products": {
+      "null_r2": [
+        2.1505024530243944e-05
+      ],
+      "passes": false,
+      "recovery": {
+        "E5-P dependence": 0.05816068884874387,
+        "E5-P leadlag": 0.1368894723501491,
+        "E5-P regime": -0.14593641924987205,
+        "E5-P shock": 0.22726346254544416
+      }
+    },
+    "relative": {
+      "null_r2": [
+        -3.4155145604453097e-05
+      ],
+      "passes": false,
+      "recovery": {
+        "E1 relative": 0.49921479109111794
+      }
+    }
+  },
+  "git_changed": [
+    " M .github/workflows/daily-wide-market-data.yml",
+    " M docs/research/tchin_v2/DEVIATIONS.md",
+    " M pipelines/run_daily_wide_market_data.py",
+    " M src/tchin/CLAUDE.md",
+    " M src/tchin/hr/__init__.py",
+    " M src/tchin/serving/predict.py",
+    " M tests/unit/tchin/test_serving.py",
+    " M tests/unit/test_daily_wide_workflow.py",
+    " M tests/unit/test_tchin_requirements.py",
+    "?? configs/r0_after_hours.yaml",
+    "?? configs/rb_hr_chin.yaml",
+    "?? configs/stdf_net.yaml",
+    "?? data/manifests/s0_v5.json",
+    "?? docs/research/s0/r0_after_hours_results.md",
+    "?? docs/research/s0/stdf_net_results.md",
+    "?? \"docs/research/tchin_v2/RB-HR-CHIN_v1.0_\\352\\260\\234\\353\\260\\234\\353\\260\\217\\354\\213\\244\\355\\227\\230\\353\\252\\205\\354\\204\\270.md\"",
+    "?? \"docs/research/tchin_v2/RB-HR-CHIN_v1.0_\\353\\205\\274\\353\\254\\270\\354\\264\\210\\354\\225\\210.pdf\"",
+    "?? docs/research/tchin_v2/REQUIREMENTS_RB.md",
+    "?? docs/research/tchin_v2/REQUIREMENTS_STDF.md",
+    "?? \"docs/research/tchin_v2/STDF-Net_v1.0_\\352\\260\\234\\353\\260\\234\\353\\260\\217\\354\\213\\244\\355\\227\\230\\353\\252\\205\\354\\204\\270.md\"",
+    "?? \"docs/research/tchin_v2/STDF-Net_v1.0_\\353\\205\\274\\353\\254\\270\\354\\264\\210\\354\\225\\210.pdf\"",
+    "?? experiments/r0_after_hours/",
+    "?? experiments/rb_hr_chin/",
+    "?? experiments/rb_hr_chin_synthetic/",
+    "?? experiments/stdf_net/",
+    "?? experiments/stdf_net_synthetic/",
+    "?? src/tchin/hr/after_hours.py",
+    "?? src/tchin/rb/",
+    "?? src/tchin/stdf/",
+    "?? tests/unit/tchin/test_after_hours.py",
+    "?? tests/unit/tchin/test_rb.py",
+    "?? tests/unit/tchin/test_stdf.py"
+  ],
+  "git_commit": "7e897bb9ee59c88138238fa093bdd62bea0f3508",
+  "git_dirty": true,
+  "interaction_networks": "not fitted: the synthetic gate of H4 / H5 did not hold (RB-SPEC §11-3)",
+  "last_origin": "2024-12-18",
+  "resources": {
+    "peak_memory_mb": 3375.38671875,
+    "seconds": {
+      "CC/E0-E5": 37.45362790001673,
+      "CC/E6": 20.919537799985847,
+      "CC/E7-2": 125.99357259998214,
+      "CC/products": 22.973690799990436,
+      "CC/products|E0": 22.992419000016525,
+      "h120/E0-E5": 40.04483250001795,
+      "h120/E6": 4.135498200019356,
+      "h120/products": 18.695406200014986,
+      "h120/products|E0": 20.066534500016132,
+      "h20/E0-E5": 36.661807299999055,
+      "h20/E6": 4.565924000024097,
+      "h20/products": 21.549201599991648,
+      "h20/products|E0": 21.356836799997836,
+      "h5/E0-E5": 40.186175299983006,
+      "h5/E6": 3.6068543000146747,
+      "h5/products": 23.16222229998675,
+      "h5/products|E0": 21.794162300007883,
+      "h60/E0-E5": 41.59858950000489,
+      "h60/E6": 4.438204400008544,
+      "h60/products": 20.572997899987968,
+      "h60/products|E0": 21.00274259998696
+    },
+    "seconds_total": 797.9719367000216
+  },
+  "scope": "development windows only; the locked period P is not used",
+  "seed": 0,
+  "shrink_omega": {
+    "hynix": {
+      "660": 0.9808788643467133,
+      "910": 0.9895731017407626,
+      "1160": 0.969350850835453,
+      "1410": 0.965143977076604,
+      "1660": 0.9425881159033899,
+      "1910": 0.9327588315409684,
+      "2160": 0.91027698974621,
+      "2410": 0.8892013118733582,
+      "2660": 0.8990411456026157,
+      "2910": 0.894963888123532,
+      "3160": 0.8801387375011616,
+      "3410": 0.9122432129282256,
+      "3660": 0.9073032628409056,
+      "3910": 0.9308301609454188,
+      "4160": 0.908109478740092,
+      "4410": 0.9019196144308903,
+      "4660": 0.8892006127495063,
+      "4910": 0.8864580504686126,
+      "5160": 0.8666258379158781,
+      "5410": 0.8731528695074481,
+      "5660": 0.8791994067273403,
+      "5910": 0.8694601279417205
+    },
+    "kospi": {
+      "660": 0.6662860878841698,
+      "910": 0.6600587872265835,
+      "1160": 0.7075441024484486,
+      "1410": 0.7047568135781459,
+      "1660": 0.7501117376696629,
+      "1910": 0.6312179005821019,
+      "2160": 0.6845295840770287,
+      "2410": 0.6615669634159749,
+      "2660": 0.6551024217738338,
+      "2910": 0.5894814312857679,
+      "3160": 0.7012014446265603,
+      "3410": 0.7195071683423133,
+      "3660": 0.7233839177075253,
+      "3910": 0.7517148357369681,
+      "4160": 0.7555585725098015,
+      "4410": 0.798464863752002,
+      "4660": 0.7951659941177927,
+      "4910": 0.7953558195383977,
+      "5160": 0.7884652810802519,
+      "5410": 0.788831123325005,
+      "5660": 0.7959769113416507,
+      "5910": 0.778154378379021
+    },
+    "sox": {
+      "660": 0.968067797945127,
+      "910": 1.0,
+      "1160": 1.0,
+      "1410": 1.0,
+      "1660": 1.0,
+      "1910": 1.0,
+      "2160": 1.0,
+      "2410": 1.0,
+      "2660": 0.9116810291301327,
+      "2910": 0.9112014354859225,
+      "3160": 0.9366204871709649,
+      "3410": 0.9033880333346253,
+      "3660": 0.9214215536696528,
+      "3910": 0.9379395196979349,
+      "4160": 0.950232078782108,
+      "4410": 0.9355357041744641,
+      "4660": 0.9274471436086863,
+      "4910": 0.9188576162745375,
+      "5160": 0.9316992555900072,
+      "5410": 0.9308028815881364,
+      "5660": 0.9221178579722902,
+      "5910": 0.9225572692129682
+    }
+  },
+  "snapshot": "s0_v5",
+  "snapshot_sha256": "b27ccd6704bf533b063e98d228f4ec6086a53cecd5a92a10eef1110a3fb4a2be",
+  "transfer": {
+    "members_hi": 0.0011355297917071475,
+    "members_lo": -0.002620154558993651,
+    "members_r2_added_by_pooled": -0.000314141234477594,
+    "products": 51,
+    "stocks": 224
+  },
+  "written_at": "2026-12-26T00:33:52+00:00"
+}

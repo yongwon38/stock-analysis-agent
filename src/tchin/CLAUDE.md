@@ -18,6 +18,14 @@ T-CHIN v2 모델 패키지(`src/tchin/`: 데이터·모델·학습·XAI·평가�
   - 명세: `docs/research/tchin_v2/HR-CHIN_v1.0_개발및실험명세.md`
   - 논문: `docs/research/tchin_v2/HR-CHIN_v1.0_논문초안.pdf`
   - 요구사항 ID와 원문 인용, 처리 상태: `docs/research/tchin_v2/REQUIREMENTS_HR.md`
+- 후속 모델 STDF-Net v1.0(`src/tchin/stdf/`, `configs/stdf_net.yaml`)의 기준 문서. 이 패키지에는 아래 원문을 적용한다:
+  - 명세: `docs/research/tchin_v2/STDF-Net_v1.0_개발및실험명세.md`
+  - 논문: `docs/research/tchin_v2/STDF-Net_v1.0_논문초안.pdf`
+  - 요구사항 ID와 원문 인용, 처리 상태: `docs/research/tchin_v2/REQUIREMENTS_STDF.md`
+- 후속 모델 RB-HR-CHIN v1.0(`src/tchin/rb/`, `configs/rb_hr_chin.yaml`)의 기준 문서. 이 패키지에는 아래 원문을 적용한다:
+  - 명세: `docs/research/tchin_v2/RB-HR-CHIN_v1.0_개발및실험명세.md`
+  - 논문: `docs/research/tchin_v2/RB-HR-CHIN_v1.0_논문초안.pdf`
+  - 요구사항 ID와 원문 인용, 처리 상태: `docs/research/tchin_v2/REQUIREMENTS_RB.md`
 
 이 파일은 원문을 요약하지 않는다. 이 파일과 원문이 다르게 읽히면 **원문이 우선**한다.
 아래 인용은 운영상 자주 놓치는 항목만 골라 둔 것이며, 여기 없는 요구사항도 모두 적용된다.

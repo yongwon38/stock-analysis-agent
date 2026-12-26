@@ -20,6 +20,7 @@ DAILY_WIDE_TASKS: tuple[tuple[str, str], ...] = (
     ("fx", "yfinance"),
     ("commodities", "yfinance"),
     ("rates", "yfinance"),
+    ("rates", "treasury"),  # no key; published after the US close
     ("risk", "yfinance"),
     ("kr_stocks", "pykrx"),
 )

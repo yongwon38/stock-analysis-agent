@@ -2,7 +2,8 @@ name: Daily wide market data
 
 on:
   schedule:
-    - cron: "30 9 * * *"
+    - cron: "30 9 * * *"  # 18:30 KST: the Korean close, first forecast attempt
+    - cron: "23 21 * * *"  # 06:23 KST: the US close and values posted late; a refused forecast is retried before 09:00
   workflow_dispatch:
     inputs:
       days:

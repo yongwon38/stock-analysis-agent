@@ -64,9 +64,9 @@ def test_deviations_header_and_rows_valid():
         first = b.splitlines()[0] if b.strip() else ""
         if ID_RE.match(first):
             quotes[first[4:]] = "\n".join(l[2:] for l in b.splitlines() if l.startswith("> "))
-    later = "\n".join((DOCS / f"REQUIREMENTS_{k}.md").read_text(encoding="utf-8") for k in ("RA", "HR"))  # RA-TCHIN v2.1, HR-CHIN v1.0
-    for b in re.split(r"(?=^### (?:RA|HR)-)", later, flags=re.M):
-        if b.startswith(("### RA-", "### HR-")):
+    later = "\n".join((DOCS / f"REQUIREMENTS_{k}.md").read_text(encoding="utf-8") for k in ("RA", "HR", "STDF", "RB"))  # RA-TCHIN v2.1, HR-CHIN v1.0, STDF-Net v1.0, RB-HR-CHIN v1.0
+    for b in re.split(r"(?=^### (?:RA|HR|STDF|RB)-)", later, flags=re.M):
+        if b.startswith(("### RA-", "### HR-", "### STDF-", "### RB-")):
             quotes[b.splitlines()[0][4:]] = "\n".join(l[2:] for l in b.splitlines() if l.startswith("> "))
     # 표 칸 안의 원문 파이프는 \| 로 이스케이프해 적는다
     plain = lambda s: squash(s.replace("<br>", " ").replace("`", "").replace("\\|", "|"))  # noqa: E731

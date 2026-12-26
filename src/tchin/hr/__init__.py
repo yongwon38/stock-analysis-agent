@@ -14,4 +14,5 @@
     panel_report    comparisons of the panel stages
     pick            buying the best ranked members of the panel, after costs
     band            trading one stock only when the forecast exceeds the cost
+    after_hours     the same rule filled at the after-hours closing price
 """

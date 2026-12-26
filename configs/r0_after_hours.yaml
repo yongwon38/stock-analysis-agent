@@ -1,0 +1,28 @@
+# Filling the R0 rule at the day's close (after-hours closing-price session) instead of the next open.
+# Research evaluation, stage S0, no orders, no retraining. Written on 2026-12-26 before any result of this rule.
+# Already known then, so this is not a blind test: on the same windows the overnight return moves 0.33 per unit of the R0
+# forecast (95% 0.06 to 0.61; experiments/r0_timing), and the next-open version did not pass (experiments/hr_chin_band).
+base_config: configs/hr_chin_band.yaml     # forecasts, windows, band, prices and start money are read from there
+window: outer test windows only, 2007-10-05 to 2024-12-18; the locked period P is never read
+
+rule: >
+  After the close of day t: buy when the forecast log return is above +band, sell to cash when it is below -band, otherwise
+  keep the position. Filled at the close of day t itself. A day on which the stock did not trade fills nothing; the order
+  waits for the next traded close. Starts in cash. The last position is sold at the last close.
+fills:
+  close: whole order at the close of day t
+  half: half of the money trades at the close of day t, the other half at the next open
+  open: whole order at the next open (the earlier test, for comparison)
+benchmark: holding Samsung, bought at the first close (open for the next-open account), same cost
+
+primary: {fill: close, model: R0, horizon: 1, multiple: 1, cost: 0.0015}
+judgement: >
+  The primary passes when, after cost, its log return beats holding with a 95% date-block bootstrap interval above zero for
+  blocks of 20, 60 and 250 days. Everything else is exploratory. A pass would still need forecasts made from now on.
+
+grid:
+  horizons: [1, 5]
+  multiples: [0, 0.5, 1, 2]
+  costs_per_side: [0.0, 0.0015, 0.003]
+split: "2011-10-01"      # report before and after; the date was chosen after seeing results
+not_included: [tax, the chance that the after-hours order is not filled]

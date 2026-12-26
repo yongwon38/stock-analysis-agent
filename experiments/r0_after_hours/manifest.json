@@ -1,0 +1,126 @@
+{
+  "code_sha256": {
+    "src/tchin/evaluation/portfolio.py": "0d38b2a3664d182e7ec1197a7d37ce8f266231459c212c795ded020cab9444f2",
+    "src/tchin/hr/after_hours.py": "21af6964ad950666900c1196ef501613dd2416d00fe20b1b2745ad6969b90bab",
+    "src/tchin/hr/band.py": "bcafbe944978d2bb98842e873eeff1348f757577ea1b96ae2636f04e61f04052"
+  },
+  "config": {
+    "base_config": "configs/hr_chin_band.yaml",
+    "benchmark": "holding Samsung, bought at the first close (open for the next-open account), same cost",
+    "fills": {
+      "close": "whole order at the close of day t",
+      "half": "half of the money trades at the close of day t, the other half at the next open",
+      "open": "whole order at the next open (the earlier test, for comparison)"
+    },
+    "grid": {
+      "costs_per_side": [
+        0.0,
+        0.0015,
+        0.003
+      ],
+      "horizons": [
+        1,
+        5
+      ],
+      "multiples": [
+        0,
+        0.5,
+        1,
+        2
+      ]
+    },
+    "judgement": "The primary passes when, after cost, its log return beats holding with a 95% date-block bootstrap interval above zero for blocks of 20, 60 and 250 days. Everything else is exploratory. A pass would still need forecasts made from now on.\n",
+    "not_included": [
+      "tax",
+      "the chance that the after-hours order is not filled"
+    ],
+    "primary": {
+      "cost": 0.0015,
+      "fill": "close",
+      "horizon": 1,
+      "model": "R0",
+      "multiple": 1
+    },
+    "rule": "After the close of day t: buy when the forecast log return is above +band, sell to cash when it is below -band, otherwise keep the position. Filled at the close of day t itself. A day on which the stock did not trade fills nothing; the order waits for the next traded close. Starts in cash. The last position is sold at the last close.\n",
+    "split": "2011-10-01",
+    "window": "outer test windows only, 2007-10-05 to 2024-12-18; the locked period P is never read"
+  },
+  "config_sha256": "faeb9d7718bb7b09823849c8a4c3e61f44a5859a6af3046f93d680e67e1cf07f",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "first": "2007-10-05",
+  "git_changed": [
+    "?? configs/r0_after_hours.yaml",
+    "?? \"docs/research/tchin_v2/STDF-Net_v1.0_\\352\\260\\234\\353\\260\\234\\353\\260\\217\\354\\213\\244\\355\\227\\230\\353\\252\\205\\354\\204\\270.md\"",
+    "?? \"docs/research/tchin_v2/STDF-Net_v1.0_\\353\\205\\274\\353\\254\\270\\354\\264\\210\\354\\225\\210.pdf\"",
+    "?? experiments/r0_after_hours/",
+    "?? src/tchin/hr/after_hours.py",
+    "?? tests/unit/tchin/test_after_hours.py"
+  ],
+  "git_commit": "7e897bb9ee59c88138238fa093bdd62bea0f3508",
+  "git_dirty": true,
+  "last": "2024-12-18",
+  "p_start": "2024-12-19",
+  "predictions_sha256": "b9cfb8e8d6bec22e09525cfa29cb3873c1ab150a7c8d674fdaf20722420c290b",
+  "scope": "development windows only; the locked period P is not used",
+  "verdict": {
+    "naver": {
+      "blocks": {
+        "20": [
+          -0.0457494645958457,
+          0.09517266279194703
+        ],
+        "60": [
+          -0.04660387514600116,
+          0.09467924065967818
+        ],
+        "250": [
+          -0.0245790721447513,
+          0.07577396454113192
+        ]
+      },
+      "excess_per_year": 0.02504585741324743,
+      "passes": false
+    },
+    "s0_v4": {
+      "blocks": {
+        "20": [
+          -0.04633706701032355,
+          0.09536073400580553
+        ],
+        "60": [
+          -0.046139801294970216,
+          0.09394847202014901
+        ],
+        "250": [
+          -0.02503776624020364,
+          0.07470137774322595
+        ]
+      },
+      "excess_per_year": 0.02462519029418683,
+      "passes": false
+    }
+  },
+  "written_at": "2026-12-25T16:25:52+00:00"
+}
