@@ -46,3 +46,22 @@ test("status shows the reason of a refused run", () => {
   assert.deepEqual([save.value, save.note, save.tone], ["저장하지 않음", "자료가 아직 없어요.", "warn"]);
   assert.equal(forecastRun(null)[0].value, "시작 전");
 });
+
+test("virtual trading shows the stored actions and hides ratios below the minimum", () => {
+  const t = {
+    min_scored: 20, money: null,
+    position: { held: true, as_of: "2026-12-29", trades: 1, last_change: "2026-12-28", log: [
+      { day: "2026-12-29", forecast: null, action: "keep" }, { day: "2026-12-28", forecast: 0.0041, action: "buy" }] },
+    signals: { n: 1, up: 1, up_hits: 1, down: 0, down_hits: 0, actual_up: 1, actual_down: 0 }
+  };
+  const v = o.trading(t);
+  assert.deepEqual(v.log.map((r) => r.value), ["그대로 · 보유 중", "산다"]);
+  assert.match(v.log[1].note, /\+0\.41%/);
+  assert.equal(v.now[0].value, "보유 중");
+  assert.equal(v.now[2].value, "1번 중 1번");
+  assert.deepEqual([v.money, v.period], [[], null]);
+  const m = { from: "2026-12-28", to: "2027-02-01", model: 11000000, hold: 10500000, model_cost: 10900000, hold_cost: 10480000 };
+  const full = o.trading({ ...t, money: m, signals: { ...t.signals, n: 20 } });
+  assert.equal(full.money[0].value, "10,900,000원");
+  assert.equal(full.now[2].value, "100% (1번 중 1번)");
+});

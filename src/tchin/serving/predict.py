@@ -197,6 +197,7 @@ def summarize(done: pd.DataFrame, model: dict, d: pd.DataFrame, first: pd.DataFr
     out = {"horizons": out, "min_scored": cfg["min_scored"], "money": money(first, d, cfg.get("band"))}
     if cfg.get("band"):
         out["position"] = position(first, d, cfg["band"])
+        out["signals"] = signals(done[done["horizon"] == 1], cfg["band"])
     return out
 
 
@@ -213,7 +214,23 @@ def position(first: pd.DataFrame, d: pd.DataFrame, band: float) -> dict | None:
     p = positions(loc.to_numpy(float), band)
     moved = np.flatnonzero(np.diff(p, prepend=0.0))
     return {"held": bool(p[-1]), "as_of": str(loc.index[-1].date()), "band": band, "trades": len(moved),
-            "last_change": str(loc.index[moved[-1]].date()) if len(moved) else None}
+            "last_change": str(loc.index[moved[-1]].date()) if len(moved) else None, "log": _log(loc, p)}
+
+
+def _log(loc: pd.Series, p: np.ndarray, last: int = 60) -> list[dict]:
+    """What the rule said after each close, newest first: buy, sell, keep (in stock) or wait (in cash)."""
+    before = np.concatenate([[0.0], p[:-1]])
+    word = {(0, 1): "buy", (1, 0): "sell", (1, 1): "keep", (0, 0): "wait"}
+    rows = [{"day": str(t.date()), "forecast": None if np.isnan(x) else float(np.expm1(x)), "action": word[int(a), int(b)]}
+            for t, x, a, b in zip(loc.index, loc, before, p, strict=True)]
+    return rows[::-1][:last]
+
+
+def signals(g: pd.DataFrame, band: float) -> dict:
+    """How often the next close went the way of a forecast beyond the band; ``g``: scored 1-day forecasts."""
+    y, up, down = g["realized_return"], g["loc"] > band, g["loc"] < -band
+    return {"n": len(g), "up": int(up.sum()), "up_hits": int((up & (y > 0)).sum()), "down": int(down.sum()),
+            "down_hits": int((down & (y < 0)).sum()), "actual_up": int((y > 0).sum()), "actual_down": int((y < 0).sum())}
 
 
 def money(first: pd.DataFrame, d: pd.DataFrame, band: float | None = None) -> dict | None:

@@ -13,5 +13,6 @@ opinion: {down_at_most: 0.45, up_at_least: 0.55}
 min_scored: 20
 max_daily_move: 0.30
 # Virtual position from the 1-day forecast: buy above +band, sell below -band, else keep; starts in cash.
-# Fixed in configs/hr_chin_band.yaml before the test on the development windows.
+# Fixed in configs/hr_chin_band.yaml before the test on the development windows. The user fixed it as the trading rule of
+# the record page on 2026-12-26, before the first R0 forecast was saved. It is not changed after looking at the record.
 band: 0.003

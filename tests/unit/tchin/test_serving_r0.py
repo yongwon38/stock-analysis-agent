@@ -151,7 +151,28 @@ def test_the_pages_read_one_version_only():
     assert f'VERSION = "{shown}"' in Path("app/api/forecastTables.js").read_text(encoding="utf-8")
     for f in ("forecasts", "record"):
         s = Path(f"app/api/{f}/route.js").read_text(encoding="utf-8")
-        assert s.count("symbol = $1") == s.count("version = $2") == 3 and "[SYMBOL]" not in s
+        rule = f == "record"  # the virtual trading record reads the run summary of its own model, never its forecasts
+        assert s.count("symbol = $1") == s.count("version = $2") == 3 + rule and "[SYMBOL]" not in s
+        assert s.count("[SYMBOL, RULE_VERSION]") == rule
+    assert f'RULE_VERSION = "{CFG["version"]}"' in Path("app/api/forecastTables.js").read_text(encoding="utf-8")
+
+
+def test_the_rule_shown_on_the_page_is_the_rule_of_the_job():
+    assert CFG["band"] == 0.003 == registry.load_config(Path("configs/hr_chin_band.yaml"))["round_trip"]
+    page = Path("app/record/page.jsx").read_text(encoding="utf-8")
+    assert "+0.30%보다 높으면 사고, −0.30%보다 낮으면 팔아요" in page
+
+
+def test_trading_log_says_what_changed_and_signals_count_only_beyond_the_band():
+    d = predict.prices(raw(), "005930")
+    days = d.index[-6:]
+    first = pd.DataFrame({"as_of_date": [days[i].date() for i in (0, 1, 3, 4)], "loc": [0.003, 0.004, -0.001, -0.004]})
+    log = predict.position(first, d, 0.003)["log"]
+    assert [r["action"] for r in log] == ["wait", "sell", "keep", "keep", "buy", "wait"]
+    assert log[3]["forecast"] is None and log[4]["forecast"] == pytest.approx(np.expm1(0.004)) and log[0]["day"] == str(days[5].date())
+    s = predict.signals(first.assign(realized_return=[0.01, -0.01, 0.0, -0.02]), 0.003)
+    assert s == {"n": 4, "up": 1, "up_hits": 0, "down": 1, "down_hits": 1, "actual_up": 1, "actual_down": 2}
+    assert predict.signals(first.iloc[:0].assign(realized_return=[]), 0.003)["n"] == 0
 
 
 def test_the_daily_job_needs_no_torch_or_sklearn():

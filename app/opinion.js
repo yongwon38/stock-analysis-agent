@@ -68,3 +68,32 @@ function verdict(r, move) {
   const end = r.base_price * (1 + move);
   return end >= r.price_low && end <= r.price_high ? "범위 안" : "범위 밖";
 }
+
+const ACTIONS = { buy: ["산다", "up"], sell: ["판다", "down"], keep: ["그대로 · 보유 중"], wait: ["그대로 · 현금"] };
+const signed = (v, digits = 2) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(digits)}%`;
+
+/** Rows of the virtual trading record. The daily job decided every action; only words are added here. */
+export function trading(t) {
+  const { position: p, signals: s, money: m, min_scored: min } = t;
+  const rate = (hits, n) => (s.n >= min && n ? `${percent(hits / n)} (${n}번 중 ${hits}번)` : `${n}번 중 ${hits}번`);
+  const call = (label, hits, n, word, actual) => (n
+    ? { label: `${label} 신호가 맞은 횟수`, note: `실제로 ${word} 날 ${rate(actual, s.n)}`, value: rate(hits, n) }
+    : { label: `${label} 신호`, value: "아직 없음" });
+  return {
+    now: [
+      { label: "지금 상태", note: `${day(p.as_of)} 종가까지 보고 정했어요`, value: p.held ? "보유 중" : "현금" },
+      { label: "사고판 횟수", note: p.last_change ? `마지막은 ${day(p.last_change)}에 결정` : "", value: `${p.trades}번` },
+      call("산다", s.up_hits, s.up, "오른", s.actual_up),
+      call("판다", s.down_hits, s.down, "내린", s.actual_down)
+    ],
+    money: m ? [
+      { label: "규칙대로 한 결과", note: `비용이 없다면 ${won(m.model)}`, value: won(m.model_cost) },
+      { label: "계속 보유한 결과", note: `비용이 없다면 ${won(m.hold)}`, value: won(m.hold_cost) }
+    ] : [],
+    period: m ? `${day(m.from)}부터 ${day(m.to)}까지` : null,
+    log: p.log.map((r) => {
+      const [value, tone] = ACTIONS[r.action];
+      return { label: day(r.day), note: r.forecast === null ? "저장된 예측이 없음" : `다음 거래일 예측 ${signed(r.forecast)}`, value, tone };
+    })
+  };
+}
