@@ -1,0 +1,68 @@
+# DS-GL-CHIN: does the recent sensitivity of a stock to macro moves help to forecast its OWN future return?
+# Research evaluation, stage S0, no orders. Written on 2026-12-28 before any result; plan approved by the user the same day.
+# Changed on 2026-12-28 (approved by the user) after the first planted test failed (experiments/ds_gl_chin/first_try_*: recovery 0.21) and before any realized
+# return was used: 'loss', 'choice', and new draws and the common signal in 'synthetic'. Target, inputs, stocks and the earlier gates are unchanged.
+# No single stock is an input of another one (no peers, no SK Hynix, no NVIDIA). Panel, members, windows and target rules: 'base', 'target_from'.
+base: configs/gl_chin.yaml
+target_from: configs/gl_chin4.yaml        # own log return minus its past mean, over past daily sd * sqrt(h), clipped at 5; Samsung's label is never trained on
+seed: 0
+locked_from: 2024-12-19
+teacher: none
+
+inputs:
+  own: [returns of 1 5 20 60 120 days, opening gap, high and low changes, volume change, volume against its 60-day mean, volatility of 5 20 60 days,
+        price against its 20- and 60-day mean, downside volatility of 20 and 60 days, largest fall within 60 days]   # price moves are divided by the past sd
+  macro: {usd_krw: fx_usd_krw_close__ret, dxy: fx_dxy_close__ret, jpy_krw: fx_jpy_krw_close__ret, ust_10y: rate_us_10y_ust__diff, ust_2y10y: rate_us_2y_10y_spread_ust__diff,
+          vix: index_vix_close__ret, wti: commodity_wti_close__ret, gold: commodity_gold_close__ret, copper: commodity_copper_close__ret}
+  level: {vix_level: index_vix_close}     # no sensitivity to a level
+  index: {kospi: index_kospi_close__ret, sp500: index_sp500_close__ret, sox: index_sox_close__ret}   # judged with them; a version without is reported
+  move_windows: [1, 5, 20, 60]            # trailing means of the daily changes
+  sensitivity:                            # correlation of the stock's daily return with the change of the series 'lag' days before
+    correlation: [[20, 0], [20, 1], [60, 0], [60, 1], [120, 0], [120, 1], [120, 3], [120, 5]]   # [days, lag]
+    beta: [[60, 0], [60, 1]]
+    min_share: 0.5                        # of the days of the window, else missing
+    # lag 0: US series of a row are of the session that ended before that Korean day, so the price of the day has already met them
+  products: {correlation: [[60, 0], [60, 1], [120, 0], [120, 1]], move_windows: [1, 5, 20], with_volatility: [[60, 0], [60, 1]]}
+  left_out: [Korean yields (key), CPI PMI and production (release times and revisions), fear and greed (short history), turnover (no past share counts), 252-day and Bayesian sensitivities (later)]
+
+models:
+  E0: saved R0
+  E1: saved GL-CHIN (GSL of gl_chin4)
+  E2: pooled ridge on own + macro + level + index
+  E3: E2 + sensitivities
+  E4: E3 + products
+  E5: >
+    CHIN, only after gate 1: E2 and E3 columns, and for each series the blocks sensitivity x move (correlations of 60 and 120 days at lags 0 and 1, moves of 1 5 20 60 days),
+    state x move and state x sensitivity x move (state: 20-day volatility, 20-day return), exact group lasso, penalties and block weights as in gl_chin4
+  reported: [E3_lag0, E3_lag1 (lags 1 3 5), E2_macro, E3_macro, E4_macro (without the index series)]
+ridge:
+  alphas: [0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0]
+  extra: [1, 10, 100, .inf]               # the penalty of the added columns is this many times larger; .inf = E2. Both are chosen on the search year
+  day_weight: one
+  choice: >
+    search year: candidates whose plain squared error is at most one standard error (Bartlett, lag = horizon) above the smallest one; of these the smallest adjusted error
+loss:                                     # the stocks of a day share a shock: error = common(day) + own(stock, day)
+  adjusted: within-day part + omega(day) * squared day mean of the error, omega = own / (own + N(day) * common)      # the target stays the stock's own return
+  variances: {fold: 4, alpha: 10.0}       # from the errors of a plain E2 on the next of 4 time blocks, training days only, label ends purged; per horizon, the same for all models
+  judged_by: plain squared error, R2 and money
+
+synthetic:                                # planted in the label of the 99 stocks; needed before realized returns are used
+  horizon: 5
+  windows: [0, 8, 16]
+  draws: [13, 14]                         # 11 and 12 were used by the first try, 97-99 by the diagnosis
+  common_draws: [13, 14, 15, 16, 17, 18]
+  rho: 0.01
+  signal: correlation of 60 days at lag 1 x 5-day move, USD/KRW     # both are in the list of E4, so this checks the estimation, not the choice of the list
+  common_signal: 5-day move of USD/KRW, the same for all stocks, same rho   # must not get lost by the adjusted loss
+  common_noise: 0.25
+  gates: {recovery: 0.5, quiet: 0.005, common_loss: 0.10}   # common_loss: recovery of the common signal at most this much below the plain loss on the same draws
+
+judgement:
+  horizons: [1, 5, 20]                    # 30, 60 and 120 are reported only
+  gate_1: >
+    99 stocks, mean squared error of a day first: E3 or E4 below E2 at one or more horizons with the date-block interval of the difference (blocks of max(20, h) days,
+    10000 draws, 1 - 0.05/6) excluding zero, and below E2 in windows 0-7 and in 8-16 there. Else stop; E5 is not built.
+  judged_model: E5, or E4 if the error of E5 over the 99 stocks (mean of the ratios to E4 at the three horizons) is not below E4; never chosen by Samsung
+  gate_2: Samsung, R2 above 0 and above R0 at two or more horizons, above R0 in windows 0-7 and in 8-16 there
+  final: 2025-2026 for a model that passes gate 2 only; seen before (configs/p_view.yaml), so it is the second look
+money: {rule: 1-day forecast > +0.30% buy < -0.30% sell else keep, fill: next open, cost_per_side: 0.0015, start_krw: 10000000, start: cash}

@@ -1,0 +1,1007 @@
+{
+  "code_sha256": {
+    "src/tchin/gl/data.py": "ae2cbcb7d40ae5cf7f4313448c7bf7d277ef14587cf21de4504ede94641a1655",
+    "src/tchin/gl/own.py": "157b059d5c1fead79eb685726b0b9df02c4b29417285bd580eada2fac7e8edae",
+    "src/tchin/gl/run_ds.py": "57fc372f93a6885aee9082ed299795bfd0b0e741cf05da95a535f07c3a2dd688",
+    "src/tchin/gl/sense.py": "8f83fac4523641228c93e8f0b30b62dedb2411499523f8bd874046f267d8669b"
+  },
+  "columns": [
+    "ret1",
+    "ret5",
+    "ret20",
+    "ret60",
+    "ret120",
+    "gap",
+    "high",
+    "low",
+    "volume",
+    "volume60",
+    "vol5",
+    "vol20",
+    "vol60",
+    "trend20",
+    "trend60",
+    "down20",
+    "down60",
+    "fall60",
+    "usd_krw_move1",
+    "usd_krw_move5",
+    "usd_krw_move20",
+    "usd_krw_move60",
+    "usd_krw_corr20_lag0",
+    "usd_krw_corr20_lag1",
+    "usd_krw_corr60_lag0",
+    "usd_krw_beta60_lag0",
+    "usd_krw_corr60_lag1",
+    "usd_krw_beta60_lag1",
+    "usd_krw_corr120_lag0",
+    "usd_krw_corr120_lag1",
+    "usd_krw_corr120_lag3",
+    "usd_krw_corr120_lag5",
+    "usd_krw_corr60_lag0_x_move1",
+    "usd_krw_corr60_lag0_x_move5",
+    "usd_krw_corr60_lag0_x_move20",
+    "usd_krw_corr60_lag1_x_move1",
+    "usd_krw_corr60_lag1_x_move5",
+    "usd_krw_corr60_lag1_x_move20",
+    "usd_krw_corr120_lag0_x_move1",
+    "usd_krw_corr120_lag0_x_move5",
+    "usd_krw_corr120_lag0_x_move20",
+    "usd_krw_corr120_lag1_x_move1",
+    "usd_krw_corr120_lag1_x_move5",
+    "usd_krw_corr120_lag1_x_move20",
+    "usd_krw_corr60_lag0_x_vol20",
+    "usd_krw_corr60_lag1_x_vol20",
+    "dxy_move1",
+    "dxy_move5",
+    "dxy_move20",
+    "dxy_move60",
+    "dxy_corr20_lag0",
+    "dxy_corr20_lag1",
+    "dxy_corr60_lag0",
+    "dxy_beta60_lag0",
+    "dxy_corr60_lag1",
+    "dxy_beta60_lag1",
+    "dxy_corr120_lag0",
+    "dxy_corr120_lag1",
+    "dxy_corr120_lag3",
+    "dxy_corr120_lag5",
+    "dxy_corr60_lag0_x_move1",
+    "dxy_corr60_lag0_x_move5",
+    "dxy_corr60_lag0_x_move20",
+    "dxy_corr60_lag1_x_move1",
+    "dxy_corr60_lag1_x_move5",
+    "dxy_corr60_lag1_x_move20",
+    "dxy_corr120_lag0_x_move1",
+    "dxy_corr120_lag0_x_move5",
+    "dxy_corr120_lag0_x_move20",
+    "dxy_corr120_lag1_x_move1",
+    "dxy_corr120_lag1_x_move5",
+    "dxy_corr120_lag1_x_move20",
+    "dxy_corr60_lag0_x_vol20",
+    "dxy_corr60_lag1_x_vol20",
+    "jpy_krw_move1",
+    "jpy_krw_move5",
+    "jpy_krw_move20",
+    "jpy_krw_move60",
+    "jpy_krw_corr20_lag0",
+    "jpy_krw_corr20_lag1",
+    "jpy_krw_corr60_lag0",
+    "jpy_krw_beta60_lag0",
+    "jpy_krw_corr60_lag1",
+    "jpy_krw_beta60_lag1",
+    "jpy_krw_corr120_lag0",
+    "jpy_krw_corr120_lag1",
+    "jpy_krw_corr120_lag3",
+    "jpy_krw_corr120_lag5",
+    "jpy_krw_corr60_lag0_x_move1",
+    "jpy_krw_corr60_lag0_x_move5",
+    "jpy_krw_corr60_lag0_x_move20",
+    "jpy_krw_corr60_lag1_x_move1",
+    "jpy_krw_corr60_lag1_x_move5",
+    "jpy_krw_corr60_lag1_x_move20",
+    "jpy_krw_corr120_lag0_x_move1",
+    "jpy_krw_corr120_lag0_x_move5",
+    "jpy_krw_corr120_lag0_x_move20",
+    "jpy_krw_corr120_lag1_x_move1",
+    "jpy_krw_corr120_lag1_x_move5",
+    "jpy_krw_corr120_lag1_x_move20",
+    "jpy_krw_corr60_lag0_x_vol20",
+    "jpy_krw_corr60_lag1_x_vol20",
+    "ust_10y_move1",
+    "ust_10y_move5",
+    "ust_10y_move20",
+    "ust_10y_move60",
+    "ust_10y_corr20_lag0",
+    "ust_10y_corr20_lag1",
+    "ust_10y_corr60_lag0",
+    "ust_10y_beta60_lag0",
+    "ust_10y_corr60_lag1",
+    "ust_10y_beta60_lag1",
+    "ust_10y_corr120_lag0",
+    "ust_10y_corr120_lag1",
+    "ust_10y_corr120_lag3",
+    "ust_10y_corr120_lag5",
+    "ust_10y_corr60_lag0_x_move1",
+    "ust_10y_corr60_lag0_x_move5",
+    "ust_10y_corr60_lag0_x_move20",
+    "ust_10y_corr60_lag1_x_move1",
+    "ust_10y_corr60_lag1_x_move5",
+    "ust_10y_corr60_lag1_x_move20",
+    "ust_10y_corr120_lag0_x_move1",
+    "ust_10y_corr120_lag0_x_move5",
+    "ust_10y_corr120_lag0_x_move20",
+    "ust_10y_corr120_lag1_x_move1",
+    "ust_10y_corr120_lag1_x_move5",
+    "ust_10y_corr120_lag1_x_move20",
+    "ust_10y_corr60_lag0_x_vol20",
+    "ust_10y_corr60_lag1_x_vol20",
+    "ust_2y10y_move1",
+    "ust_2y10y_move5",
+    "ust_2y10y_move20",
+    "ust_2y10y_move60",
+    "ust_2y10y_corr20_lag0",
+    "ust_2y10y_corr20_lag1",
+    "ust_2y10y_corr60_lag0",
+    "ust_2y10y_beta60_lag0",
+    "ust_2y10y_corr60_lag1",
+    "ust_2y10y_beta60_lag1",
+    "ust_2y10y_corr120_lag0",
+    "ust_2y10y_corr120_lag1",
+    "ust_2y10y_corr120_lag3",
+    "ust_2y10y_corr120_lag5",
+    "ust_2y10y_corr60_lag0_x_move1",
+    "ust_2y10y_corr60_lag0_x_move5",
+    "ust_2y10y_corr60_lag0_x_move20",
+    "ust_2y10y_corr60_lag1_x_move1",
+    "ust_2y10y_corr60_lag1_x_move5",
+    "ust_2y10y_corr60_lag1_x_move20",
+    "ust_2y10y_corr120_lag0_x_move1",
+    "ust_2y10y_corr120_lag0_x_move5",
+    "ust_2y10y_corr120_lag0_x_move20",
+    "ust_2y10y_corr120_lag1_x_move1",
+    "ust_2y10y_corr120_lag1_x_move5",
+    "ust_2y10y_corr120_lag1_x_move20",
+    "ust_2y10y_corr60_lag0_x_vol20",
+    "ust_2y10y_corr60_lag1_x_vol20",
+    "vix_move1",
+    "vix_move5",
+    "vix_move20",
+    "vix_move60",
+    "vix_corr20_lag0",
+    "vix_corr20_lag1",
+    "vix_corr60_lag0",
+    "vix_beta60_lag0",
+    "vix_corr60_lag1",
+    "vix_beta60_lag1",
+    "vix_corr120_lag0",
+    "vix_corr120_lag1",
+    "vix_corr120_lag3",
+    "vix_corr120_lag5",
+    "vix_corr60_lag0_x_move1",
+    "vix_corr60_lag0_x_move5",
+    "vix_corr60_lag0_x_move20",
+    "vix_corr60_lag1_x_move1",
+    "vix_corr60_lag1_x_move5",
+    "vix_corr60_lag1_x_move20",
+    "vix_corr120_lag0_x_move1",
+    "vix_corr120_lag0_x_move5",
+    "vix_corr120_lag0_x_move20",
+    "vix_corr120_lag1_x_move1",
+    "vix_corr120_lag1_x_move5",
+    "vix_corr120_lag1_x_move20",
+    "vix_corr60_lag0_x_vol20",
+    "vix_corr60_lag1_x_vol20",
+    "wti_move1",
+    "wti_move5",
+    "wti_move20",
+    "wti_move60",
+    "wti_corr20_lag0",
+    "wti_corr20_lag1",
+    "wti_corr60_lag0",
+    "wti_beta60_lag0",
+    "wti_corr60_lag1",
+    "wti_beta60_lag1",
+    "wti_corr120_lag0",
+    "wti_corr120_lag1",
+    "wti_corr120_lag3",
+    "wti_corr120_lag5",
+    "wti_corr60_lag0_x_move1",
+    "wti_corr60_lag0_x_move5",
+    "wti_corr60_lag0_x_move20",
+    "wti_corr60_lag1_x_move1",
+    "wti_corr60_lag1_x_move5",
+    "wti_corr60_lag1_x_move20",
+    "wti_corr120_lag0_x_move1",
+    "wti_corr120_lag0_x_move5",
+    "wti_corr120_lag0_x_move20",
+    "wti_corr120_lag1_x_move1",
+    "wti_corr120_lag1_x_move5",
+    "wti_corr120_lag1_x_move20",
+    "wti_corr60_lag0_x_vol20",
+    "wti_corr60_lag1_x_vol20",
+    "gold_move1",
+    "gold_move5",
+    "gold_move20",
+    "gold_move60",
+    "gold_corr20_lag0",
+    "gold_corr20_lag1",
+    "gold_corr60_lag0",
+    "gold_beta60_lag0",
+    "gold_corr60_lag1",
+    "gold_beta60_lag1",
+    "gold_corr120_lag0",
+    "gold_corr120_lag1",
+    "gold_corr120_lag3",
+    "gold_corr120_lag5",
+    "gold_corr60_lag0_x_move1",
+    "gold_corr60_lag0_x_move5",
+    "gold_corr60_lag0_x_move20",
+    "gold_corr60_lag1_x_move1",
+    "gold_corr60_lag1_x_move5",
+    "gold_corr60_lag1_x_move20",
+    "gold_corr120_lag0_x_move1",
+    "gold_corr120_lag0_x_move5",
+    "gold_corr120_lag0_x_move20",
+    "gold_corr120_lag1_x_move1",
+    "gold_corr120_lag1_x_move5",
+    "gold_corr120_lag1_x_move20",
+    "gold_corr60_lag0_x_vol20",
+    "gold_corr60_lag1_x_vol20",
+    "copper_move1",
+    "copper_move5",
+    "copper_move20",
+    "copper_move60",
+    "copper_corr20_lag0",
+    "copper_corr20_lag1",
+    "copper_corr60_lag0",
+    "copper_beta60_lag0",
+    "copper_corr60_lag1",
+    "copper_beta60_lag1",
+    "copper_corr120_lag0",
+    "copper_corr120_lag1",
+    "copper_corr120_lag3",
+    "copper_corr120_lag5",
+    "copper_corr60_lag0_x_move1",
+    "copper_corr60_lag0_x_move5",
+    "copper_corr60_lag0_x_move20",
+    "copper_corr60_lag1_x_move1",
+    "copper_corr60_lag1_x_move5",
+    "copper_corr60_lag1_x_move20",
+    "copper_corr120_lag0_x_move1",
+    "copper_corr120_lag0_x_move5",
+    "copper_corr120_lag0_x_move20",
+    "copper_corr120_lag1_x_move1",
+    "copper_corr120_lag1_x_move5",
+    "copper_corr120_lag1_x_move20",
+    "copper_corr60_lag0_x_vol20",
+    "copper_corr60_lag1_x_vol20",
+    "vix_level_move1",
+    "vix_level_move5",
+    "vix_level_move20",
+    "vix_level_move60",
+    "kospi_move1",
+    "kospi_move5",
+    "kospi_move20",
+    "kospi_move60",
+    "kospi_corr20_lag0",
+    "kospi_corr20_lag1",
+    "kospi_corr60_lag0",
+    "kospi_beta60_lag0",
+    "kospi_corr60_lag1",
+    "kospi_beta60_lag1",
+    "kospi_corr120_lag0",
+    "kospi_corr120_lag1",
+    "kospi_corr120_lag3",
+    "kospi_corr120_lag5",
+    "kospi_corr60_lag0_x_move1",
+    "kospi_corr60_lag0_x_move5",
+    "kospi_corr60_lag0_x_move20",
+    "kospi_corr60_lag1_x_move1",
+    "kospi_corr60_lag1_x_move5",
+    "kospi_corr60_lag1_x_move20",
+    "kospi_corr120_lag0_x_move1",
+    "kospi_corr120_lag0_x_move5",
+    "kospi_corr120_lag0_x_move20",
+    "kospi_corr120_lag1_x_move1",
+    "kospi_corr120_lag1_x_move5",
+    "kospi_corr120_lag1_x_move20",
+    "kospi_corr60_lag0_x_vol20",
+    "kospi_corr60_lag1_x_vol20",
+    "sp500_move1",
+    "sp500_move5",
+    "sp500_move20",
+    "sp500_move60",
+    "sp500_corr20_lag0",
+    "sp500_corr20_lag1",
+    "sp500_corr60_lag0",
+    "sp500_beta60_lag0",
+    "sp500_corr60_lag1",
+    "sp500_beta60_lag1",
+    "sp500_corr120_lag0",
+    "sp500_corr120_lag1",
+    "sp500_corr120_lag3",
+    "sp500_corr120_lag5",
+    "sp500_corr60_lag0_x_move1",
+    "sp500_corr60_lag0_x_move5",
+    "sp500_corr60_lag0_x_move20",
+    "sp500_corr60_lag1_x_move1",
+    "sp500_corr60_lag1_x_move5",
+    "sp500_corr60_lag1_x_move20",
+    "sp500_corr120_lag0_x_move1",
+    "sp500_corr120_lag0_x_move5",
+    "sp500_corr120_lag0_x_move20",
+    "sp500_corr120_lag1_x_move1",
+    "sp500_corr120_lag1_x_move5",
+    "sp500_corr120_lag1_x_move20",
+    "sp500_corr60_lag0_x_vol20",
+    "sp500_corr60_lag1_x_vol20",
+    "sox_move1",
+    "sox_move5",
+    "sox_move20",
+    "sox_move60",
+    "sox_corr20_lag0",
+    "sox_corr20_lag1",
+    "sox_corr60_lag0",
+    "sox_beta60_lag0",
+    "sox_corr60_lag1",
+    "sox_beta60_lag1",
+    "sox_corr120_lag0",
+    "sox_corr120_lag1",
+    "sox_corr120_lag3",
+    "sox_corr120_lag5",
+    "sox_corr60_lag0_x_move1",
+    "sox_corr60_lag0_x_move5",
+    "sox_corr60_lag0_x_move20",
+    "sox_corr60_lag1_x_move1",
+    "sox_corr60_lag1_x_move5",
+    "sox_corr60_lag1_x_move20",
+    "sox_corr120_lag0_x_move1",
+    "sox_corr120_lag0_x_move5",
+    "sox_corr120_lag0_x_move20",
+    "sox_corr120_lag1_x_move1",
+    "sox_corr120_lag1_x_move5",
+    "sox_corr120_lag1_x_move20",
+    "sox_corr60_lag0_x_vol20",
+    "sox_corr60_lag1_x_vol20"
+  ],
+  "config": {
+    "base": "configs/gl_chin.yaml",
+    "inputs": {
+      "index": {
+        "kospi": "index_kospi_close__ret",
+        "sox": "index_sox_close__ret",
+        "sp500": "index_sp500_close__ret"
+      },
+      "left_out": [
+        "Korean yields (key)",
+        "CPI PMI and production (release times and revisions)",
+        "fear and greed (short history)",
+        "turnover (no past share counts)",
+        "252-day and Bayesian sensitivities (later)"
+      ],
+      "level": {
+        "vix_level": "index_vix_close"
+      },
+      "macro": {
+        "copper": "commodity_copper_close__ret",
+        "dxy": "fx_dxy_close__ret",
+        "gold": "commodity_gold_close__ret",
+        "jpy_krw": "fx_jpy_krw_close__ret",
+        "usd_krw": "fx_usd_krw_close__ret",
+        "ust_10y": "rate_us_10y_ust__diff",
+        "ust_2y10y": "rate_us_2y_10y_spread_ust__diff",
+        "vix": "index_vix_close__ret",
+        "wti": "commodity_wti_close__ret"
+      },
+      "move_windows": [
+        1,
+        5,
+        20,
+        60
+      ],
+      "own": [
+        "returns of 1 5 20 60 120 days",
+        "opening gap",
+        "high and low changes",
+        "volume change",
+        "volume against its 60-day mean",
+        "volatility of 5 20 60 days",
+        "price against its 20- and 60-day mean",
+        "downside volatility of 20 and 60 days",
+        "largest fall within 60 days"
+      ],
+      "products": {
+        "correlation": [
+          [
+            60,
+            0
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            120,
+            0
+          ],
+          [
+            120,
+            1
+          ]
+        ],
+        "move_windows": [
+          1,
+          5,
+          20
+        ],
+        "with_volatility": [
+          [
+            60,
+            0
+          ],
+          [
+            60,
+            1
+          ]
+        ]
+      },
+      "sensitivity": {
+        "beta": [
+          [
+            60,
+            0
+          ],
+          [
+            60,
+            1
+          ]
+        ],
+        "correlation": [
+          [
+            20,
+            0
+          ],
+          [
+            20,
+            1
+          ],
+          [
+            60,
+            0
+          ],
+          [
+            60,
+            1
+          ],
+          [
+            120,
+            0
+          ],
+          [
+            120,
+            1
+          ],
+          [
+            120,
+            3
+          ],
+          [
+            120,
+            5
+          ]
+        ],
+        "min_share": 0.5
+      }
+    },
+    "judgement": {
+      "final": "2025-2026 for a model that passes gate 2 only; seen before (configs/p_view.yaml), so it is the second look",
+      "gate_1": "99 stocks, mean squared error of a day first: E3 or E4 below E2 at one or more horizons with the date-block interval of the difference (blocks of max(20, h) days, 10000 draws, 1 - 0.05/6) excluding zero, and below E2 in windows 0-7 and in 8-16 there. Else stop; E5 is not built.\n",
+      "gate_2": "Samsung, R2 above 0 and above R0 at two or more horizons, above R0 in windows 0-7 and in 8-16 there",
+      "horizons": [
+        1,
+        5,
+        20
+      ],
+      "judged_model": "E5, or E4 if the error of E5 over the 99 stocks (mean of the ratios to E4 at the three horizons) is not below E4; never chosen by Samsung"
+    },
+    "locked_from": "2024-12-19",
+    "models": {
+      "E0": "saved R0",
+      "E1": "saved GL-CHIN (GSL of gl_chin4)",
+      "E2": "pooled ridge on own + macro + level + index",
+      "E3": "E2 + sensitivities",
+      "E4": "E3 + products",
+      "E5": "CHIN, only after gate 1: E2 and E3 columns, and for each series the blocks sensitivity x move (correlations of 60 and 120 days at lags 0 and 1, moves of 1 5 20 60 days), state x move and state x sensitivity x move (state: 20-day volatility, 20-day return), exact group lasso, penalties and block weights as in gl_chin4\n",
+      "reported": [
+        "E3_lag0",
+        "E3_lag1 (lags 1 3 5)",
+        "E2_macro",
+        "E3_macro",
+        "E4_macro (without the index series)"
+      ]
+    },
+    "money": {
+      "cost_per_side": 0.0015,
+      "fill": "next open",
+      "rule": "1-day forecast > +0.30% buy < -0.30% sell else keep",
+      "start": "cash",
+      "start_krw": 10000000
+    },
+    "ridge": {
+      "alphas": [
+        0.003,
+        0.01,
+        0.03,
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0,
+        30.0,
+        100.0
+      ],
+      "day_weight": "one",
+      "extra": [
+        1,
+        10,
+        100,
+        Infinity
+      ]
+    },
+    "seed": 0,
+    "synthetic": {
+      "common_noise": 0.25,
+      "draws": [
+        11,
+        12
+      ],
+      "gates": {
+        "quiet": 0.005,
+        "recovery": 0.5
+      },
+      "horizon": 5,
+      "rho": 0.01,
+      "signal": "correlation of 60 days at lag 1 x 5-day move, USD/KRW",
+      "windows": [
+        0,
+        8,
+        16
+      ]
+    },
+    "target_from": "configs/gl_chin4.yaml",
+    "teacher": "none"
+  },
+  "config_sha256": "ddfae604c9cdb81b36afde522980ec3125c242b3a30494c434eb4f4a3bdbb3df",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    "?? configs/ds_gl_chin.yaml",
+    "?? experiments/ds_gl_chin/",
+    "?? src/tchin/gl/run_ds.py",
+    "?? src/tchin/gl/sense.py",
+    "?? tests/unit/tchin/test_gl_sense.py"
+  ],
+  "git_commit": "780319e8d9608bd0d2d8ec89388d9cbf93e1b975",
+  "git_dirty": true,
+  "last_day": "2024-12-18",
+  "logs": {
+    "0": {
+      "E2/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0020585937384700603
+      },
+      "E2/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0019098901419360992
+      },
+      "E2/2": {
+        "alpha": 30.0,
+        "extra": Infinity,
+        "search_gain": 0.0019353676620715854
+      },
+      "E2/3": {
+        "alpha": 30.0,
+        "extra": Infinity,
+        "search_gain": 0.0018240096378804305
+      },
+      "E3/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0020585937384700603
+      },
+      "E3/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0019098901419360992
+      },
+      "E3/2": {
+        "alpha": 30.0,
+        "extra": Infinity,
+        "search_gain": 0.0019353676620715854
+      },
+      "E3/3": {
+        "alpha": 30.0,
+        "extra": Infinity,
+        "search_gain": 0.0018240096378804305
+      },
+      "E4/0": {
+        "alpha": 30.0,
+        "extra": 1,
+        "largest": {
+          "copper_move60": -0.0012,
+          "down20": 0.0009,
+          "dxy_move60": 0.0013,
+          "kospi_corr120_lag0_x_move20": -0.0011,
+          "kospi_corr60_lag0_x_move20": -0.0011,
+          "kospi_move20": -0.0011,
+          "sox_corr60_lag1": 0.0009,
+          "sp500_corr60_lag1_x_move20": -0.0009,
+          "usd_krw_corr120_lag1_x_move20": 0.001,
+          "usd_krw_corr120_lag1_x_move5": 0.0018,
+          "usd_krw_corr60_lag1_x_move1": 0.0011,
+          "usd_krw_corr60_lag1_x_move20": 0.0018,
+          "usd_krw_corr60_lag1_x_move5": 0.0028,
+          "ust_10y_move60": 0.0011,
+          "wti_move60": 0.0011
+        },
+        "search_gain": -0.0013820249840565957
+      },
+      "E4/1": {
+        "alpha": 100.0,
+        "extra": 1,
+        "largest": {
+          "copper_corr60_lag1": 0.0003,
+          "copper_corr60_lag1_x_vol20": -0.0003,
+          "copper_move60": -0.0004,
+          "down20": 0.0003,
+          "dxy_move60": 0.0004,
+          "kospi_corr120_lag0_x_move20": -0.0004,
+          "kospi_corr60_lag0_x_move20": -0.0004,
+          "kospi_move20": -0.0004,
+          "sp500_corr60_lag1_x_move20": -0.0003,
+          "ust_10y_move60": 0.0003,
+          "vix_corr60_lag1_x_move20": -0.0003,
+          "vix_level_move1": 0.0003,
+          "vix_level_move5": 0.0003,
+          "vix_level_move60": 0.0003,
+          "wti_move60": 0.0004
+        },
+        "search_gain": -0.0018574568394562618
+      },
+      "E4/2": {
+        "alpha": 30.0,
+        "extra": 1,
+        "largest": {
+          "copper_corr120_lag0_x_move5": 0.0014,
+          "copper_corr120_lag3": -0.0011,
+          "copper_move5": 0.0014,
+          "dxy_move5": 0.0012,
+          "kospi_corr120_lag5": -0.0015,
+          "sp500_corr60_lag1_x_move20": -0.0012,
+          "usd_krw_corr120_lag1_x_move5": 0.0012,
+          "usd_krw_corr60_lag1_x_move20": 0.001,
+          "usd_krw_corr60_lag1_x_move5": 0.0021,
+          "usd_krw_move5": 0.0012,
+          "ust_2y10y_move20": 0.0017,
+          "ust_2y10y_move60": 0.0019,
+          "vix_level_move1": 0.0011,
+          "vix_level_move20": 0.0011,
+          "vix_level_move5": 0.0012
+        },
+        "search_gain": 0.0024526487502436467
+      },
+      "E4/3": {
+        "alpha": 30.0,
+        "extra": 10,
+        "largest": {
+          "copper_move5": 0.0015,
+          "dxy_move5": 0.0012,
+          "dxy_move60": -0.0011,
+          "jpy_krw_move20": 0.0009,
+          "kospi_move1": -0.001,
+          "kospi_move5": -0.0009,
+          "sp500_move20": -0.0008,
+          "usd_krw_move5": 0.001,
+          "ust_2y10y_move20": 0.0017,
+          "ust_2y10y_move60": 0.0019,
+          "vix_level_move1": 0.0012,
+          "vix_level_move20": 0.0012,
+          "vix_level_move5": 0.0013,
+          "vix_move20": 0.0009,
+          "wti_move60": 0.0009
+        },
+        "search_gain": 0.0018370602171904338
+      }
+    },
+    "8": {
+      "E2/0": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.02106413598894996
+      },
+      "E2/1": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.021752069346891334
+      },
+      "E2/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.00035729610574475323
+      },
+      "E2/3": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.0008165264328361399
+      },
+      "E3/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.022196446243892276
+      },
+      "E3/1": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.021752069346891556
+      },
+      "E3/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0003572961057449753
+      },
+      "E3/3": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.0024602238741038285
+      },
+      "E4/0": {
+        "alpha": 0.03,
+        "extra": 10,
+        "largest": {
+          "copper_move20": 0.0321,
+          "copper_move60": -0.0397,
+          "dxy_move20": -0.0468,
+          "dxy_move60": 0.0794,
+          "gold_move5": 0.0296,
+          "jpy_krw_move5": 0.0389,
+          "jpy_krw_move60": -0.0242,
+          "kospi_move20": -0.0279,
+          "usd_krw_corr60_lag1_x_move5": 0.0822,
+          "usd_krw_move60": -0.0397,
+          "ust_10y_move20": 0.0283,
+          "vix_level_move20": -0.0586,
+          "vix_level_move60": 0.0672,
+          "vix_move60": 0.0702,
+          "wti_move60": 0.0213
+        },
+        "search_gain": 0.032113082148275685
+      },
+      "E4/1": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "largest": {
+          "copper_move20": 0.0302,
+          "copper_move60": -0.0437,
+          "dxy_move20": -0.0522,
+          "dxy_move60": 0.0989,
+          "gold_move5": 0.0327,
+          "jpy_krw_move5": 0.0352,
+          "kospi_move20": -0.0374,
+          "usd_krw_move60": -0.0504,
+          "vix_level_move1": 0.0259,
+          "vix_level_move20": -0.1922,
+          "vix_level_move5": 0.0446,
+          "vix_level_move60": 0.1496,
+          "vix_move20": -0.0242,
+          "vix_move60": 0.0968,
+          "wti_move60": 0.0273
+        },
+        "search_gain": 0.021752069346891556
+      },
+      "E4/2": {
+        "alpha": 0.003,
+        "extra": 100,
+        "largest": {
+          "copper_move5": 0.048,
+          "dxy_move5": 0.0407,
+          "gold_move20": 0.051,
+          "jpy_krw_move60": 0.0391,
+          "kospi_move20": 0.0421,
+          "sox_move60": 0.041,
+          "sp500_move60": -0.0795,
+          "trend60": 0.0512,
+          "usd_krw_corr60_lag1_x_move5": 0.094,
+          "usd_krw_move60": -0.0415,
+          "ust_2y10y_move60": 0.0455,
+          "vix_level_move20": -0.091,
+          "vix_level_move5": 0.0939,
+          "vol60": -0.0342,
+          "wti_move60": 0.0418
+        },
+        "search_gain": 0.020776988346087655
+      },
+      "E4/3": {
+        "alpha": 0.01,
+        "extra": 100,
+        "largest": {
+          "copper_move5": 0.0491,
+          "dxy_move20": 0.0337,
+          "dxy_move5": 0.0365,
+          "gold_move20": 0.0513,
+          "gold_move60": -0.0316,
+          "jpy_krw_move60": 0.0344,
+          "sox_move60": 0.0427,
+          "sp500_move1": 0.0306,
+          "sp500_move60": -0.0705,
+          "trend60": 0.0465,
+          "usd_krw_move60": -0.0388,
+          "ust_2y10y_move60": 0.0432,
+          "vix_level_move20": -0.0561,
+          "vix_level_move5": 0.0597,
+          "wti_move60": 0.0378
+        },
+        "search_gain": 0.002575572660216352
+      }
+    },
+    "16": {
+      "E2/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.003900757589022419
+      },
+      "E2/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.004636493646994921
+      },
+      "E2/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.00019953818274531798
+      },
+      "E2/3": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0001678885328670887
+      },
+      "E3/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.003900757589022419
+      },
+      "E3/1": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": -0.0045967127189998624
+      },
+      "E3/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": -0.00013703245686036425
+      },
+      "E3/3": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": -0.00011732417204690648
+      },
+      "E4/0": {
+        "alpha": 0.003,
+        "extra": 100,
+        "largest": {
+          "down20": 0.0292,
+          "dxy_move20": -0.0308,
+          "dxy_move60": 0.0646,
+          "gold_move5": 0.0271,
+          "kospi_move20": -0.0359,
+          "sp500_move20": -0.0299,
+          "usd_krw_corr60_lag1_x_move5": 0.0799,
+          "usd_krw_move60": -0.0522,
+          "ust_10y_move60": -0.031,
+          "ust_2y10y_move20": 0.0315,
+          "vix_level_move20": -0.0706,
+          "vix_level_move60": 0.0679,
+          "vix_move60": 0.0361,
+          "vol60": -0.0256,
+          "wti_move20": 0.0257
+        },
+        "search_gain": 0.00834613191971334
+      },
+      "E4/1": {
+        "alpha": 100.0,
+        "extra": 1,
+        "largest": {
+          "copper_corr120_lag5": 0.0002,
+          "copper_move60": -0.0001,
+          "dxy_move60": 0.0003,
+          "gold_corr120_lag0": -0.0002,
+          "gold_corr120_lag3": -0.0002,
+          "jpy_krw_corr120_lag5": -0.0001,
+          "jpy_krw_move5": 0.0002,
+          "kospi_move20": -0.0001,
+          "sp500_corr120_lag5": 0.0001,
+          "sp500_corr60_lag1_x_move20": -0.0002,
+          "usd_krw_corr120_lag0_x_move5": -0.0002,
+          "usd_krw_corr120_lag5": -0.0002,
+          "ust_2y10y_corr120_lag0_x_move5": 0.0002,
+          "ust_2y10y_move20": 0.0002,
+          "vix_corr120_lag5": -0.0002
+        },
+        "search_gain": -0.004576443685717635
+      },
+      "E4/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "largest": {
+          "copper_corr120_lag0_x_move20": 0.0061,
+          "copper_corr120_lag0_x_move5": 0.0062,
+          "dxy_move5": 0.0055,
+          "gold_move20": 0.004,
+          "jpy_krw_corr120_lag1_x_move5": 0.0078,
+          "jpy_krw_corr60_lag0_x_move5": -0.0037,
+          "jpy_krw_corr60_lag1_x_move5": 0.0127,
+          "kospi_corr120_lag3": -0.0038,
+          "usd_krw_corr120_lag1_x_move5": 0.0157,
+          "usd_krw_corr60_lag1_x_move1": 0.0094,
+          "usd_krw_corr60_lag1_x_move20": 0.0102,
+          "usd_krw_corr60_lag1_x_move5": 0.0296,
+          "ust_2y10y_move60": 0.0075,
+          "vix_level_move60": 0.0041,
+          "vix_move5": 0.0041
+        },
+        "search_gain": 0.006353098768061893
+      },
+      "E4/3": {
+        "alpha": 100.0,
+        "extra": 1,
+        "largest": {
+          "copper_corr120_lag0_x_move20": 0.0003,
+          "copper_corr120_lag0_x_move5": 0.0003,
+          "copper_corr60_lag0_x_move20": 0.0002,
+          "copper_corr60_lag0_x_move5": 0.0002,
+          "dxy_move5": 0.0003,
+          "kospi_corr120_lag1_x_move20": 0.0002,
+          "kospi_corr60_lag1_x_move20": 0.0002,
+          "usd_krw_move5": 0.0002,
+          "ust_2y10y_move20": 0.0002,
+          "ust_2y10y_move5": 0.0002,
+          "ust_2y10y_move60": 0.0003,
+          "vix_level_move1": 0.0002,
+          "vix_level_move20": 0.0002,
+          "vix_level_move5": 0.0002,
+          "vix_level_move60": 0.0002
+        },
+        "search_gain": -6.502589971080219e-05
+      }
+    }
+  },
+  "verdict": {
+    "passes": false,
+    "quiet": true,
+    "recovery": false
+  },
+  "written_at": "2026-12-27T16:49:24+00:00"
+}
