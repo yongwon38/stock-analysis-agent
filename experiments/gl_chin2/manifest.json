@@ -1,0 +1,749 @@
+{
+  "base": {
+    "after": "Pass -> write the rules of the sector and Bayesian local layers. Fail at either stage -> stop; no setting is changed to make it pass.\n",
+    "chin": {
+      "batch_size": 128,
+      "lambda_2": 0.1,
+      "lambda_g": 0.1,
+      "lambda_h": 0.1,
+      "lambda_l": 0.1,
+      "lr": 3e-05,
+      "max_steps": 4000,
+      "objective": "mse",
+      "patience": 20,
+      "q": 8,
+      "rank": 8,
+      "val_every": 200,
+      "weight_decay": 0.01
+    },
+    "clean": "data/clean/panel_v2",
+    "exclude": [
+      "005930"
+    ],
+    "inputs": {
+      "lookback": 60,
+      "market": "series of configs/ra_tchin_g22.yaml without the two Samsung series (24)",
+      "own": "all columns of the stock itself (returns, volume, range, 20-day volatility, return over KOSPI, masks and ages)",
+      "peer_columns": [
+        "ret",
+        "dvol",
+        "rv20"
+      ],
+      "peers": {
+        "count": 10,
+        "days": 250,
+        "min_days": 200
+      },
+      "tabular_windows": [
+        1,
+        5,
+        20,
+        60
+      ]
+    },
+    "judgement": {
+      "both_halves": "higher than ridge in the first 8 and in the last 9 windows",
+      "no_signal_day": "a day whose forecasts are all equal counts as rank correlation 0",
+      "over_others": "higher mean rank correlation than lgbm and chin_main",
+      "over_ridge": "95% date-block bootstrap interval (20 days) of the difference in daily rank correlation above zero"
+    },
+    "loss": "squared error, mean over the stocks of a day first, then over days",
+    "models": {
+      "chin": {
+        "pairs": true
+      },
+      "chin_main": {
+        "pairs": false
+      },
+      "lgbm": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "min_child_samples": 500,
+        "n_estimators": 200,
+        "num_leaves": 31,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "ridge": {
+        "alphas": [
+          0.003,
+          0.01,
+          0.03,
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0,
+          30.0,
+          100.0
+        ]
+      }
+    },
+    "money": {
+      "costs_per_side": [
+        0.0,
+        0.0015,
+        0.003
+      ],
+      "judged_cost": 0.0015,
+      "needs": [
+        "interval of the log return over all members above zero",
+        "final value above 10",
+        0,
+        "000 KRW"
+      ],
+      "picks": 10,
+      "rule": "tranche"
+    },
+    "panel": "panel_v2",
+    "panel_config": "configs/hr_chin.yaml",
+    "portfolio": {
+      "min_priced_share": 0.9
+    },
+    "raw": "data/raw/panel_v2",
+    "seed": 0,
+    "snapshot": "s0_v4",
+    "stopping": "loss on the search year of all members; then refit up to the test window with that number of steps",
+    "synthetic": {
+      "draws": [
+        1
+      ],
+      "gate_pair_recovery": 0.5,
+      "gate_quiet": 0.0005,
+      "noise": "20-day sums of daily noise, 20% of it from 5 common factors, so labels overlap and stocks move together",
+      "recovery": "1 - sum((s - f)^2) / sum(s^2), s = planted part, f = forecast, pooled over the windows",
+      "rho": 0.01,
+      "signals": [
+        "main",
+        "pair",
+        "none"
+      ],
+      "windows": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "targets": {
+      "own": {
+        "clip": 5.0,
+        "horizons": [
+          1,
+          5,
+          20,
+          60,
+          120
+        ],
+        "vol_days": 60,
+        "vol_floor": 0.005
+      },
+      "relative": {
+        "clip": 3.0,
+        "hold": 20,
+        "purge": 21
+      }
+    },
+    "tax": "not included (user instruction 2026-12-23)",
+    "universe": {
+      "min_history": 120,
+      "size": 100
+    },
+    "window": {
+      "first_test": 1909,
+      "search": 250,
+      "step": 250
+    }
+  },
+  "base_sha256": "42bd99de2036568487a1237ff6a98aef6f624741a3035cc9535bc0d7fd14b7d0",
+  "code_sha256": {
+    "src/tchin/gl/data.py": "ae2cbcb7d40ae5cf7f4313448c7bf7d277ef14587cf21de4504ede94641a1655",
+    "src/tchin/gl/fixed.py": "0278c267c9b4c9404c432c49c1992bb5329aaff0d214f15784db9d42c1420ff0",
+    "src/tchin/gl/real2.py": "d957720fef38c57eade531f964ec3899c74726e8b9f3af0cffa73d7960ce9cd0",
+    "src/tchin/gl/run.py": "d82f85af390d8ad7f29cf08822bfc5bcd49b06a7c93f05838a176beed75b6305",
+    "src/tchin/gl/run2.py": "1c5906fa6c2e96ffc116670dc730f653031cef251e7b9e8f30e9628f03e41d7e"
+  },
+  "config": {
+    "after": "Pass -> realized returns with the judgement and money rules of configs/gl_chin.yaml. Fail -> GL-CHIN ends.\n",
+    "base": "configs/gl_chin.yaml",
+    "centered": "forecast minus the mean over the members of the day; a main effect of a market series and a market x market pair are then zero",
+    "gates": {
+      "pair": 0.5,
+      "pair_unlisted": 0.25,
+      "quiet": 0.0005
+    },
+    "representative": {
+      "own": "kr_005930_close__ret",
+      "own_volume": "kr_005930_volume__dvol",
+      "peers": "peers__ret"
+    },
+    "seed": 0,
+    "stage1": {
+      "iterations": 20000,
+      "main_block": "6 coefficients of a value column, one group",
+      "pair_block": "6 x 6 coefficients of a pair, one group",
+      "penalties": [
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01
+      ],
+      "tolerance": 1e-06
+    },
+    "stage2": {
+      "checks_per_epoch": 4,
+      "d_b": 8,
+      "days_per_batch": 16,
+      "lr_coefficient": 0.001,
+      "lr_projection": 0.0003,
+      "max_epochs": 10,
+      "patience": 8,
+      "q": 8,
+      "ridge_projection": 0.01
+    },
+    "synthetic": {
+      "draws": [
+        2,
+        3,
+        4
+      ],
+      "rho": 0.01,
+      "scaling": "means and sds of the planted parts from the days before the first test day",
+      "signals": [
+        "main",
+        "pair",
+        "pair_unlisted",
+        "none"
+      ],
+      "windows": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "windows": [
+      1,
+      3,
+      5,
+      10,
+      20,
+      60
+    ]
+  },
+  "config_sha256": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "first": "2007-10-05",
+  "git_changed": [
+    "?? configs/gl_chin2.yaml",
+    "?? experiments/gl_chin2/",
+    "?? src/tchin/gl/fixed.py",
+    "?? src/tchin/gl/real2.py",
+    "?? src/tchin/gl/run2.py",
+    "?? tests/unit/tchin/test_gl_fixed.py"
+  ],
+  "git_commit": "db2cc47e9fa531392de24c5d1aae85f2ec6e1c3b",
+  "git_dirty": true,
+  "last": "2024-12-18",
+  "logs": {
+    "0": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 11,
+          "gain": 0.001991453094821183,
+          "steps": 44
+        },
+        "fixed": {
+          "blocks": 14,
+          "gain": 0.011695444383358455,
+          "gap": 5.074054450460649e-07,
+          "penalty": 0.1
+        },
+        "main_only": {
+          "blocks": 10,
+          "gain": 0.008300939988915457,
+          "gap": 7.731290233180925e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          4.13910589995794,
+          18.067981900007
+        ]
+      },
+      "seconds": 27.99528219999047
+    },
+    "1": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 12,
+          "gain": 0.03393339848410548,
+          "gap": 3.9434183131026266e-07,
+          "penalty": 0.1
+        },
+        "main_only": {
+          "blocks": 6,
+          "gain": 0.02331412372409858,
+          "gap": 2.7915425836427948e-08,
+          "penalty": 0.05
+        },
+        "seconds": [
+          4.519934499985538,
+          9.112495200010017
+        ]
+      },
+      "seconds": 20.1941666000057
+    },
+    "2": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 13,
+          "gain": 0.010945399883395046,
+          "gap": 3.8937937575757194e-07,
+          "penalty": 0.1
+        },
+        "main_only": {
+          "blocks": 4,
+          "gain": 0.0021714804114205677,
+          "gap": 2.1513030663085117e-09,
+          "penalty": 0.2
+        },
+        "seconds": [
+          4.923475999967195,
+          9.416543700033799
+        ]
+      },
+      "seconds": 21.211849400016945
+    },
+    "3": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 12,
+          "gain": 0.00012173187743147462,
+          "steps": 99
+        },
+        "fixed": {
+          "blocks": 24,
+          "gain": 0.012426918066735348,
+          "gap": 4.781484136389545e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 10,
+          "gain": 0.010777856845188949,
+          "gap": 8.061601132103989e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          4.373601100000087,
+          20.123111199995037
+        ]
+      },
+      "seconds": 31.800232200010214
+    },
+    "4": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "fixed": {
+          "blocks": 0,
+          "gain": -0.0007839432978433702,
+          "gap": 8.009992498817867e-07,
+          "penalty": null
+        },
+        "main_only": {
+          "blocks": 5,
+          "gain": 0.0009473418019921853,
+          "gap": 3.299236824828167e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          4.694371399993543,
+          0.003835399984382093
+        ]
+      },
+      "seconds": 12.437937999959104
+    },
+    "5": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 7,
+          "gain": 0.008896632817705363,
+          "gap": 3.766710051581454e-07,
+          "penalty": 0.2
+        },
+        "main_only": {
+          "blocks": 4,
+          "gain": 0.007512829562351886,
+          "gap": 1.8726698718094973e-07,
+          "penalty": 0.1
+        },
+        "seconds": [
+          4.560747299983632,
+          11.912981800036505
+        ]
+      },
+      "seconds": 24.95037480001338
+    },
+    "6": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 10,
+          "gain": 0.00455069506247352,
+          "gap": 7.799580497186715e-07,
+          "penalty": 0.1
+        },
+        "main_only": {
+          "blocks": 3,
+          "gain": 0.0023098950522053574,
+          "gap": 1.6104576428480659e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          4.934144900005776,
+          12.241971599985845
+        ]
+      },
+      "seconds": 26.182912899996154
+    },
+    "7": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 12,
+          "gain": 0.007775228132083534,
+          "steps": 147
+        },
+        "fixed": {
+          "blocks": 21,
+          "gain": 0.012735137365023963,
+          "gap": 4.496032619968619e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 10,
+          "gain": 0.010556824943459886,
+          "gap": 5.645448761550457e-07,
+          "penalty": 0.02
+        },
+        "seconds": [
+          5.2045805000234395,
+          24.96304639999289
+        ]
+      },
+      "seconds": 39.934654999990016
+    },
+    "8": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 12,
+          "gain": 0.0025524436015795793,
+          "steps": 159
+        },
+        "fixed": {
+          "blocks": 8,
+          "gain": 0.0018711895709802029,
+          "gap": 7.356654226647138e-07,
+          "penalty": 0.1
+        },
+        "main_only": {
+          "blocks": 4,
+          "gain": 0.00034261419097814105,
+          "gap": 9.282278117838044e-07,
+          "penalty": 0.2
+        },
+        "seconds": [
+          5.578280899964739,
+          26.343019100022502
+        ]
+      },
+      "seconds": 41.93603360000998
+    },
+    "9": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 18,
+          "gain": 0.016327935612237,
+          "gap": 3.701396346718228e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 4,
+          "gain": 0.012955551684560973,
+          "gap": 2.7858585339838236e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          5.427069499972276,
+          14.460309499991126
+        ]
+      },
+      "seconds": 30.474640299973544
+    },
+    "10": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 10,
+          "gain": 0.002779571189715724,
+          "steps": 61
+        },
+        "fixed": {
+          "blocks": 9,
+          "gain": 0.02085903101363773,
+          "gap": 5.816769234507261e-07,
+          "penalty": 0.1
+        },
+        "main_only": {
+          "blocks": 8,
+          "gain": 0.018013872770133443,
+          "gap": 2.9664524708362266e-07,
+          "penalty": 0.02
+        },
+        "seconds": [
+          5.645237600023393,
+          27.67934899998363
+        ]
+      },
+      "seconds": 44.469890099950135
+    },
+    "11": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 6,
+          "gain": 0.0036906488452662645,
+          "gap": 3.3325678357566454e-07,
+          "penalty": 0.2
+        },
+        "main_only": {
+          "blocks": 3,
+          "gain": 0.0031038627988878575,
+          "gap": 8.534264063004458e-08,
+          "penalty": 0.2
+        },
+        "seconds": [
+          5.385411900002509,
+          14.578768700012006
+        ]
+      },
+      "seconds": 31.484436200000346
+    },
+    "12": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 57,
+          "gain": 0.010085409694554293,
+          "gap": 6.687235278243677e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 7,
+          "gain": 0.005912018031319466,
+          "gap": 1.1355880206320512e-07,
+          "penalty": 0.02
+        },
+        "seconds": [
+          6.1169191999943,
+          16.755322100012563
+        ]
+      },
+      "seconds": 34.51309229998151
+    },
+    "13": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 18,
+          "gain": 0.0019900488237230007,
+          "gap": 2.5043163050198204e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": -0.002394947643501011,
+          "gap": 8.314706228713125e-08,
+          "penalty": null
+        },
+        "seconds": [
+          6.2472927999915555,
+          17.997059399960563
+        ]
+      },
+      "seconds": 36.86998070002301
+    },
+    "14": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 9,
+          "gain": 0.015363592856122765,
+          "gap": 4.0562847930185184e-07,
+          "penalty": 0.1
+        },
+        "main_only": {
+          "blocks": 5,
+          "gain": 0.01602026836397008,
+          "gap": 1.537525266642167e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          6.026659299968742,
+          18.560100900009274
+        ]
+      },
+      "seconds": 37.77310679998482
+    },
+    "15": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 78,
+          "gain": 0.035358168497537035,
+          "gap": 7.304872617093825e-07,
+          "penalty": 0.01
+        },
+        "main_only": {
+          "blocks": 9,
+          "gain": 0.02183629562370537,
+          "gap": 2.7195893928201752e-08,
+          "penalty": 0.01
+        },
+        "seconds": [
+          6.258416800003033,
+          19.336862199997995
+        ]
+      },
+      "seconds": 38.895542500016745
+    },
+    "16": {
+      "config": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+      "log": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 9,
+          "gain": 0.013066444782141917,
+          "gap": 4.562114795823695e-07,
+          "penalty": 0.1
+        },
+        "main_only": {
+          "blocks": 3,
+          "gain": 0.008847669514361778,
+          "gap": 1.659881420866035e-08,
+          "penalty": 0.2
+        },
+        "seconds": [
+          6.143979399988893,
+          19.822465099976398
+        ]
+      },
+      "seconds": 39.910249900014605
+    }
+  },
+  "scope": "development windows only; the locked period P is not used",
+  "verdict": {
+    "both_halves": true,
+    "difference": 0.008287017850168535,
+    "first8": 0.010097416623707068,
+    "interval": [
+      -0.001190000821621552,
+      0.017376483224036426
+    ],
+    "last9": 0.0066626133875947,
+    "money": {
+      "over_all_members": true,
+      "profit": true
+    },
+    "over_others": true,
+    "over_ridge": false,
+    "passes": false
+  },
+  "written_at": "2026-12-27T09:24:04+00:00"
+}

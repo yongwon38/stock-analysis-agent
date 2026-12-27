@@ -1,0 +1,1645 @@
+{
+  "base": {
+    "after": "Pass -> write the rules of the sector and Bayesian local layers. Fail at either stage -> stop; no setting is changed to make it pass.\n",
+    "chin": {
+      "batch_size": 128,
+      "lambda_2": 0.1,
+      "lambda_g": 0.1,
+      "lambda_h": 0.1,
+      "lambda_l": 0.1,
+      "lr": 3e-05,
+      "max_steps": 4000,
+      "objective": "mse",
+      "patience": 20,
+      "q": 8,
+      "rank": 8,
+      "val_every": 200,
+      "weight_decay": 0.01
+    },
+    "clean": "data/clean/panel_v2",
+    "exclude": [
+      "005930"
+    ],
+    "inputs": {
+      "lookback": 60,
+      "market": "series of configs/ra_tchin_g22.yaml without the two Samsung series (24)",
+      "own": "all columns of the stock itself (returns, volume, range, 20-day volatility, return over KOSPI, masks and ages)",
+      "peer_columns": [
+        "ret",
+        "dvol",
+        "rv20"
+      ],
+      "peers": {
+        "count": 10,
+        "days": 250,
+        "min_days": 200
+      },
+      "tabular_windows": [
+        1,
+        5,
+        20,
+        60
+      ]
+    },
+    "judgement": {
+      "both_halves": "higher than ridge in the first 8 and in the last 9 windows",
+      "no_signal_day": "a day whose forecasts are all equal counts as rank correlation 0",
+      "over_others": "higher mean rank correlation than lgbm and chin_main",
+      "over_ridge": "95% date-block bootstrap interval (20 days) of the difference in daily rank correlation above zero"
+    },
+    "loss": "squared error, mean over the stocks of a day first, then over days",
+    "models": {
+      "chin": {
+        "pairs": true
+      },
+      "chin_main": {
+        "pairs": false
+      },
+      "lgbm": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "min_child_samples": 500,
+        "n_estimators": 200,
+        "num_leaves": 31,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "ridge": {
+        "alphas": [
+          0.003,
+          0.01,
+          0.03,
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0,
+          30.0,
+          100.0
+        ]
+      }
+    },
+    "money": {
+      "costs_per_side": [
+        0.0,
+        0.0015,
+        0.003
+      ],
+      "judged_cost": 0.0015,
+      "needs": [
+        "interval of the log return over all members above zero",
+        "final value above 10",
+        0,
+        "000 KRW"
+      ],
+      "picks": 10,
+      "rule": "tranche"
+    },
+    "panel": "panel_v2",
+    "panel_config": "configs/hr_chin.yaml",
+    "portfolio": {
+      "min_priced_share": 0.9
+    },
+    "raw": "data/raw/panel_v2",
+    "seed": 0,
+    "snapshot": "s0_v4",
+    "stopping": "loss on the search year of all members; then refit up to the test window with that number of steps",
+    "synthetic": {
+      "draws": [
+        1
+      ],
+      "gate_pair_recovery": 0.5,
+      "gate_quiet": 0.0005,
+      "noise": "20-day sums of daily noise, 20% of it from 5 common factors, so labels overlap and stocks move together",
+      "recovery": "1 - sum((s - f)^2) / sum(s^2), s = planted part, f = forecast, pooled over the windows",
+      "rho": 0.01,
+      "signals": [
+        "main",
+        "pair",
+        "none"
+      ],
+      "windows": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "targets": {
+      "own": {
+        "clip": 5.0,
+        "horizons": [
+          1,
+          5,
+          20,
+          60,
+          120
+        ],
+        "vol_days": 60,
+        "vol_floor": 0.005
+      },
+      "relative": {
+        "clip": 3.0,
+        "hold": 20,
+        "purge": 21
+      }
+    },
+    "tax": "not included (user instruction 2026-12-23)",
+    "universe": {
+      "min_history": 120,
+      "size": 100
+    },
+    "window": {
+      "first_test": 1909,
+      "search": 250,
+      "step": 250
+    }
+  },
+  "base_sha256": "42bd99de2036568487a1237ff6a98aef6f624741a3035cc9535bc0d7fd14b7d0",
+  "code_sha256": {
+    "src/tchin/gl/data.py": "ae2cbcb7d40ae5cf7f4313448c7bf7d277ef14587cf21de4504ede94641a1655",
+    "src/tchin/gl/fixed.py": "dde6a3df0de1cb4d926b5f0845a5f5258a1669a3da092ce85e228b3bec2b65eb",
+    "src/tchin/gl/run.py": "d82f85af390d8ad7f29cf08822bfc5bcd49b06a7c93f05838a176beed75b6305",
+    "src/tchin/gl/run2.py": "53fa15a17707225cc0c71132217a3c3d096bdd0724eb3f11c08a0dc9e2de0799"
+  },
+  "config": {
+    "after": "Pass -> realized returns with the judgement and money rules of configs/gl_chin.yaml. Fail -> GL-CHIN ends.\n",
+    "base": "configs/gl_chin.yaml",
+    "centered": "forecast minus the mean over the members of the day; a main effect of a market series and a market x market pair are then zero",
+    "gates": {
+      "pair": 0.5,
+      "pair_unlisted": 0.25,
+      "quiet": 0.0005
+    },
+    "representative": {
+      "own": "kr_005930_close__ret",
+      "own_volume": "kr_005930_volume__dvol",
+      "peers": "peers__ret"
+    },
+    "seed": 0,
+    "stage1": {
+      "iterations": 20000,
+      "main_block": "6 coefficients of a value column, one group",
+      "pair_block": "6 x 6 coefficients of a pair, one group",
+      "penalties": [
+        0.2,
+        0.1,
+        0.05,
+        0.02,
+        0.01
+      ],
+      "tolerance": 1e-06
+    },
+    "stage2": {
+      "checks_per_epoch": 4,
+      "d_b": 8,
+      "days_per_batch": 16,
+      "lr_coefficient": 0.001,
+      "lr_projection": 0.0003,
+      "max_epochs": 10,
+      "patience": 8,
+      "q": 8,
+      "ridge_projection": 0.01
+    },
+    "synthetic": {
+      "draws": [
+        2,
+        3,
+        4
+      ],
+      "rho": 0.01,
+      "scaling": "means and sds of the planted parts from the days before the first test day",
+      "signals": [
+        "main",
+        "pair",
+        "pair_unlisted",
+        "none"
+      ],
+      "windows": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "windows": [
+      1,
+      3,
+      5,
+      10,
+      20,
+      60
+    ]
+  },
+  "config_sha256": "714e2d4470079a4c547ce06fb24654adb6e2402db5ec8bf8a8f68ba9da82416d",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    "?? configs/gl_chin2.yaml",
+    "?? experiments/gl_chin2/",
+    "?? src/tchin/gl/fixed.py",
+    "?? src/tchin/gl/run2.py",
+    "?? tests/unit/tchin/test_gl_fixed.py"
+  ],
+  "git_commit": "db2cc47e9fa531392de24c5d1aae85f2ec6e1c3b",
+  "git_dirty": true,
+  "logs": {
+    "0": {
+      "2/main": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 15,
+          "gain": 0.004343491805129829,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 10,
+          "gain": 0.006343694626659402,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.32164629996987,
+          61.88568830001168
+        ]
+      },
+      "2/none": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 15,
+          "gain": 0.001068605024981517,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 10,
+          "gain": 0.002997578771605336,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.32164629996987,
+          61.88569229998393
+        ]
+      },
+      "2/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 62,
+          "gain": 0.01116734777200934,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 10,
+          "gain": 0.0033861288068725015,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.32164629996987,
+          61.885691299976315
+        ]
+      },
+      "2/pair_unlisted": {
+        "chin": {
+          "checks": 12,
+          "gain": 0.000650530506250413,
+          "steps": 66
+        },
+        "fixed": {
+          "blocks": 13,
+          "gain": 0.005420589527737274,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 9,
+          "gain": 0.0038418688153301073,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.32164629996987,
+          61.885691899980884
+        ]
+      },
+      "3/main": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 15,
+          "gain": 0.010094515853460995,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 2,
+          "gain": 0.01008092589812537,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.1
+        },
+        "seconds": [
+          21.32164629996987,
+          61.885692699986976
+        ]
+      },
+      "3/none": {
+        "chin": {
+          "checks": 18,
+          "gain": 0.002725974622690308,
+          "steps": 198
+        },
+        "fixed": {
+          "blocks": 2,
+          "gain": 0.0008898726827673009,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.1
+        },
+        "main_only": {
+          "blocks": 1,
+          "gain": 0.0009221157824340631,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.1
+        },
+        "seconds": [
+          21.32164629996987,
+          61.88569369999459
+        ]
+      },
+      "3/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 15,
+          "gain": 0.012350680087707011,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 1,
+          "gain": 0.0005715492773448183,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.1
+        },
+        "seconds": [
+          21.32164629996987,
+          61.88569299998926
+        ]
+      },
+      "3/pair_unlisted": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 15,
+          "gain": 0.006655866536990351,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 1,
+          "gain": 0.0002159378634849496,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.2
+        },
+        "seconds": [
+          21.32164629996987,
+          61.885693399992306
+        ]
+      },
+      "4/main": {
+        "chin": {
+          "checks": 10,
+          "gain": 0.0003203453176761073,
+          "steps": 22
+        },
+        "fixed": {
+          "blocks": 11,
+          "gain": 0.005606629837131338,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 11,
+          "gain": 0.006634407619493743,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.32164629996987,
+          61.885693999996874
+        ]
+      },
+      "4/none": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 11,
+          "gain": 0.00026301498527125933,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 10,
+          "gain": 0.0012791982860763662,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.32164629996987,
+          61.885695400007535
+        ]
+      },
+      "4/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 51,
+          "gain": 0.009689395053654515,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 10,
+          "gain": 0.0011004463307362489,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.32164629996987,
+          61.88569439999992
+        ]
+      },
+      "4/pair_unlisted": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 13,
+          "gain": 0.002797368896324426,
+          "gap": 7.821071107226081e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 11,
+          "gain": 0.000974254234947125,
+          "gap": 7.364218416011515e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.32164629996987,
+          61.885694700002205
+        ]
+      },
+      "seconds": 153.13339210004779
+    },
+    "4": {
+      "2/main": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 2,
+          "gain": 0.006097880184785964,
+          "gap": 3.8641137469028604e-07,
+          "penalty": 0.1
+        },
+        "main_only": {
+          "blocks": 2,
+          "gain": 0.006097880184785298,
+          "gap": 8.19610581307959e-07,
+          "penalty": 0.1
+        },
+        "seconds": [
+          10.028229199990164,
+          56.6127858000109
+        ]
+      },
+      "2/none": {
+        "fixed": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 3.8641137469028604e-07,
+          "penalty": null
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 8.19610581307959e-07,
+          "penalty": null
+        },
+        "seconds": [
+          10.028229199990164,
+          56.612788199970964
+        ]
+      },
+      "2/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 45,
+          "gain": 0.011600400951177425,
+          "gap": 3.8641137469028604e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 8.780847070011255e-06,
+          "gap": 8.19610581307959e-07,
+          "penalty": 0.1
+        },
+        "seconds": [
+          10.028229199990164,
+          56.61278739996487
+        ]
+      },
+      "2/pair_unlisted": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 49,
+          "gain": 0.010404173595167987,
+          "gap": 3.8641137469028604e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 8.19610581307959e-07,
+          "penalty": null
+        },
+        "seconds": [
+          10.028229199990164,
+          56.61278779996792
+        ]
+      },
+      "3/main": {
+        "chin": {
+          "checks": 13,
+          "gain": 0.0015187005660195485,
+          "steps": 148
+        },
+        "fixed": {
+          "blocks": 5,
+          "gain": 0.004276828238792274,
+          "gap": 3.8641137469028604e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 3,
+          "gain": 0.004210533508604786,
+          "gap": 8.19610581307959e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          10.028229199990164,
+          56.61278859997401
+        ]
+      },
+      "3/none": {
+        "chin": {
+          "checks": 11,
+          "gain": 0.0012441363254331872,
+          "steps": 74
+        },
+        "fixed": {
+          "blocks": 8,
+          "gain": 0.000346182570889475,
+          "gap": 3.8641137469028604e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 3,
+          "gain": 0.00026360118344459504,
+          "gap": 8.19610581307959e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          10.028229199990164,
+          56.612789699982386
+        ]
+      },
+      "3/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 43,
+          "gain": 0.014086383247303602,
+          "gap": 3.8641137469028604e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 3,
+          "gain": 0.00018281613159365495,
+          "gap": 8.19610581307959e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          10.028229199990164,
+          56.612788999977056
+        ]
+      },
+      "3/pair_unlisted": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 48,
+          "gain": 0.008912764641367477,
+          "gap": 3.8641137469028604e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 4,
+          "gain": 3.906785037632865e-05,
+          "gap": 8.19610581307959e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          10.028229199990164,
+          56.61278929997934
+        ]
+      },
+      "4/main": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 5,
+          "gain": 0.008378308104118548,
+          "gap": 3.8641137469028604e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 8,
+          "gain": 0.009459379782533306,
+          "gap": 8.19610581307959e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          10.028229199990164,
+          56.61278999998467
+        ]
+      },
+      "4/none": {
+        "fixed": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 3.8641137469028604e-07,
+          "penalty": null
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 8.19610581307959e-07,
+          "penalty": null
+        },
+        "seconds": [
+          10.028229199990164,
+          56.61279179999838
+        ]
+      },
+      "4/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 10,
+          "gain": 0.00963014261134676,
+          "gap": 3.8641137469028604e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 9,
+          "gain": 0.000210243106468333,
+          "gap": 8.19610581307959e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          10.028229199990164,
+          56.61279059998924
+        ]
+      },
+      "4/pair_unlisted": {
+        "chin": {
+          "checks": 10,
+          "gain": 0.0002178377864473502,
+          "steps": 37
+        },
+        "fixed": {
+          "blocks": 11,
+          "gain": 0.006498133259708827,
+          "gap": 3.8641137469028604e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 10,
+          "gain": 0.00033557066841194416,
+          "gap": 8.19610581307959e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          10.028229199990164,
+          56.61279129999457
+        ]
+      },
+      "seconds": 159.93571280001197
+    },
+    "8": {
+      "2/main": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 35,
+          "gain": 0.011436903163435042,
+          "gap": 6.616259950559706e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 9,
+          "gain": 0.010569752873131888,
+          "gap": 3.972895254333349e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.318717400019523,
+          98.71097020001616
+        ]
+      },
+      "2/none": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 36,
+          "gain": 0.0014148099261884761,
+          "gap": 6.616259950559706e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 6,
+          "gain": 0.0005774537119727086,
+          "gap": 3.972895254333349e-07,
+          "penalty": 0.02
+        },
+        "seconds": [
+          21.318717400019523,
+          98.71097210003063
+        ]
+      },
+      "2/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 37,
+          "gain": 0.014374059737599754,
+          "gap": 6.616259950559706e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 8,
+          "gain": 0.0015482245408314776,
+          "gap": 3.972895254333349e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.318717400019523,
+          98.7109714000253
+        ]
+      },
+      "2/pair_unlisted": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 40,
+          "gain": 0.015273430559277434,
+          "gap": 6.616259950559706e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 7,
+          "gain": 0.0025799639307838573,
+          "gap": 3.972895254333349e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.318717400019523,
+          98.71097190002911
+        ]
+      },
+      "3/main": {
+        "chin": {
+          "checks": 10,
+          "gain": 0.0004727702853358773,
+          "steps": 53
+        },
+        "fixed": {
+          "blocks": 3,
+          "gain": 0.007392536384608572,
+          "gap": 6.616259950559706e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 2,
+          "gain": 0.0071740458940151575,
+          "gap": 3.972895254333349e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          21.318717400019523,
+          98.71097259997623
+        ]
+      },
+      "3/none": {
+        "fixed": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 6.616259950559706e-07,
+          "penalty": null
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 3.972895254333349e-07,
+          "penalty": null
+        },
+        "seconds": [
+          21.318717400019523,
+          98.71097349998308
+        ]
+      },
+      "3/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 37,
+          "gain": 0.01652272386675091,
+          "gap": 6.616259950559706e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 1,
+          "gain": 1.1483117512089969e-05,
+          "gap": 3.972895254333349e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          21.318717400019523,
+          98.71097289997851
+        ]
+      },
+      "3/pair_unlisted": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 46,
+          "gain": 0.017052942495377144,
+          "gap": 6.616259950559706e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 9,
+          "gain": 0.00035760873374046653,
+          "gap": 3.972895254333349e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          21.318717400019523,
+          98.7109731999808
+        ]
+      },
+      "4/main": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 3,
+          "gain": 0.007215524410722596,
+          "gap": 6.616259950559706e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 2,
+          "gain": 0.007230078754089431,
+          "gap": 3.972895254333349e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          21.318717400019523,
+          98.7109736999846
+        ]
+      },
+      "4/none": {
+        "chin": {
+          "checks": 12,
+          "gain": 1.8728919074950667e-05,
+          "steps": 159
+        },
+        "fixed": {
+          "blocks": 2,
+          "gain": 6.81150656342e-05,
+          "gap": 6.616259950559706e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 1,
+          "gain": 7.74539395387297e-05,
+          "gap": 3.972895254333349e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          21.318717400019523,
+          98.71097459999146
+        ]
+      },
+      "4/pair": {
+        "chin": {
+          "checks": 10,
+          "gain": 0.0008894993329711109,
+          "steps": 53
+        },
+        "fixed": {
+          "blocks": 6,
+          "gain": 0.01190027213339151,
+          "gap": 6.616259950559706e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 1,
+          "gain": 0.0002794015246163628,
+          "gap": 3.972895254333349e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          21.318717400019523,
+          98.71097399998689
+        ]
+      },
+      "4/pair_unlisted": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 10,
+          "gain": 0.010586386371345902,
+          "gap": 6.616259950559706e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 7,
+          "gain": 0.0010628796481242375,
+          "gap": 3.972895254333349e-07,
+          "penalty": 0.02
+        },
+        "seconds": [
+          21.318717400019523,
+          98.71097429998918
+        ]
+      },
+      "seconds": 238.9304574999842
+    },
+    "12": {
+      "2/main": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 1,
+          "gain": 0.0042580153906290885,
+          "gap": 9.866303976552086e-07,
+          "penalty": 0.1
+        },
+        "main_only": {
+          "blocks": 1,
+          "gain": 0.0042580153906293106,
+          "gap": 4.773769115890817e-07,
+          "penalty": 0.1
+        },
+        "seconds": [
+          19.92813529999694,
+          154.822033000004
+        ]
+      },
+      "2/none": {
+        "fixed": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 9.866303976552086e-07,
+          "penalty": null
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 4.773769115890817e-07,
+          "penalty": null
+        },
+        "seconds": [
+          19.92813529999694,
+          154.82203530002153
+        ]
+      },
+      "2/pair": {
+        "chin": {
+          "checks": 20,
+          "gain": 0.0006554826178520878,
+          "steps": 748
+        },
+        "fixed": {
+          "blocks": 6,
+          "gain": 0.00800198863014423,
+          "gap": 9.866303976552086e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 3,
+          "gain": 0.00025627957601637164,
+          "gap": 4.773769115890817e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          19.92813529999694,
+          154.82203470001696
+        ]
+      },
+      "2/pair_unlisted": {
+        "chin": {
+          "checks": 11,
+          "gain": 0.0008335475515309776,
+          "steps": 136
+        },
+        "fixed": {
+          "blocks": 7,
+          "gain": 0.006902124311541691,
+          "gap": 9.866303976552086e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 3,
+          "gain": 0.0008072326685916176,
+          "gap": 4.773769115890817e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          19.92813529999694,
+          154.82203500001924
+        ]
+      },
+      "3/main": {
+        "chin": {
+          "checks": 11,
+          "gain": 0.000573203605300332,
+          "steps": 136
+        },
+        "fixed": {
+          "blocks": 2,
+          "gain": 0.0061108353788096315,
+          "gap": 9.866303976552086e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 1,
+          "gain": 0.006156537585823019,
+          "gap": 4.773769115890817e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          19.92813529999694,
+          154.8220356000238
+        ]
+      },
+      "3/none": {
+        "fixed": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 9.866303976552086e-07,
+          "penalty": null
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 4.773769115890817e-07,
+          "penalty": null
+        },
+        "seconds": [
+          19.92813529999694,
+          154.82203650003066
+        ]
+      },
+      "3/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 34,
+          "gain": 0.008198096854550196,
+          "gap": 9.866303976552086e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 6,
+          "gain": 0.00012117819673129748,
+          "gap": 4.773769115890817e-07,
+          "penalty": 0.02
+        },
+        "seconds": [
+          19.92813529999694,
+          154.82203600002686
+        ]
+      },
+      "3/pair_unlisted": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 38,
+          "gain": 0.00797044218684595,
+          "gap": 9.866303976552086e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 6,
+          "gain": 0.0007117159419932628,
+          "gap": 4.773769115890817e-07,
+          "penalty": 0.02
+        },
+        "seconds": [
+          19.92813529999694,
+          154.82203620002838
+        ]
+      },
+      "4/main": {
+        "chin": {
+          "checks": 29,
+          "gain": 0.0015090014333050128,
+          "steps": 1360
+        },
+        "fixed": {
+          "blocks": 3,
+          "gain": 0.0058317187235927825,
+          "gap": 9.866303976552086e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 7,
+          "gain": 0.005823213989881393,
+          "gap": 4.773769115890817e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          19.92813529999694,
+          154.8220369000337
+        ]
+      },
+      "4/none": {
+        "fixed": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 9.866303976552086e-07,
+          "penalty": null
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 4.773769115890817e-07,
+          "penalty": null
+        },
+        "seconds": [
+          19.92813529999694,
+          154.82203790004132
+        ]
+      },
+      "4/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 29,
+          "gain": 0.007829137741911407,
+          "gap": 9.866303976552086e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 8,
+          "gain": 0.0009810395144855821,
+          "gap": 4.773769115890817e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          19.92813529999694,
+          154.82203740003752
+        ]
+      },
+      "4/pair_unlisted": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 35,
+          "gain": 0.009188341629376318,
+          "gap": 9.866303976552086e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 9,
+          "gain": 0.0018847074434820144,
+          "gap": 4.773769115890817e-07,
+          "penalty": 0.01
+        },
+        "seconds": [
+          19.92813529999694,
+          154.82203760003904
+        ]
+      },
+      "seconds": 317.7815761999809
+    },
+    "16": {
+      "2/main": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 29,
+          "gain": 0.009547604444090974,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 3,
+          "gain": 0.009290198565146901,
+          "gap": 5.635777261083994e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          21.797366999962833,
+          140.02937590004876
+        ]
+      },
+      "2/none": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 27,
+          "gain": 0.00011418873641777516,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 5.635777261083994e-07,
+          "penalty": null
+        },
+        "seconds": [
+          21.797366999962833,
+          140.0293786000111
+        ]
+      },
+      "2/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 29,
+          "gain": 0.018691056787790816,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 3,
+          "gain": 0.00040649643469858887,
+          "gap": 5.635777261083994e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          21.797366999962833,
+          140.02937770000426
+        ]
+      },
+      "2/pair_unlisted": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 34,
+          "gain": 0.018486276647742605,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 3,
+          "gain": 0.001338726023621395,
+          "gap": 5.635777261083994e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          21.797366999962833,
+          140.02937820000807
+        ]
+      },
+      "3/main": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 62,
+          "gain": 0.00817260738485126,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.01
+        },
+        "main_only": {
+          "blocks": 4,
+          "gain": 0.007826590433271274,
+          "gap": 5.635777261083994e-07,
+          "penalty": 0.02
+        },
+        "seconds": [
+          21.797366999962833,
+          140.02937900001416
+        ]
+      },
+      "3/none": {
+        "chin": {
+          "checks": 10,
+          "gain": 0.0003958754815686083,
+          "steps": 84
+        },
+        "fixed": {
+          "blocks": 2,
+          "gain": 8.813670894225467e-07,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 5.635777261083994e-07,
+          "penalty": null
+        },
+        "seconds": [
+          21.797366999962833,
+          140.029379900021
+        ]
+      },
+      "3/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 65,
+          "gain": 0.02017162395392591,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.01
+        },
+        "main_only": {
+          "blocks": 1,
+          "gain": 6.256105310398219e-05,
+          "gap": 5.635777261083994e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          21.797366999962833,
+          140.02937930001644
+        ]
+      },
+      "3/pair_unlisted": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 68,
+          "gain": 0.022583744185258103,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.01
+        },
+        "main_only": {
+          "blocks": 1,
+          "gain": 0.0005902127599970441,
+          "gap": 5.635777261083994e-07,
+          "penalty": 0.05
+        },
+        "seconds": [
+          21.797366999962833,
+          140.02937960001873
+        ]
+      },
+      "4/main": {
+        "chin": {
+          "checks": 15,
+          "gain": 0.0006414096512239453,
+          "steps": 504
+        },
+        "fixed": {
+          "blocks": 1,
+          "gain": 0.003988316689479188,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 6,
+          "gain": 0.004237344658816644,
+          "gap": 5.635777261083994e-07,
+          "penalty": 0.02
+        },
+        "seconds": [
+          21.797366999962833,
+          140.0293802000233
+        ]
+      },
+      "4/none": {
+        "chin": {
+          "checks": 18,
+          "gain": 0.0007226419672514695,
+          "steps": 756
+        },
+        "fixed": {
+          "blocks": 2,
+          "gain": 2.7067172446715304e-06,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 4,
+          "gain": 0.00011208885902591614,
+          "gap": 5.635777261083994e-07,
+          "penalty": 0.02
+        },
+        "seconds": [
+          21.797366999962833,
+          140.0293815000332
+        ]
+      },
+      "4/pair": {
+        "chin": {
+          "checks": 9,
+          "gain": 0.0,
+          "steps": 0
+        },
+        "fixed": {
+          "blocks": 23,
+          "gain": 0.018833585538071462,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.02
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 5.635777261083994e-07,
+          "penalty": null
+        },
+        "seconds": [
+          21.797366999962833,
+          140.02938080002787
+        ]
+      },
+      "4/pair_unlisted": {
+        "chin": {
+          "checks": 25,
+          "gain": 0.0013894919170505116,
+          "steps": 1344
+        },
+        "fixed": {
+          "blocks": 6,
+          "gain": 0.016556594033521832,
+          "gap": 7.225223555151383e-07,
+          "penalty": 0.05
+        },
+        "main_only": {
+          "blocks": 0,
+          "gain": 0.0,
+          "gap": 5.635777261083994e-07,
+          "penalty": null
+        },
+        "seconds": [
+          21.797366999962833,
+          140.0293810000294
+        ]
+      },
+      "seconds": 324.4190493999631
+    }
+  },
+  "scope": "development windows only; the locked period P is not used",
+  "verdict": {
+    "pair": true,
+    "pair_unlisted": true,
+    "passes": true,
+    "quiet": true
+  },
+  "written_at": "2026-12-27T09:13:03+00:00"
+}
