@@ -1,0 +1,1067 @@
+{
+  "base": {
+    "after": "Pass -> write the rules of the sector and Bayesian local layers. Fail at either stage -> stop; no setting is changed to make it pass.\n",
+    "chin": {
+      "batch_size": 128,
+      "lambda_2": 0.1,
+      "lambda_g": 0.1,
+      "lambda_h": 0.1,
+      "lambda_l": 0.1,
+      "lr": 3e-05,
+      "max_steps": 4000,
+      "objective": "mse",
+      "patience": 20,
+      "q": 8,
+      "rank": 8,
+      "val_every": 200,
+      "weight_decay": 0.01
+    },
+    "clean": "data/clean/panel_v2",
+    "exclude": [
+      "005930"
+    ],
+    "inputs": {
+      "lookback": 60,
+      "market": "series of configs/ra_tchin_g22.yaml without the two Samsung series (24)",
+      "own": "all columns of the stock itself (returns, volume, range, 20-day volatility, return over KOSPI, masks and ages)",
+      "peer_columns": [
+        "ret",
+        "dvol",
+        "rv20"
+      ],
+      "peers": {
+        "count": 10,
+        "days": 250,
+        "min_days": 200
+      },
+      "tabular_windows": [
+        1,
+        5,
+        20,
+        60
+      ]
+    },
+    "judgement": {
+      "both_halves": "higher than ridge in the first 8 and in the last 9 windows",
+      "no_signal_day": "a day whose forecasts are all equal counts as rank correlation 0",
+      "over_others": "higher mean rank correlation than lgbm and chin_main",
+      "over_ridge": "95% date-block bootstrap interval (20 days) of the difference in daily rank correlation above zero"
+    },
+    "loss": "squared error, mean over the stocks of a day first, then over days",
+    "models": {
+      "chin": {
+        "pairs": true
+      },
+      "chin_main": {
+        "pairs": false
+      },
+      "lgbm": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "min_child_samples": 500,
+        "n_estimators": 200,
+        "num_leaves": 31,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "ridge": {
+        "alphas": [
+          0.003,
+          0.01,
+          0.03,
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0,
+          30.0,
+          100.0
+        ]
+      }
+    },
+    "money": {
+      "costs_per_side": [
+        0.0,
+        0.0015,
+        0.003
+      ],
+      "judged_cost": 0.0015,
+      "needs": [
+        "interval of the log return over all members above zero",
+        "final value above 10",
+        0,
+        "000 KRW"
+      ],
+      "picks": 10,
+      "rule": "tranche"
+    },
+    "panel": "panel_v2",
+    "panel_config": "configs/hr_chin.yaml",
+    "portfolio": {
+      "min_priced_share": 0.9
+    },
+    "raw": "data/raw/panel_v2",
+    "seed": 0,
+    "snapshot": "s0_v4",
+    "stopping": "loss on the search year of all members; then refit up to the test window with that number of steps",
+    "synthetic": {
+      "draws": [
+        1
+      ],
+      "gate_pair_recovery": 0.5,
+      "gate_quiet": 0.0005,
+      "noise": "20-day sums of daily noise, 20% of it from 5 common factors, so labels overlap and stocks move together",
+      "recovery": "1 - sum((s - f)^2) / sum(s^2), s = planted part, f = forecast, pooled over the windows",
+      "rho": 0.01,
+      "signals": [
+        "main",
+        "pair",
+        "none"
+      ],
+      "windows": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "targets": {
+      "own": {
+        "clip": 5.0,
+        "horizons": [
+          1,
+          5,
+          20,
+          60,
+          120
+        ],
+        "vol_days": 60,
+        "vol_floor": 0.005
+      },
+      "relative": {
+        "clip": 3.0,
+        "hold": 20,
+        "purge": 21
+      }
+    },
+    "tax": "not included (user instruction 2026-12-23)",
+    "universe": {
+      "min_history": 120,
+      "size": 100
+    },
+    "window": {
+      "first_test": 1909,
+      "search": 250,
+      "step": 250
+    }
+  },
+  "base_sha256": "42bd99de2036568487a1237ff6a98aef6f624741a3035cc9535bc0d7fd14b7d0",
+  "code_sha256": {
+    "src/tchin/gl/data.py": "ae2cbcb7d40ae5cf7f4313448c7bf7d277ef14587cf21de4504ede94641a1655",
+    "src/tchin/gl/fixed.py": "0278c267c9b4c9404c432c49c1992bb5329aaff0d214f15784db9d42c1420ff0",
+    "src/tchin/gl/own.py": "1981666c05f4a277da9f723ea89714f971892a6fdf5a824138b66c13e7a4eecc",
+    "src/tchin/gl/real3.py": "edd55da27770162d94265a197fad36c719f67911981f2691381b644933de294d",
+    "src/tchin/gl/run.py": "d82f85af390d8ad7f29cf08822bfc5bcd49b06a7c93f05838a176beed75b6305",
+    "src/tchin/gl/run3.py": "5feb284ea1d9a2581a124871a417d732a760e5552955a88fc861a02121a6f9f2"
+  },
+  "config": {
+    "adapters": {
+      "dimensions": {
+        "1": 8,
+        "5": 4,
+        "20": 4,
+        "30": 2,
+        "60": 1,
+        "120": 1
+      },
+      "local": "all past labels of Samsung",
+      "overlap": "information divided by h; for Sector each day has weight one",
+      "phi": "first principal components of the block outputs of Global (of its best penalty even where Global forecasts zero), plus an intercept",
+      "prior": "beta ~ N(0, tau^2 I), tau by marginal likelihood",
+      "sector": {
+        "bias_check": "the 10 stocks closest to Samsung in the 250 days before each year (no industry code, no later information)",
+        "codes": [
+          "반도체 제조업",
+          "전자부품 제조업",
+          "통신 및 방송 장비 제조업",
+          "영상 및 음향기기 제조업",
+          "전기·전자",
+          "컴퓨터 및 주변장치 제조업"
+        ],
+        "judged": "today's industry codes, electric and electronic (5 to 14 stocks a year), Samsung's label never used"
+      }
+    },
+    "base": "configs/gl_chin.yaml",
+    "global": {
+      "form": "sum beta'u (own and market series) + sum u_j' C_jk u_k over all 351 pairs, u = trailing means of 1, 3, 5, 10, 20, 60 days",
+      "not_used": "random projections and the fixed penalty of 0.1 (they failed in the first test); learned projections (did not help in the second)",
+      "penalties_over_smallest_zero_penalty": [
+        0.8,
+        0.6,
+        0.45,
+        0.3,
+        0.2
+      ],
+      "solver": "exact group lasso, each day has weight one",
+      "stocks": "the 99 members of each year"
+    },
+    "judgement": {
+      "candidate": "R2 against the past mean above 0 and above R0 at two or more of 1, 5, 20 days, above R0 in windows 0-7 and in 8-16 there",
+      "development_pass": "candidate, and at one or more of those horizons the date-block interval of the loss difference to R0 excludes zero (Holm, 3)",
+      "final": "not decided here; only the locked period can confirm",
+      "sector_bias": "both must also hold for GSL with the bias_check stocks, else the result is called exploratory"
+    },
+    "locked_from": "2024-12-19",
+    "long_horizons": "60 and 120 days have about 69 and 34 non-overlapping results, which are not fully independent either",
+    "models": {
+      "others": [
+        "past mean",
+        "R0 (saved forecasts of experiments/ra_tchin_g22)",
+        "pooled ridge",
+        "LightGBM"
+      ],
+      "steps": {
+        "G": "Global",
+        "GL": "Global + Local",
+        "GS": "Global + Sector",
+        "GSL": "all three (judged)",
+        "L": "Samsung only (same CHIN)"
+      }
+    },
+    "money": {
+      "needs": "more than R0 on the same days with the same fills",
+      "rule": "1-day forecast > +0.30% buy, < -0.30% sell, else keep; next open; 0.15% per side; 10,000,000 KRW; start in cash"
+    },
+    "purge": "label end before the first day of the next block, for Global, Sector and Local alike",
+    "questions": {
+      "chin": "GSL against pooled ridge and LightGBM",
+      "many_stocks": "G against L",
+      "own_adaptation": "GL against G",
+      "sector": "GSL against GL",
+      "use": "GSL against R0 and the past mean"
+    },
+    "report": [
+      "R2",
+      "RMSE",
+      "MAE",
+      "up and down precision with base rates",
+      "precision on traded days",
+      "money",
+      "rank correlation (secondary)"
+    ],
+    "seed": 0,
+    "synthetic": {
+      "common_noise": 0.25,
+      "draws": [
+        5,
+        6
+      ],
+      "gates": {
+        "main": 0.5,
+        "pair": 0.5,
+        "quiet": 0.005
+      },
+      "horizon": 5,
+      "quiet_reason": "0.005 is half of the planted 1%. The 0.0005 of the earlier tests was for labels without the common move of a day.",
+      "rho": 0.01,
+      "signals": [
+        "main",
+        "pair",
+        "none"
+      ],
+      "stop_if": "pair recovery below 0.5, main recovery below 0.5, or forecast size without a signal above 0.005",
+      "windows": [
+        0,
+        8,
+        16
+      ]
+    },
+    "target": {
+      "forecast": "past mean + past daily sd * sqrt(h) * model output",
+      "horizons": [
+        1,
+        5,
+        20,
+        30,
+        60,
+        120
+      ],
+      "judged": [
+        1,
+        5,
+        20
+      ],
+      "learned": "(return - past mean) / (past daily sd * sqrt(h)), clipped at 5",
+      "past_mean": "mean of the stock's own h-day returns that had ENDED by day t (at least 250, else 0)",
+      "past_sd": {
+        "days": 60,
+        "floor": 0.005
+      },
+      "value": "own log return, close of t to close of t+h; NOT minus a mean of the day"
+    },
+    "teacher": "none"
+  },
+  "config_sha256": "606d99086ed3ce4e0f964b8a3e8cfe7ea4f4f2f8534e84509a0a552e71013b4f",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    "?? configs/gl_chin3.yaml",
+    "?? experiments/gl_chin3/",
+    "?? src/tchin/gl/own.py",
+    "?? src/tchin/gl/real3.py",
+    "?? src/tchin/gl/run3.py",
+    "?? tests/unit/tchin/test_gl_own.py"
+  ],
+  "git_commit": "e2174b14a82b8488cb86bb818f52d2f6687fe7a9",
+  "git_dirty": true,
+  "logs": {
+    "0": {
+      "fits": [
+        {
+          "fraction": 0.3,
+          "gain": 0.010097672866977936,
+          "path": [
+            {
+              "blocks": 2,
+              "gap": 1.1274716240114704e-05,
+              "penalty": 0.6867582225962082
+            },
+            {
+              "blocks": 4,
+              "gap": 2.6836674578093186e-06,
+              "penalty": 0.5150686669471561
+            },
+            {
+              "blocks": 11,
+              "gap": 0.00026503028443337456,
+              "penalty": 0.3863015002103671
+            },
+            {
+              "blocks": 19,
+              "gap": 7.596800257495602e-05,
+              "penalty": 0.25753433347357807
+            },
+            {
+              "blocks": 49,
+              "gap": 0.00010592336607935633,
+              "penalty": 0.17168955564905206
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 19,
+              "gap": 0.00010256817666324848,
+              "penalty": 0.26097405829341025
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.3,
+          "gain": 0.008805912141879313,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 1.962615573354719e-17,
+              "penalty": 0.5474900148001707
+            },
+            {
+              "blocks": 4,
+              "gap": 1.7734604238714102e-09,
+              "penalty": 0.410617511100128
+            },
+            {
+              "blocks": 12,
+              "gap": 0.00013723634539028243,
+              "penalty": 0.307963133325096
+            },
+            {
+              "blocks": 38,
+              "gap": 0.00015430307223831597,
+              "penalty": 0.205308755550064
+            },
+            {
+              "blocks": 76,
+              "gap": 7.010393400620139e-05,
+              "penalty": 0.13687250370004267
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 41,
+              "gap": 3.688261409883461e-05,
+              "penalty": 0.17871299238692478
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.3,
+          "gain": -0.0007911781067666546,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 3.3993498887762956e-17,
+              "penalty": 0.5117863914184139
+            },
+            {
+              "blocks": 6,
+              "gap": 1.1121870021925549e-08,
+              "penalty": 0.3838397935638103
+            },
+            {
+              "blocks": 13,
+              "gap": 1.3264983373530421e-05,
+              "penalty": 0.28787984517285775
+            },
+            {
+              "blocks": 44,
+              "gap": 0.00014709177956022976,
+              "penalty": 0.19191989678190516
+            },
+            {
+              "blocks": 79,
+              "gap": 5.3165785053463585e-05,
+              "penalty": 0.12794659785460347
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 43,
+              "gap": 3.9138260210662544e-05,
+              "penalty": 0.1777242945912304
+            }
+          ],
+          "zero": true
+        },
+        {
+          "fraction": 0.45,
+          "gain": 0.012653706546771892,
+          "path": [
+            {
+              "blocks": 2,
+              "gap": 9.555335460906084e-06,
+              "penalty": 0.7364253447154718
+            },
+            {
+              "blocks": 4,
+              "gap": 0.00013729119350452864,
+              "penalty": 0.5523190085366039
+            },
+            {
+              "blocks": 9,
+              "gap": 0.00015819068895159082,
+              "penalty": 0.4142392564024529
+            },
+            {
+              "blocks": 17,
+              "gap": 0.0002163105398616071,
+              "penalty": 0.27615950426830194
+            },
+            {
+              "blocks": 47,
+              "gap": 0.00011035732255555979,
+              "penalty": 0.18410633617886796
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 7,
+              "gap": 7.012949701104295e-05,
+              "penalty": 0.4108555421749522
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.2,
+          "gain": 0.01586953189700646,
+          "path": [
+            {
+              "blocks": 4,
+              "gap": 1.60051662460614e-08,
+              "penalty": 0.4834674688827278
+            },
+            {
+              "blocks": 11,
+              "gap": 3.317577473014865e-06,
+              "penalty": 0.36260060166204583
+            },
+            {
+              "blocks": 13,
+              "gap": 9.842286150274405e-07,
+              "penalty": 0.2719504512465344
+            },
+            {
+              "blocks": 44,
+              "gap": 6.28894606120088e-05,
+              "penalty": 0.18130030083102291
+            },
+            {
+              "blocks": 85,
+              "gap": 9.376277691711666e-05,
+              "penalty": 0.12086686722068195
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 88,
+              "gap": 5.413622441903219e-05,
+              "penalty": 0.11048461473718559
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.8,
+          "gain": 0.0059449262006398,
+          "path": [
+            {
+              "blocks": 4,
+              "gap": 1.8610665726085487e-09,
+              "penalty": 0.4938117609965642
+            },
+            {
+              "blocks": 8,
+              "gap": 4.153801088616664e-06,
+              "penalty": 0.3703588207474231
+            },
+            {
+              "blocks": 12,
+              "gap": 0.00010323578139148134,
+              "penalty": 0.2777691155605673
+            },
+            {
+              "blocks": 43,
+              "gap": 8.856592923661947e-05,
+              "penalty": 0.18517941037371155
+            },
+            {
+              "blocks": 81,
+              "gap": 0.00011983517271378204,
+              "penalty": 0.12345294024914105
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 4,
+              "gap": 4.1265411424029254e-08,
+              "penalty": 0.4063161225214435
+            }
+          ],
+          "zero": false
+        }
+      ],
+      "seconds": 21.516857700014953
+    },
+    "8": {
+      "fits": [
+        {
+          "fraction": 0.2,
+          "gain": 0.006646669698119112,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 5.559702904949797e-10,
+              "penalty": 0.6438774647001697
+            },
+            {
+              "blocks": 3,
+              "gap": 4.5875532676585485e-06,
+              "penalty": 0.48290809852512717
+            },
+            {
+              "blocks": 8,
+              "gap": 0.00030892984337898644,
+              "penalty": 0.3621810738938454
+            },
+            {
+              "blocks": 17,
+              "gap": 0.0001676643135223516,
+              "penalty": 0.24145404926256359
+            },
+            {
+              "blocks": 39,
+              "gap": 5.849888028451377e-05,
+              "penalty": 0.16096936617504243
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 38,
+              "gap": 0.0001552118442195178,
+              "penalty": 0.15916398035528745
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.2,
+          "gain": 0.0069625567844197045,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 3.520823872943446e-08,
+              "penalty": 0.7771412100039865
+            },
+            {
+              "blocks": 1,
+              "gap": 2.758367714379276e-06,
+              "penalty": 0.5828559075029899
+            },
+            {
+              "blocks": 6,
+              "gap": 0.00020216095431357253,
+              "penalty": 0.43714193062724244
+            },
+            {
+              "blocks": 11,
+              "gap": 0.000222290292588029,
+              "penalty": 0.29142795375149494
+            },
+            {
+              "blocks": 22,
+              "gap": 0.00012416054320897385,
+              "penalty": 0.19428530250099663
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 26,
+              "gap": 0.00018669153916373496,
+              "penalty": 0.1886203621258863
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.8,
+          "gain": -0.00030217454777958785,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 1.6229054335996365e-16,
+              "penalty": 0.5901032092349562
+            },
+            {
+              "blocks": 2,
+              "gap": 3.763665098280137e-08,
+              "penalty": 0.4425774069262171
+            },
+            {
+              "blocks": 7,
+              "gap": 2.7495645808137694e-05,
+              "penalty": 0.3319330551946629
+            },
+            {
+              "blocks": 20,
+              "gap": 0.000181204447962388,
+              "penalty": 0.22128870346310855
+            },
+            {
+              "blocks": 43,
+              "gap": 8.916664638808769e-05,
+              "penalty": 0.14752580230873905
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 1,
+              "gap": 6.586240409504073e-17,
+              "penalty": 0.5654816833165229
+            }
+          ],
+          "zero": true
+        },
+        {
+          "fraction": 0.2,
+          "gain": 0.005544564226178883,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 9.587577422066641e-10,
+              "penalty": 0.652072812116512
+            },
+            {
+              "blocks": 2,
+              "gap": 8.959788098076608e-05,
+              "penalty": 0.48905460908738396
+            },
+            {
+              "blocks": 3,
+              "gap": 5.468800904566511e-05,
+              "penalty": 0.36679095681553797
+            },
+            {
+              "blocks": 10,
+              "gap": 0.00015338587827169874,
+              "penalty": 0.24452730454369198
+            },
+            {
+              "blocks": 29,
+              "gap": 9.646169849172808e-05,
+              "penalty": 0.163018203029128
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 28,
+              "gap": 0.00010087761845830133,
+              "penalty": 0.16057995970308356
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.2,
+          "gain": 0.00669676047586687,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 1.346074005032019e-07,
+              "penalty": 0.8225191977235445
+            },
+            {
+              "blocks": 1,
+              "gap": 5.625928852885139e-06,
+              "penalty": 0.6168893982926583
+            },
+            {
+              "blocks": 3,
+              "gap": 5.239418164364272e-05,
+              "penalty": 0.4626670487194938
+            },
+            {
+              "blocks": 7,
+              "gap": 0.00023781536827598143,
+              "penalty": 0.30844469914632916
+            },
+            {
+              "blocks": 15,
+              "gap": 0.0001893405444588693,
+              "penalty": 0.20562979943088613
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 15,
+              "gap": 5.507678132284914e-07,
+              "penalty": 0.19984786995145132
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.45,
+          "gain": 0.0004951937817911922,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 3.894444544739273e-17,
+              "penalty": 0.3793420887339828
+            },
+            {
+              "blocks": 6,
+              "gap": 5.395230325174461e-05,
+              "penalty": 0.28450656655048706
+            },
+            {
+              "blocks": 14,
+              "gap": 0.00011159750577819492,
+              "penalty": 0.2133799249128653
+            },
+            {
+              "blocks": 40,
+              "gap": 2.7787588327674176e-05,
+              "penalty": 0.14225328327524353
+            },
+            {
+              "blocks": 83,
+              "gap": 5.240892677104458e-05,
+              "penalty": 0.0948355221834957
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 13,
+              "gap": 1.0046195259767127e-06,
+              "penalty": 0.2018245119472744
+            }
+          ],
+          "zero": false
+        }
+      ],
+      "seconds": 19.0267597999773
+    },
+    "16": {
+      "fits": [
+        {
+          "fraction": 0.2,
+          "gain": 0.01245538917044442,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 5.381817709448684e-11,
+              "penalty": 0.6156940956119711
+            },
+            {
+              "blocks": 3,
+              "gap": 9.85554517095489e-06,
+              "penalty": 0.46177057170897823
+            },
+            {
+              "blocks": 6,
+              "gap": 0.0002989899287891833,
+              "penalty": 0.3463279287817337
+            },
+            {
+              "blocks": 13,
+              "gap": 0.00019199552132192612,
+              "penalty": 0.23088528585448911
+            },
+            {
+              "blocks": 29,
+              "gap": 0.00010549257574499134,
+              "penalty": 0.15392352390299277
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 25,
+              "gap": 7.984284048930488e-05,
+              "penalty": 0.15468970070640686
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.2,
+          "gain": 0.017294728373043355,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 6.051257068554483e-08,
+              "penalty": 0.73901493313229
+            },
+            {
+              "blocks": 2,
+              "gap": 1.332516239655854e-05,
+              "penalty": 0.5542611998492175
+            },
+            {
+              "blocks": 4,
+              "gap": 1.1748034390438029e-06,
+              "penalty": 0.41569589988691313
+            },
+            {
+              "blocks": 7,
+              "gap": 0.0001487401766004632,
+              "penalty": 0.27713059992460876
+            },
+            {
+              "blocks": 18,
+              "gap": 4.803518161434495e-05,
+              "penalty": 0.1847537332830725
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 19,
+              "gap": 0.00010791927662529069,
+              "penalty": 0.1817950238783655
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.3,
+          "gain": 0.004140428232202287,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 1.154731812991376e-16,
+              "penalty": 0.449182614203341
+            },
+            {
+              "blocks": 2,
+              "gap": 2.7031166134764515e-11,
+              "penalty": 0.33688696065250573
+            },
+            {
+              "blocks": 8,
+              "gap": 2.2591987125797584e-06,
+              "penalty": 0.2526652204893793
+            },
+            {
+              "blocks": 24,
+              "gap": 0.0001613875495137364,
+              "penalty": 0.16844348032625286
+            },
+            {
+              "blocks": 55,
+              "gap": 5.690787652510433e-05,
+              "penalty": 0.11229565355083525
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 20,
+              "gap": 7.947591005159829e-06,
+              "penalty": 0.1691228959739946
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.2,
+          "gain": 0.0022713296647636216,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 1.7145336457493299e-10,
+              "penalty": 0.5973582496580491
+            },
+            {
+              "blocks": 1,
+              "gap": 9.25335805003927e-08,
+              "penalty": 0.44801868724353683
+            },
+            {
+              "blocks": 3,
+              "gap": 1.8929009160193215e-05,
+              "penalty": 0.33601401543265264
+            },
+            {
+              "blocks": 9,
+              "gap": 0.00016853200474824834,
+              "penalty": 0.22400934362176841
+            },
+            {
+              "blocks": 23,
+              "gap": 0.00014044935282536212,
+              "penalty": 0.14933956241451227
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 29,
+              "gap": 8.758519447280755e-05,
+              "penalty": 0.14314094840696098
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.2,
+          "gain": 0.015444856990819877,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 1.0164118519707372e-12,
+              "penalty": 0.7711810295903349
+            },
+            {
+              "blocks": 1,
+              "gap": 5.034105988082691e-06,
+              "penalty": 0.5783857721927511
+            },
+            {
+              "blocks": 1,
+              "gap": 0.00016883706757206185,
+              "penalty": 0.4337893291445633
+            },
+            {
+              "blocks": 3,
+              "gap": 2.384549241752022e-05,
+              "penalty": 0.28919288609637556
+            },
+            {
+              "blocks": 10,
+              "gap": 0.00012527027161335705,
+              "penalty": 0.1927952573975837
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 12,
+              "gap": 7.363284138737093e-07,
+              "penalty": 0.1902252034381266
+            }
+          ],
+          "zero": false
+        },
+        {
+          "fraction": 0.3,
+          "gain": 0.0065291296351619454,
+          "path": [
+            {
+              "blocks": 1,
+              "gap": 9.259264289381368e-17,
+              "penalty": 0.2742961902981742
+            },
+            {
+              "blocks": 6,
+              "gap": 4.604592543893225e-06,
+              "penalty": 0.20572214272363065
+            },
+            {
+              "blocks": 19,
+              "gap": 3.854102168595502e-05,
+              "penalty": 0.154291607042723
+            },
+            {
+              "blocks": 63,
+              "gap": 7.37151262079565e-05,
+              "penalty": 0.10286107136181533
+            },
+            {
+              "blocks": 117,
+              "gap": 3.0418744019955213e-05,
+              "penalty": 0.06857404757454355
+            }
+          ],
+          "refit": [
+            {
+              "blocks": 55,
+              "gap": 2.8109691012425413e-05,
+              "penalty": 0.1036682477154754
+            }
+          ],
+          "zero": false
+        }
+      ],
+      "seconds": 23.938943000044674
+    }
+  },
+  "scope": "development windows only; the locked period P is not used",
+  "verdict": {
+    "main": true,
+    "pair": false,
+    "passes": false,
+    "quiet": true
+  },
+  "written_at": "2026-12-27T13:07:27+00:00"
+}

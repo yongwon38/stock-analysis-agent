@@ -1,0 +1,66 @@
+# GL-CHIN with the target of the proposal: the OWN future return of Samsung. Global -> Sector -> Local.
+# Research evaluation, stage S0, no orders. Written on 2026-12-27 before any result of this model; run only after the user's approval.
+# configs/gl_chin.yaml and gl_chin2.yaml tested another target (20-day return relative to other stocks). Same data as there: 'base'.
+base: configs/gl_chin.yaml                # panel, members, inputs (60 days, 27 groups), windows, LightGBM and ridge settings
+seed: 0
+locked_from: 2024-12-19                   # never read; a label that ends on or after this day does not exist
+teacher: none                             # no distillation
+
+target:
+  horizons: [1, 5, 20, 30, 60, 120]
+  judged: [1, 5, 20]                      # 30, 60 and 120 are reported only
+  value: own log return, close of t to close of t+h; NOT minus a mean of the day
+  learned: (return - past mean) / (past daily sd * sqrt(h)), clipped at 5
+  past_mean: mean of the stock's own h-day returns that had ENDED by day t (at least 250, else 0)
+  past_sd: {days: 60, floor: 0.005}       # daily returns up to day t
+  forecast: past mean + past daily sd * sqrt(h) * model output
+purge: label end before the first day of the next block, for Global, Sector and Local alike
+
+global:                                   # never sees a Samsung label
+  stocks: the 99 members of each year
+  form: sum beta'u (own and market series) + sum u_j' C_jk u_k over all 351 pairs, u = trailing means of 1, 3, 5, 10, 20, 60 days
+  not_used: random projections and the fixed penalty of 0.1 (they failed in the first test); learned projections (did not help in the second)
+  solver: exact group lasso, each day has weight one
+  penalties_over_smallest_zero_penalty: [0.8, 0.6, 0.45, 0.3, 0.2]   # or "forecast the past mean"; chosen on the search year
+adapters:                                 # Global is frozen, then Sector is frozen
+  phi: first principal components of the block outputs of Global (of its best penalty even where Global forecasts zero), plus an intercept
+  dimensions: {1: 8, 5: 4, 20: 4, 30: 2, 60: 1, 120: 1}
+  prior: beta ~ N(0, tau^2 I), tau by marginal likelihood
+  overlap: information divided by h; for Sector each day has weight one
+  sector:
+    judged: today's industry codes, electric and electronic (5 to 14 stocks a year), Samsung's label never used
+    codes: [반도체 제조업, 전자부품 제조업, 통신 및 방송 장비 제조업, 영상 및 음향기기 제조업, "전기·전자", 컴퓨터 및 주변장치 제조업]
+    bias_check: the 10 stocks closest to Samsung in the 250 days before each year (no industry code, no later information)
+  local: all past labels of Samsung
+
+models:
+  steps: {L: Samsung only (same CHIN), G: Global, GS: Global + Sector, GL: Global + Local, GSL: all three (judged)}
+  others: [past mean, R0 (saved forecasts of experiments/ra_tchin_g22), pooled ridge, LightGBM]
+questions:
+  many_stocks: G against L
+  own_adaptation: GL against G
+  sector: GSL against GL
+  chin: GSL against pooled ridge and LightGBM
+  use: GSL against R0 and the past mean
+
+synthetic:                                # the final structure; the second test had another target and 75 pairs, so it does not count
+  horizon: 5
+  windows: [0, 8, 16]
+  draws: [5, 6]
+  rho: 0.01
+  signals: [main, pair, none]             # planted in the own-return label of the 99 stocks; Global is scored
+  common_noise: 0.25                      # share of the daily noise that all stocks have in common
+  gates: {main: 0.5, pair: 0.5, quiet: 0.005}
+  stop_if: pair recovery below 0.5, main recovery below 0.5, or forecast size without a signal above 0.005
+  quiet_reason: 0.005 is half of the planted 1%. The 0.0005 of the earlier tests was for labels without the common move of a day.
+
+judgement:                                # Samsung, development windows
+  candidate: R2 against the past mean above 0 and above R0 at two or more of 1, 5, 20 days, above R0 in windows 0-7 and in 8-16 there
+  development_pass: candidate, and at one or more of those horizons the date-block interval of the loss difference to R0 excludes zero (Holm, 3)
+  sector_bias: both must also hold for GSL with the bias_check stocks, else the result is called exploratory
+  final: not decided here; only the locked period can confirm
+money:                                    # judged apart from the forecasts
+  rule: 1-day forecast > +0.30% buy, < -0.30% sell, else keep; next open; 0.15% per side; 10,000,000 KRW; start in cash
+  needs: more than R0 on the same days with the same fills
+report: [R2, RMSE, MAE, up and down precision with base rates, precision on traded days, money, rank correlation (secondary)]
+long_horizons: 60 and 120 days have about 69 and 34 non-overlapping results, which are not fully independent either
