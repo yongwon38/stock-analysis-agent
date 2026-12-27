@@ -92,8 +92,10 @@ class Own:
         return torch.cat([u.flatten(1), (u[:, self.market[:, 0]].unsqueeze(3) * u[:, self.market[:, 1]].unsqueeze(2)).flatten(1)], 1)
 
 
-def moments(g: Own, y: np.ndarray, days: np.ndarray) -> dict:
-    """Centered X'WX, X'Wy, means; ``y`` [rows of g, L] NaN = not used, the same missing rows in all columns. Each day has weight one."""
+def moments(g: Own, y: np.ndarray, days: np.ndarray, lag: int | None = None) -> dict:
+    """Centered X'WX, X'Wy, means; ``y`` [rows of g, L] NaN = not used, the same missing rows in all columns. Each day has weight one.
+    With ``lag`` also "noise" [A, L]: the long-run variance of the daily scores of each column."""
+    xs, vs, sc = [], [], []
     dev, A, Q, L = g.day.device, len(g.group), g.n_own, y.shape[1]
     G = torch.zeros((A, A), device=dev, dtype=torch.float64)
     b, m, my, n = torch.zeros((A, L), device=dev, dtype=torch.float64), torch.zeros(A, device=dev, dtype=torch.float64), torch.zeros(L, device=dev, dtype=torch.float64), 0
@@ -117,12 +119,40 @@ def moments(g: Own, y: np.ndarray, days: np.ndarray) -> dict:
         b[Q:] += (z.T @ vm).double()
         m += torch.cat([xm.sum(0), z.sum(0)]).double()
         my += vm.sum(0).double()
+        if lag is not None:
+            xs.append(torch.cat([xm, z], 1).cpu())
+            vs.append(vm.cpu())
+            sc.append(torch.stack([torch.cat([mean(x * v[:, [q]]), z * vm[:, [q]]], 1) for q in range(L)], 2).cpu())
         n += len(t)
     m, my = m / n, my / n
     G[Q:, :Q] = G[:Q, Q:].T
     G /= n
     G -= torch.outer(m, m)
-    return {"G": G, "b": b / n - torch.outer(m, my), "x": m, "y": my, "days": n}
+    out = {"G": G, "b": b / n - torch.outer(m, my), "x": m, "y": my, "days": n}
+    if lag is not None:
+        out["noise"] = long_run_variance(torch.cat(xs), torch.cat(vs), torch.cat(sc), lag, dev)
+    return out
+
+
+def long_run_variance(x: Tensor, v: Tensor, s: Tensor, lag: int, device) -> Tensor:
+    """[A, L] Bartlett variance of the daily scores mean((x - mx)(y - my)); ``x`` [T, A] and ``v`` [T, L] day means, ``s`` [T, A, L] of x y."""
+    out, T = [], len(x)
+    for c in range(0, x.shape[1], 1000):
+        a, vv = x[:, c : c + 1000].to(device).double(), v.to(device).double()
+        e = s[:, c : c + 1000].to(device).double() - a.mean(0)[None, :, None] * vv[:, None] - a[:, :, None] * vv.mean(0)
+        e = e - e.mean(0)
+        tot = (e**2).sum(0)
+        for k in range(1, min(lag, T - 1) + 1):
+            tot += 2 * (1 - k / (lag + 1)) * (e[k:] * e[:-k]).sum(0)
+        out.append(tot.clamp(min=0) / T)
+    return torch.cat(out)
+
+
+def block_weights(noise: Tensor, group: Tensor) -> Tensor:
+    """[blocks] chance size of the gradient of each block, mean 1; a block without any variation gets the mean."""
+    w = torch.zeros(int(group.max()) + 1, device=noise.device, dtype=noise.dtype).index_add(0, group, noise).sqrt()
+    mean = w[w > 0].mean()
+    return torch.where(w > 1e-6 * mean, w / mean, torch.ones_like(w))
 
 
 # ------------------------------------------------------------------ group lasso along a path
@@ -132,15 +162,14 @@ def norms(x: Tensor, group: Tensor, n: int) -> Tensor:
     return torch.zeros(n, device=x.device, dtype=x.dtype).index_add(0, group, x**2).sqrt()
 
 
-def solve(G: Tensor, b: Tensor, lam: float, group: Tensor, B: Tensor, iterations: int, tolerance: float) -> tuple[Tensor, float]:
-    """``fixed.group_lasso`` for one column, started at ``B``: argmin B'GB - 2 b'B + sum_g lam sqrt(m_g / BLOCK) |B_g|."""
+def solve(G: Tensor, b: Tensor, pen: Tensor, group: Tensor, B: Tensor, iterations: int, tolerance: float) -> tuple[Tensor, float]:
+    """``fixed.group_lasso`` for one column, started at ``B``: argmin B'GB - 2 b'B + sum_g pen_g |B_g|."""
     n = int(group.max()) + 1
     v = torch.ones(len(G), device=G.device, dtype=G.dtype)
     for _ in range(100):
         v = G @ v
         v = v / v.norm().clamp(min=1e-30)
     step = 1 / (2.1 * float(v @ (G @ v)) + 1e-12)
-    pen = lam * (torch.bincount(group, minlength=n).to(G.dtype) / BLOCK).sqrt()
     Z, t, gap = B, torch.ones((), device=G.device, dtype=G.dtype), float("inf")
     for i in range(iterations):
         if i % 50 == 0:
@@ -157,11 +186,12 @@ def solve(G: Tensor, b: Tensor, lam: float, group: Tensor, B: Tensor, iterations
     return B, gap
 
 
-def path(G: Tensor, b: Tensor, group: Tensor, fractions, first: Tensor | None = None, iterations: int = 20000, precision: float = 1e-3) -> tuple[Tensor, list[dict]]:
+def path(G: Tensor, b: Tensor, group: Tensor, fractions, first: Tensor | None = None, weight: Tensor | None = None,
+         iterations: int = 20000, precision: float = 1e-3) -> tuple[Tensor, list[dict]]:
     """([A, F] coefficients, log). Penalties are fractions of the smallest one that gives zero. Only blocks that can matter enter the
     solver, which starts at the solution of the penalty before (or at ``first``); all blocks are checked against the optimality conditions afterwards, so the solution is that of the full problem."""
     n = int(group.max()) + 1
-    pen = (torch.bincount(group, minlength=n).to(G.dtype) / BLOCK).sqrt()
+    pen = (torch.bincount(group, minlength=n).to(G.dtype) / BLOCK).sqrt() if weight is None else weight
     top = float((norms(2 * b, group, n) / pen).max())
     B = torch.zeros_like(b) if first is None else first
     on, out, log = norms(B, group, n) > 0, [], []
@@ -171,8 +201,8 @@ def path(G: Tensor, b: Tensor, group: Tensor, fractions, first: Tensor | None = 
         on = on | (norms(2 * (b - G @ B), group, n) > 0.98 * lam * pen)
         for _ in range(50):
             c = torch.nonzero(on[group])[:, 0]
-            _, of = torch.unique(group[c], return_inverse=True)
-            x, gap = solve(G[c][:, c], b[c], lam, of, B[c], iterations, tolerance)
+            kept, of = torch.unique(group[c], return_inverse=True)
+            x, gap = solve(G[c][:, c], b[c], lam * pen[kept], of, B[c], iterations, tolerance)
             B = torch.zeros_like(b)
             B[c] = x
             missed = (norms(2 * (b - G @ B), group, n) > lam * pen + tolerance) & ~on

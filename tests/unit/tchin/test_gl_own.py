@@ -107,15 +107,39 @@ def test_path_equals_the_full_solution_and_outputs_add_up():
     np.testing.assert_allclose(ow.block_outputs(g, B[:, 1], np.arange(D)).sum(1) + float(a[1]), f[:, 1], atol=1e-4)
 
 
+def test_noise_weights_match_a_plain_long_run_variance_and_punish_market_blocks():
+    d, use = toy()
+    g = design(d, use)
+    common, own = np.random.default_rng(4).standard_normal(D), np.random.default_rng(5).standard_normal(len(g.row))
+    y = (common[d.store.day[g.row]] + 0.2 * own)[:, None]
+    y[~use[g.row]] = np.nan
+    days = np.arange(5, 300)
+    m = ow.moments(g, y, days, 4)
+    X, at = full_matrix(g, days)
+    ok = np.isfinite(y[at, 0])
+    X, v, day = X[ok].astype(float), y[at, 0][ok], d.store.day[g.row[at]][ok]
+    dm = lambda q: pd.DataFrame(q).groupby(day).mean().to_numpy()  # noqa: E731
+    e = dm(X * v[:, None]) - dm(X).mean(0) * dm(v) - dm(X) * dm(v).mean()
+    e -= e.mean(0)
+    want = (e**2).sum(0) + sum(2 * (1 - k / 5) * (e[k:] * e[:-k]).sum(0) for k in range(1, 5))
+    np.testing.assert_allclose(m["noise"][:, 0].numpy(), want / len(e), rtol=1e-3, atol=1e-6)
+    w, last = ow.block_weights(m["noise"][:, 0], g.group).numpy(), g.group.numpy()
+    market, stock = np.unique(last[g.n_own + 6 :]), np.unique(last[6 : g.n_own])
+    assert w[market].mean() > 1.5 * w[stock].mean()
+    B, log = ow.path(m["G"], m["b"][:, 0], g.group, [0.5], weight=ow.block_weights(m["noise"][:, 0], g.group), precision=1e-8)
+    n = ow.norms(2 * (m["b"][:, 0] - m["G"] @ B[:, 0]), g.group, len(w)).numpy()
+    assert (n <= log[0]["penalty"] * w * (1 + 1e-6)).all()
+
+
 def test_nothing_after_the_stop_day_changes_the_fit():
     out = []
     for cut in (None, 300):
         d, use = toy(cut=cut)
         g = design(d, use)
         y = np.random.default_rng(1).standard_normal((len(g.row), 1))
-        m = ow.moments(g, np.where(use[g.row][:, None], y, np.nan), np.arange(5, 300))
+        m = ow.moments(g, np.where(use[g.row][:, None], y, np.nan), np.arange(5, 300), 4)
         out.append(m)
-    for k in ("G", "b"):
+    for k in ("G", "b", "noise"):
         assert torch.equal(out[0][k], out[1][k])
 
 

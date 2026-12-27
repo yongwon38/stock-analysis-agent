@@ -4,6 +4,8 @@
     python -m src.tchin.gl.run3 --synthetic   small planted test of the final structure
     python -m src.tchin.gl.run3               realized returns; refuses to start before the planted test holds
 
+--rules gl_chin4: the second run, with penalties fitted to the noise of each block (configs/gl_chin4.yaml).
+
 Research evaluation, not an order path. Finished windows are kept and skipped on a restart.
 """
 # REQ: SPEC-§8.1-01, SPEC-§8.1-02, SPEC-§8.1-04, SPEC-§8.1-09
@@ -70,15 +72,16 @@ class Setup:
         return self.members & chips[s.stock], self.full & table[s.day, s.stock]
 
 
-def lasso(g: ow.Own, z: np.ndarray, use: np.ndarray, day: np.ndarray, masks: dict, last: int, fr, pick: np.ndarray | None, first: torch.Tensor | None = None):
+def lasso(g: ow.Own, z: np.ndarray, use: np.ndarray, day: np.ndarray, masks: dict, last: int, fr, pick: np.ndarray | None, first: torch.Tensor | None = None, lag: int | None = None):
     """One fit per column of ``z`` [rows of g, L]. Without ``pick`` the best fraction is chosen on the search days.
     Returns (B [A, L], a [L], picks, zero is better [L], logs)."""
     part = "fit" if pick is None else "refit"
     seen = lambda k: np.where((use & masks[k][day])[:, None], z, np.nan)  # noqa: E731
-    mo = ow.moments(g, seen(part), np.flatnonzero(masks[part][:last]))
+    mo = ow.moments(g, seen(part), np.flatnonzero(masks[part][:last]), lag)
     Bs, picks, zero, logs = [], [], [], []
     for q in range(z.shape[1]):
-        B, log = ow.path(mo["G"], mo["b"][:, q], g.group, fr if pick is None else [fr[pick[q]]], None if first is None else first[:, q])
+        B, log = ow.path(mo["G"], mo["b"][:, q], g.group, fr if pick is None else [fr[pick[q]]], None if first is None else first[:, q],
+                         None if lag is None else ow.block_weights(mo["noise"][:, q], g.group))
         a, best, null = mo["y"][q] - mo["x"] @ B, 0, False
         if pick is None:
             v = seen("search")[:, q]
@@ -104,8 +107,9 @@ def chin(u: Setup, z: np.ndarray, use: np.ndarray, extra: np.ndarray, purge: int
         designs["a"] = ow.Own.build(u.w, u.d, use, use, first, start, device)
         designs["b"] = ow.Own.build(u.w, u.d, use | extra, use, start, end, device)
     gA, gB, day, fr = designs["a"], designs["b"], u.d.store.day, u.c["global"]["penalties_over_smallest_zero_penalty"]
-    first_B, _, pick, zero, la = lasso(gA, z[gA.row], use[gA.row], day[gA.row], masks, start, fr, None)
-    B, a, _, _, lb = lasso(gB, z[gB.row], use[gB.row], day[gB.row], masks, end, fr, pick, first_B)
+    lag = 2 * purge if u.c["global"].get("block_weight") == "noise" else None
+    first_B, _, pick, zero, la = lasso(gA, z[gA.row], use[gA.row], day[gA.row], masks, start, fr, None, None, lag)
+    B, a, _, _, lb = lasso(gB, z[gB.row], use[gB.row], day[gB.row], masks, end, fr, pick, first_B, lag)
     return {"g": gB, "B": B, "a": a, "zero": zero, "refit": masks["refit"], "start": start, "end": end, "log": [{**x, "refit": y} for x, y in zip(la, lb, strict=True)]}
 
 
@@ -267,7 +271,10 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--time", action="store_true")
     ap.add_argument("--synthetic", action="store_true")
+    ap.add_argument("--rules", default="gl_chin3", choices=("gl_chin3", "gl_chin4"))
     a = ap.parse_args(argv)
+    global CONFIG, OUT
+    CONFIG, OUT = Path(f"configs/{a.rules}.yaml"), Path(f"experiments/{a.rules}")
     if not (a.time or a.synthetic) and not allowed():
         print("the planted test does not hold for this configuration; the real run is not allowed")
         return 1

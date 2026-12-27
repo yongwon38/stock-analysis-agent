@@ -1,0 +1,32 @@
+window,draw,block,kind,size,size_in_training
+0,7,own x usd_krw,own x market,0.10409275798059717,0.08623505
+0,8,own x usd_krw,own x market,0.42231614793441724,0.40243202
+0,8,aapl x wti,market x market,0.08512656595756295,0.08695767
+0,8,gold x ust_10y,market x market,0.047580077894095296,0.100795425
+0,8,mu x usd_krw,market x market,0.04291217421088079,0.018723775
+0,8,peers x gold,own x market,0.02914786773816938,0.052070513
+0,8,dxy x wti,market x market,0.01889013056688129,0.03386499
+8,7,own x usd_krw,own x market,0.1566651555417964,1.0540582
+8,7,main wti,market main,0.14451156835787204,0.16628498
+8,7,wti x natural_gas,market x market,0.02280819619129896,0.039540056
+8,7,main hynix_volume,market main,0.016655329949329452,0.03515755
+8,7,usd_jpy x ust_2y10y,market x market,0.014744954517382695,0.056351773
+8,7,usd_jpy x natural_gas,market x market,0.01321810827155261,0.028030738
+8,8,own x usd_krw,own x market,0.20522123586472232,1.1848679
+8,8,main usd_jpy,market main,0.04569561198256187,0.05895129
+8,8,aapl x wti,market x market,0.03283202210054237,0.07148531
+8,8,usd_jpy x ust_10y,market x market,0.02574902092576663,0.09851424
+8,8,gold x ust_10y,market x market,0.022893382180547196,0.069892034
+8,8,main amd,market main,0.018543911684857126,0.021319484
+16,7,own x usd_krw,own x market,0.1972840763386924,0.79337186
+16,7,main usd_jpy,market main,0.006507953078623742,0.0075068516
+16,7,natural_gas x ust_2y10y,market x market,0.006342803724423871,0.008054235
+16,7,main hynix_volume,market main,0.005894452850896499,0.011371812
+16,7,hynix_volume x natural_gas,market x market,0.0019255575151272432,0.0019984103
+16,7,own_volume x natural_gas,own x market,0.0019139669145482939,0.002133029
+16,8,own x usd_krw,own x market,0.31703618039133086,1.133793
+16,8,amd x usd_jpy,market x market,0.01841876905464179,0.03133029
+16,8,dxy x natural_gas,market x market,0.011818403618490809,0.023311151
+16,8,main gold,market main,0.011317314277473935,0.021726804
+16,8,asml x amd,market x market,0.006161933992385201,0.016646465
+16,8,gold x ust_10y,market x market,0.005658935124763637,0.014400369
