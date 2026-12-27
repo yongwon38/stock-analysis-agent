@@ -4,7 +4,7 @@
     "share_down": 0.47345971563981043,
     "share_up": 0.4890995260663507
   },
-  "code_sha256": "74870167cb33674fd6da6c994a84e61d887b834ad3c7d9c9af343d7ba746d563",
+  "code_sha256": "7ae148956e6cba811ce1abc6a90cdd7adfe28fa33c552cdca37209942343a2c5",
   "config_sha256": "b749fd9ac0092903bb0bd345a69163aef8c67a00d9eaa0773c45a576edae6604",
   "environment": {
     "gpu": {
@@ -31,11 +31,15 @@
   },
   "first": "2007-10-05",
   "git_changed": [
-    "?? experiments/trade_precision/",
-    "?? src/tchin/hr/trade_precision.py",
-    "?? tests/unit/tchin/test_trade_precision.py"
+    " M app/opinion.js",
+    " M app/record/page.jsx",
+    " M src/tchin/evaluation/portfolio.py",
+    " M src/tchin/hr/trade_precision.py",
+    " M src/tchin/serving/predict.py",
+    " M tests/unit/tchin/test_serving_r0.py",
+    " M tests/web/opinion.test.mjs"
   ],
-  "git_commit": "28f33d0139e495e1ac4d674400f2695472833dcb",
+  "git_commit": "ded92939c0468b76730f500991d05fe715bc9df1",
   "git_dirty": true,
   "last": "2024-12-18",
   "models": {
@@ -124,5 +128,5 @@
   "scope": "development windows only; descriptive",
   "seed": 0,
   "shifts": 2000,
-  "written_at": "2026-12-27T01:18:35+00:00"
+  "written_at": "2026-12-27T01:28:46+00:00"
 }

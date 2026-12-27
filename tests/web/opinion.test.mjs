@@ -65,3 +65,15 @@ test("virtual trading shows the stored actions and hides ratios below the minimu
   assert.equal(full.money[0].value, "10,900,000원");
   assert.equal(full.now[2].value, "100% (1번 중 1번)");
 });
+
+test("trade-day precision shows counts first and ratios from the minimum on", () => {
+  assert.deepEqual(o.tradePrecision(null).rows.map((r) => r.value), ["아직 없음", "아직 없음"]);
+  const log = [{ kind: "sell", day: "2027-02-01", until: "2027-02-09", result: -0.012 }, { kind: "buy", day: "2027-01-04", until: "2027-02-01", result: 0.034 }];
+  const t = { min_scored: 20, round_trips: { buys: 3, buy_wins: 2, sells: 2, sell_wins: 1, log } };
+  const v = o.tradePrecision(t);
+  assert.deepEqual(v.rows.map((r) => r.value), ["3번 중 2번", "2번 중 1번"]);
+  assert.match(v.rows[0].note, /과거 시험 59%, 아무 때나 했다면 5[01]%/);
+  assert.deepEqual(v.log.map((r) => r.value), ["−1.20% · 실패", "+3.40% · 성공"]);
+  assert.match(v.log[0].label, /2027년 2월 1일 매도 결정/);
+  assert.equal(o.tradePrecision({ min_scored: 20, round_trips: { ...t.round_trips, buys: 20, buy_wins: 12 } }).rows[0].value, "60% (20번 중 12번)");
+});

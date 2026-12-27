@@ -11,7 +11,15 @@ import pandas as pd
 from scipy import stats
 
 from src.tchin.data.calendar import krx_trading_days
-from src.tchin.evaluation.portfolio import START_CAPITAL, make_market, mean_variance_weight, positions, simulate
+from src.tchin.evaluation.portfolio import (
+    START_CAPITAL,
+    events,
+    make_market,
+    mean_variance_weight,
+    positions,
+    simulate,
+    trades,
+)
 from src.tchin.models.baselines.econometric import GARCHT
 from src.tchin.serving.registry import matrix
 
@@ -198,6 +206,7 @@ def summarize(done: pd.DataFrame, model: dict, d: pd.DataFrame, first: pd.DataFr
     if cfg.get("band"):
         out["position"] = position(first, d, cfg["band"])
         out["signals"] = signals(done[done["horizon"] == 1], cfg["band"])
+        out["round_trips"] = round_trips(first, d, cfg["band"])
     return out
 
 
@@ -231,6 +240,29 @@ def signals(g: pd.DataFrame, band: float) -> dict:
     y, up, down = g["realized_return"], g["loc"] > band, g["loc"] < -band
     return {"n": len(g), "up": int(up.sum()), "up_hits": int((up & (y > 0)).sum()), "down": int(down.sum()),
             "down_hits": int((down & (y < 0)).sum()), "actual_up": int((y > 0).sum()), "actual_down": int((y < 0).sum())}
+
+
+def round_trips(first: pd.DataFrame, d: pd.DataFrame, band: float, cost: float = 0.0015, last: int = 20) -> dict | None:
+    """Precision on the days the rule traded: purchases sold at a gain, sales bought back cheaper, both after cost.
+
+    The same count as docs/research/s0/trade_precision_results.md. A trade whose other side is not filled yet is not counted.
+    """
+    # REQ: SPEC-§8.1-11 (fills and cost), SPEC-§8.1-12
+    if first.empty:
+        return None
+    f = _by_day(first)
+    w = d.loc[f.index[0]:]
+    pos = positions(f["loc"].reindex(w.index).to_numpy(float), band)
+    fill = w["open"].where(w["traded"]).bfill().shift(-1).to_numpy(float)  # decided after the close, filled at the next traded open
+    gain, saved = trades(pos, fill, cost)
+    b, s = events(pos)
+    day = [str(t.date()) for t in w.index]
+    rows = [{"kind": "buy", "day": day[b[i]], "until": day[s[i]], "result": float(x)} for i, x in enumerate(gain) if np.isfinite(x)]
+    rows += [{"kind": "sell", "day": day[s[i]], "until": day[b[i + 1]], "result": float(x)} for i, x in enumerate(saved) if np.isfinite(x)]
+    won = lambda k: sum(r["kind"] == k and r["result"] > 0 for r in rows)
+    return {"cost": cost, "buys": sum(r["kind"] == "buy" for r in rows), "buy_wins": won("buy"),
+            "sells": sum(r["kind"] == "sell" for r in rows), "sell_wins": won("sell"),
+            "log": sorted(rows, key=lambda r: (r["until"], r["day"]), reverse=True)[:last]}
 
 
 def money(first: pd.DataFrame, d: pd.DataFrame, band: float | None = None) -> dict | None:

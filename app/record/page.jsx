@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { day, HORIZONS, OPINIONS, outcome, percent, scores, trading, won } from "../opinion";
+import { day, HORIZONS, OPINIONS, outcome, PAST, percent, scores, tradePrecision, trading, won } from "../opinion";
 import { Card, Row, Screen } from "../ui";
 import ui from "../ui.module.css";
 import { useApi } from "../useApi";
@@ -52,6 +52,7 @@ export default function RecordPage() {
 
 function Trading({ s }) {
   const v = s?.position ? trading(s) : null;
+  const precision = tradePrecision(s);
   return (
     <>
       <Card title="가상 매매">
@@ -62,6 +63,14 @@ function Trading({ s }) {
         <p className={ui.small}>
           {v?.period ? `${v.period} 1,000만원으로 계산했고, 한 번 거래할 때 비용 0.15%를 뺐어요. ` : ""}
           시험 중인 모델(RA-TCHIN의 R0 단계)의 가상 기록이에요. 실제 주문은 없고 세금과 배당은 넣지 않았어요. 과거 시험에서는 계속 보유하는 것보다 낫다고 확인되지 않았어요.
+        </p>
+      </Card>
+      <Card title="사고판 날만 채점한 성적">
+        {precision.rows.map((r) => <Row key={r.label} {...r} />)}
+        {precision.log.map((r) => <Row key={r.label} {...r} />)}
+        <p className={ui.small}>
+          한 번 거래할 때 비용 0.15%를 뺀 결과예요. 아직 끝나지 않은 매매는 세지 않고, 비율은 {s?.min_scored || 20}번부터 보여드려요.
+          과거 시험은 2007년 10월부터 2024년 12월까지 산 횟수 {PAST.buys}번, 1년에 6번 정도라 기록이 천천히 쌓여요.
         </p>
       </Card>
       {v ? <Card title="날짜별 가상 매매">{v.log.map((r) => <Row key={r.label} {...r} />)}</Card> : null}

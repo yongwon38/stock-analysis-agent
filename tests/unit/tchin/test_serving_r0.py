@@ -171,6 +171,30 @@ def test_trading_log_says_what_changed_and_signals_count_only_beyond_the_band():
     assert predict.signals(first.iloc[:0].assign(realized_return=[]), 0.003)["n"] == 0
 
 
+def test_round_trips_count_finished_trades_after_cost():
+    d = predict.prices(raw(), "005930").copy()
+    days = d.index[-8:]
+    d.loc[days, "open"] = [1.0, 100, 1, 110, 1, 105, 1, 90]
+    d.loc[days, "traded"] = True
+    first = pd.DataFrame({"as_of_date": [t.date() for t in days], "loc": [0.004, 0, -0.004, 0, 0.004, 0, -0.004, 0.004]})
+    r = predict.round_trips(first, d, 0.003)
+    net = 0.9985 ** 2
+    assert (r["buys"], r["buy_wins"], r["sells"], r["sell_wins"]) == (2, 1, 1, 1)   # the last purchase has no fill yet
+    assert [(x["kind"], x["day"]) for x in r["log"]] == [("buy", str(days[4].date())), ("sell", str(days[2].date())), ("buy", str(days[0].date()))]
+    assert np.allclose([x["result"] for x in r["log"]], [90 / 105 * net - 1, 110 / 105 * net - 1, 110 / 100 * net - 1])
+    d.loc[days[3], ["open", "traded"]] = [np.nan, False]   # no trade that day: filled at the next traded open
+    assert predict.round_trips(first, d, 0.003)["log"][-1]["result"] == pytest.approx(1 / 100 * net - 1)
+    assert predict.round_trips(first.iloc[:1], d, 0.003)["buys"] == 0 and predict.round_trips(first.iloc[:0], d, 0.003) is None
+
+
+def test_the_past_numbers_on_the_page_are_those_of_the_test():
+    t = pd.read_csv("experiments/trade_precision/by_model.csv").set_index("model").loc["R0 (RA-TCHIN linear, 22 groups)"]
+    line = next(q for q in Path("app/opinion.js").read_text(encoding="utf-8").splitlines() if q.startswith("export const PAST"))
+    want = {"buys": t["buys"], "buy": t["buy_win"], "buy_chance": t["buy_win_chance"], "sell": t["sell_win"], "sell_chance": t["sell_win_chance"]}
+    for k, x in want.items():
+        assert f" {k}: {int(x) if k == 'buys' else round(x, 3)}" in line, k
+
+
 def test_the_daily_job_needs_no_torch_or_sklearn():
     code = ("import sys, json; import pipelines.run_daily_forecast; "
             "print(json.dumps([m for m in ('torch', 'sklearn') if m in sys.modules]))")

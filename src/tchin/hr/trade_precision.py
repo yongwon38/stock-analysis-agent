@@ -17,6 +17,7 @@ import pandas as pd
 
 from src.tchin.evaluation import portfolio as pf
 from src.tchin.evaluation.backtest import load_prices
+from src.tchin.evaluation.portfolio import events, trades
 from src.tchin.hr.band import market, run
 from src.tchin.ra import run as rr
 from src.tchin.train import manifest as mf
@@ -55,24 +56,6 @@ def forecast(path: str, model: str, dates: pd.DatetimeIndex) -> np.ndarray:
     if s.index.has_duplicates:
         raise ValueError(f"{model}: more than one forecast a day")
     return s.reindex(dates).to_numpy()
-
-
-def events(pos: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Days after whose close the position is changed: buys, sells."""
-    step = np.diff(pos, prepend=0.0)
-    return np.flatnonzero(step > 0), np.flatnonzero(step < 0)
-
-
-def trades(pos: np.ndarray, fill: np.ndarray, cost: float) -> tuple[np.ndarray, np.ndarray]:
-    """Net return of each closed purchase, and what each sale saved until the next purchase (both after two costs).
-
-    ``fill[t]`` is the open at which a decision made after the close of t is filled. An unfinished last leg is left out.
-    """
-    b, s = events(pos)
-    net = (1 - cost) ** 2
-    k = min(len(b), len(s))
-    j = min(len(s), len(b) - 1)
-    return fill[s[:k]] / fill[b[:k]] * net - 1, fill[s[:max(j, 0)]] / fill[b[1:j + 1]] * net - 1
 
 
 def wins(x: np.ndarray) -> float:

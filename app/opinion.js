@@ -72,6 +72,32 @@ function verdict(r, move) {
 const ACTIONS = { buy: ["산다", "up"], sell: ["판다", "down"], keep: ["그대로 · 보유 중"], wait: ["그대로 · 현금"] };
 const signed = (v, digits = 2) => `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v * 100).toFixed(digits)}%`;
 
+// R0 under the same rule on 2007-10-05 to 2024-12-18: experiments/trade_precision/by_model.csv (a test compares the numbers).
+export const PAST = { buys: 107, buy: 0.589, buy_chance: 0.505, sell: 0.557, sell_chance: 0.442 };
+
+/** Precision on the days the rule traded: counted by the daily job, only words here. */
+export function tradePrecision(t) {
+  const r = t?.round_trips;
+  const min = t?.min_scored;
+  const row = (label, hits, n, past, chance) => ({
+    label,
+    note: `과거 시험 ${percent(past)}, 아무 때나 했다면 ${percent(chance)}`,
+    value: !n ? "아직 없음" : n >= min ? `${percent(hits / n)} (${n}번 중 ${hits}번)` : `${n}번 중 ${hits}번`
+  });
+  return {
+    rows: [
+      row("산 뒤 이익을 보고 판 횟수", r?.buy_wins, r?.buys, PAST.buy, PAST.buy_chance),
+      row("판 뒤 더 싸게 다시 산 횟수", r?.sell_wins, r?.sells, PAST.sell, PAST.sell_chance)
+    ],
+    log: (r?.log || []).map((x) => ({
+      label: `${day(x.day)} ${x.kind === "buy" ? "매수" : "매도"} 결정`,
+      note: `${day(x.until)}에 ${x.kind === "buy" ? "팔기로" : "다시 사기로"} 결정`,
+      value: `${signed(x.result)} · ${x.result > 0 ? "성공" : "실패"}`,
+      tone: x.result > 0 ? "up" : x.result < 0 ? "down" : "muted"
+    }))
+  };
+}
+
 /** Rows of the virtual trading record. The daily job decided every action; only words are added here. */
 export function trading(t) {
   const { position: p, signals: s, money: m, min_scored: min } = t;
