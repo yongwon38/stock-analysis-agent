@@ -1,0 +1,6 @@
+# configs/ra_tchin_g13.yaml with the period opened by configs/p_view.yaml; nothing else differs.
+base: configs/ra_tchin_g13.yaml
+name: g13_view
+snapshot: s0_v4_view
+price_snapshot: s0_v4_view
+splits: configs/splits_view.yaml

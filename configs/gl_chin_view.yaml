@@ -1,0 +1,70 @@
+# Copy of configs/gl_chin.yaml for configs/p_view.yaml: only the panel, the snapshot and series_config differ.
+# GL-CHIN, first test: does a CHIN trained on many stocks beat a ridge trained on the same stocks (E3, E4, E5)?
+# Research evaluation, stage S0, no orders. Written on 2026-12-27 before any result; approved by the user the same day.
+# Source: the user's GL-CHIN proposal (Global + Sector + Local). Only the Global layer is tested here.
+# Already seen on the same development windows: saved T-CHIN P1 forecasts of 50 stocks rank 20-day returns with a daily
+# rank correlation of 0.024, the pooled ridge with -0.007 (other inputs and training). A pass makes a candidate only.
+panel_config: configs/hr_chin.yaml
+series_config: configs/ra_tchin_g22_view.yaml
+raw: data/raw/panel_v3
+clean: data/clean/panel_v3
+panel: panel_v3
+snapshot: s0_v4_view
+seed: 0
+universe: {size: 100, min_history: 120}   # members of each year by PAST traded value, delisted stocks until their last trade
+exclude: ["005930"]                       # Samsung is never a training or validation label; its past may be an input of others
+window: {first_test: 1909, step: 250, search: 250}   # 17 windows, 2007-10-05 to 2024-12-18; the locked period P is never read
+
+inputs:
+  lookback: 60
+  own: all columns of the stock itself (returns, volume, range, 20-day volatility, return over KOSPI, masks and ages)
+  peers: {count: 10, days: 250, min_days: 200}       # chosen on the first day of a year from returns before it; no industry names
+  peer_columns: [ret, dvol, rv20]                    # means over the peers of the day
+  market: series of configs/ra_tchin_g22.yaml without the two Samsung series (24)
+  tabular_windows: [1, 5, 20, 60]                    # trailing means of the same columns for the ridge and LightGBM
+
+targets:
+  relative: {hold: 20, purge: 21, clip: 3.0}         # judged. open t+1 to open t+21, minus the mean of the day, over its sd (Samsung left out)
+  own: {horizons: [1, 5, 20, 60, 120], vol_days: 60, vol_floor: 0.005, clip: 5.0}   # reported. log return / (past daily sd * sqrt(h))
+
+models:
+  ridge: {alphas: [0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0]}        # chosen on the search year, then refit
+  lgbm: {n_estimators: 200, learning_rate: 0.05, num_leaves: 31, min_child_samples: 500, subsample: 0.8, subsample_freq: 1,
+         colsample_bytree: 0.8, reg_lambda: 1.0}     # the fixed setting of configs/relative_return.yaml
+  chin_main: {pairs: false}
+  chin: {pairs: true}                                # all pairs of the 27 groups; no regime gate, no stock identity
+chin:
+  {q: 8, rank: 8, lr: 3.0e-5, weight_decay: 1.0e-2, batch_size: 128, max_steps: 4000, val_every: 200, patience: 20,
+   objective: mse, lambda_h: 0.1, lambda_2: 0.1, lambda_l: 0.1, lambda_g: 0.1}
+# training length: fixed on 2026-12-27 on the unscored draw 99, before any scored run. With 150 steps of patience the fits
+# stopped at step 0-50 and learned nothing; now every fit runs 4,000 steps and keeps the best of 21 checks. lr and penalties
+# stay as approved, although draw 99 showed that lr 3e-5 cannot learn the pair term: a pair signal of 1% or 5% of the variance
+# was recovered by 0, one of 30% by 0.006 (lr 3e-4: 30% by 0.50, 1% by 0). Known before the scored run.
+loss: squared error, mean over the stocks of a day first, then over days
+stopping: loss on the search year of all members; then refit up to the test window with that number of steps
+
+synthetic:                                # planted in the relative target; the real run needs both gates
+  rho: 0.01                               # share of the label variance
+  windows: [0, 4, 8, 12, 16]
+  signals: [main, pair, none]             # own 5-day return; own 5-day return x USD/KRW 5-day change; nothing
+  draws: [1]                              # draw 99 is never scored: it only checks speed and that training is long enough
+  noise: 20-day sums of daily noise, 20% of it from 5 common factors, so labels overlap and stocks move together
+  recovery: 1 - sum((s - f)^2) / sum(s^2), s = planted part, f = forecast, pooled over the windows
+  gate_pair_recovery: 0.5                 # chin on the pair signal
+  gate_quiet: 0.0005                      # chin without a signal: mean f^2 / mean y^2
+
+judgement:                                # chin on the relative target; all three are needed
+  over_ridge: 95% date-block bootstrap interval (20 days) of the difference in daily rank correlation above zero
+  over_others: higher mean rank correlation than lgbm and chin_main
+  both_halves: higher than ridge in the first 8 and in the last 9 windows
+  no_signal_day: a day whose forecasts are all equal counts as rank correlation 0
+money:                                    # judged apart; a trading candidate needs both
+  picks: 10
+  rule: tranche                           # 20 equal parts, one renewed each day and kept 20 days
+  costs_per_side: [0.0, 0.0015, 0.003]
+  judged_cost: 0.0015
+  needs: [interval of the log return over all members above zero, final value above 10,000,000 KRW]
+portfolio: {min_priced_share: 0.9}
+tax: not included (user instruction 2026-12-23)
+after: >
+  Pass -> write the rules of the sector and Bayesian local layers. Fail at either stage -> stop; no setting is changed to make it pass.

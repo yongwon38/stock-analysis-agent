@@ -114,7 +114,7 @@ def load_config(path: Path = CONFIG) -> dict:
     if "base" not in cfg:
         return cfg
     base = load_config(Path(cfg.pop("base")))
-    if set(cfg) - {"name", "snapshot", "price_snapshot", "series", "domain_pairs", "lookback", "train_days"}:
+    if set(cfg) - {"name", "snapshot", "price_snapshot", "series", "domain_pairs", "lookback", "train_days", "splits"}:
         raise ValueError(f"{path} may change the inputs and the training window only")
     return base | cfg
 
@@ -414,7 +414,8 @@ def shrink_saved(pred: pd.DataFrame, bench: pd.DataFrame, starts: dict[int, int]
 def context(cfg: dict):
     from src.tchin.train.run_p0 import prepare_context
 
-    ctx = prepare_context(snapshot=cfg["snapshot"], batch=1, models=["hist_mean"])
+    # "splits" names another limit; only configs/ra_tchin_g*_view.yaml do (user decision 2026-12-28, configs/p_view.yaml)
+    ctx = prepare_context(snapshot=cfg["snapshot"], batch=1, models=["hist_mean"], splits_path=cfg.get("splits", "configs/splits.yaml"))
     assert_pre_p(ctx.dates, ctx.cfg)  # REQ: RA-SPEC-§10.3 — the locked period stays locked
     return ctx
 

@@ -1,0 +1,21 @@
+# A look at 2025-2026 (locked period P), decided by the user on 2026-12-28 ("아니 25 26년 일단 볼래").
+# Written before any score on these days was computed. No model, setting or rule is chosen here; every model keeps its own rules.
+# After this look the period is no longer unseen: results on it cannot confirm a model that is changed afterwards.
+status: viewed by user decision, descriptive; not a confirmation and not a promotion test
+splits: configs/splits_view.yaml          # used only by files that name it; configs/splits.yaml stays locked at 2024-12-19
+snapshot: s0_v4_view                      # the rows of s0_v4, unchanged, with the later limit in its manifest
+panel: panel_v3                           # panel_v2 plus the later prices; old rows unchanged
+walk_forward: {windows: [17, 18], step: 250}   # the old windows simply continued: 2024-12-19 on, refit once after 250 days
+models:
+  gl_chin: configs/gl_chin4.yaml          # GSL is the model; its parts, the ridge and LightGBM are shown beside it
+  gl_base: configs/gl_chin_view.yaml      # configs/gl_chin.yaml with the new panel and snapshot
+  linear: {R0: configs/ra_tchin_g22_view.yaml, R1_sparse_13: configs/ra_tchin_g13_view.yaml}
+  served: models/r0_v1.json               # the R0 of the web page, fitted until 2024-12-18 and never refitted
+  others: [past_mean, hold]
+score:
+  periods: {"2025": [2025-01-01, 2025-12-31], "2026": [2026-01-01, 2026-12-31], both: [2025-01-01, 2026-12-31]}
+  horizons: [1, 5, 20, 60, 120]
+  days: origin days whose label has ended by the last price; the same days for every model
+  measures: [R2 against the past mean of R0, RMSE, MAE, up and down precision with base rates, precision on traded days, money]
+  interval: 95% date-block bootstrap of the loss difference to R0, blocks of max(20, h) days
+money: {rule: "1-day forecast > +0.30% buy, < -0.30% sell, else keep", fill: next open, cost_per_side: 0.0015, start_krw: 10000000, start: cash at the start of each period}

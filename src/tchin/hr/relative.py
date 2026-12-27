@@ -219,7 +219,7 @@ def prepare(cfg: dict):
     from src.tchin.hr.features import Designs
 
     hc = rr.load_config(Path(cfg["panel_config"]))
-    rc = rr.load_config(Path(hc["inputs"]))
+    rc = rr.load_config(Path(cfg.get("series_config", hc["inputs"])))
     ctx = rr.context(rc)
     assert pd.DatetimeIndex(ctx.dates)[-1] < pd.Timestamp(ctx.cfg.p_start)  # REQ: SPEC-§8.1-04
     ds = Designs(rr.make_inputs(ctx, rc, "cpu"), hc)

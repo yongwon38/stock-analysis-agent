@@ -1,0 +1,138 @@
+{
+  "config": {
+    "models": {
+      "gl_base": "configs/gl_chin_view.yaml",
+      "gl_chin": "configs/gl_chin4.yaml",
+      "linear": {
+        "R0": "configs/ra_tchin_g22_view.yaml",
+        "R1_sparse_13": "configs/ra_tchin_g13_view.yaml"
+      },
+      "others": [
+        "past_mean",
+        "hold"
+      ],
+      "served": "models/r0_v1.json"
+    },
+    "money": {
+      "cost_per_side": 0.0015,
+      "fill": "next open",
+      "rule": "1-day forecast > +0.30% buy, < -0.30% sell, else keep",
+      "start": "cash at the start of each period",
+      "start_krw": 10000000
+    },
+    "panel": "panel_v3",
+    "score": {
+      "days": "origin days whose label has ended by the last price; the same days for every model",
+      "horizons": [
+        1,
+        5,
+        20,
+        60,
+        120
+      ],
+      "interval": "95% date-block bootstrap of the loss difference to R0, blocks of max(20, h) days",
+      "measures": [
+        "R2 against the past mean of R0",
+        "RMSE",
+        "MAE",
+        "up and down precision with base rates",
+        "precision on traded days",
+        "money"
+      ],
+      "periods": {
+        "2025": [
+          "2025-01-01",
+          "2025-12-31"
+        ],
+        "2026": [
+          "2026-01-01",
+          "2026-12-31"
+        ],
+        "both": [
+          "2025-01-01",
+          "2026-12-31"
+        ]
+      }
+    },
+    "snapshot": "s0_v4_view",
+    "splits": "configs/splits_view.yaml",
+    "status": "viewed by user decision, descriptive; not a confirmation and not a promotion test",
+    "walk_forward": {
+      "step": 250,
+      "windows": [
+        17,
+        18
+      ]
+    }
+  },
+  "data": {
+    "panel_v3": "5a7df22bca655c00d01090aebf7d60dcf4dd13bbc6afa2618d6faf0d255bd895",
+    "s0_v4_view": "3d085abeb48c806167fdd80a75d9fea21e04eadb9f7e10ca6b0758a8ef361595"
+  },
+  "decision": "user, 2026-12-28",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "first": "2024-12-19",
+  "git_changed": [
+    " M src/tchin/data/panel_collect.py",
+    " M src/tchin/hr/relative.py",
+    " M src/tchin/ra/run.py",
+    "?? configs/gl_chin_view.yaml",
+    "?? configs/p_view.yaml",
+    "?? configs/ra_tchin_g13_view.yaml",
+    "?? configs/ra_tchin_g22_view.yaml",
+    "?? configs/splits_view.yaml",
+    "?? data/manifests/panel_v3.json",
+    "?? data/manifests/panel_v3_clean.json",
+    "?? data/manifests/panel_v3_train.json",
+    "?? data/manifests/s0_v4_view.json",
+    "?? experiments/p_view/",
+    "?? src/tchin/data/panel_extend.py",
+    "?? src/tchin/gl/view.py",
+    "?? tests/unit/tchin/test_p_view.py"
+  ],
+  "git_commit": "0513d81842f1e0f7a42b18a97aa21c28ca8367ba",
+  "git_dirty": true,
+  "last": "2026-12-18",
+  "members": {
+    "global": {
+      "2025": 99,
+      "2026": 99
+    },
+    "sector": {
+      "2025": 8,
+      "2026": 9
+    }
+  },
+  "sha256": {
+    "configs/gl_chin4.yaml": "23d0b9a72942cc4cbfba6f4e106adf557bb9a11b1fe8fc841f943e11f1cd16ad",
+    "configs/gl_chin_view.yaml": "e7532a61865faa77b83c4c5f8703633d96f3ac1e64653bb0723e2699c6be0147",
+    "configs/p_view.yaml": "68f3c2654daad4027a90430447510a7cde5e6757a3a256e7cb1d7499e40ef410",
+    "configs/ra_tchin_g13_view.yaml": "d24cb29b32f03c82baf26cc5d6cfc32a8d0c2054d793f50900e2a9f0cb3bb00d",
+    "configs/ra_tchin_g22_view.yaml": "98f446aed59c8c6352aadf735d2e7726525d30702f862fa9821e43ed7343eb67",
+    "configs/splits_view.yaml": "072e17e5400550586724f2ed8a68cd7fa6f0758380de6bfcdcb437e6b4d16cd6"
+  },
+  "status": "viewed by user decision, descriptive; not a confirmation and not a promotion test",
+  "written_at": "2026-12-27T16:27:53+00:00"
+}

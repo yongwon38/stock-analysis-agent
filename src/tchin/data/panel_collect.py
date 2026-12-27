@@ -29,8 +29,8 @@ class RateLimited(RuntimeError):
     """The source refused the request for its rate; the name must be retried, not recorded as empty."""
 
 
-def build_candidates(live: pd.DataFrame, delisted: pd.DataFrame, desc: pd.DataFrame) -> pd.DataFrame:
-    """One row per KOSPI common stock that was listed at any time from START to the day before P."""
+def build_candidates(live: pd.DataFrame, delisted: pd.DataFrame, desc: pd.DataFrame, before: str = P_START) -> pd.DataFrame:
+    """One row per KOSPI common stock that was listed at any time from START to the day before ``before``."""
     a = live[live["Market"] == "KOSPI"].rename(columns={"Code": "symbol", "Name": "name"})[["symbol", "name"]]
     d = desc.rename(columns={"Code": "symbol"})
     a = a.merge(d[["symbol", "ListingDate", "Industry"]].drop_duplicates("symbol"), on="symbol", how="left")
@@ -48,7 +48,7 @@ def build_candidates(live: pd.DataFrame, delisted: pd.DataFrame, desc: pd.DataFr
         out[c] = pd.to_datetime(out[c])
     # Korean common shares have a code ending in 0; preferred shares do not.
     out = out[out["symbol"].str.endswith("0")]
-    out = out[~(out["delisting_date"] < START) & ~(out["listing_date"] >= P_START)]
+    out = out[~(out["delisting_date"] < START) & ~(out["listing_date"] >= before)]
     out["operating_company"] = ~out["name"].str.contains(_NOT_OPERATING, na=False)
     return out.sort_values(["symbol", "status"]).drop_duplicates("symbol").reset_index(drop=True)
 
