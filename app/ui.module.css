@@ -1,13 +1,23 @@
 .app {
   --ink: #17201d; --sub: #56625d; --rule: #e6ebe8; --ground: #f3f6f4; --card: #ffffff;
   --green: #0b6b50; --green-soft: #e3f2ec; --amber: #7a4a00; --amber-soft: #fdf1da; --red: #b42318;
+  --button: #0b6b50; --button-hover: #084f3b; --on-button: #ffffff; --quiet-hover: #d2e9df; --field: #7d8a84; --up: #c8102e; --down: #1f5fbf; --band: #8fcab4; --band-on: #5fae93;
   min-height: 100vh; background: var(--ground); color: var(--ink); word-break: keep-all;
   font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+/* Dark: chosen steps, not an inversion. The attribute is set by app/theme.js; the public performance site never sets it. */
+:global(html[data-theme="dark"]) .app {
+  --ink: #e8efeb; --sub: #a6b3ad; --rule: #2c3834; --ground: #0f1513; --card: #19211e;
+  --green: #63cda8; --green-soft: #1c382f; --amber: #f0bd6a; --amber-soft: #37290f; --red: #ff8f80;
+  --button: #63cda8; --button-hover: #85dcbd; --on-button: #07251b; --quiet-hover: #25493d; --field: #7f8d87; --up: #ff808b; --down: #86b4ff; --band: #3c7d68; --band-on: #559f87;
+  --heat-zero: #26302c;
 }
 .body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
 .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; max-width: 960px; margin: 0 auto; padding: 12px 16px 0; }
 .stage { font-size: 13px; font-weight: 700; color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 6px 12px; }
 .topLink { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; min-height: 44px; display: flex; align-items: center; }
+
+.topActions { display: flex; align-items: center; gap: 14px; }
 
 .nav { position: fixed; inset: auto 0 0 0; z-index: 10; display: flex; background: var(--card); border-top: 1px solid var(--rule); padding: 0 6px env(safe-area-inset-bottom); }
 .nav a { flex: 1; min-height: 60px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; color: var(--sub); text-decoration: none; }
@@ -33,17 +43,17 @@
 .row strong.warn { color: var(--amber); }
 .row strong.bad { color: var(--red); }
 
-.button { min-height: 52px; border: 0; border-radius: 14px; background: var(--green); color: #ffffff; font-size: 16px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
-.button:hover { background: #084f3b; }
+.button { min-height: 52px; border: 0; border-radius: 14px; background: var(--button); color: var(--on-button); font-size: 16px; font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.button:hover { background: var(--button-hover); }
 .quiet { background: var(--green-soft); color: var(--green); }
-.quiet:hover { background: #d2e9df; }
+.quiet:hover { background: var(--quiet-hover); }
 .plain { background: var(--ground); color: var(--ink); }
 .plain:hover { background: var(--rule); }
 .textButton { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--green); font-size: 14px; font-weight: 700; cursor: pointer; flex: none; }
 
 .form { display: grid; gap: 14px; }
 .form label { display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
-.form input { height: 52px; width: 100%; border: 1px solid #7d8a84; border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--ink); background: var(--card); }
+.form input { height: 52px; width: 100%; border: 1px solid var(--field); border-radius: 12px; padding: 0 14px; font: inherit; font-size: 16px; color: var(--ink); background: var(--card); }
 .form input[aria-invalid="true"] { border-color: var(--red); }
 .fieldError { color: var(--red); font-size: 14px; }
 .problem { padding: 14px 16px; border-radius: 14px; background: var(--amber-soft); color: var(--amber); font-size: 14px; line-height: 1.55; }
@@ -59,12 +69,16 @@
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .problem { grid-column: 1 / -1; }
 }
-.row strong.up { color: #c8102e; }
-.row strong.down { color: #1f5fbf; }
+.row strong.up { color: var(--up); }
+.row strong.down { color: var(--down); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--ground); color: var(--ink); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
 .chips button:hover { background: var(--rule); }
-.chips button[aria-pressed="true"] { background: var(--green); color: #ffffff; font-weight: 700; }
+.chips button[aria-pressed="true"] { background: var(--button); color: var(--on-button); font-weight: 700; }
+.more summary { min-height: 44px; display: flex; align-items: center; font-size: 15px; font-weight: 700; color: var(--green); cursor: pointer; }
+.more ul { list-style: none; margin: 0; padding: 4px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px 14px; font-size: 14px; }
+.more li { display: grid; gap: 1px; overflow-wrap: anywhere; }
+.more small { font-size: 12px; color: var(--sub); font-variant-numeric: tabular-nums; }
 
 /* The performance and market data pages keep their global classes; inside this app they take its colors and spacing.
    The public performance site has no .app wrapper, so it does not change. */
@@ -80,3 +94,16 @@
 .app select:focus-visible, .app summary:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
 .app :global(.iconButton) { border-radius: 12px; width: 44px; height: 44px; }
 .app :global(.iconButton) svg, .app :global(.panelHeader) > svg { width: 20px; height: 20px; flex: none; }
+
+/* Dark steps for the fixed colors of the shared performance and market data styles. */
+:global(html[data-theme="dark"]) .app :is(:global(.alert), :global(.status.failed)) { background: #3a1c19; color: var(--red); }
+:global(html[data-theme="dark"]) .app :global(.status.success) { background: var(--green-soft); color: var(--green); }
+:global(html[data-theme="dark"]) .app :global(.status) { border-color: transparent; }
+:global(html[data-theme="dark"]) .app :global(.notice) { background: var(--amber-soft); }
+:global(html[data-theme="dark"]) .app th, :global(html[data-theme="dark"]) .app :global(.perfTable tr.reference) td { background: #1f2925; }
+:global(html[data-theme="dark"]) .app tbody tr:hover { background: #222d29; }
+:global(html[data-theme="dark"]) .app :global(.perfTable tr.selected) { background: #1b3140; }
+:global(html[data-theme="dark"]) .app :global(.gridLine) { stroke: var(--rule); }
+:global(html[data-theme="dark"]) .app :global(.eqLine.actual) { stroke: var(--ink); }
+:global(html[data-theme="dark"]) .app :is(:global(.key.actual), :global(.dot.actual)) { background: var(--ink); fill: var(--ink); }
+:global(html[data-theme="dark"]) .app :global(.eqBand) { opacity: 0.24; }

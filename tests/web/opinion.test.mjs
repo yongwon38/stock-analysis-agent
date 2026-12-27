@@ -77,3 +77,24 @@ test("trade-day precision shows counts first and ratios from the minimum on", ()
   assert.match(v.log[0].label, /2027년 2월 1일 매도 결정/);
   assert.equal(o.tradePrecision({ min_scored: 20, round_trips: { ...t.round_trips, buys: 20, buy_wins: 12 } }).rows[0].value, "60% (20번 중 12번)");
 });
+
+test("the rule card shows the stored decision of the last day", () => {
+  assert.equal(o.today(null), null);
+  assert.equal(o.today({ position: { log: [] } }), null);
+  const r = o.today({ position: { log: [{ day: "2026-12-28", forecast: -0.0041, action: "sell" }, { day: "2026-12-24", forecast: 0.001, action: "wait" }] } });
+  assert.deepEqual([r.value, r.tone], ["판다", "down"]);
+  assert.match(r.note, /12월 28일 · 예측 −0\.41%/);
+});
+
+test("the theme script follows a saved choice, else the device", async () => {
+  const { THEME_SCRIPT, nextTheme } = await load("../../app/theme.js");
+  const run = (saved, device) => {
+    const document = { documentElement: { dataset: {} } };
+    const localStorage = { getItem: () => { if (saved === "blocked") throw new Error("blocked"); return saved; } };
+    new Function("window", "document", "localStorage", THEME_SCRIPT)({ matchMedia: () => ({ matches: device, addEventListener() {} }) }, document, localStorage);
+    return document.documentElement.dataset.theme;
+  };
+  assert.deepEqual([run(null, true), run(null, false), run("light", true), run("dark", false), run("blocked", true), run("odd", false)],
+    ["dark", "light", "light", "dark", "dark", "light"]);
+  assert.deepEqual([nextTheme("dark"), nextTheme("light")], ["light", "dark"]);
+});

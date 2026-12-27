@@ -270,7 +270,7 @@ function Heatmap({ all, id, label, rule, horizon }) {
   const years = Object.keys(table).sort().reverse();
   const shade = (v) => {
     const s = Math.min(1, Math.abs(v) / 0.15);
-    return { background: v === 0 ? "#f1f3f5" : `rgba(${v > 0 ? "214,64,60" : "37,111,205"},${(0.08 + 0.6 * s).toFixed(2)})` };
+    return { background: v === 0 ? "var(--heat-zero, #f1f3f5)" : `rgba(${v > 0 ? "214,64,60" : "37,111,205"},${(0.08 + 0.6 * s).toFixed(2)})` };
   };
   return (
     <section className="tableSection">

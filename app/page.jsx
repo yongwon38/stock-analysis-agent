@@ -2,6 +2,7 @@
 
 import { ForecastList, ModelCard } from "./ForecastList";
 import { change, day, headline, percent, scores } from "./opinion";
+import { RuleCard } from "./ModelGuide";
 import { Card, LinkButton, Row, Screen } from "./ui";
 import { useApi } from "./useApi";
 
@@ -23,6 +24,7 @@ export default function TodayPage() {
         <LinkButton href="/stocks/005930" quiet>그래프로 보기</LinkButton>
       </Card>
       <Card title="기간별 예측"><ForecastList rows={data.latest} /></Card>
+      <RuleCard summary={s} link />
       <Card title="지금까지 1일 예측">
         {record.failed ? <p>기록을 불러오지 못했어요.</p>
           : scores(s?.horizons?.["1"], s?.min_scored).slice(0, 4).map((r) => <Row key={r.label} {...r} />)}

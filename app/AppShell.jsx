@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import ThemeButton from "./ThemeButton";
 import ui from "./ui.module.css";
 
 const TABS = [
@@ -20,7 +21,10 @@ export default function AppShell({ stage, children }) {
       <div className={ui.body}>
         <header className={ui.top}>
           <span className={ui.stage}>{stage} · 시험 중인 예측</span>
-          <Link className={ui.topLink} href="/status">운영 상태 보기</Link>
+          <div className={ui.topActions}>
+            <ThemeButton />
+            <Link className={ui.topLink} href="/status">운영 상태</Link>
+          </div>
         </header>
         {children}
       </div>

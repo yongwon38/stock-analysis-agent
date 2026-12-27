@@ -1,6 +1,7 @@
 import "./globals.css";
 import AppShell from "./AppShell";
 import { stageLabel } from "./stage";
+import { THEME_SCRIPT } from "./theme";
 
 export const metadata = {
   title: "주가 예측",
@@ -10,7 +11,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="ko">
+    <html lang="ko" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} /></head>
       <body>
         <AppShell stage={stageLabel()}>{children}</AppShell>
       </body>

@@ -157,6 +157,23 @@ def test_the_rule_shown_on_the_page_is_the_rule_of_the_job():
     assert CFG["band"] == 0.003 == registry.load_config(Path("configs/hr_chin_band.yaml"))["round_trip"]
     page = Path("app/record/page.jsx").read_text(encoding="utf-8")
     assert "+0.30%보다 높으면 사고, −0.30%보다 낮으면 팔아요" in page
+    words = Path("app/opinion.js").read_text(encoding="utf-8")
+    assert '"+0.30% 초과"' in words and '"−0.30% 미만"' in words
+
+
+def test_the_stocks_shown_for_gl_chin_are_the_listed_members_of_2024():
+    t = pd.read_csv("docs/research/s0/gl_chin_stocks.csv", dtype={"symbol": str})
+    t = t[(t["last_year"] == 2024) & (t["status"] == "live")]
+    shown = json.loads(Path("app/modelStocks.json").read_text(encoding="utf-8"))
+    assert {(r["symbol"], r["name"]) for r in shown} == set(zip(t["symbol"], t["name"], strict=True)) and len(shown) == len(t) == 96
+
+
+def test_the_past_test_of_gl_chin_on_the_page_is_the_saved_one():
+    page = Path("app/ModelGuide.jsx").read_text(encoding="utf-8")
+    s = pd.read_csv("experiments/gl_chin4/scores.csv").set_index(["model", "h"])["r2"]
+    m = pd.read_csv("experiments/gl_chin4/money.csv").set_index("model")["final_krw"]
+    for key, value in {"r2": f"−{-100 * s['GSL', 1]:.2f}%", "r0_r2": f"{100 * s['R0', 1]:.2f}%", "money": f"{m['GSL'] / 1e4:,.0f}만원", "r0_money": f"{m['R0'] / 1e4:,.0f}만원"}.items():
+        assert f'{key}: "{value}"' in page
 
 
 def test_trading_log_says_what_changed_and_signals_count_only_beyond_the_band():

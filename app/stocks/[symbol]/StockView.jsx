@@ -1,6 +1,7 @@
 "use client";
 
 import { ForecastList, ModelCard, opinionText } from "../../ForecastList";
+import { RuleCard, StocksCard } from "../../ModelGuide";
 import { day, HORIZONS, percent, won } from "../../opinion";
 import { Card, LinkButton, Row, Screen } from "../../ui";
 import { useApi } from "../../useApi";
@@ -8,6 +9,7 @@ import RangeChart from "./RangeChart";
 
 export default function StockView({ symbol, name, market }) {
   const { loading, failed, data } = useApi("/api/forecasts");
+  const record = useApi("/api/record");
   const about = `${symbol} · ${market}`;
   if (loading) return <Screen title={name} note={`${about} · 불러오고 있어요`} />;
   if (failed) return <Screen title={name} note={`${about} · 자료를 불러오지 못했어요. 잠시 뒤 새로고침해 주세요.`} />;
@@ -36,6 +38,8 @@ export default function StockView({ symbol, name, market }) {
           <LinkButton href="/performance" quiet>과거 시험 성적 보기</LinkButton>
         </Card>
       )}
+      <RuleCard summary={record.data?.summary} />
+      <StocksCard />
     </Screen>
   );
 }

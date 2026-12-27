@@ -1,0 +1,11 @@
+{
+  "decision": "2026-12-27 사용자 승인: 가짜 자료 기준 미달(0.475 < 0.5)이지만 예외로 실제 자료 시험을 한 번 실행",
+  "planted_test": {
+    "main": true,
+    "pair": false,
+    "passes": false,
+    "quiet": true
+  },
+  "status": "exploratory whatever the scores",
+  "written_at": "2026-12-27T15:32:46+00:00"
+}

@@ -235,12 +235,13 @@ def stamp(c: dict, base: dict) -> dict:
             "scope": "development windows only; the locked period P is not used", **mf.git_info()}
 
 
-def allowed() -> bool:
+def allowed(exception: str | None = None) -> bool:
+    """The planted test was run with this configuration and passed, or the user decided to go on although it failed."""
     f = OUT / "synthetic.json"
     if not f.exists():
         return False
     j = json.loads(f.read_text(encoding="utf-8"))
-    return bool(j["verdict"]["passes"]) and j["config_sha256"] == mf.sha256_lf(CONFIG)
+    return (bool(j["verdict"]["passes"]) or bool(exception)) and j["config_sha256"] == mf.sha256_lf(CONFIG)
 
 
 def forecasts(u: Setup, device) -> tuple[dict, dict]:
@@ -272,10 +273,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--time", action="store_true")
     ap.add_argument("--synthetic", action="store_true")
     ap.add_argument("--rules", default="gl_chin3", choices=("gl_chin3", "gl_chin4"))
+    ap.add_argument("--user-exception", help="the user's decision to run although the planted test failed; kept with the results, which are then exploratory")
     a = ap.parse_args(argv)
     global CONFIG, OUT
     CONFIG, OUT = Path(f"configs/{a.rules}.yaml"), Path(f"experiments/{a.rules}")
-    if not (a.time or a.synthetic) and not allowed():
+    if not (a.time or a.synthetic) and not allowed(a.user_exception):
         print("the planted test does not hold for this configuration; the real run is not allowed")
         return 1
     (c, base), device = read_config(), resolve_device()
@@ -296,6 +298,9 @@ def main(argv: list[str] | None = None) -> int:
     if a.synthetic:
         synthetic(u, device)
         return 0
+    if a.user_exception:
+        planted_verdict = json.loads((OUT / "synthetic.json").read_text(encoding="utf-8"))["verdict"]
+        mf.write_json(OUT / "exception.json", {"decision": a.user_exception, "planted_test": planted_verdict, "status": "exploratory whatever the scores", "written_at": mf.utc_now()})
     from src.tchin.gl.real3 import report
 
     report(u, *forecasts(u, device))
@@ -303,4 +308,8 @@ def main(argv: list[str] | None = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    from src.tchin.gl import (
+        run3,  # the module real3 imports, so both see the CONFIG and OUT that main sets
+    )
+
+    sys.exit(run3.main())

@@ -98,6 +98,21 @@ export function tradePrecision(t) {
   };
 }
 
+// configs/hr_chin_band.yaml and configs/serving.yaml (a test compares the number)
+export const RULES = [
+  { label: "산다", note: "다음 거래일 예측이 이보다 높을 때", value: "+0.30% 초과", tone: "up" },
+  { label: "판다", note: "다음 거래일 예측이 이보다 낮을 때", value: "−0.30% 미만", tone: "down" },
+  { label: "그대로 둔다", note: "보유 중이면 계속 보유, 현금이면 계속 현금", value: "그 사이" }
+];
+
+/** What the rule said for the last trading day of the record, or null before the first one. */
+export function today(t) {
+  const r = t?.position?.log?.[0];
+  if (!r) return null;
+  const [value, tone] = ACTIONS[r.action];
+  return { label: "가장 최근 판단", note: `${day(r.day)} · ${r.forecast === null ? "저장된 예측이 없음" : `예측 ${signed(r.forecast)}`}`, value, tone };
+}
+
 /** Rows of the virtual trading record. The daily job decided every action; only words are added here. */
 export function trading(t) {
   const { position: p, signals: s, money: m, min_scored: min } = t;

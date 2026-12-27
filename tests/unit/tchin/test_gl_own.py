@@ -183,3 +183,12 @@ def test_real_run_needs_the_planted_test_of_the_same_rules(tmp_path, monkeypatch
     assert not run3.allowed()
     f.write_text(json.dumps({"verdict": {"passes": True}, "config_sha256": run3.mf.sha256_lf(run3.CONFIG)}), encoding="utf-8")
     assert run3.allowed()
+
+
+def test_a_failed_planted_test_needs_the_users_decision(tmp_path, monkeypatch):
+    monkeypatch.setattr(run3, "OUT", tmp_path)
+    assert not run3.allowed("go on")  # the planted test must have been run
+    f = tmp_path / "synthetic.json"
+    f.write_text(json.dumps({"verdict": {"passes": False}, "config_sha256": run3.mf.sha256_lf(run3.CONFIG)}), encoding="utf-8")
+    assert not run3.allowed()
+    assert run3.allowed("go on")

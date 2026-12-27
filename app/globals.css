@@ -13,6 +13,12 @@
   --shadow: 0 10px 30px rgba(28, 40, 51, 0.08);
 }
 
+/* Set by app/theme.js in the main app only; its colors are in app/ui.module.css. */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1513;
+}
+
 * {
   box-sizing: border-box;
 }
