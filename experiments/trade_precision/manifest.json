@@ -1,0 +1,128 @@
+{
+  "base": {
+    "hold_krw": 48680456.680151194,
+    "share_down": 0.47345971563981043,
+    "share_up": 0.4890995260663507
+  },
+  "code_sha256": "74870167cb33674fd6da6c994a84e61d887b834ad3c7d9c9af343d7ba746d563",
+  "config_sha256": "b749fd9ac0092903bb0bd345a69163aef8c67a00d9eaa0773c45a576edae6604",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "first": "2007-10-05",
+  "git_changed": [
+    "?? experiments/trade_precision/",
+    "?? src/tchin/hr/trade_precision.py",
+    "?? tests/unit/tchin/test_trade_precision.py"
+  ],
+  "git_commit": "28f33d0139e495e1ac4d674400f2695472833dcb",
+  "git_dirty": true,
+  "last": "2024-12-18",
+  "models": {
+    "ARIMAX": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "arimax"
+    ],
+    "Elastic Net": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "elastic_net"
+    ],
+    "GARCH-t": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "garch_t"
+    ],
+    "HR-CHIN (R0+H1+H3)": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "R0+H1+H3"
+    ],
+    "HR-CHIN 50 stocks (P0-B)": [
+      "experiments/hr_chin_panel/artifacts/scores.parquet",
+      "P0-B"
+    ],
+    "LightGBM": [
+      "experiments/p0_b1_20261223T041512/predictions.parquet",
+      "lgbm"
+    ],
+    "R0 (RA-TCHIN linear, 22 groups)": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "R0"
+    ],
+    "RA-TCHIN 13 groups": [
+      "experiments/ra_tchin_g13/predictions.parquet",
+      "R1-sparse"
+    ],
+    "RA-TCHIN 22 groups": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "R1-sparse"
+    ],
+    "RB-HR-CHIN (E5)": [
+      "experiments/rb_hr_chin/artifacts/predictions.parquet",
+      "E5"
+    ],
+    "RB-HR-CHIN hierarchy": [
+      "experiments/rb_hr_chin/artifacts/predictions.parquet",
+      "E7-1-hier"
+    ],
+    "STDF-Net (L0)": [
+      "experiments/stdf_net/artifacts/predictions.parquet",
+      "L0"
+    ],
+    "T-CHIN Hybrid P3": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "tchin_hybrid_p3"
+    ],
+    "T-CHIN P1": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "tchin_p1"
+    ],
+    "T-CHIN P2": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "tchin_p2"
+    ],
+    "T-CHIN P3": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "tchin_p3"
+    ],
+    "TCN": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "tcn"
+    ],
+    "TimeXer": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "timexer"
+    ],
+    "XGBoost": [
+      "experiments/p0_b1_20261223T041512/predictions.parquet",
+      "xgb"
+    ],
+    "iTransformer": [
+      "experiments/hr_chin_real/artifacts/predictions_long.parquet",
+      "itransformer"
+    ]
+  },
+  "p_start": "2024-12-19",
+  "scope": "development windows only; descriptive",
+  "seed": 0,
+  "shifts": 2000,
+  "written_at": "2026-12-27T01:18:35+00:00"
+}
