@@ -22,7 +22,7 @@ from src.tchin.model.heads import StudentT
 from src.tchin.model.interactions import TCHIN, CoreConfig
 from src.tchin.model.temporal_basis import GroupLayout, TemporalBasis
 from src.tchin.models.baselines.base import fit_residual_t
-from src.tchin.train.losses import Penalty, data_loss, masked_horizon_means, student_t_nll, total_penalty
+from src.tchin.train.losses import Penalty, data_loss, masked_horizon_means, student_t_nll, total_penalty, weighted_mse
 
 NU_START_MAX = 30.0  # start value only; nu_h is learned
 N_REFERENCE = 512  # evenly spaced fitting rows: the fold reference that centers the gate (SPEC-§2.3-02)
@@ -181,10 +181,12 @@ def fit_tchin(X: np.ndarray, missing: np.ndarray, basis_rows: np.ndarray, Y: np.
 
 
 def optimize(out, rows: Tensor, yt: Tensor, val: tuple[Tensor, Tensor] | None, tc: TrainConfig, lam: Penalty,
-             rng: torch.Generator, steps: list[int] | None = None):
+             rng: torch.Generator, steps: list[int] | None = None,
+             row_weight: tuple[Tensor, Tensor | None] | None = None):
     """AdamW on batches of ``rows`` (indices understood by ``out.inputs``) with labels ``yt``. With ``val`` =
     (rows, labels) each horizon stops on its own NLL; without it horizon h takes the parameters after ``steps[h]``
-    steps. ``out`` is filled in and returned."""
+    steps. ``out`` is filled in and returned. ``row_weight`` = weights [n, H] of the fitting and the search labels, for the
+    objective "mse", which also stops on that weighted error."""
     model, basis, device, n_h = out.model, out.basis, yt.device, yt.shape[1]
     decay = [p for n, p in model.named_parameters() if not n.startswith(("bias", "raw_df"))]
     plain = [p for n, p in model.named_parameters() if n.startswith(("bias", "raw_df"))]
@@ -203,8 +205,12 @@ def optimize(out, rows: Tensor, yt: Tensor, val: tuple[Tensor, Tensor] | None, t
         if val is not None:
             with torch.no_grad():  # pure NLL, no penalty
                 ok = torch.isfinite(val[1])
-                nll = student_t_nll(torch.where(ok, val[1], torch.zeros_like(val[1])), _forecast(out, val[0]))
-                score = masked_horizon_means(nll, ok).tolist()
+                d = _forecast(out, val[0])
+                if tc.objective == "mse":
+                    score = weighted_mse(val[1], d.loc, torch.ones_like(val[1]) if row_weight is None else row_weight[1]).tolist()
+                else:
+                    nll = student_t_nll(torch.where(ok, val[1], torch.zeros_like(val[1])), d)
+                    score = masked_horizon_means(nll, ok).tolist()
             out.val_curve.append(score)
             for h in range(n_h):
                 if bad[h] >= tc.patience:
@@ -227,7 +233,8 @@ def optimize(out, rows: Tensor, yt: Tensor, val: tuple[Tensor, Tensor] | None, t
         pick = order[at : at + tc.batch_size].to(device)
         at += tc.batch_size
         opt.zero_grad(set_to_none=True)
-        loss = data_loss(yt[pick], _forecast(out, rows[pick]), weights, tc.objective, tc.point_weight)
+        loss = data_loss(yt[pick], _forecast(out, rows[pick]), weights, tc.objective, tc.point_weight,
+                         None if row_weight is None else row_weight[0][pick])
         (loss + total_penalty(model, basis, lam)).backward()
         opt.step()
         step += 1

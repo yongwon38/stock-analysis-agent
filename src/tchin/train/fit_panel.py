@@ -173,12 +173,16 @@ def _sub_layout(layout: GroupLayout, part: slice) -> GroupLayout:
 
 def fit_panel(s: PanelStore, X_day: np.ndarray, missing_day: np.ndarray, layout: GroupLayout, fit_mask: np.ndarray,
               val_mask: np.ndarray | None, basis_end: int, end: int, params: dict, device: torch.device,
-              steps: list[int] | None = None) -> PanelFit:
+              steps: list[int] | None = None, common: bool = False, exclude: tuple[str, ...] = ()) -> PanelFit:
     """``layout`` covers the own columns followed by the market columns ``X_day`` [D, d] (already standardized).
 
     ``fit_mask`` / ``val_mask`` [D, H]: days whose label may be fitted / scored. Days before ``basis_end`` fit
     every statistic; rows up to ``end`` are kept for the target and, in a refit (no ``val_mask``), from
     ``basis_end`` on also for members and holdouts, to be forecast.
+
+    ``common`` (src/tchin/gl): one label mean and std for all stocks, each day weight one, and early stopping on the
+    search labels of all members instead of the target's. The stocks in ``exclude`` give no training row, no statistic and
+    no search label.
     """
     params = dict(params)
     n_stocks = int(params.pop("panel_n"))
@@ -193,11 +197,14 @@ def fit_panel(s: PanelStore, X_day: np.ndarray, missing_day: np.ndarray, layout:
     in_time = s.day < end
     past = s.day < basis_end
     member = s.rank_train <= (n_stocks if n_stocks > 1 else 0)
+    if exclude:
+        member &= ~np.isin(s.stock, [s.symbols.index(q) for q in exclude])
     is_target = s.stock == s.target
     full = np.arange(len(s.day)) - s.start[s.stock] >= tc.lookback - 1
     train_rows = member & past
+    searched = member & ~past if common and val_mask is not None else np.zeros(len(s.day), bool)
     ahead = (val_mask is None) & in_time & ~past & (member | (s.holdout[s.stock] & (s.rank <= MAX_RANK)))
-    kept = np.flatnonzero(full & in_time & (train_rows | is_target | ahead))
+    kept = np.flatnonzero(full & in_time & (train_rows | is_target | ahead | searched))
     used = np.unique(s.stock[kept])
 
     # own columns: statistics from the pooled training rows only
@@ -231,7 +238,9 @@ def fit_panel(s: PanelStore, X_day: np.ndarray, missing_day: np.ndarray, layout:
     y_fit = np.where(fit_mask[s.day] & full[:, None], s.y, np.nan)
     pool = member & np.isfinite(y_fit).any(axis=1)
     mean, std = _label_stats(s, y_fit, pool)
-    if n_stocks == 1:  # the pool is the target itself
+    if common:
+        mean[:], std[:] = np.nanmean(y_fit[pool], axis=0), np.nanstd(y_fit[pool], axis=0)
+    elif n_stocks == 1:  # the pool is the target itself
         mean[s.target], std[s.target] = np.nanmean(y_fit[pool], axis=0), np.nanstd(y_fit[pool], axis=0)
 
     def side(y: np.ndarray, use: np.ndarray):
@@ -258,5 +267,13 @@ def fit_panel(s: PanelStore, X_day: np.ndarray, missing_day: np.ndarray, layout:
     val = None
     if val_mask is not None:
         y_val = np.where(val_mask[s.day], s.y, np.nan)
-        val = side(y_val, is_target & np.isfinite(y_val).any(axis=1))
-    return optimize(out, at, yt, val, tc, lam, rng, steps)
+        val = side(y_val, (member if common else is_target) & np.isfinite(y_val).any(axis=1))
+    weight = None
+    if common:
+        def per_day(at: Tensor, labels: Tensor) -> Tensor:
+            """1 / labelled stocks of the day, per horizon."""
+            d, ok = out.day[at], torch.isfinite(labels).to(labels.dtype)
+            return 1 / torch.zeros((len(z_day), ok.shape[1]), device=device).index_add(0, d, ok)[d].clamp(min=1)
+
+        weight = (per_day(at, yt), None if val is None else per_day(*val))
+    return optimize(out, at, yt, val, tc, lam, rng, steps, weight)

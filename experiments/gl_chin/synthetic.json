@@ -1,0 +1,707 @@
+{
+  "code_sha256": {
+    "src/tchin/gl/data.py": "ae2cbcb7d40ae5cf7f4313448c7bf7d277ef14587cf21de4504ede94641a1655",
+    "src/tchin/gl/run.py": "d82f85af390d8ad7f29cf08822bfc5bcd49b06a7c93f05838a176beed75b6305",
+    "src/tchin/train/fit.py": "b5b8002916a15af0497c8f4fed05c63319f4a6b529af44cf3fa4829bf8e81ab1",
+    "src/tchin/train/fit_panel.py": "a12116f0031c6cd7969a35c986e012819149e7f833a64ba118ebecb69daf14c1",
+    "src/tchin/train/losses.py": "122561a5dd84e06c4da898972922fdd15cc0c5eb7dd401359d09562f39aedfcb"
+  },
+  "config": {
+    "after": "Pass -> write the rules of the sector and Bayesian local layers. Fail at either stage -> stop; no setting is changed to make it pass.\n",
+    "chin": {
+      "batch_size": 128,
+      "lambda_2": 0.1,
+      "lambda_g": 0.1,
+      "lambda_h": 0.1,
+      "lambda_l": 0.1,
+      "lr": 3e-05,
+      "max_steps": 4000,
+      "objective": "mse",
+      "patience": 20,
+      "q": 8,
+      "rank": 8,
+      "val_every": 200,
+      "weight_decay": 0.01
+    },
+    "clean": "data/clean/panel_v2",
+    "exclude": [
+      "005930"
+    ],
+    "inputs": {
+      "lookback": 60,
+      "market": "series of configs/ra_tchin_g22.yaml without the two Samsung series (24)",
+      "own": "all columns of the stock itself (returns, volume, range, 20-day volatility, return over KOSPI, masks and ages)",
+      "peer_columns": [
+        "ret",
+        "dvol",
+        "rv20"
+      ],
+      "peers": {
+        "count": 10,
+        "days": 250,
+        "min_days": 200
+      },
+      "tabular_windows": [
+        1,
+        5,
+        20,
+        60
+      ]
+    },
+    "judgement": {
+      "both_halves": "higher than ridge in the first 8 and in the last 9 windows",
+      "no_signal_day": "a day whose forecasts are all equal counts as rank correlation 0",
+      "over_others": "higher mean rank correlation than lgbm and chin_main",
+      "over_ridge": "95% date-block bootstrap interval (20 days) of the difference in daily rank correlation above zero"
+    },
+    "loss": "squared error, mean over the stocks of a day first, then over days",
+    "models": {
+      "chin": {
+        "pairs": true
+      },
+      "chin_main": {
+        "pairs": false
+      },
+      "lgbm": {
+        "colsample_bytree": 0.8,
+        "learning_rate": 0.05,
+        "min_child_samples": 500,
+        "n_estimators": 200,
+        "num_leaves": 31,
+        "reg_lambda": 1.0,
+        "subsample": 0.8,
+        "subsample_freq": 1
+      },
+      "ridge": {
+        "alphas": [
+          0.003,
+          0.01,
+          0.03,
+          0.1,
+          0.3,
+          1.0,
+          3.0,
+          10.0,
+          30.0,
+          100.0
+        ]
+      }
+    },
+    "money": {
+      "costs_per_side": [
+        0.0,
+        0.0015,
+        0.003
+      ],
+      "judged_cost": 0.0015,
+      "needs": [
+        "interval of the log return over all members above zero",
+        "final value above 10",
+        0,
+        "000 KRW"
+      ],
+      "picks": 10,
+      "rule": "tranche"
+    },
+    "panel": "panel_v2",
+    "panel_config": "configs/hr_chin.yaml",
+    "portfolio": {
+      "min_priced_share": 0.9
+    },
+    "raw": "data/raw/panel_v2",
+    "seed": 0,
+    "snapshot": "s0_v4",
+    "stopping": "loss on the search year of all members; then refit up to the test window with that number of steps",
+    "synthetic": {
+      "draws": [
+        1
+      ],
+      "gate_pair_recovery": 0.5,
+      "gate_quiet": 0.0005,
+      "noise": "20-day sums of daily noise, 20% of it from 5 common factors, so labels overlap and stocks move together",
+      "recovery": "1 - sum((s - f)^2) / sum(s^2), s = planted part, f = forecast, pooled over the windows",
+      "rho": 0.01,
+      "signals": [
+        "main",
+        "pair",
+        "none"
+      ],
+      "windows": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "targets": {
+      "own": {
+        "clip": 5.0,
+        "horizons": [
+          1,
+          5,
+          20,
+          60,
+          120
+        ],
+        "vol_days": 60,
+        "vol_floor": 0.005
+      },
+      "relative": {
+        "clip": 3.0,
+        "hold": 20,
+        "purge": 21
+      }
+    },
+    "tax": "not included (user instruction 2026-12-23)",
+    "universe": {
+      "min_history": 120,
+      "size": 100
+    },
+    "window": {
+      "first_test": 1909,
+      "search": 250,
+      "step": 250
+    }
+  },
+  "config_sha256": "42bd99de2036568487a1237ff6a98aef6f624741a3035cc9535bc0d7fd14b7d0",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    " M src/tchin/train/fit.py",
+    " M src/tchin/train/fit_panel.py",
+    " M src/tchin/train/losses.py",
+    "?? configs/gl_chin.yaml",
+    "?? docs/research/s0/gl_chin_stocks.csv",
+    "?? experiments/gl_chin/",
+    "?? src/tchin/gl/",
+    "?? tests/unit/tchin/test_gl.py"
+  ],
+  "git_commit": "6280490b94f2664e44eed9b496b7e48032dff3c2",
+  "git_dirty": true,
+  "logs": {
+    "1/main/0": {
+      "chin": {
+        "best_step": [
+          1800
+        ],
+        "gain": [
+          0.0028301185877365187
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          1400
+        ],
+        "gain": [
+          0.0028650818815102452
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 48.46636680001393,
+      "chin_seconds": 82.91280290001305,
+      "lgbm_seconds": 3.310509600036312,
+      "ridge": [
+        0.3
+      ],
+      "ridge_seconds": 2.2562931000138633
+    },
+    "1/main/12": {
+      "chin": {
+        "best_step": [
+          3400
+        ],
+        "gain": [
+          0.0026162514389829195
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          3400
+        ],
+        "gain": [
+          0.00290152009651079
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 106.44202190003125,
+      "chin_seconds": 134.13913299998967,
+      "lgbm_seconds": 6.362995600036811,
+      "ridge": [
+        0.03
+      ],
+      "ridge_seconds": 5.126938300032634
+    },
+    "1/main/16": {
+      "chin": {
+        "best_step": [
+          4000
+        ],
+        "gain": [
+          0.0057756422335554225
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          4000
+        ],
+        "gain": [
+          0.006030454795661888
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 118.91602310002781,
+      "chin_seconds": 149.3074374999851,
+      "lgbm_seconds": 7.286032200034242,
+      "ridge": [
+        0.3
+      ],
+      "ridge_seconds": 6.407988200022373
+    },
+    "1/main/4": {
+      "chin": {
+        "best_step": [
+          3200
+        ],
+        "gain": [
+          0.010037227774914115
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          2600
+        ],
+        "gain": [
+          0.01002636215480368
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 95.2366862000199,
+      "chin_seconds": 120.32507789996453,
+      "lgbm_seconds": 4.515840400010347,
+      "ridge": [
+        0.03
+      ],
+      "ridge_seconds": 3.14848690002691
+    },
+    "1/main/8": {
+      "chin": {
+        "best_step": [
+          4000
+        ],
+        "gain": [
+          0.009198103021032078
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          4000
+        ],
+        "gain": [
+          0.009329692647450427
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 272.56411149998894,
+      "chin_seconds": 164.2880805999739,
+      "lgbm_seconds": 5.309600199980196,
+      "ridge": [
+        0.3
+      ],
+      "ridge_seconds": 4.204628999985289
+    },
+    "1/none/0": {
+      "chin": {
+        "best_step": [
+          0
+        ],
+        "gain": [
+          0.0
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          true
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          0
+        ],
+        "gain": [
+          0.0
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          true
+        ]
+      },
+      "chin_main_seconds": 54.74908999999752,
+      "chin_seconds": 72.55253829999128,
+      "lgbm_seconds": 3.27444700000342,
+      "ridge": [
+        100.0
+      ],
+      "ridge_seconds": 2.107469599985052
+    },
+    "1/none/12": {
+      "chin": {
+        "best_step": [
+          1000
+        ],
+        "gain": [
+          0.0006718502347203836
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          2400
+        ],
+        "gain": [
+          0.0008076207114063871
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 92.21893820003606,
+      "chin_seconds": 103.62706410000101,
+      "lgbm_seconds": 5.9151863000006415,
+      "ridge": [
+        3.0
+      ],
+      "ridge_seconds": 5.400425100000575
+    },
+    "1/none/16": {
+      "chin": {
+        "best_step": [
+          1600
+        ],
+        "gain": [
+          0.0005415188675855775
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          4000
+        ],
+        "gain": [
+          0.0005581204948289509
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 128.86798529996304,
+      "chin_seconds": 132.46510229998967,
+      "lgbm_seconds": 6.803981099976227,
+      "ridge": [
+        30.0
+      ],
+      "ridge_seconds": 6.092325199977495
+    },
+    "1/none/4": {
+      "chin": {
+        "best_step": [
+          1400
+        ],
+        "gain": [
+          0.0013087367126279892
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          2600
+        ],
+        "gain": [
+          0.0016483251522239062
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 79.32766760000959,
+      "chin_seconds": 93.01064880000195,
+      "lgbm_seconds": 4.136194699967746,
+      "ridge": [
+        0.03
+      ],
+      "ridge_seconds": 3.065066199982539
+    },
+    "1/none/8": {
+      "chin": {
+        "best_step": [
+          4000
+        ],
+        "gain": [
+          0.002002077905213784
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          4000
+        ],
+        "gain": [
+          0.0020715072845755023
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 127.80494729999918,
+      "chin_seconds": 163.34022529999493,
+      "lgbm_seconds": 4.953975600015838,
+      "ridge": [
+        1.0
+      ],
+      "ridge_seconds": 3.9553441000171006
+    },
+    "1/pair/0": {
+      "chin": {
+        "best_step": [
+          0
+        ],
+        "gain": [
+          0.0
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          true
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          0
+        ],
+        "gain": [
+          0.0
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          true
+        ]
+      },
+      "chin_main_seconds": 58.77439699997194,
+      "chin_seconds": 76.88420369999949,
+      "lgbm_seconds": 3.242732100014109,
+      "ridge": [
+        100.0
+      ],
+      "ridge_seconds": 2.057329400035087
+    },
+    "1/pair/12": {
+      "chin": {
+        "best_step": [
+          1000
+        ],
+        "gain": [
+          0.0006584899192466631
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          3400
+        ],
+        "gain": [
+          0.0008286057861248697
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 118.33003409998491,
+      "chin_seconds": 118.91712649998954,
+      "lgbm_seconds": 6.041529999987688,
+      "ridge": [
+        3.0
+      ],
+      "ridge_seconds": 5.130156999977771
+    },
+    "1/pair/16": {
+      "chin": {
+        "best_step": [
+          4000
+        ],
+        "gain": [
+          0.00102316007640324
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          4000
+        ],
+        "gain": [
+          0.0012972794337712257
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 148.10002920002444,
+      "chin_seconds": 180.23080409999238,
+      "lgbm_seconds": 7.288713799964171,
+      "ridge": [
+        3.0
+      ],
+      "ridge_seconds": 6.36608210002305
+    },
+    "1/pair/4": {
+      "chin": {
+        "best_step": [
+          1400
+        ],
+        "gain": [
+          0.0010008041331459605
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          1400
+        ],
+        "gain": [
+          0.0010622917801050846
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 107.0340400999994,
+      "chin_seconds": 133.08324720000383,
+      "lgbm_seconds": 4.307877600018401,
+      "ridge": [
+        0.1
+      ],
+      "ridge_seconds": 2.966677999997046
+    },
+    "1/pair/8": {
+      "chin": {
+        "best_step": [
+          4000
+        ],
+        "gain": [
+          0.0016607326014356216
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main": {
+        "best_step": [
+          4000
+        ],
+        "gain": [
+          0.0016040992145849309
+        ],
+        "steps_run": 4000,
+        "stopped": [
+          false
+        ]
+      },
+      "chin_main_seconds": 115.20695859997068,
+      "chin_seconds": 154.52430330001516,
+      "lgbm_seconds": 5.1777420999715105,
+      "ridge": [
+        1.0
+      ],
+      "ridge_seconds": 3.9703702999977395
+    }
+  },
+  "scope": "development windows only; the locked period P is not used",
+  "verdict": {
+    "pair_recovery": false,
+    "passes": false,
+    "quiet": false
+  },
+  "written_at": "2026-12-27T04:14:54+00:00"
+}

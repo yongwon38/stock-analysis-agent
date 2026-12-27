@@ -17,7 +17,7 @@ from src.tchin.model.heads import StudentT
 from src.tchin.model.interactions import TCHIN
 from src.tchin.model.temporal_basis import TemporalBasis
 
-OBJECTIVES = ("nll", "nll_mse", "nll_huber")  # the last two are the point-loss controls of SPEC-§3.2-11
+OBJECTIVES = ("nll", "nll_mse", "nll_huber", "mse")  # mse: location only (src/tchin/gl); the two before it are the point-loss controls of SPEC-§3.2-11
 
 
 @dataclass(frozen=True)
@@ -43,9 +43,20 @@ def masked_horizon_means(loss: Tensor, valid: Tensor) -> Tensor:
     return torch.where(valid, loss, torch.zeros_like(loss)).sum(0) / valid.sum(0).clamp(min=1)
 
 
-def data_loss(y: Tensor, dist: StudentT, weights: Tensor, objective: str = "nll", point_weight: float = 1.0) -> Tensor:
+def weighted_mse(y: Tensor, loc: Tensor, row_weight: Tensor) -> Tensor:
+    """Per horizon sum(w (y - loc)^2) / sum(w) over the finite labels; w = 1 / stocks of the day gives each day weight one."""
+    valid = torch.isfinite(y)
+    w = torch.where(valid, row_weight, torch.zeros_like(row_weight))
+    se = (torch.where(valid, y, torch.zeros_like(y)) - loc).square()
+    return (w * se).sum(0) / w.sum(0).clamp(min=1e-12)
+
+
+def data_loss(y: Tensor, dist: StudentT, weights: Tensor, objective: str = "nll", point_weight: float = 1.0,
+              row_weight: Tensor | None = None) -> Tensor:
     if objective not in OBJECTIVES:
         raise ValueError(f"objective must be one of {OBJECTIVES}")
+    if objective == "mse":
+        return (weights * weighted_mse(y, dist.loc, torch.ones_like(y) if row_weight is None else row_weight)).sum()
     valid = torch.isfinite(y)
     y0 = torch.where(valid, y, torch.zeros_like(y))
     loss = student_t_nll(y0, dist)
