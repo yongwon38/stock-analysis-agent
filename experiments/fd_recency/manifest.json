@@ -1,0 +1,5427 @@
+{
+  "code_sha256": {
+    "src/tchin/gl/data.py": "ae2cbcb7d40ae5cf7f4313448c7bf7d277ef14587cf21de4504ede94641a1655",
+    "src/tchin/gl/fd.py": "128687bcf384f53fc8d3ba8927b5c2a3f64bd4dbd4e270055e0a53f445483c90",
+    "src/tchin/gl/own.py": "157b059d5c1fead79eb685726b0b9df02c4b29417285bd580eada2fac7e8edae",
+    "src/tchin/gl/run_ds.py": "24f0a1eaf510a85962d80ec77371ba9219659e0d53ccbf3abae85f741fec630f",
+    "src/tchin/gl/run_fd.py": "6a713e307bab974dcb771126d588209de0ed5986bd0fff27986d491c37503119",
+    "src/tchin/gl/sense.py": "e4ee5deeed2c2ac862c9c3fa7197be2a239120324d717ad5a64a1d318425a952"
+  },
+  "columns": [
+    "ret1",
+    "ret5",
+    "ret20",
+    "ret60",
+    "ret120",
+    "gap",
+    "high",
+    "low",
+    "volume",
+    "volume60",
+    "vol5",
+    "vol20",
+    "vol60",
+    "trend20",
+    "trend60",
+    "down20",
+    "down60",
+    "fall60",
+    "usd_krw_move1",
+    "usd_krw_move5",
+    "usd_krw_move20",
+    "usd_krw_move60",
+    "usd_krw_corr20_lag0",
+    "usd_krw_corr20_lag1",
+    "usd_krw_corr60_lag0",
+    "usd_krw_beta60_lag0",
+    "usd_krw_corr60_lag1",
+    "usd_krw_beta60_lag1",
+    "usd_krw_corr120_lag0",
+    "usd_krw_corr120_lag1",
+    "usd_krw_corr120_lag3",
+    "usd_krw_corr120_lag5",
+    "usd_krw_corr60_lag0_x_move1",
+    "usd_krw_corr60_lag0_x_move5",
+    "usd_krw_corr60_lag0_x_move20",
+    "usd_krw_corr60_lag1_x_move1",
+    "usd_krw_corr60_lag1_x_move5",
+    "usd_krw_corr60_lag1_x_move20",
+    "usd_krw_corr120_lag0_x_move1",
+    "usd_krw_corr120_lag0_x_move5",
+    "usd_krw_corr120_lag0_x_move20",
+    "usd_krw_corr120_lag1_x_move1",
+    "usd_krw_corr120_lag1_x_move5",
+    "usd_krw_corr120_lag1_x_move20",
+    "usd_krw_corr60_lag0_x_vol20",
+    "usd_krw_corr60_lag1_x_vol20",
+    "dxy_move1",
+    "dxy_move5",
+    "dxy_move20",
+    "dxy_move60",
+    "dxy_corr20_lag0",
+    "dxy_corr20_lag1",
+    "dxy_corr60_lag0",
+    "dxy_beta60_lag0",
+    "dxy_corr60_lag1",
+    "dxy_beta60_lag1",
+    "dxy_corr120_lag0",
+    "dxy_corr120_lag1",
+    "dxy_corr120_lag3",
+    "dxy_corr120_lag5",
+    "dxy_corr60_lag0_x_move1",
+    "dxy_corr60_lag0_x_move5",
+    "dxy_corr60_lag0_x_move20",
+    "dxy_corr60_lag1_x_move1",
+    "dxy_corr60_lag1_x_move5",
+    "dxy_corr60_lag1_x_move20",
+    "dxy_corr120_lag0_x_move1",
+    "dxy_corr120_lag0_x_move5",
+    "dxy_corr120_lag0_x_move20",
+    "dxy_corr120_lag1_x_move1",
+    "dxy_corr120_lag1_x_move5",
+    "dxy_corr120_lag1_x_move20",
+    "dxy_corr60_lag0_x_vol20",
+    "dxy_corr60_lag1_x_vol20",
+    "jpy_krw_move1",
+    "jpy_krw_move5",
+    "jpy_krw_move20",
+    "jpy_krw_move60",
+    "jpy_krw_corr20_lag0",
+    "jpy_krw_corr20_lag1",
+    "jpy_krw_corr60_lag0",
+    "jpy_krw_beta60_lag0",
+    "jpy_krw_corr60_lag1",
+    "jpy_krw_beta60_lag1",
+    "jpy_krw_corr120_lag0",
+    "jpy_krw_corr120_lag1",
+    "jpy_krw_corr120_lag3",
+    "jpy_krw_corr120_lag5",
+    "jpy_krw_corr60_lag0_x_move1",
+    "jpy_krw_corr60_lag0_x_move5",
+    "jpy_krw_corr60_lag0_x_move20",
+    "jpy_krw_corr60_lag1_x_move1",
+    "jpy_krw_corr60_lag1_x_move5",
+    "jpy_krw_corr60_lag1_x_move20",
+    "jpy_krw_corr120_lag0_x_move1",
+    "jpy_krw_corr120_lag0_x_move5",
+    "jpy_krw_corr120_lag0_x_move20",
+    "jpy_krw_corr120_lag1_x_move1",
+    "jpy_krw_corr120_lag1_x_move5",
+    "jpy_krw_corr120_lag1_x_move20",
+    "jpy_krw_corr60_lag0_x_vol20",
+    "jpy_krw_corr60_lag1_x_vol20",
+    "ust_10y_move1",
+    "ust_10y_move5",
+    "ust_10y_move20",
+    "ust_10y_move60",
+    "ust_10y_corr20_lag0",
+    "ust_10y_corr20_lag1",
+    "ust_10y_corr60_lag0",
+    "ust_10y_beta60_lag0",
+    "ust_10y_corr60_lag1",
+    "ust_10y_beta60_lag1",
+    "ust_10y_corr120_lag0",
+    "ust_10y_corr120_lag1",
+    "ust_10y_corr120_lag3",
+    "ust_10y_corr120_lag5",
+    "ust_10y_corr60_lag0_x_move1",
+    "ust_10y_corr60_lag0_x_move5",
+    "ust_10y_corr60_lag0_x_move20",
+    "ust_10y_corr60_lag1_x_move1",
+    "ust_10y_corr60_lag1_x_move5",
+    "ust_10y_corr60_lag1_x_move20",
+    "ust_10y_corr120_lag0_x_move1",
+    "ust_10y_corr120_lag0_x_move5",
+    "ust_10y_corr120_lag0_x_move20",
+    "ust_10y_corr120_lag1_x_move1",
+    "ust_10y_corr120_lag1_x_move5",
+    "ust_10y_corr120_lag1_x_move20",
+    "ust_10y_corr60_lag0_x_vol20",
+    "ust_10y_corr60_lag1_x_vol20",
+    "ust_2y10y_move1",
+    "ust_2y10y_move5",
+    "ust_2y10y_move20",
+    "ust_2y10y_move60",
+    "ust_2y10y_corr20_lag0",
+    "ust_2y10y_corr20_lag1",
+    "ust_2y10y_corr60_lag0",
+    "ust_2y10y_beta60_lag0",
+    "ust_2y10y_corr60_lag1",
+    "ust_2y10y_beta60_lag1",
+    "ust_2y10y_corr120_lag0",
+    "ust_2y10y_corr120_lag1",
+    "ust_2y10y_corr120_lag3",
+    "ust_2y10y_corr120_lag5",
+    "ust_2y10y_corr60_lag0_x_move1",
+    "ust_2y10y_corr60_lag0_x_move5",
+    "ust_2y10y_corr60_lag0_x_move20",
+    "ust_2y10y_corr60_lag1_x_move1",
+    "ust_2y10y_corr60_lag1_x_move5",
+    "ust_2y10y_corr60_lag1_x_move20",
+    "ust_2y10y_corr120_lag0_x_move1",
+    "ust_2y10y_corr120_lag0_x_move5",
+    "ust_2y10y_corr120_lag0_x_move20",
+    "ust_2y10y_corr120_lag1_x_move1",
+    "ust_2y10y_corr120_lag1_x_move5",
+    "ust_2y10y_corr120_lag1_x_move20",
+    "ust_2y10y_corr60_lag0_x_vol20",
+    "ust_2y10y_corr60_lag1_x_vol20",
+    "vix_move1",
+    "vix_move5",
+    "vix_move20",
+    "vix_move60",
+    "vix_corr20_lag0",
+    "vix_corr20_lag1",
+    "vix_corr60_lag0",
+    "vix_beta60_lag0",
+    "vix_corr60_lag1",
+    "vix_beta60_lag1",
+    "vix_corr120_lag0",
+    "vix_corr120_lag1",
+    "vix_corr120_lag3",
+    "vix_corr120_lag5",
+    "vix_corr60_lag0_x_move1",
+    "vix_corr60_lag0_x_move5",
+    "vix_corr60_lag0_x_move20",
+    "vix_corr60_lag1_x_move1",
+    "vix_corr60_lag1_x_move5",
+    "vix_corr60_lag1_x_move20",
+    "vix_corr120_lag0_x_move1",
+    "vix_corr120_lag0_x_move5",
+    "vix_corr120_lag0_x_move20",
+    "vix_corr120_lag1_x_move1",
+    "vix_corr120_lag1_x_move5",
+    "vix_corr120_lag1_x_move20",
+    "vix_corr60_lag0_x_vol20",
+    "vix_corr60_lag1_x_vol20",
+    "wti_move1",
+    "wti_move5",
+    "wti_move20",
+    "wti_move60",
+    "wti_corr20_lag0",
+    "wti_corr20_lag1",
+    "wti_corr60_lag0",
+    "wti_beta60_lag0",
+    "wti_corr60_lag1",
+    "wti_beta60_lag1",
+    "wti_corr120_lag0",
+    "wti_corr120_lag1",
+    "wti_corr120_lag3",
+    "wti_corr120_lag5",
+    "wti_corr60_lag0_x_move1",
+    "wti_corr60_lag0_x_move5",
+    "wti_corr60_lag0_x_move20",
+    "wti_corr60_lag1_x_move1",
+    "wti_corr60_lag1_x_move5",
+    "wti_corr60_lag1_x_move20",
+    "wti_corr120_lag0_x_move1",
+    "wti_corr120_lag0_x_move5",
+    "wti_corr120_lag0_x_move20",
+    "wti_corr120_lag1_x_move1",
+    "wti_corr120_lag1_x_move5",
+    "wti_corr120_lag1_x_move20",
+    "wti_corr60_lag0_x_vol20",
+    "wti_corr60_lag1_x_vol20",
+    "gold_move1",
+    "gold_move5",
+    "gold_move20",
+    "gold_move60",
+    "gold_corr20_lag0",
+    "gold_corr20_lag1",
+    "gold_corr60_lag0",
+    "gold_beta60_lag0",
+    "gold_corr60_lag1",
+    "gold_beta60_lag1",
+    "gold_corr120_lag0",
+    "gold_corr120_lag1",
+    "gold_corr120_lag3",
+    "gold_corr120_lag5",
+    "gold_corr60_lag0_x_move1",
+    "gold_corr60_lag0_x_move5",
+    "gold_corr60_lag0_x_move20",
+    "gold_corr60_lag1_x_move1",
+    "gold_corr60_lag1_x_move5",
+    "gold_corr60_lag1_x_move20",
+    "gold_corr120_lag0_x_move1",
+    "gold_corr120_lag0_x_move5",
+    "gold_corr120_lag0_x_move20",
+    "gold_corr120_lag1_x_move1",
+    "gold_corr120_lag1_x_move5",
+    "gold_corr120_lag1_x_move20",
+    "gold_corr60_lag0_x_vol20",
+    "gold_corr60_lag1_x_vol20",
+    "copper_move1",
+    "copper_move5",
+    "copper_move20",
+    "copper_move60",
+    "copper_corr20_lag0",
+    "copper_corr20_lag1",
+    "copper_corr60_lag0",
+    "copper_beta60_lag0",
+    "copper_corr60_lag1",
+    "copper_beta60_lag1",
+    "copper_corr120_lag0",
+    "copper_corr120_lag1",
+    "copper_corr120_lag3",
+    "copper_corr120_lag5",
+    "copper_corr60_lag0_x_move1",
+    "copper_corr60_lag0_x_move5",
+    "copper_corr60_lag0_x_move20",
+    "copper_corr60_lag1_x_move1",
+    "copper_corr60_lag1_x_move5",
+    "copper_corr60_lag1_x_move20",
+    "copper_corr120_lag0_x_move1",
+    "copper_corr120_lag0_x_move5",
+    "copper_corr120_lag0_x_move20",
+    "copper_corr120_lag1_x_move1",
+    "copper_corr120_lag1_x_move5",
+    "copper_corr120_lag1_x_move20",
+    "copper_corr60_lag0_x_vol20",
+    "copper_corr60_lag1_x_vol20",
+    "vix_level_move1",
+    "vix_level_move5",
+    "vix_level_move20",
+    "vix_level_move60",
+    "kospi_move1",
+    "kospi_move5",
+    "kospi_move20",
+    "kospi_move60",
+    "kospi_corr20_lag0",
+    "kospi_corr20_lag1",
+    "kospi_corr60_lag0",
+    "kospi_beta60_lag0",
+    "kospi_corr60_lag1",
+    "kospi_beta60_lag1",
+    "kospi_corr120_lag0",
+    "kospi_corr120_lag1",
+    "kospi_corr120_lag3",
+    "kospi_corr120_lag5",
+    "kospi_corr60_lag0_x_move1",
+    "kospi_corr60_lag0_x_move5",
+    "kospi_corr60_lag0_x_move20",
+    "kospi_corr60_lag1_x_move1",
+    "kospi_corr60_lag1_x_move5",
+    "kospi_corr60_lag1_x_move20",
+    "kospi_corr120_lag0_x_move1",
+    "kospi_corr120_lag0_x_move5",
+    "kospi_corr120_lag0_x_move20",
+    "kospi_corr120_lag1_x_move1",
+    "kospi_corr120_lag1_x_move5",
+    "kospi_corr120_lag1_x_move20",
+    "kospi_corr60_lag0_x_vol20",
+    "kospi_corr60_lag1_x_vol20",
+    "sp500_move1",
+    "sp500_move5",
+    "sp500_move20",
+    "sp500_move60",
+    "sp500_corr20_lag0",
+    "sp500_corr20_lag1",
+    "sp500_corr60_lag0",
+    "sp500_beta60_lag0",
+    "sp500_corr60_lag1",
+    "sp500_beta60_lag1",
+    "sp500_corr120_lag0",
+    "sp500_corr120_lag1",
+    "sp500_corr120_lag3",
+    "sp500_corr120_lag5",
+    "sp500_corr60_lag0_x_move1",
+    "sp500_corr60_lag0_x_move5",
+    "sp500_corr60_lag0_x_move20",
+    "sp500_corr60_lag1_x_move1",
+    "sp500_corr60_lag1_x_move5",
+    "sp500_corr60_lag1_x_move20",
+    "sp500_corr120_lag0_x_move1",
+    "sp500_corr120_lag0_x_move5",
+    "sp500_corr120_lag0_x_move20",
+    "sp500_corr120_lag1_x_move1",
+    "sp500_corr120_lag1_x_move5",
+    "sp500_corr120_lag1_x_move20",
+    "sp500_corr60_lag0_x_vol20",
+    "sp500_corr60_lag1_x_vol20",
+    "sox_move1",
+    "sox_move5",
+    "sox_move20",
+    "sox_move60",
+    "sox_corr20_lag0",
+    "sox_corr20_lag1",
+    "sox_corr60_lag0",
+    "sox_beta60_lag0",
+    "sox_corr60_lag1",
+    "sox_beta60_lag1",
+    "sox_corr120_lag0",
+    "sox_corr120_lag1",
+    "sox_corr120_lag3",
+    "sox_corr120_lag5",
+    "sox_corr60_lag0_x_move1",
+    "sox_corr60_lag0_x_move5",
+    "sox_corr60_lag0_x_move20",
+    "sox_corr60_lag1_x_move1",
+    "sox_corr60_lag1_x_move5",
+    "sox_corr60_lag1_x_move20",
+    "sox_corr120_lag0_x_move1",
+    "sox_corr120_lag0_x_move5",
+    "sox_corr120_lag0_x_move20",
+    "sox_corr120_lag1_x_move1",
+    "sox_corr120_lag1_x_move5",
+    "sox_corr120_lag1_x_move20",
+    "sox_corr60_lag0_x_vol20",
+    "sox_corr60_lag1_x_vol20",
+    "vol20_x_usd_krw_move1",
+    "vol20_x_usd_krw_move5",
+    "vol20_x_usd_krw_move20",
+    "vol20_x_dxy_move1",
+    "vol20_x_dxy_move5",
+    "vol20_x_dxy_move20",
+    "vol20_x_jpy_krw_move1",
+    "vol20_x_jpy_krw_move5",
+    "vol20_x_jpy_krw_move20",
+    "vol20_x_ust_10y_move1",
+    "vol20_x_ust_10y_move5",
+    "vol20_x_ust_10y_move20",
+    "vol20_x_ust_2y10y_move1",
+    "vol20_x_ust_2y10y_move5",
+    "vol20_x_ust_2y10y_move20",
+    "vol20_x_vix_move1",
+    "vol20_x_vix_move5",
+    "vol20_x_vix_move20",
+    "vol20_x_wti_move1",
+    "vol20_x_wti_move5",
+    "vol20_x_wti_move20",
+    "vol20_x_gold_move1",
+    "vol20_x_gold_move5",
+    "vol20_x_gold_move20",
+    "vol20_x_copper_move1",
+    "vol20_x_copper_move5",
+    "vol20_x_copper_move20",
+    "vol20_x_kospi_move1",
+    "vol20_x_kospi_move5",
+    "vol20_x_kospi_move20",
+    "vol20_x_sp500_move1",
+    "vol20_x_sp500_move5",
+    "vol20_x_sp500_move20",
+    "vol20_x_sox_move1",
+    "vol20_x_sox_move5",
+    "vol20_x_sox_move20",
+    "ret20_x_usd_krw_move1",
+    "ret20_x_usd_krw_move5",
+    "ret20_x_usd_krw_move20",
+    "ret20_x_dxy_move1",
+    "ret20_x_dxy_move5",
+    "ret20_x_dxy_move20",
+    "ret20_x_jpy_krw_move1",
+    "ret20_x_jpy_krw_move5",
+    "ret20_x_jpy_krw_move20",
+    "ret20_x_ust_10y_move1",
+    "ret20_x_ust_10y_move5",
+    "ret20_x_ust_10y_move20",
+    "ret20_x_ust_2y10y_move1",
+    "ret20_x_ust_2y10y_move5",
+    "ret20_x_ust_2y10y_move20",
+    "ret20_x_vix_move1",
+    "ret20_x_vix_move5",
+    "ret20_x_vix_move20",
+    "ret20_x_wti_move1",
+    "ret20_x_wti_move5",
+    "ret20_x_wti_move20",
+    "ret20_x_gold_move1",
+    "ret20_x_gold_move5",
+    "ret20_x_gold_move20",
+    "ret20_x_copper_move1",
+    "ret20_x_copper_move5",
+    "ret20_x_copper_move20",
+    "ret20_x_kospi_move1",
+    "ret20_x_kospi_move5",
+    "ret20_x_kospi_move20",
+    "ret20_x_sp500_move1",
+    "ret20_x_sp500_move5",
+    "ret20_x_sp500_move20",
+    "ret20_x_sox_move1",
+    "ret20_x_sox_move5",
+    "ret20_x_sox_move20",
+    "foreign_net1",
+    "foreign_net5",
+    "foreign_net20",
+    "foreign_change5",
+    "inst_net1",
+    "inst_net5",
+    "inst_net20",
+    "inst_change5",
+    "foreign_net5_x_ret5",
+    "inst_net5_x_ret5",
+    "factor_dollar",
+    "factor_rate",
+    "factor_equity",
+    "factor_fear",
+    "factor_commodity",
+    "shock_dollar",
+    "shock_rate",
+    "shock_equity",
+    "shock_fear",
+    "shock_commodity",
+    "level_dollar",
+    "level_rate",
+    "level_equity",
+    "level_fear",
+    "level_commodity",
+    "level_x_shock_dollar",
+    "level_x_shock_rate",
+    "level_x_shock_equity",
+    "level_x_shock_fear",
+    "level_x_shock_commodity",
+    "gap1",
+    "gap5",
+    "gap20",
+    "gap1_no_kospi",
+    "gap5_no_kospi",
+    "gap20_no_kospi",
+    "both_net5_x_ret5"
+  ],
+  "compact_code_sha256": {
+    "compact.py": "fcfbbfa236ca324068aa482b19a873c1e8ff79ae882b053f66e25f84c70b9716",
+    "fd_chin.py": "f9f62acd968ebbb5f6c73044bf19ba9c9cdc5d25e72c3efedd7b22bcc4743c8e",
+    "run_compact.py": "f119ea4487e9283d6bd6ec46c25493ac093349a60fcca0b6a2f766c10878f102",
+    "run_flow.py": "ebb26cbede38ca4ff061611f482f8cca0f30233954a0baed3c00d3a3f317d27e",
+    "run_full.py": "e9f119f1bad9b6527bd0cd16df2b769e0ffae299a096cc441825568ee2b45d97"
+  },
+  "compact_config": {
+    "daily_shock": "(change - mean of the 60 days before) / sd of the 60 days before; a group is the mean of its members; at least 40 days",
+    "groups": {
+      "commodity": [
+        "wti",
+        "gold",
+        "copper"
+      ],
+      "dollar": [
+        "usd_krw",
+        "dxy",
+        "jpy_krw"
+      ],
+      "equity": [
+        "kospi",
+        "sp500",
+        "sox"
+      ],
+      "fear": [
+        "vix"
+      ],
+      "rate": [
+        "ust_10y",
+        "ust_2y10y"
+      ]
+    },
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "inputs": {
+      "clip": 5,
+      "factor": "20-day sum of the daily shock of each group / sqrt(20)",
+      "flow": [
+        "foreign_net5",
+        "foreign_net20",
+        "inst_net5",
+        "inst_net20",
+        "both_net5_x_ret5"
+      ],
+      "level": "5. (level - mean of the 252 days before) / sd of the 252 days before (at least 126), mean over the members; level = summed changes (log price or rate)\n",
+      "level_x_shock": "level of the day BEFORE x shock of the day",
+      "own": [
+        "ret1",
+        "ret5",
+        "ret20",
+        "ret60",
+        "gap",
+        "volume60",
+        "vol5",
+        "vol60",
+        "down60",
+        "fall60"
+      ],
+      "response_gap": "6. D(k) = sum over the last k days of (expected - actual daily return) / (past daily sd x sqrt(k)), k = 1, 5, 20. expected(s) = a + sum of b_j x change_j(s); a, b from the 250 days up to s-1 (at least 125), ridge with penalty 0.1 on standardized changes. Two versions: all 12 series, and without KOSPI. The sign of its effect is left to the model: late reaction (+) or overreaction (-)\n",
+      "shock": "daily shock of each group on the last day"
+    },
+    "judgement": {
+      "candidate": "B3 or B4 against each stock's R0 and the past mean, 1 - 0.05/36 (2 sets x 3 learners x 2 structures x 3 horizons), both halves; Samsung apart: R2 above 0 and above R0 at two or more horizons and in both halves\n",
+      "main": "derived",
+      "questions": {
+        "both fitted on the same rows and days)": null,
+        "derived": "B3 against B2",
+        "flow": "B4 against B3 (windows 2-16 only",
+        "smaller": "B2 against B1"
+      },
+      "status": "2007-2024 has been used many times, so a pass is evidence of the development stage, not a confirmation",
+      "stocks": "smaller squared error, interval (1 - 0.05/54) above zero, and smaller in both halves",
+      "tests": 54
+    },
+    "learners": {
+      "chin": "exact group lasso as configs/fd_chin.yaml. Blocks: own returns, own volume, own volatility, factor, gap, shock, level, flow, and the products level x shock (same group), state x shock, state x factor, state x gap (state: 20-day volatility and 20-day return, the fixed centers of the structure)\n",
+      "lgbm": "as the structure; without level_x_shock, it has to find products itself",
+      "ridge": "as the structure; all columns of a set with the plain penalty for B2; what B3 and B4 add has the extra penalty (1, 10, 100 or left out)"
+    },
+    "seed": 0,
+    "sets": {
+      "B1": "the inputs of configs/fd_residual.yaml (ridge 430 columns, LightGBM 190, CHIN 862)",
+      "B2": "own + factor",
+      "B3": "B2 + response_gap + shock + level + level_x_shock",
+      "B4": "B3 + flow",
+      "left_out": [
+        "earnings and filings (no key yet)",
+        "foreign stocks (time",
+        "currency",
+        "other markets)",
+        "a 60-day encoder (a test of its own)"
+      ]
+    },
+    "stocks": "configs/fd_full.yaml",
+    "stop": "a leak, or more than 1 hour of model computation in all -> tell the user first",
+    "structure": "configs/fd_residual.yaml",
+    "structures": [
+      "B",
+      "C"
+    ],
+    "synthetic": {
+      "draws": [
+        21,
+        22
+      ],
+      "gates": {
+        "quiet": 0.005,
+        "recovery": 0.5,
+        "recovery_of": [
+          "ridge",
+          "chin"
+        ],
+        "signal": "gap"
+      },
+      "horizon": 5,
+      "rho": 0.01,
+      "signals": {
+        "gap": "response gap of 5 days (12 series)",
+        "regime": "level x shock of the rate group"
+      },
+      "size": "C counts the part added to R0",
+      "windows": [
+        0,
+        8,
+        16
+      ]
+    }
+  },
+  "compact_config_sha256": "a1089e6b611215264fff19a408f9df07b2c3f3c718389053689e9e29a61022ad",
+  "config": {
+    "base": "configs/gl_chin.yaml",
+    "chin": {
+      "blocks": "for each series sensitivity x move, state x move, state x sensitivity x move; exact group lasso, penalties and block weights as gl_chin4; on the u of B and on the label of C",
+      "starts": "B or C (products) below B_plain or C_plain, or B_lgbm or C_lgbm below them, in mean error at one or more horizons and there in windows 0-7 and in 8-16; no significance needed. Only models that passed the planted test count\n"
+    },
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "inputs": {
+      "sets": {
+        "A": [
+          [
+            "own"
+          ],
+          []
+        ],
+        "B": [
+          [
+            "own",
+            "macro",
+            "index"
+          ],
+          [
+            "sense",
+            "product",
+            "state"
+          ]
+        ],
+        "B_lgbm": "the columns of B_plain; it has to find products itself",
+        "B_plain": [
+          [
+            "own",
+            "macro",
+            "index"
+          ],
+          [
+            "sense"
+          ]
+        ],
+        "C": "as B",
+        "C_lgbm": "the columns of B_plain",
+        "C_plain": "as B_plain"
+      },
+      "state_products": {
+        "move_windows": [
+          1,
+          5,
+          20
+        ],
+        "state": {
+          "ret20": 0.0,
+          "vol20": -3.65
+        }
+      }
+    },
+    "inputs_from": "configs/ds_gl_chin.yaml",
+    "judgement": {
+      "apart": "both verdicts are reported on their own",
+      "final": "2025-2026 is not looked at here",
+      "samsung": "R2 above 0 and above R0 at two or more horizons, above R0 in windows 0-7 and in 8-16 there",
+      "stocks": "99 stocks of the year, squared error of a day first: below the stock's own R0 with the date-block interval (blocks of max(20, h) days, 10000 draws, 1 - 0.05/24) above zero, below it in windows 0-7 and in 8-16, and below the own past mean, at one or more of the horizons\n",
+      "tests": 24
+    },
+    "lgbm": {
+      "params": "models.lgbm of 'base'",
+      "trees": [
+        10,
+        25,
+        50,
+        100,
+        200
+      ]
+    },
+    "locked_from": "2024-12-19",
+    "money": {
+      "cost_per_side": 0.0015,
+      "fill": "next open",
+      "rule": "1-day forecast > +0.30% buy < -0.30% sell else keep",
+      "start": "cash",
+      "start_krw": 10000000
+    },
+    "parts": {
+      "beta": {
+        "days": 250,
+        "min_share": 0.5,
+        "missing": 1.0
+      },
+      "forecast": "past mean + Beta x KOSPI forecast (minus its past mean) + u forecast; no realized future KOSPI",
+      "kospi": "ridge on macro and index moves, one row a day; the same alphas and \"past mean\" (forecast 0), smallest squared error on the search year",
+      "stock": "u = (return - past mean) - Beta x (KOSPI return - its past mean), over past daily sd x sqrt(h), clipped at 5 in training only"
+    },
+    "r0_from": "configs/ra_tchin_g22.yaml",
+    "residual": {
+      "P6": "alpha of each stock = common alpha + v / (v + s2) x (own alpha - common alpha), cut to 0..1; own alpha from the stock's own earlier labels (120 days or more, else common), s2 = its sampling variance x h, v = spread of the own alphas of the 99 stocks beyond s2 (0 or more). Samsung: same rule, v from the other stocks. On model C\n",
+      "alpha": "0..1 per horizon and model; least squares of the label on the forecasts of all earlier windows (labels ended, days have weight one), with the h-day overlap allowance of R0 (eta = h x mean squared forecast). One warm window before the first test window; it is not scored\n",
+      "label": "(return - forecast of the stock's R0) / (past daily sd x sqrt(h)), clipped at 5; days of its forecast blocks only, never a fitted day",
+      "own_r0": "the unchanged R0 procedure for each stock (own return, KOSPI, SOX); blocks of 250 days, first forecast block on day 1159; past mean where it has too few labels",
+      "p6_min_days": 120
+    },
+    "seed": 0,
+    "synthetic": {
+      "draws": [
+        19,
+        20
+      ],
+      "gates": {
+        "quiet": 0.005,
+        "recovery": 0.5,
+        "recovery_of": [
+          "B",
+          "C"
+        ],
+        "signal": "reaction"
+      },
+      "horizon": 5,
+      "noise": "b x KOSPI shock + own shock, b = Beta x sd ratio of the day; 5-day sums of daily normal shocks",
+      "rho": 0.01,
+      "signals": {
+        "market": "5-day move of USD/KRW inside the KOSPI shock",
+        "own": "5-day return of the stock",
+        "reaction": "correlation with USD/KRW (60 days, lag 1) x its 5-day move"
+      },
+      "size": "C counts the part added to R0, for recovery too; the whole forecast is reported beside it",
+      "windows": [
+        0,
+        8,
+        16
+      ]
+    },
+    "target_from": "configs/gl_chin4.yaml",
+    "teacher": "none"
+  },
+  "config_sha256": "8a2bb6980f02e591202bed140c10b13d465b753da46836faf0805391b7c1ca17",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    " M src/tchin/data/panel_flow.py",
+    " M src/tchin/gl/fd.py",
+    " M src/tchin/gl/fd_chin.py",
+    " M src/tchin/gl/run_ds.py",
+    "?? configs/fd_compact.yaml",
+    "?? configs/fd_full.yaml",
+    "?? configs/fd_recency.yaml",
+    "?? data/manifests/panel_v2_full_train.json",
+    "?? experiments/dart_check/",
+    "?? experiments/fd_compact/",
+    "?? experiments/fd_full/",
+    "?? experiments/fd_recency/",
+    "?? experiments/flow_panel/",
+    "?? src/tchin/data/dart_check.py",
+    "?? src/tchin/gl/compact.py",
+    "?? src/tchin/gl/run_compact.py",
+    "?? src/tchin/gl/run_full.py",
+    "?? src/tchin/gl/run_recency.py",
+    "?? tests/unit/tchin/test_compact.py",
+    "?? tests/unit/tchin/test_run_full.py",
+    "?? tests/unit/tchin/test_run_recency.py"
+  ],
+  "git_commit": "c684789860f8ca8891972721f4156922f91da6b8",
+  "git_dirty": true,
+  "last_day": "2024-12-18",
+  "logs": {
+    "-1": {
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.0014472046837579189
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": -0.016075848356170486
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": -0.06019801668240787
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.0014472046837579189
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": -0.016075848356170486
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": -0.06019801668240787
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": -0.0015370860706724887
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": -0.017382891181670912
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": -0.0627684679977949
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0251,
+          "gap": 0.0131,
+          "level x shock": 0.0282,
+          "own returns": 0.0266,
+          "own volatility": 0.0083,
+          "state x factor": 0.0097,
+          "state x gap": 0.0088,
+          "state x shock": 0.0021
+        },
+        "gap": 7.20653420026537e-06,
+        "penalty": 0.3
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.0014756362808157064
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": -0.016585563101974454
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": -0.06121267416398335
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.0014604890007088311
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": -0.016328499915338357
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": -0.06070308632528154
+      }
+    },
+    "0": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": 0.006675753713843546
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.005668660712546791
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0010747459908312385
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.011338005799668927
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.018490030692463244
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.07205060753066961
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": 0.0068551655596827965
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.005888709696905248
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0015594550876684155
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.011338005799668927
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.018490030692463244
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.07205060753066961
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.006816786272677122
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.006636996516071414
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0016783183736264196
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.011263529874260936
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.01852777611170653
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 0.01,
+        "extra": 10,
+        "search_gain": 0.06708884336938659
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0064,
+          "gap": 0.0372,
+          "own returns": 0.019,
+          "shock": 0.0068,
+          "state x factor": 0.0008,
+          "state x gap": 0.0067
+        },
+        "gap": 4.467832383192072e-06,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0161,
+          "gap": 0.0272,
+          "own returns": 0.0215,
+          "state x factor": 0.0059
+        },
+        "gap": 1.000057051817884e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0023,
+          "own returns": 0.0105,
+          "own volume": 0.0024,
+          "shock": 0.0019,
+          "state x gap": 0.0002
+        },
+        "gap": 1.1946923644857995e-07,
+        "penalty": 0.6
+      },
+      "W4 B_B3_lgbm_trees": [
+        50,
+        50,
+        50
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 0.01,
+        "extra": 1,
+        "search_gain": 0.00683406076059323
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.006163790299128502
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0015870278823156836
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0251,
+          "gap": 0.0202,
+          "level x shock": 0.0081,
+          "own returns": 0.0369,
+          "own volatility": 0.0181,
+          "state x factor": 0.0062,
+          "state x gap": 0.0139,
+          "state x shock": 0.0015
+        },
+        "gap": 3.328880729084031e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0527,
+          "gap": 0.0138,
+          "own returns": 0.0169,
+          "own volatility": 0.0146,
+          "own volume": 0.0106,
+          "state x factor": 0.0159,
+          "state x gap": 0.0004,
+          "state x shock": 0.0029
+        },
+        "gap": 2.5566928807237736e-06,
+        "penalty": 0.3
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "factor": 0.1746,
+          "gap": 0.0247,
+          "level": 0.0188,
+          "level x shock": 0.0643,
+          "own returns": 0.0246,
+          "own volatility": 0.0245,
+          "state x factor": 0.05,
+          "state x gap": 0.0264,
+          "state x shock": 0.0243
+        },
+        "gap": 3.189436637820076e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        25,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.011335938147507996
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.018579915133582703
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.0729608230795068
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 0.01,
+        "extra": 1,
+        "search_gain": 0.0067535180333758715
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.006035467007563855
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.001567591873022911
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.011341731258675436
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.018547226445684295
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.07254310920067131
+      }
+    },
+    "1": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.011814463986567159
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.011964092972594154
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.018636143125850824
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": -0.0032018657867727285
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": -0.032210093429080766
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": -0.1229002082319921
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.011274034990764958
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 0.01,
+        "extra": 1,
+        "search_gain": 0.009831880879102362
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.014876075599088545
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": -0.0032018657867727285
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": -0.032210093429080766
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": -0.1229002082319921
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.012329935709606943
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.01123554740164645
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.015293485885919722
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.01,
+        "extra": 10,
+        "search_gain": -0.0066264774363169465
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": -0.026608283096493768
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": -0.14610821845300137
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0048,
+          "gap": 0.0402,
+          "own returns": 0.0233,
+          "shock": 0.0079,
+          "state x gap": 0.0083
+        },
+        "gap": 2.041989769705746e-06,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0122,
+          "gap": 0.0255,
+          "own returns": 0.0232,
+          "shock": 0.0017,
+          "state x factor": 0.0026,
+          "state x gap": 0.0017
+        },
+        "gap": 1.8911355807291119e-06,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "factor": 0.012,
+          "gap": 0.0032,
+          "level": 0.013,
+          "level x shock": 0.0068,
+          "own returns": 0.0346,
+          "own volatility": 0.0078,
+          "own volume": 0.0007,
+          "shock": 0.0068,
+          "state x factor": 0.0118,
+          "state x gap": 0.011,
+          "state x shock": 0.0048
+        },
+        "gap": 1.885525953488534e-06,
+        "penalty": 0.2
+      },
+      "W4 B_B3_lgbm_trees": [
+        100,
+        50,
+        10
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.011771935153783164
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.010637563874611677
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.015495690015140506
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0041,
+          "gap": 0.0268,
+          "level": 0.0117,
+          "level x shock": 0.0327,
+          "own returns": 0.0378,
+          "own volatility": 0.0064,
+          "state x gap": 0.0111
+        },
+        "gap": 7.55577356959056e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.01,
+        "extra": 10,
+        "search_gain": -0.006337737742521776
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": -0.02599837717754716
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": -0.12304239471444678
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.011546437959447986
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.01021686671571942
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.015303180893062485
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 0.01,
+        "extra": 10,
+        "search_gain": -0.006329774898369278
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": -0.03248754720497238
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": -0.12282836287311771
+      }
+    },
+    "10": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.002869061646493143
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.008875047716050966
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.021396977644201343
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.00027918846488361737
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": -0.006910622379429521
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.025674151030539605
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.0012834171527322802
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.008836048705653243
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.02161128380846067
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": -0.0009434460512074416
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 0.03,
+        "extra": 10,
+        "search_gain": -0.005037157240108003
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": -0.01840720318960143
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.0035203600642227384
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.009253926198975693
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.021650967112033515
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": -0.0004021121476434075
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": -0.00600481198331182
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": -0.021677820049173846
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0051,
+          "gap": 0.0171,
+          "own returns": 0.0077,
+          "own volume": 0.0055,
+          "state x gap": 0.0037
+        },
+        "gap": 6.650091735197725e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "gap": 0.0118
+        },
+        "gap": 7.949501638480627e-18,
+        "penalty": 0.45
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "gap": 0.001,
+          "shock": 0.0017,
+          "state x gap": 0.0036
+        },
+        "gap": 8.511126069530941e-14,
+        "penalty": 0.8
+      },
+      "W4 B_B3_lgbm_trees": [
+        100,
+        50,
+        10
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.002439908209743935
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.009128089005678186
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.02100211210359193
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "gap": 0.0057,
+          "own returns": 0.0004,
+          "own volatility": 0.0001,
+          "own volume": 0.0027,
+          "state x gap": 0.0009
+        },
+        "gap": 8.293864170103027e-09,
+        "penalty": 0.45
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": -0.000591927477771037
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.004033381003348158
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": -0.01652433714137458
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.0012932181296035905
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.008854984261548515
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.021345011832214156
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": -0.0005665338049376523
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": -0.003334383115817241
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.012300169154142893
+      }
+    },
+    "11": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.001952376118183441
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0018008891800707083
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.008634437858381472
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.0029540806135737174
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.010158351994429604
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.045953634442869595
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0007131967488430702
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.002834260859901905
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.013714442960976347
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0027377118991003258
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.01315167150754415
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.06677452761638125
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.001852024986863987
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.002095352554399965
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.010719825715769127
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.0025087952561372306
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.008832318093159208
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.04058201479454571
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0062,
+          "gap": 0.0153,
+          "own returns": 0.0054,
+          "own volume": 0.004,
+          "state x gap": 0.0031
+        },
+        "gap": 2.18642192889506e-08,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0081,
+          "gap": 0.0183,
+          "own returns": 0.0014,
+          "own volume": 0.0012,
+          "shock": 0.0099,
+          "state x gap": 0.0077,
+          "state x shock": 0.0042
+        },
+        "gap": 1.4502670590459509e-06,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "factor": 0.014,
+          "gap": 0.0031,
+          "level": 0.0154,
+          "level x shock": 0.0021,
+          "own returns": 0.0131,
+          "own volatility": 0.007,
+          "own volume": 0.0028,
+          "shock": 0.0108,
+          "state x factor": 0.002,
+          "state x gap": 0.0158,
+          "state x shock": 0.0111
+        },
+        "gap": 7.600015718171264e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_lgbm_trees": [
+        100,
+        25,
+        10
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0011782787666314576
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.0034652945854523054
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.01298485145706707
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0052,
+          "gap": 0.0088,
+          "own returns": 0.009,
+          "own volatility": 0.0009,
+          "own volume": 0.0043,
+          "shock": 0.0102,
+          "state x gap": 0.0069
+        },
+        "gap": 2.9330531084578474e-07,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0074,
+          "gap": 0.0098,
+          "own volatility": 0.0019,
+          "own volume": 0.0019,
+          "shock": 0.005,
+          "state x gap": 0.0129,
+          "state x shock": 0.0072
+        },
+        "gap": 9.926770355599528e-07,
+        "penalty": 0.3
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "factor": 0.0461,
+          "gap": 0.004,
+          "level x shock": 0.0014,
+          "own volatility": 0.0039,
+          "own volume": 0.0005,
+          "shock": 0.0041,
+          "state x factor": 0.0051,
+          "state x gap": 0.014,
+          "state x shock": 0.0086
+        },
+        "gap": 4.450465378721007e-06,
+        "penalty": 0.3
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.002380257454504986
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.009426358096488285
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.05474092693239396
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.000704240075777185
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.003372360246634898
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.013279420542188669
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0019104980942784566
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.012504566881578305
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.060316846875206
+      }
+    },
+    "12": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 0.01,
+        "extra": 1,
+        "search_gain": 0.0032025063312584034
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.00411963575387686
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.015745346925005843
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.005288376015961216
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.009798276653924742
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.02147439225916259
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 0.01,
+        "extra": 1,
+        "search_gain": 0.002299570378357263
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.003358717264014266
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.01592886901909507
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": 0.004847311311907965
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.009875229602533286
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.04165393094334979
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.0029912808253972356
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.003719363686378041
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.015785437726970275
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.0056826304695904994
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.011683577751979812
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.02922071259019643
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0031,
+          "gap": 0.0145,
+          "own returns": 0.0058,
+          "own volume": 0.0036,
+          "shock": 0.0011,
+          "state x gap": 0.0016
+        },
+        "gap": 2.044123055455277e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "factor": 0.004,
+          "gap": 0.0161,
+          "own returns": 0.0071,
+          "own volume": 0.0005,
+          "shock": 0.0085,
+          "state x factor": 0.0003,
+          "state x gap": 0.0076,
+          "state x shock": 0.008
+        },
+        "gap": 1.3470536483662539e-06,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "factor": 0.0068,
+          "level": 0.0057,
+          "level x shock": 0.0022,
+          "own returns": 0.0159,
+          "own volume": 0.0026,
+          "shock": 0.0092,
+          "state x factor": 0.001,
+          "state x gap": 0.0127,
+          "state x shock": 0.0118
+        },
+        "gap": 1.6959279909839648e-06,
+        "penalty": 0.3
+      },
+      "W4 B_B3_lgbm_trees": [
+        200,
+        25,
+        10
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 0.01,
+        "extra": 1,
+        "search_gain": 0.0023727077761199755
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0035998315260650227
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.016359327578135963
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0039,
+          "gap": 0.011,
+          "own returns": 0.0075,
+          "own volume": 0.0035,
+          "shock": 0.0114,
+          "state x gap": 0.0051
+        },
+        "gap": 4.301597816743375e-07,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0266,
+          "gap": 0.0113,
+          "level": 0.0074,
+          "own returns": 0.0084,
+          "own volatility": 0.0014,
+          "own volume": 0.0019,
+          "shock": 0.0084,
+          "state x factor": 0.0042,
+          "state x gap": 0.0162,
+          "state x shock": 0.0139
+        },
+        "gap": 3.608700847987536e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "factor": 0.0677,
+          "level": 0.016,
+          "own returns": 0.0112,
+          "own volume": 0.003,
+          "shock": 0.0126,
+          "state x factor": 0.013,
+          "state x gap": 0.016,
+          "state x shock": 0.0158
+        },
+        "gap": 2.3346825650521624e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_lgbm_trees": [
+        50,
+        25,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.005450226159656735
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.008613078276891839
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.03232455274318602
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.0014026376022827636
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.004234903474054752
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.01608769241030572
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": 0.004218777107111937
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.008479474165682732
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.0305225180345301
+      }
+    },
+    "13": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0014013265462243796
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.006324618103653923
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.022947911090273276
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0005849232386649916
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0023666850372724424
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.01064105457550335
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0015364319339725707
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.006830516417886012
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.024112137031179537
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0006440201894006847
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.013764107914050694
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.010857835039510544
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0014505049639824685
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.006539123109987832
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.02361705194464836
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.005840386621552729
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.002366772622597879
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.010876726534651437
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "gap": 0.0028
+        },
+        "gap": 4.2491873609703695e-18,
+        "penalty": 0.8
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "gap": 0.0035
+        },
+        "gap": 9.965227682168975e-18,
+        "penalty": 0.8
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "shock": 0.0007,
+          "state x gap": 0.0042
+        },
+        "gap": 8.980676377694414e-17,
+        "penalty": 0.8
+      },
+      "W4 B_B3_lgbm_trees": [
+        50,
+        10,
+        25
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0014660769585437272
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.006479164343457855
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.02304014733215687
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0174,
+          "gap": 0.0111,
+          "level": 0.0025,
+          "level x shock": 0.018,
+          "own returns": 0.0006,
+          "own volume": 0.0027,
+          "shock": 0.0176,
+          "state x factor": 0.0101,
+          "state x gap": 0.0161,
+          "state x shock": 0.0151
+        },
+        "gap": 5.1012514428219765e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "own volume": 0.0003,
+          "state x gap": 0.0082,
+          "state x shock": 0.0006
+        },
+        "gap": 1.083946392750566e-14,
+        "penalty": 0.6
+      },
+      "W4 C_B3_lgbm_trees": [
+        25,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.0060606455691100125
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0024116515562173646
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.010693176330935805
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0014512484691221461
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00633576224381438
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.022365705958056314
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.006544266499746487
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0023620159297922383
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.010327445820289327
+      }
+    },
+    "14": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.0018745815597631665
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.005247538077235436
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.013192909030776079
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.0034135430051043247
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": -0.0019370474814486283
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": -0.004153694273302255
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.0017086041614881031
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.004732851451435649
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.011168402084222984
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.004528311427056786
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.0016199665934555352
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.003331553524330122
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.001971969504053872
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.004990959475978163
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.010809312790378223
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": 0.005569958295982169
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0014724807090428227
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.001082944068658609
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "gap": 0.0096,
+          "own returns": 0.0049,
+          "shock": 0.0032
+        },
+        "gap": 3.791654269152465e-09,
+        "penalty": 0.3
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "gap": 0.0099,
+          "shock": 0.0067,
+          "state x shock": 0.0035
+        },
+        "gap": 1.4517428889082494e-09,
+        "penalty": 0.45
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "own volume": 0.002,
+          "state x gap": 0.0033,
+          "state x shock": 0.0024
+        },
+        "gap": 1.912810188020586e-13,
+        "penalty": 0.8
+      },
+      "W4 B_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.0016651294644095538
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.004832363137054707
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.011899591591195136
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0071,
+          "gap": 0.0082,
+          "level x shock": 0.0159,
+          "own returns": 0.0155,
+          "shock": 0.0189,
+          "state x factor": 0.0029,
+          "state x gap": 0.0047,
+          "state x shock": 0.0033
+        },
+        "gap": 3.2394741551549914e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 C_B3_lgbm_trees": [
+        25,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.005432652458927545
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.001165337462067706
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0002618512429016784
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.001611927637098609
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.004749605123015588
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.012454553920813738
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.00545439713456175
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 0.03,
+        "extra": 10,
+        "search_gain": 0.0018167341341839283
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0014657790777339308
+      }
+    },
+    "15": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.0013169640417711737
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": -0.0021705344200495524
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": -0.006536200275424786
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.007183607199382713
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.022228241515376945
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.044798142984845524
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.0007895607006257466
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": -0.0007197930562230503
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": -0.0015966754630158952
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.0061046884657305345
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.016431564663407783
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.043604545623251556
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.0008185976540326934
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": -0.0035953086850646354
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": -0.009509890894841666
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0058183010066493734
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.016383880058892464
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.038278698761401664
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0024,
+          "gap": 0.009,
+          "own returns": 0.0092,
+          "own volatility": 0.0006,
+          "shock": 0.0099,
+          "state x gap": 0.0013
+        },
+        "gap": 1.7792018525729002e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "factor": 0.0101,
+          "level": 0.0209,
+          "own returns": 0.0171,
+          "own volatility": 0.0069,
+          "own volume": 0.0039,
+          "shock": 0.0105,
+          "state x factor": 0.0029,
+          "state x gap": 0.0158,
+          "state x shock": 0.0128
+        },
+        "gap": 3.457810502936677e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_lgbm_trees": [
+        10,
+        25,
+        50
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.00011732678925235884
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": -0.0015339548362176547
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": -0.002400936447434221
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0022,
+          "gap": 0.0083,
+          "level x shock": 0.0004,
+          "own returns": 0.0051,
+          "shock": 0.0131,
+          "state x gap": 0.0015
+        },
+        "gap": 1.2738753991384086e-06,
+        "penalty": 0.3
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "state x gap": 0.0027
+        },
+        "gap": 4.2491873609703695e-18,
+        "penalty": 0.8
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0005,
+          "level": 0.002,
+          "own returns": 0.0004,
+          "own volume": 0.002,
+          "shock": 0.0074,
+          "state x gap": 0.0107,
+          "state x shock": 0.0032
+        },
+        "gap": 2.3126727216182323e-06,
+        "penalty": 0.45
+      },
+      "W4 C_B3_lgbm_trees": [
+        25,
+        25,
+        200
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.005959124125389348
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.017380716263373674
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.044802327425558564
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": -0.00030462576971501676
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": -0.0020386569622710127
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.0009779717629794238
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.0040083026466877225
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.017518496563171504
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.04567861516333216
+      }
+    },
+    "16": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.003732053353480258
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.0010453321346732825
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": -0.004873731345459875
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": 0.003880705123925021
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 0.01,
+        "extra": 1,
+        "search_gain": -0.006301620783029094
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": -0.015728775268882167
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.0033267365226017365
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.0015990668526882912
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": -0.0023393623438097144
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.002672743232918884
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": -0.0044359498357611216
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": -0.008901939872919984
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.003646369281562034
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.001563069571124287
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": -0.0015870719042307968
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.002115163043031054
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": -0.0029611132051319267
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": -0.014717515896411237
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0028,
+          "gap": 0.0105,
+          "own returns": 0.008,
+          "own volatility": 0.0012,
+          "shock": 0.0128,
+          "state x factor": 0.0003,
+          "state x gap": 0.0023
+        },
+        "gap": 1.998326042153175e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0042,
+          "gap": 0.0115,
+          "level": 0.0025,
+          "own returns": 0.0133,
+          "own volatility": 0.0056,
+          "shock": 0.0195,
+          "state x factor": 0.0111,
+          "state x gap": 0.0051,
+          "state x shock": 0.0064
+        },
+        "gap": 3.317756596958577e-06,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "factor": 0.0018,
+          "level": 0.0223,
+          "own returns": 0.0286,
+          "own volatility": 0.013,
+          "own volume": 0.0082,
+          "shock": 0.0129,
+          "state x factor": 0.0205,
+          "state x gap": 0.0126,
+          "state x shock": 0.0072
+        },
+        "gap": 3.619927238252425e-06,
+        "penalty": 0.2
+      },
+      "W4 B_B3_lgbm_trees": [
+        25,
+        25,
+        10
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.003125108033649071
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.002510585193741588
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": -0.0006995961981042242
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0082,
+          "gap": 0.0114,
+          "level x shock": 0.0075,
+          "own returns": 0.0096,
+          "own volatility": 0.0018,
+          "shock": 0.0192,
+          "state x gap": 0.0042
+        },
+        "gap": 2.578800322246303e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0239,
+          "gap": 0.0075,
+          "level x shock": 0.0128,
+          "own returns": 0.0203,
+          "own volatility": 0.0088,
+          "own volume": 0.0003,
+          "shock": 0.0259,
+          "state x factor": 0.0138,
+          "state x gap": 0.0114,
+          "state x shock": 0.009
+        },
+        "gap": 6.1367368403938685e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "factor": 0.0147,
+          "level": 0.0696,
+          "level x shock": 0.0055,
+          "own returns": 0.0241,
+          "own volatility": 0.0119,
+          "own volume": 0.0073,
+          "shock": 0.0295,
+          "state x factor": 0.014,
+          "state x gap": 0.0147,
+          "state x shock": 0.0073
+        },
+        "gap": 4.372919410902557e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_lgbm_trees": [
+        25,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.003594119947428087
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 0.01,
+        "extra": 1,
+        "search_gain": -0.001859986902393418
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": -0.012848857976970995
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.002366608951254179
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.003141491513140804
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.0010652416433346579
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.0037725035156033204
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 0.01,
+        "extra": 10,
+        "search_gain": -0.0010193708497816534
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": -0.00710916347921331
+      }
+    },
+    "2": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": 0.008188365817007326
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.014286992540486487
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.018800116895819508
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.00719325388782599
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.008061582493707142
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0033876606032360312
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.010629903621502068
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.019433979672457857
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.020096156669466958
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.00719325388782599
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.008061582493707142
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0033876606032360312
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 0.01,
+        "extra": 1,
+        "search_gain": 0.008336565019185227
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.014863153682506569
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.019373527340362018
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.006164040908574142
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.003619923542858783
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": -0.0332338085882673
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0075,
+          "gap": 0.0449,
+          "own returns": 0.0175,
+          "shock": 0.0065,
+          "state x gap": 0.0062
+        },
+        "gap": 6.182726749603112e-06,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0132,
+          "gap": 0.0289,
+          "own returns": 0.0182,
+          "shock": 0.007
+        },
+        "gap": 2.441909501279429e-06,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0048,
+          "own returns": 0.0122,
+          "shock": 0.0054,
+          "state x gap": 0.0029
+        },
+        "gap": 5.7426485720084465e-09,
+        "penalty": 0.45
+      },
+      "W4 B_B3_lgbm_trees": [
+        25,
+        25,
+        10
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.010073399148169404
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.018192679645492427
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.019857165727340642
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0089,
+          "gap": 0.0314,
+          "level": 0.0026,
+          "level x shock": 0.0039,
+          "own returns": 0.0312,
+          "own volatility": 0.0038,
+          "state x gap": 0.0101
+        },
+        "gap": 3.7351835416417542e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0026,
+          "gap": 0.0206,
+          "level": 0.0007,
+          "level x shock": 0.0018,
+          "own returns": 0.0029,
+          "own volume": 0.0043,
+          "state x gap": 0.0004
+        },
+        "gap": 2.3545582567029287e-05,
+        "penalty": 0.3
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0099,
+          "shock": 0.002,
+          "state x gap": 0.0084
+        },
+        "gap": 9.355838558183853e-06,
+        "penalty": 0.45
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.006487728533940196
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.006702221955679155
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": -0.008912296068783077
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.01042191561852912
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.018934377588470497
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.01999218894246746
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.0068574823700400245
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.007449780551663676
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": -0.0023778382718575575
+      }
+    },
+    "3": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.007368684495110078
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.004887011097691074
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0043679053557786895
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.002862196066874656
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.00036648287851281935
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.008078716489294924
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": 0.007779613096333793
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.005644940532040232
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.004333124617469375
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.002862196066874878
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.00036648287851281935
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.008078716489294924
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.007314772667951219
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.0056064127631836325
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0038988205336485393
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.0026176718205606075
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.00014725973540363757
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.0004553344775042323
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0048,
+          "gap": 0.0489,
+          "own returns": 0.0126,
+          "shock": 0.0031,
+          "state x gap": 0.0049
+        },
+        "gap": 2.539164640328246e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0019,
+          "gap": 0.0299,
+          "shock": 0.002
+        },
+        "gap": 5.794389517272411e-09,
+        "penalty": 0.3
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "factor": 0.0107,
+          "gap": 0.0133,
+          "level": 0.0247,
+          "level x shock": 0.0106,
+          "own returns": 0.0174,
+          "own volatility": 0.0092,
+          "own volume": 0.0021,
+          "shock": 0.0092,
+          "state x factor": 0.0085,
+          "state x gap": 0.0137,
+          "state x shock": 0.0036
+        },
+        "gap": 5.970070019016561e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_lgbm_trees": [
+        100,
+        100,
+        25
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.007631121144800024
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.005581100120276461
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.004230932472940374
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0073,
+          "gap": 0.0324,
+          "level x shock": 0.0029,
+          "own returns": 0.0273,
+          "own volatility": 0.0068,
+          "state x gap": 0.0101
+        },
+        "gap": 3.4917249740875922e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "gap": 0.0149,
+          "own volume": 0.0006
+        },
+        "gap": 1.1053657988924215e-14,
+        "penalty": 0.45
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "factor": 0.1289,
+          "gap": 0.0186,
+          "level": 0.0828,
+          "level x shock": 0.0354,
+          "own returns": 0.0019,
+          "own volatility": 0.027,
+          "shock": 0.008,
+          "state x factor": 0.0298,
+          "state x gap": 0.0237,
+          "state x shock": 0.0113
+        },
+        "gap": 3.9247458135950186e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        25,
+        50
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.0027696892710527
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.00041534414351751536
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.006491490591158056
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": 0.0077313790931526905
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.005608202544606478
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0042910853711629615
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.002819596709517369
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0004246697665793997
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.007386354488536084
+      }
+    },
+    "4": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.00370693148642276
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.007383811097914195
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.021451588838067748
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.004989011336704707
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0050266668328117214
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.02066091416886895
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0034709836082142953
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.006688537026004471
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.019341311052408328
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.0034094469224695834
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": -0.0005095405543420473
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.001950489166713032
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0037807096674288276
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.007277346234233706
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.020575018349991425
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.003950315561783491
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.002429894983063563
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.012005315026238583
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "factor": 0.0031,
+          "gap": 0.0474,
+          "own returns": 0.0098,
+          "shock": 0.0028,
+          "state x gap": 0.0061
+        },
+        "gap": 1.6819825937272914e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "gap": 0.0287,
+          "shock": 0.0047
+        },
+        "gap": 7.738738005386308e-10,
+        "penalty": 0.3
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0073,
+          "shock": 0.0009
+        },
+        "gap": 1.2310140516373714e-16,
+        "penalty": 0.6
+      },
+      "W4 B_B3_lgbm_trees": [
+        50,
+        25,
+        10
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.003637756670235359
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.00700820995320206
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.019937144481531277
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "gap": 0.0252,
+          "own returns": 0.018,
+          "shock": 0.0002,
+          "state x gap": 0.0068
+        },
+        "gap": 7.351451666564587e-06,
+        "penalty": 0.3
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "gap": 0.0173,
+          "own volatility": 0.0013,
+          "own volume": 0.007,
+          "shock": 0.0032,
+          "state x gap": 0.0053
+        },
+        "gap": 1.1187136141994759e-06,
+        "penalty": 0.3
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0029
+        },
+        "gap": 8.673617379884035e-18,
+        "penalty": 0.8
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.0038208586979447956
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0012724823282831421
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.008018970515253576
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0035614344724643754
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.006856040868007507
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.019684193739256672
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.003648921299392427
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0004842553728293675
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.005524498233843045
+      }
+    },
+    "5": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.0025430400704617995
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.008290131215056284
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.019771534340679353
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 10.0,
+        "extra": 10,
+        "search_gain": 0.0004685941360472734
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.001994939184913669
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.015090875516122315
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0028681500901049928
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.009493862764578753
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.026948206349399317
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": -0.00013812225910769804
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0006838651286805719
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.006100109608682458
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.002578600013224186
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.007480139213931647
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.01936328175918134
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 10.0,
+        "extra": 10,
+        "search_gain": 0.00048002884468767437
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0035593809254343967
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.015918295530410353
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "factor": 0.004,
+          "gap": 0.0429,
+          "own returns": 0.011,
+          "shock": 0.0018,
+          "state x gap": 0.0059
+        },
+        "gap": 1.0740812088149629e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "factor": 0.006,
+          "gap": 0.0315,
+          "own returns": 0.0035,
+          "own volume": 0.0051,
+          "shock": 0.0118,
+          "state x gap": 0.0039
+        },
+        "gap": 9.467558026565143e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "factor": 0.0022,
+          "gap": 0.0123,
+          "level": 0.0066,
+          "level x shock": 0.0031,
+          "own returns": 0.0034,
+          "shock": 0.0073,
+          "state x gap": 0.0065
+        },
+        "gap": 2.221034252687384e-07,
+        "penalty": 0.3
+      },
+      "W4 B_B3_lgbm_trees": [
+        25,
+        50,
+        25
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.002785640206151907
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.008874353694094395
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0211224536130592
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "gap": 0.0077
+        },
+        "gap": 1.8835135101379152e-16,
+        "penalty": 0.8
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "gap": 0.0161,
+          "own volatility": 0.0012,
+          "own volume": 0.0085,
+          "shock": 0.0051,
+          "state x gap": 0.0088
+        },
+        "gap": 1.0764202544405393e-06,
+        "penalty": 0.3
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0062,
+          "state x gap": 0.004
+        },
+        "gap": 7.410741937918042e-18,
+        "penalty": 0.6
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 9.094680423271662e-05
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0014452394796672374
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.012939380720620175
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0028049699536387696
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.009106634010342507
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.022379904995084687
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": -3.0119090690394756e-06
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0012080665272575786
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.010243913308267683
+      }
+    },
+    "6": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0016312485738462223
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.004641569915492916
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.014608444214980754
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.001032765370023947
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0049706095350771085
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.016852270537991654
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.001482145394587464
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.004193315713299839
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.013408256290303955
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0005226548534877917
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00258133759796908
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0089446145851515
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0016708503434677002
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.004597868460241794
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.014450250336339399
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0009808825392531029
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.004694017964590791
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.015804201732458556
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "gap": 0.02
+        },
+        "gap": 4.55275843645197e-13,
+        "penalty": 0.6
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "gap": 0.0063
+        },
+        "gap": 2.3273757686693185e-17,
+        "penalty": 0.8
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "factor": 0.009,
+          "gap": 0.0094,
+          "level": 0.0092,
+          "level x shock": 0.0086,
+          "own returns": 0.0056,
+          "shock": 0.0086,
+          "state x gap": 0.0164,
+          "state x shock": 0.0005
+        },
+        "gap": 6.162075766505224e-07,
+        "penalty": 0.3
+      },
+      "W4 B_B3_lgbm_trees": [
+        25,
+        10,
+        10
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0015735958982060483
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.004344447667485762
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.01379433506782779
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "gap": 0.0148,
+          "own volume": 0.0093,
+          "shock": 0.0047,
+          "state x gap": 0.0136
+        },
+        "gap": 3.056990604491861e-06,
+        "penalty": 0.3
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0034,
+          "shock": 0.0031,
+          "state x gap": 0.0148
+        },
+        "gap": 2.422700687365715e-06,
+        "penalty": 0.45
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.000798934177086319
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.003841764617353416
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.013032822728628601
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.001523209506472556
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.004212013537947423
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0134466973004852
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0006808395640476306
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0033006665779725664
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.011279566720508893
+      }
+    },
+    "7": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.0008375209507458514
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.00414912203579787
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.010632435292405429
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.001438742387602554
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.007656628156897605
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.022315222784306088
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0007602038289196145
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.00368609664131192
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.010229312328727036
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0009109061292722487
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.004929015654812741
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.015002741032381084
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0008248303110205413
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.004056710933443286
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.010933697771809636
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.001660907727493277
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 10,
+        "search_gain": 0.008738283800037605
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.02574413748239146
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "gap": 0.0073
+        },
+        "gap": 1.2981481815797576e-17,
+        "penalty": 0.8
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0092,
+          "gap": 0.0271,
+          "level x shock": 0.0004,
+          "own volume": 0.0105,
+          "shock": 0.0116,
+          "state x gap": 0.0114
+        },
+        "gap": 1.2142774286078247e-07,
+        "penalty": 0.2
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0068,
+          "level": 0.0022,
+          "shock": 0.0066,
+          "state x gap": 0.015
+        },
+        "gap": 2.683824802930799e-10,
+        "penalty": 0.45
+      },
+      "W4 B_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0007861296461161293
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.0038360401758132934
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.010602817816671162
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "gap": 0.0042,
+          "own volume": 0.0005,
+          "state x gap": 0.0029
+        },
+        "gap": 1.5451777470664848e-11,
+        "penalty": 0.8
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0096,
+          "gap": 0.0149,
+          "level x shock": 0.0049,
+          "own returns": 0.0055,
+          "own volume": 0.0152,
+          "shock": 0.0097,
+          "state x factor": 0.0009,
+          "state x gap": 0.0195,
+          "state x shock": 0.0073
+        },
+        "gap": 2.063616641503357e-06,
+        "penalty": 0.2
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0034,
+          "own volume": 0.0017,
+          "state x gap": 0.0175
+        },
+        "gap": 4.040368734026245e-12,
+        "penalty": 0.45
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0013448868091500144
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.007109215240178823
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.020861245023145902
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.000764544233979092
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.003740429465326711
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.010347881969227535
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0011555846900576094
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0061504920556541
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.01833029368998773
+      }
+    },
+    "8": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0004990974956841088
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0021712430877606215
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.003422019441839619
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0006879215627539903
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": -0.0020302704090477963
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.01759921021121902
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00036714483803690356
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.0032127957377227068
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 0.01,
+        "extra": 1,
+        "search_gain": 0.004947441974350708
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0002680827246629436
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.0016754851541230797
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.006219077886624458
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.00043394309053912394
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0019139804304917352
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.003693392480434321
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0003339452906084839
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": -0.0005282779169901719
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.0154765707694966
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "gap": 0.0049
+        },
+        "gap": 7.757919228897728e-18,
+        "penalty": 0.8
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "factor": 0.0007,
+          "gap": 0.0202,
+          "own volume": 0.006,
+          "shock": 0.0026,
+          "state x gap": 0.0053
+        },
+        "gap": 3.4625518134654093e-09,
+        "penalty": 0.3
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0033,
+          "shock": 0.0034,
+          "state x gap": 0.0097
+        },
+        "gap": 2.5829818051665903e-11,
+        "penalty": 0.6
+      },
+      "W4 B_B3_lgbm_trees": [
+        10,
+        50,
+        50
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0003651879763878485
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.002960694176004419
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 10,
+        "search_gain": 0.005431989666464299
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": [],
+        "penalty": null
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "gap": 0.009,
+          "own volume": 0.009,
+          "state x gap": 0.0102
+        },
+        "gap": 5.525678872797535e-12,
+        "penalty": 0.45
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "state x gap": 0.0052
+        },
+        "gap": 2.223222581375413e-17,
+        "penalty": 0.8
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0002332490974228385
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0008898902865173142
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.00585519616879171
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00036816208304657483
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.003208563809049436
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 0.01,
+        "extra": 10,
+        "search_gain": 0.0053924416618384985
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00026647361090004207
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0012049321586448114
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.006307087184235116
+      }
+    },
+    "9": {
+      "W1 B_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0012105646748108434
+      },
+      "W1 B_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.003163841171371806
+      },
+      "W1 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.012427137713034608
+      },
+      "W1 C_B3_ridge/0": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.0029838772983421524
+      },
+      "W1 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0064189728994115125
+      },
+      "W1 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.01855172692853957
+      },
+      "W2 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0007458439509051562
+      },
+      "W2 B_B3_ridge/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.00338438160568022
+      },
+      "W2 B_B3_ridge/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.013447352577768523
+      },
+      "W2 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0013483225850104974
+      },
+      "W2 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.005799249573664289
+      },
+      "W2 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.018823389700952986
+      },
+      "W3 B_B3_ridge/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0012657104204261138
+      },
+      "W3 B_B3_ridge/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.0033436306796290616
+      },
+      "W3 B_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.01273762200083961
+      },
+      "W3 C_B3_ridge/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.0030958423074847197
+      },
+      "W3 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.006173972639281766
+      },
+      "W3 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.019480886940353548
+      },
+      "W4 B_B3_chin/0": {
+        "blocks": {
+          "gap": 0.0037
+        },
+        "gap": 2.6020852139652106e-18,
+        "penalty": 0.8
+      },
+      "W4 B_B3_chin/1": {
+        "blocks": {
+          "gap": 0.0044
+        },
+        "gap": 4.2349997174859565e-17,
+        "penalty": 0.8
+      },
+      "W4 B_B3_chin/2": {
+        "blocks": {
+          "gap": 0.0016,
+          "shock": 0.0005,
+          "state x gap": 0.0042
+        },
+        "gap": 4.880882160445261e-12,
+        "penalty": 0.8
+      },
+      "W4 B_B3_lgbm_trees": [
+        10,
+        25,
+        25
+      ],
+      "W4 B_B3_ridge/0": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.0008093078072995974
+      },
+      "W4 B_B3_ridge/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.0033938465168084075
+      },
+      "W4 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.013099218091582099
+      },
+      "W4 C_B3_chin/0": {
+        "blocks": {
+          "gap": 0.0018
+        },
+        "gap": 8.228515941976643e-18,
+        "penalty": 0.8
+      },
+      "W4 C_B3_chin/1": {
+        "blocks": {
+          "gap": 0.001,
+          "state x gap": 0.0033
+        },
+        "gap": 1.7521190161080627e-17,
+        "penalty": 0.8
+      },
+      "W4 C_B3_chin/2": {
+        "blocks": {
+          "state x gap": 0.0047
+        },
+        "gap": 2.0762400832600004e-17,
+        "penalty": 0.8
+      },
+      "W4 C_B3_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "W4 C_B3_ridge/0": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0015180270645431815
+      },
+      "W4 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00570830026429614
+      },
+      "W4 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.018702955843074465
+      },
+      "W5 B_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0007516598780287209
+      },
+      "W5 B_B3_ridge/1": {
+        "alpha": 10.0,
+        "extra": 100,
+        "search_gain": 0.003411382312499378
+      },
+      "W5 B_B3_ridge/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.01581581270963872
+      },
+      "W5 C_B3_ridge/0": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0012176250404126732
+      },
+      "W5 C_B3_ridge/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.005273098769132845
+      },
+      "W5 C_B3_ridge/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.017633514999717104
+      }
+    },
+    "alpha W1 C_B3_ridge": {
+      "0/0": {
+        "alpha": 1.0
+      },
+      "0/1": {
+        "alpha": 1.0
+      },
+      "0/2": {
+        "alpha": 1.0
+      },
+      "1/0": {
+        "alpha": 0.5613254862098216
+      },
+      "1/1": {
+        "alpha": 0.023940849529120376
+      },
+      "1/2": {
+        "alpha": 0.0
+      },
+      "10/0": {
+        "alpha": 0.7738152362807506
+      },
+      "10/1": {
+        "alpha": 0.4792859084069476
+      },
+      "10/2": {
+        "alpha": 0.05394101984601396
+      },
+      "11/0": {
+        "alpha": 0.7986999423249159
+      },
+      "11/1": {
+        "alpha": 0.5373247827834097
+      },
+      "11/2": {
+        "alpha": 0.14018999418835074
+      },
+      "12/0": {
+        "alpha": 0.81362433519484
+      },
+      "12/1": {
+        "alpha": 0.5574616595708786
+      },
+      "12/2": {
+        "alpha": 0.18593136344197222
+      },
+      "13/0": {
+        "alpha": 0.7417927038828334
+      },
+      "13/1": {
+        "alpha": 0.4894056488422285
+      },
+      "13/2": {
+        "alpha": 0.2265182253641959
+      },
+      "14/0": {
+        "alpha": 0.7465786593903981
+      },
+      "14/1": {
+        "alpha": 0.49408426519518556
+      },
+      "14/2": {
+        "alpha": 0.22086241697969106
+      },
+      "15/0": {
+        "alpha": 0.7782810264046003
+      },
+      "15/1": {
+        "alpha": 0.5763882735732754
+      },
+      "15/2": {
+        "alpha": 0.2859892638278085
+      },
+      "16/0": {
+        "alpha": 0.7600518155079146
+      },
+      "16/1": {
+        "alpha": 0.51994122255668
+      },
+      "16/2": {
+        "alpha": 0.2872341537043866
+      },
+      "2/0": {
+        "alpha": 0.7009427184015171
+      },
+      "2/1": {
+        "alpha": 0.2698887355296813
+      },
+      "2/2": {
+        "alpha": 0.0
+      },
+      "3/0": {
+        "alpha": 0.7115734872524749
+      },
+      "3/1": {
+        "alpha": 0.27024742097491833
+      },
+      "3/2": {
+        "alpha": 0.0
+      },
+      "4/0": {
+        "alpha": 0.7878171122952904
+      },
+      "4/1": {
+        "alpha": 0.32918302868641713
+      },
+      "4/2": {
+        "alpha": 0.0
+      },
+      "5/0": {
+        "alpha": 0.7631885580129907
+      },
+      "5/1": {
+        "alpha": 0.3624828386234237
+      },
+      "5/2": {
+        "alpha": 0.0
+      },
+      "6/0": {
+        "alpha": 0.7682147590050717
+      },
+      "6/1": {
+        "alpha": 0.42032683747565536
+      },
+      "6/2": {
+        "alpha": 0.0
+      },
+      "7/0": {
+        "alpha": 0.7859200564176827
+      },
+      "7/1": {
+        "alpha": 0.47730105249233035
+      },
+      "7/2": {
+        "alpha": 0.0
+      },
+      "8/0": {
+        "alpha": 0.7775956438904684
+      },
+      "8/1": {
+        "alpha": 0.4784078867126129
+      },
+      "8/2": {
+        "alpha": 0.0
+      },
+      "9/0": {
+        "alpha": 0.8014834340256423
+      },
+      "9/1": {
+        "alpha": 0.5134814241270068
+      },
+      "9/2": {
+        "alpha": 0.050091340383214354
+      }
+    },
+    "alpha W2 C_B3_ridge": {
+      "0/0": {
+        "alpha": 1.0
+      },
+      "0/1": {
+        "alpha": 1.0
+      },
+      "0/2": {
+        "alpha": 1.0
+      },
+      "1/0": {
+        "alpha": 0.5613254862098226
+      },
+      "1/1": {
+        "alpha": 0.02394084952912033
+      },
+      "1/2": {
+        "alpha": 0.0
+      },
+      "10/0": {
+        "alpha": 0.7589978894896695
+      },
+      "10/1": {
+        "alpha": 0.38235016226321006
+      },
+      "10/2": {
+        "alpha": 0.0
+      },
+      "11/0": {
+        "alpha": 0.7899817633797074
+      },
+      "11/1": {
+        "alpha": 0.5168011188877123
+      },
+      "11/2": {
+        "alpha": 0.0
+      },
+      "12/0": {
+        "alpha": 0.8152693583537225
+      },
+      "12/1": {
+        "alpha": 0.5434583237010907
+      },
+      "12/2": {
+        "alpha": 0.05898612377276707
+      },
+      "13/0": {
+        "alpha": 0.8277091810176885
+      },
+      "13/1": {
+        "alpha": 0.564752485637206
+      },
+      "13/2": {
+        "alpha": 0.023634303964122215
+      },
+      "14/0": {
+        "alpha": 0.8309127817060494
+      },
+      "14/1": {
+        "alpha": 0.5606817841241711
+      },
+      "14/2": {
+        "alpha": 0.01763518444307918
+      },
+      "15/0": {
+        "alpha": 0.8753060036616088
+      },
+      "15/1": {
+        "alpha": 0.620548506653153
+      },
+      "15/2": {
+        "alpha": 0.11210452002246499
+      },
+      "16/0": {
+        "alpha": 0.8654415532384885
+      },
+      "16/1": {
+        "alpha": 0.5851629245856755
+      },
+      "16/2": {
+        "alpha": 0.12529584319494874
+      },
+      "2/0": {
+        "alpha": 0.700942718401518
+      },
+      "2/1": {
+        "alpha": 0.26988873552968173
+      },
+      "2/2": {
+        "alpha": 0.0
+      },
+      "3/0": {
+        "alpha": 0.7115734872524756
+      },
+      "3/1": {
+        "alpha": 0.27024742097491866
+      },
+      "3/2": {
+        "alpha": 0.0
+      },
+      "4/0": {
+        "alpha": 0.7644434377170327
+      },
+      "4/1": {
+        "alpha": 0.2598904011428628
+      },
+      "4/2": {
+        "alpha": 0.0
+      },
+      "5/0": {
+        "alpha": 0.7430667490277656
+      },
+      "5/1": {
+        "alpha": 0.283663088851146
+      },
+      "5/2": {
+        "alpha": 0.0
+      },
+      "6/0": {
+        "alpha": 0.7474977475047107
+      },
+      "6/1": {
+        "alpha": 0.28587713806475323
+      },
+      "6/2": {
+        "alpha": 0.0
+      },
+      "7/0": {
+        "alpha": 0.7614754968640743
+      },
+      "7/1": {
+        "alpha": 0.3358408881983852
+      },
+      "7/2": {
+        "alpha": 0.0
+      },
+      "8/0": {
+        "alpha": 0.7632298909159455
+      },
+      "8/1": {
+        "alpha": 0.3491104911339948
+      },
+      "8/2": {
+        "alpha": 0.0
+      },
+      "9/0": {
+        "alpha": 0.7788162140216479
+      },
+      "9/1": {
+        "alpha": 0.4057732404147134
+      },
+      "9/2": {
+        "alpha": 0.0
+      }
+    },
+    "alpha W3 C_B3_ridge": {
+      "0/0": {
+        "alpha": 1.0
+      },
+      "0/1": {
+        "alpha": 1.0
+      },
+      "0/2": {
+        "alpha": 1.0
+      },
+      "1/0": {
+        "alpha": 0.6098107824107526
+      },
+      "1/1": {
+        "alpha": 0.0
+      },
+      "1/2": {
+        "alpha": 0.0
+      },
+      "10/0": {
+        "alpha": 0.7818437375649342
+      },
+      "10/1": {
+        "alpha": 0.4260430190639621
+      },
+      "10/2": {
+        "alpha": 0.042913496501217036
+      },
+      "11/0": {
+        "alpha": 0.7990943176731721
+      },
+      "11/1": {
+        "alpha": 0.48206758136911426
+      },
+      "11/2": {
+        "alpha": 0.12648539041367265
+      },
+      "12/0": {
+        "alpha": 0.8226761445073629
+      },
+      "12/1": {
+        "alpha": 0.5086954078989007
+      },
+      "12/2": {
+        "alpha": 0.1818461241456691
+      },
+      "13/0": {
+        "alpha": 0.8583144770747031
+      },
+      "13/1": {
+        "alpha": 0.47276471680348964
+      },
+      "13/2": {
+        "alpha": 0.24296926828926083
+      },
+      "14/0": {
+        "alpha": 0.8612374008435859
+      },
+      "14/1": {
+        "alpha": 0.48001457905619044
+      },
+      "14/2": {
+        "alpha": 0.22916936840551888
+      },
+      "15/0": {
+        "alpha": 0.8460006322840375
+      },
+      "15/1": {
+        "alpha": 0.5255010063931358
+      },
+      "15/2": {
+        "alpha": 0.29136821695481474
+      },
+      "16/0": {
+        "alpha": 0.8422321726544659
+      },
+      "16/1": {
+        "alpha": 0.4858492969832309
+      },
+      "16/2": {
+        "alpha": 0.29565394012039875
+      },
+      "2/0": {
+        "alpha": 0.689498215919627
+      },
+      "2/1": {
+        "alpha": 0.1761030130815064
+      },
+      "2/2": {
+        "alpha": 0.0
+      },
+      "3/0": {
+        "alpha": 0.7074846766667517
+      },
+      "3/1": {
+        "alpha": 0.1852095584384379
+      },
+      "3/2": {
+        "alpha": 0.0
+      },
+      "4/0": {
+        "alpha": 0.7702202607517116
+      },
+      "4/1": {
+        "alpha": 0.21405213113534158
+      },
+      "4/2": {
+        "alpha": 0.0
+      },
+      "5/0": {
+        "alpha": 0.75207027498203
+      },
+      "5/1": {
+        "alpha": 0.25994716493711384
+      },
+      "5/2": {
+        "alpha": 0.0
+      },
+      "6/0": {
+        "alpha": 0.7615794616231076
+      },
+      "6/1": {
+        "alpha": 0.3191513184012978
+      },
+      "6/2": {
+        "alpha": 0.0
+      },
+      "7/0": {
+        "alpha": 0.7810613363468589
+      },
+      "7/1": {
+        "alpha": 0.40135935860709626
+      },
+      "7/2": {
+        "alpha": 0.0
+      },
+      "8/0": {
+        "alpha": 0.7722494255423511
+      },
+      "8/1": {
+        "alpha": 0.4055533973740148
+      },
+      "8/2": {
+        "alpha": 0.0
+      },
+      "9/0": {
+        "alpha": 0.7943499306613624
+      },
+      "9/1": {
+        "alpha": 0.4539089947228211
+      },
+      "9/2": {
+        "alpha": 0.03315877070748172
+      }
+    },
+    "alpha W5 C_B3_ridge": {
+      "0/0": {
+        "alpha": 1.0
+      },
+      "0/1": {
+        "alpha": 1.0
+      },
+      "0/2": {
+        "alpha": 1.0
+      },
+      "1/0": {
+        "alpha": 0.5736532739937465
+      },
+      "1/1": {
+        "alpha": 0.018990209263494425
+      },
+      "1/2": {
+        "alpha": 0.0
+      },
+      "10/0": {
+        "alpha": 0.7705252136598556
+      },
+      "10/1": {
+        "alpha": 0.4134171418231579
+      },
+      "10/2": {
+        "alpha": 0.0
+      },
+      "11/0": {
+        "alpha": 0.7909030344299594
+      },
+      "11/1": {
+        "alpha": 0.5241379840523862
+      },
+      "11/2": {
+        "alpha": 0.0
+      },
+      "12/0": {
+        "alpha": 0.8118088947954057
+      },
+      "12/1": {
+        "alpha": 0.5543400061785967
+      },
+      "12/2": {
+        "alpha": 0.023336206026125687
+      },
+      "13/0": {
+        "alpha": 0.8582296291499721
+      },
+      "13/1": {
+        "alpha": 0.5887383215337143
+      },
+      "13/2": {
+        "alpha": 0.018467336178028346
+      },
+      "14/0": {
+        "alpha": 0.908500091269358
+      },
+      "14/1": {
+        "alpha": 0.5962908316809775
+      },
+      "14/2": {
+        "alpha": 0.006794736281409109
+      },
+      "15/0": {
+        "alpha": 0.9315303963100836
+      },
+      "15/1": {
+        "alpha": 0.6815979857773284
+      },
+      "15/2": {
+        "alpha": 0.09071513502998323
+      },
+      "16/0": {
+        "alpha": 0.9450976475276404
+      },
+      "16/1": {
+        "alpha": 0.6518702139850636
+      },
+      "16/2": {
+        "alpha": 0.09909447108496992
+      },
+      "2/0": {
+        "alpha": 0.7031591474354224
+      },
+      "2/1": {
+        "alpha": 0.25975109906642757
+      },
+      "2/2": {
+        "alpha": 0.0
+      },
+      "3/0": {
+        "alpha": 0.7106987635045303
+      },
+      "3/1": {
+        "alpha": 0.2608939671076266
+      },
+      "3/2": {
+        "alpha": 0.0
+      },
+      "4/0": {
+        "alpha": 0.7658042225727789
+      },
+      "4/1": {
+        "alpha": 0.26245857908660364
+      },
+      "4/2": {
+        "alpha": 0.0
+      },
+      "5/0": {
+        "alpha": 0.747123726343251
+      },
+      "5/1": {
+        "alpha": 0.291034860056248
+      },
+      "5/2": {
+        "alpha": 0.0
+      },
+      "6/0": {
+        "alpha": 0.7535543523923897
+      },
+      "6/1": {
+        "alpha": 0.30677010342366895
+      },
+      "6/2": {
+        "alpha": 0.0
+      },
+      "7/0": {
+        "alpha": 0.769682656815894
+      },
+      "7/1": {
+        "alpha": 0.3673150145830343
+      },
+      "7/2": {
+        "alpha": 0.0
+      },
+      "8/0": {
+        "alpha": 0.7697046376011021
+      },
+      "8/1": {
+        "alpha": 0.38007340435152615
+      },
+      "8/2": {
+        "alpha": 0.0
+      },
+      "9/0": {
+        "alpha": 0.7835464337254933
+      },
+      "9/1": {
+        "alpha": 0.4304801645119472
+      },
+      "9/2": {
+        "alpha": 0.0
+      }
+    }
+  },
+  "recency_code_sha256": "fbcb89c8fd76bc82f77e7d2b18e15b93f753cccad7b5bacfe62dfe6af132571d",
+  "recency_config": {
+    "inputs": "B3",
+    "judgement": {
+      "candidate": "against each stock's R0 and the past mean, and Samsung apart, by the rules of configs/fd_residual.yaml",
+      "main": "W4 against W0 for B and C with three learners, and R0_W4 against R0",
+      "others": "W1, W2, W3, W5 against W0 (ridge) are reported with the same interval and cannot become the result",
+      "stocks": "smaller squared error, interval (1 - 0.05/21) above zero, smaller in windows 0-7 and in 8-16",
+      "tests": 21
+    },
+    "learners": {
+      "W4": [
+        "ridge",
+        "lgbm",
+        "chin"
+      ],
+      "others": [
+        "ridge"
+      ]
+    },
+    "report": "also the days that a weight leaves, (sum w)^2 / sum w^2, per window (overlap of labels is not in it)",
+    "rules": {
+      "C_W4": "residual of the UNCHANGED R0",
+      "R0_W4": "the R0 procedure of each stock with the half-life of W4 in its fits (age counted in its own labelled days); its past mean and shrinkage unchanged",
+      "scale": "weights sum to one within a training part, so the penalties keep their meaning; the stocks of a day share the weight of the day as before",
+      "unchanged": "loss with the shared shock of a day and its variances, scaling of the inputs (all past training days), penalty grid, choice on the search year (no weight), alpha of C (no weight), KOSPI part of B, scores (no weight)"
+    },
+    "seed": 0,
+    "stop": "a leak, or much more than 20 minutes of model computation -> tell the user first",
+    "structure": "configs/fd_compact.yaml",
+    "synthetic": {
+      "draws": [
+        23,
+        24
+      ],
+      "gates": {
+        "quiet": 0.005,
+        "recovery": 0.5,
+        "recovery_of": [
+          "ridge",
+          "chin"
+        ],
+        "signal": "stable"
+      },
+      "signals": {
+        "drift": "the same input, effect moving in a straight line from -1 on the first to +1 on the last day",
+        "stable": "response gap of 5 days, the same effect on all days"
+      }
+    },
+    "weights": {
+      "W0": "equal (the finished models)",
+      "W1": {
+        "last": 1250
+      },
+      "W2": {
+        "last": 2500
+      },
+      "W3": {
+        "half_life": 500
+      },
+      "W4": {
+        "half_life": 1250
+      },
+      "W5": {
+        "half_life": 2500
+      }
+    }
+  },
+  "recency_config_sha256": "ff57f0fa58b1f127ff029d4ffe26c99125856bfdd836f260963d54ba1fc97d40",
+  "scored": [
+    "B_B3_ridge",
+    "B_B3_lgbm",
+    "B_B3_chin"
+  ],
+  "verdict": {
+    "samsung": {
+      "R0_W4": [],
+      "W4 B_B3_chin": [],
+      "W4 B_B3_lgbm": [],
+      "W4 B_B3_ridge": []
+    },
+    "stocks": {
+      "R0_W4": [],
+      "W4 B_B3_chin": [],
+      "W4 B_B3_lgbm": [],
+      "W4 B_B3_ridge": []
+    },
+    "weight_helps": []
+  },
+  "written_at": "2026-12-28T08:38:51+00:00"
+}

@@ -88,6 +88,8 @@ def window(u: Setup, k: int, Z: np.ndarray, purges: list[int], names, device, sh
         v = labels[:, q]
         ok = member & masks[part][day, q] & np.isfinite(v)
         g = np.where(ok, 1 / np.maximum(np.bincount(day[ok], minlength=n), 1)[day], 0.0)
+        if part != "search" and getattr(u, "time_weight", None):      # configs/fd_recency.yaml; the search year is never weighted
+            g = g * u.time_weight(first if part == "fit" else start)[day]
         return put(np.where(ok, v, 0.0)), put(g / g.sum())
 
     D = torch.as_tensor(day, device=device)
@@ -96,7 +98,8 @@ def window(u: Setup, k: int, Z: np.ndarray, purges: list[int], names, device, sh
         y, g = data(part, q)
         if not shared:
             return se.gram(z, y, g), (1.0, 0.0)
-        own, common = se.fold_variances(z, y, D, g > 0, u.pick("E2")[0], purges[q], v4["fold"], v4["alpha"], n)
+        every = torch.as_tensor(member & masks[part][day, q] & np.isfinite(labels[:, q]), device=device)      # also days that a time weight drops
+        own, common = se.fold_variances(z, y, D, every, u.pick("E2")[0], purges[q], v4["fold"], v4["alpha"], n)
         om = se.omega(own, common, torch.bincount(D[g > 0], minlength=n))
         note[f"{part}/{q}"] = {"own": own, "common": common, "omega": float(om[D[g > 0]].mean())}
         return se.gram(z, y, g, D, om), (own, common)

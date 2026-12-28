@@ -102,7 +102,7 @@ def kis_page(pace: Pace):
     return page
 
 
-def wanted() -> list[tuple[str, str]]:
+def wanted(true_list: bool = False) -> list[tuple[str, str]]:
     """(symbol, last day asked for) of every stock that was a training member in some year."""
     import yaml
 
@@ -110,6 +110,10 @@ def wanted() -> list[tuple[str, str]]:
     from src.tchin.gl.run import members
 
     cfg = yaml.safe_load(Path("configs/gl_chin.yaml").read_text(encoding="utf-8"))
+    if true_list:
+        from src.tchin.gl.run_full import CONFIG, full_base
+
+        cfg = full_base(yaml.safe_load(CONFIG.read_text(encoding="utf-8")), cfg)
     d, _ = load(cfg)
     s, use = d.store, members(d, cfg)
     last = pd.Series(s.day).groupby(s.stock).max()
@@ -121,11 +125,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--probe", type=int, default=0)
     ap.add_argument("--threads", type=int, default=6)
     ap.add_argument("--gap", type=float, default=0.12)
+    ap.add_argument("--full", action="store_true", help="the stocks of configs/fd_full.yaml")
     a = ap.parse_args(argv)
     OUT.mkdir(parents=True, exist_ok=True)
-    listed = OUT / "wanted.json"
+    listed = OUT / ("wanted_full.json" if a.full else "wanted.json")
     if not listed.exists():
-        listed.write_text(json.dumps(wanted()), encoding="utf-8")
+        listed.write_text(json.dumps(wanted(a.full)), encoding="utf-8")
     todo = [(s, min(e, LAST)) for s, e in json.loads(listed.read_text(encoding="utf-8")) if not (OUT / f"{s}.parquet").exists()]
     pace, bad, t0, done = Pace(a.gap), [], time.monotonic(), 0
     page = kis_page(pace)

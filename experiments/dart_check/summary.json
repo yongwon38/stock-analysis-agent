@@ -1,0 +1,1124 @@
+{
+ "end": "20241218",
+ "stocks": {
+  "005930": {
+   "label": "삼성전자",
+   "found": true,
+   "dart_name": "삼성전자",
+   "regular_reports": 107,
+   "regular_first": "19990403",
+   "corrections": 5,
+   "correction_examples": [
+    [
+     "20110916",
+     "[기재정정]반기보고서 (2011.06)"
+    ],
+    [
+     "20060822",
+     "[첨부정정]반기보고서 (2006.06)"
+    ],
+    [
+     "20030407",
+     "[기재정정]사업보고서 (2002.12)"
+    ],
+    [
+     "19990824",
+     "[기재정정]반기보고서 (1999.06)"
+    ],
+    [
+     "19990626",
+     "[기재정정]사업보고서 (1998.12)"
+    ]
+   ],
+   "provisional": 215,
+   "provisional_first": "20021101",
+   "provisional_corrected": 67,
+   "statements": 36,
+   "statements_first": "2015 사업보고서",
+   "statements_missing_from_2015": [
+    "2015 1분기",
+    "2015 반기",
+    "2015 3분기"
+   ],
+   "statements_only_as_corrected": [],
+   "periods": [
+    {
+     "period": "2015 사업보고서",
+     "rcept_no": "20160330003536",
+     "rcept_dt": "20160330",
+     "accounts": 184,
+     "late": false
+    },
+    {
+     "period": "2016 1분기",
+     "rcept_no": "20160516003174",
+     "rcept_dt": "20160516",
+     "accounts": 187,
+     "late": false
+    },
+    {
+     "period": "2016 반기",
+     "rcept_no": "20160816001779",
+     "rcept_dt": "20160816",
+     "accounts": 187,
+     "late": false
+    },
+    {
+     "period": "2016 3분기",
+     "rcept_no": "20161114001491",
+     "rcept_dt": "20161114",
+     "accounts": 187,
+     "late": false
+    },
+    {
+     "period": "2016 사업보고서",
+     "rcept_no": "20170331004518",
+     "rcept_dt": "20170331",
+     "accounts": 188,
+     "late": false
+    },
+    {
+     "period": "2017 1분기",
+     "rcept_no": "20170515003806",
+     "rcept_dt": "20170515",
+     "accounts": 192,
+     "late": false
+    },
+    {
+     "period": "2017 반기",
+     "rcept_no": "20170814001832",
+     "rcept_dt": "20170814",
+     "accounts": 180,
+     "late": false
+    },
+    {
+     "period": "2017 3분기",
+     "rcept_no": "20171114001694",
+     "rcept_dt": "20171114",
+     "accounts": 182,
+     "late": false
+    },
+    {
+     "period": "2017 사업보고서",
+     "rcept_no": "20180402005019",
+     "rcept_dt": "20180402",
+     "accounts": 197,
+     "late": false
+    },
+    {
+     "period": "2018 1분기",
+     "rcept_no": "20180515001699",
+     "rcept_dt": "20180515",
+     "accounts": 205,
+     "late": false
+    },
+    {
+     "period": "2018 반기",
+     "rcept_no": "20180814001113",
+     "rcept_dt": "20180814",
+     "accounts": 205,
+     "late": false
+    },
+    {
+     "period": "2018 3분기",
+     "rcept_no": "20181114001530",
+     "rcept_dt": "20181114",
+     "accounts": 205,
+     "late": false
+    },
+    {
+     "period": "2018 사업보고서",
+     "rcept_no": "20190401004781",
+     "rcept_dt": "20190401",
+     "accounts": 218,
+     "late": false
+    },
+    {
+     "period": "2019 1분기",
+     "rcept_no": "20190515001605",
+     "rcept_dt": "20190515",
+     "accounts": 189,
+     "late": false
+    },
+    {
+     "period": "2019 반기",
+     "rcept_no": "20190814002218",
+     "rcept_dt": "20190814",
+     "accounts": 192,
+     "late": false
+    },
+    {
+     "period": "2019 3분기",
+     "rcept_no": "20191114001273",
+     "rcept_dt": "20191114",
+     "accounts": 192,
+     "late": false
+    },
+    {
+     "period": "2019 사업보고서",
+     "rcept_no": "20200330003851",
+     "rcept_dt": "20200330",
+     "accounts": 210,
+     "late": false
+    },
+    {
+     "period": "2020 1분기",
+     "rcept_no": "20200515001451",
+     "rcept_dt": "20200515",
+     "accounts": 170,
+     "late": false
+    },
+    {
+     "period": "2020 반기",
+     "rcept_no": "20200814001766",
+     "rcept_dt": "20200814",
+     "accounts": 172,
+     "late": false
+    },
+    {
+     "period": "2020 3분기",
+     "rcept_no": "20201116001248",
+     "rcept_dt": "20201116",
+     "accounts": 183,
+     "late": false
+    },
+    {
+     "period": "2020 사업보고서",
+     "rcept_no": "20210309000744",
+     "rcept_dt": "20210309",
+     "accounts": 209,
+     "late": false
+    },
+    {
+     "period": "2021 1분기",
+     "rcept_no": "20210517001185",
+     "rcept_dt": "20210517",
+     "accounts": 176,
+     "late": false
+    },
+    {
+     "period": "2021 반기",
+     "rcept_no": "20210817001416",
+     "rcept_dt": "20210817",
+     "accounts": 184,
+     "late": false
+    },
+    {
+     "period": "2021 3분기",
+     "rcept_no": "20211115001965",
+     "rcept_dt": "20211115",
+     "accounts": 180,
+     "late": false
+    },
+    {
+     "period": "2021 사업보고서",
+     "rcept_no": "20220308000798",
+     "rcept_dt": "20220308",
+     "accounts": 186,
+     "late": false
+    },
+    {
+     "period": "2022 1분기",
+     "rcept_no": "20220516001751",
+     "rcept_dt": "20220516",
+     "accounts": 174,
+     "late": false
+    },
+    {
+     "period": "2022 반기",
+     "rcept_no": "20220816001711",
+     "rcept_dt": "20220816",
+     "accounts": 178,
+     "late": false
+    },
+    {
+     "period": "2022 3분기",
+     "rcept_no": "20221114001832",
+     "rcept_dt": "20221114",
+     "accounts": 180,
+     "late": false
+    },
+    {
+     "period": "2022 사업보고서",
+     "rcept_no": "20230307000542",
+     "rcept_dt": "20230307",
+     "accounts": 185,
+     "late": false
+    },
+    {
+     "period": "2023 1분기",
+     "rcept_no": "20230515002335",
+     "rcept_dt": "20230515",
+     "accounts": 168,
+     "late": false
+    },
+    {
+     "period": "2023 반기",
+     "rcept_no": "20230814002534",
+     "rcept_dt": "20230814",
+     "accounts": 166,
+     "late": false
+    },
+    {
+     "period": "2023 3분기",
+     "rcept_no": "20231114002109",
+     "rcept_dt": "20231114",
+     "accounts": 166,
+     "late": false
+    },
+    {
+     "period": "2023 사업보고서",
+     "rcept_no": "20240312000736",
+     "rcept_dt": "20240312",
+     "accounts": 176,
+     "late": false
+    },
+    {
+     "period": "2024 1분기",
+     "rcept_no": "20240516001421",
+     "rcept_dt": "20240516",
+     "accounts": 204,
+     "late": false
+    },
+    {
+     "period": "2024 반기",
+     "rcept_no": "20240814003284",
+     "rcept_dt": "20240814",
+     "accounts": 204,
+     "late": false
+    },
+    {
+     "period": "2024 3분기",
+     "rcept_no": "20241114002642",
+     "rcept_dt": "20241114",
+     "accounts": 204,
+     "late": false
+    }
+   ]
+  },
+  "000660": {
+   "label": "SK하이닉스",
+   "found": true,
+   "dart_name": "SK하이닉스",
+   "regular_reports": 125,
+   "regular_first": "19990331",
+   "corrections": 23,
+   "correction_examples": [
+    [
+     "20210330",
+     "[기재정정]사업보고서 (2020.12)"
+    ],
+    [
+     "20190404",
+     "[기재정정]사업보고서 (2018.12)"
+    ],
+    [
+     "20180615",
+     "[기재정정]사업보고서 (2017.12)"
+    ],
+    [
+     "20170814",
+     "[기재정정]분기보고서 (2017.03)"
+    ],
+    [
+     "20160516",
+     "[기재정정]사업보고서 (2015.12)"
+    ]
+   ],
+   "provisional": 88,
+   "provisional_first": "20021114",
+   "provisional_corrected": 3,
+   "statements": 36,
+   "statements_first": "2015 사업보고서",
+   "statements_missing_from_2015": [
+    "2015 1분기",
+    "2015 반기",
+    "2015 3분기"
+   ],
+   "statements_only_as_corrected": [
+    "2015 사업보고서",
+    "2017 사업보고서",
+    "2018 사업보고서",
+    "2020 사업보고서"
+   ],
+   "periods": [
+    {
+     "period": "2015 사업보고서",
+     "rcept_no": "20160516001867",
+     "rcept_dt": "20160516",
+     "accounts": 166,
+     "late": false
+    },
+    {
+     "period": "2016 1분기",
+     "rcept_no": "20160516001896",
+     "rcept_dt": "20160516",
+     "accounts": 172,
+     "late": false
+    },
+    {
+     "period": "2016 반기",
+     "rcept_no": "20160816001683",
+     "rcept_dt": "20160816",
+     "accounts": 172,
+     "late": false
+    },
+    {
+     "period": "2016 3분기",
+     "rcept_no": "20161114001476",
+     "rcept_dt": "20161114",
+     "accounts": 172,
+     "late": false
+    },
+    {
+     "period": "2016 사업보고서",
+     "rcept_no": "20170331004537",
+     "rcept_dt": "20170331",
+     "accounts": 171,
+     "late": false
+    },
+    {
+     "period": "2017 1분기",
+     "rcept_no": "20170515003473",
+     "rcept_dt": "20170515",
+     "accounts": 157,
+     "late": false
+    },
+    {
+     "period": "2017 반기",
+     "rcept_no": "20170814002182",
+     "rcept_dt": "20170814",
+     "accounts": 149,
+     "late": false
+    },
+    {
+     "period": "2017 3분기",
+     "rcept_no": "20171114002328",
+     "rcept_dt": "20171114",
+     "accounts": 143,
+     "late": false
+    },
+    {
+     "period": "2017 사업보고서",
+     "rcept_no": "20180615000111",
+     "rcept_dt": "20180615",
+     "accounts": 147,
+     "late": false
+    },
+    {
+     "period": "2018 1분기",
+     "rcept_no": "20180515001966",
+     "rcept_dt": "20180515",
+     "accounts": 130,
+     "late": false
+    },
+    {
+     "period": "2018 반기",
+     "rcept_no": "20180814001540",
+     "rcept_dt": "20180814",
+     "accounts": 136,
+     "late": false
+    },
+    {
+     "period": "2018 3분기",
+     "rcept_no": "20181114002438",
+     "rcept_dt": "20181114",
+     "accounts": 140,
+     "late": false
+    },
+    {
+     "period": "2018 사업보고서",
+     "rcept_no": "20190404002329",
+     "rcept_dt": "20190404",
+     "accounts": 152,
+     "late": false
+    },
+    {
+     "period": "2019 1분기",
+     "rcept_no": "20190515002604",
+     "rcept_dt": "20190515",
+     "accounts": 135,
+     "late": false
+    },
+    {
+     "period": "2019 반기",
+     "rcept_no": "20190814002432",
+     "rcept_dt": "20190814",
+     "accounts": 141,
+     "late": false
+    },
+    {
+     "period": "2019 3분기",
+     "rcept_no": "20191114002661",
+     "rcept_dt": "20191114",
+     "accounts": 145,
+     "late": false
+    },
+    {
+     "period": "2019 사업보고서",
+     "rcept_no": "20200330004441",
+     "rcept_dt": "20200330",
+     "accounts": 162,
+     "late": false
+    },
+    {
+     "period": "2020 1분기",
+     "rcept_no": "20200515002346",
+     "rcept_dt": "20200515",
+     "accounts": 144,
+     "late": false
+    },
+    {
+     "period": "2020 반기",
+     "rcept_no": "20200814002431",
+     "rcept_dt": "20200814",
+     "accounts": 149,
+     "late": false
+    },
+    {
+     "period": "2020 3분기",
+     "rcept_no": "20201116001609",
+     "rcept_dt": "20201116",
+     "accounts": 152,
+     "late": false
+    },
+    {
+     "period": "2020 사업보고서",
+     "rcept_no": "20210330000776",
+     "rcept_dt": "20210330",
+     "accounts": 158,
+     "late": false
+    },
+    {
+     "period": "2021 1분기",
+     "rcept_no": "20210517000667",
+     "rcept_dt": "20210517",
+     "accounts": 146,
+     "late": false
+    },
+    {
+     "period": "2021 반기",
+     "rcept_no": "20210817001301",
+     "rcept_dt": "20210817",
+     "accounts": 156,
+     "late": false
+    },
+    {
+     "period": "2021 3분기",
+     "rcept_no": "20211115001474",
+     "rcept_dt": "20211115",
+     "accounts": 157,
+     "late": false
+    },
+    {
+     "period": "2021 사업보고서",
+     "rcept_no": "20220322000590",
+     "rcept_dt": "20220322",
+     "accounts": 161,
+     "late": false
+    },
+    {
+     "period": "2022 1분기",
+     "rcept_no": "20220516001502",
+     "rcept_dt": "20220516",
+     "accounts": 156,
+     "late": false
+    },
+    {
+     "period": "2022 반기",
+     "rcept_no": "20220816001536",
+     "rcept_dt": "20220816",
+     "accounts": 162,
+     "late": false
+    },
+    {
+     "period": "2022 3분기",
+     "rcept_no": "20221114001566",
+     "rcept_dt": "20221114",
+     "accounts": 162,
+     "late": false
+    },
+    {
+     "period": "2022 사업보고서",
+     "rcept_no": "20230321001209",
+     "rcept_dt": "20230321",
+     "accounts": 165,
+     "late": false
+    },
+    {
+     "period": "2023 1분기",
+     "rcept_no": "20230515001677",
+     "rcept_dt": "20230515",
+     "accounts": 156,
+     "late": false
+    },
+    {
+     "period": "2023 반기",
+     "rcept_no": "20230814002376",
+     "rcept_dt": "20230814",
+     "accounts": 165,
+     "late": false
+    },
+    {
+     "period": "2023 3분기",
+     "rcept_no": "20231114002574",
+     "rcept_dt": "20231114",
+     "accounts": 165,
+     "late": false
+    },
+    {
+     "period": "2023 사업보고서",
+     "rcept_no": "20240319000684",
+     "rcept_dt": "20240319",
+     "accounts": 171,
+     "late": false
+    },
+    {
+     "period": "2024 1분기",
+     "rcept_no": "20240516001638",
+     "rcept_dt": "20240516",
+     "accounts": 171,
+     "late": false
+    },
+    {
+     "period": "2024 반기",
+     "rcept_no": "20240814001887",
+     "rcept_dt": "20240814",
+     "accounts": 232,
+     "late": false
+    },
+    {
+     "period": "2024 3분기",
+     "rcept_no": "20241114001712",
+     "rcept_dt": "20241114",
+     "accounts": 226,
+     "late": false
+    }
+   ]
+  },
+  "005380": {
+   "label": "현대차",
+   "found": true,
+   "dart_name": "현대자동차",
+   "regular_reports": 123,
+   "regular_first": "19990407",
+   "corrections": 21,
+   "correction_examples": [
+    [
+     "20240314",
+     "[기재정정]사업보고서 (2022.12)"
+    ],
+    [
+     "20240314",
+     "[기재정정]사업보고서 (2021.12)"
+    ],
+    [
+     "20220217",
+     "[기재정정]사업보고서 (2020.12)"
+    ],
+    [
+     "20220217",
+     "[기재정정]사업보고서 (2019.12)"
+    ],
+    [
+     "20220217",
+     "[기재정정]사업보고서 (2018.12)"
+    ]
+   ],
+   "provisional": 362,
+   "provisional_first": "20021101",
+   "provisional_corrected": 4,
+   "statements": 36,
+   "statements_first": "2015 사업보고서",
+   "statements_missing_from_2015": [
+    "2015 1분기",
+    "2015 반기",
+    "2015 3분기"
+   ],
+   "statements_only_as_corrected": [
+    "2015 사업보고서",
+    "2016 사업보고서",
+    "2017 사업보고서",
+    "2018 사업보고서",
+    "2019 사업보고서",
+    "2020 사업보고서",
+    "2021 사업보고서",
+    "2022 사업보고서"
+   ],
+   "periods": [
+    {
+     "period": "2015 사업보고서",
+     "rcept_no": "20220217000915",
+     "rcept_dt": "20220217",
+     "accounts": 205,
+     "late": false
+    },
+    {
+     "period": "2016 1분기",
+     "rcept_no": "20160516003065",
+     "rcept_dt": "20160516",
+     "accounts": 209,
+     "late": false
+    },
+    {
+     "period": "2016 반기",
+     "rcept_no": "20160816001662",
+     "rcept_dt": "20160816",
+     "accounts": 209,
+     "late": false
+    },
+    {
+     "period": "2016 3분기",
+     "rcept_no": "20161114002002",
+     "rcept_dt": "20161114",
+     "accounts": 209,
+     "late": false
+    },
+    {
+     "period": "2016 사업보고서",
+     "rcept_no": "20220217000946",
+     "rcept_dt": "20220217",
+     "accounts": 212,
+     "late": false
+    },
+    {
+     "period": "2017 1분기",
+     "rcept_no": "20170515004197",
+     "rcept_dt": "20170515",
+     "accounts": 212,
+     "late": false
+    },
+    {
+     "period": "2017 반기",
+     "rcept_no": "20170814002062",
+     "rcept_dt": "20170814",
+     "accounts": 197,
+     "late": false
+    },
+    {
+     "period": "2017 3분기",
+     "rcept_no": "20171114002108",
+     "rcept_dt": "20171114",
+     "accounts": 203,
+     "late": false
+    },
+    {
+     "period": "2017 사업보고서",
+     "rcept_no": "20220217000967",
+     "rcept_dt": "20220217",
+     "accounts": 212,
+     "late": false
+    },
+    {
+     "period": "2018 1분기",
+     "rcept_no": "20180515002108",
+     "rcept_dt": "20180515",
+     "accounts": 206,
+     "late": false
+    },
+    {
+     "period": "2018 반기",
+     "rcept_no": "20180814002199",
+     "rcept_dt": "20180814",
+     "accounts": 213,
+     "late": false
+    },
+    {
+     "period": "2018 3분기",
+     "rcept_no": "20181114002234",
+     "rcept_dt": "20181114",
+     "accounts": 227,
+     "late": false
+    },
+    {
+     "period": "2018 사업보고서",
+     "rcept_no": "20220217000981",
+     "rcept_dt": "20220217",
+     "accounts": 240,
+     "late": false
+    },
+    {
+     "period": "2019 1분기",
+     "rcept_no": "20190515002011",
+     "rcept_dt": "20190515",
+     "accounts": 214,
+     "late": false
+    },
+    {
+     "period": "2019 반기",
+     "rcept_no": "20190814002230",
+     "rcept_dt": "20190814",
+     "accounts": 214,
+     "late": false
+    },
+    {
+     "period": "2019 3분기",
+     "rcept_no": "20191114001732",
+     "rcept_dt": "20191114",
+     "accounts": 221,
+     "late": false
+    },
+    {
+     "period": "2019 사업보고서",
+     "rcept_no": "20220217001012",
+     "rcept_dt": "20220217",
+     "accounts": 233,
+     "late": false
+    },
+    {
+     "period": "2020 1분기",
+     "rcept_no": "20200515002179",
+     "rcept_dt": "20200515",
+     "accounts": 197,
+     "late": false
+    },
+    {
+     "period": "2020 반기",
+     "rcept_no": "20200814002203",
+     "rcept_dt": "20200814",
+     "accounts": 200,
+     "late": false
+    },
+    {
+     "period": "2020 3분기",
+     "rcept_no": "20201116001588",
+     "rcept_dt": "20201116",
+     "accounts": 202,
+     "late": false
+    },
+    {
+     "period": "2020 사업보고서",
+     "rcept_no": "20220217001036",
+     "rcept_dt": "20220217",
+     "accounts": 228,
+     "late": false
+    },
+    {
+     "period": "2021 1분기",
+     "rcept_no": "20210517001718",
+     "rcept_dt": "20210517",
+     "accounts": 201,
+     "late": false
+    },
+    {
+     "period": "2021 반기",
+     "rcept_no": "20210817001883",
+     "rcept_dt": "20210817",
+     "accounts": 207,
+     "late": false
+    },
+    {
+     "period": "2021 3분기",
+     "rcept_no": "20211115001980",
+     "rcept_dt": "20211115",
+     "accounts": 210,
+     "late": false
+    },
+    {
+     "period": "2021 사업보고서",
+     "rcept_no": "20240314001466",
+     "rcept_dt": "20240314",
+     "accounts": 218,
+     "late": false
+    },
+    {
+     "period": "2022 1분기",
+     "rcept_no": "20220516001998",
+     "rcept_dt": "20220516",
+     "accounts": 203,
+     "late": false
+    },
+    {
+     "period": "2022 반기",
+     "rcept_no": "20220816002355",
+     "rcept_dt": "20220816",
+     "accounts": 207,
+     "late": false
+    },
+    {
+     "period": "2022 3분기",
+     "rcept_no": "20221114002080",
+     "rcept_dt": "20221114",
+     "accounts": 210,
+     "late": false
+    },
+    {
+     "period": "2022 사업보고서",
+     "rcept_no": "20240314001531",
+     "rcept_dt": "20240314",
+     "accounts": 218,
+     "late": false
+    },
+    {
+     "period": "2023 1분기",
+     "rcept_no": "20230515002403",
+     "rcept_dt": "20230515",
+     "accounts": 206,
+     "late": false
+    },
+    {
+     "period": "2023 반기",
+     "rcept_no": "20230814002457",
+     "rcept_dt": "20230814",
+     "accounts": 209,
+     "late": false
+    },
+    {
+     "period": "2023 3분기",
+     "rcept_no": "20231114002201",
+     "rcept_dt": "20231114",
+     "accounts": 221,
+     "late": false
+    },
+    {
+     "period": "2023 사업보고서",
+     "rcept_no": "20240313001451",
+     "rcept_dt": "20240313",
+     "accounts": 228,
+     "late": false
+    },
+    {
+     "period": "2024 1분기",
+     "rcept_no": "20240516001860",
+     "rcept_dt": "20240516",
+     "accounts": 273,
+     "late": false
+    },
+    {
+     "period": "2024 반기",
+     "rcept_no": "20240814004199",
+     "rcept_dt": "20240814",
+     "accounts": 282,
+     "late": false
+    },
+    {
+     "period": "2024 3분기",
+     "rcept_no": "20241114002593",
+     "rcept_dt": "20241114",
+     "accounts": 292,
+     "late": false
+    }
+   ]
+  },
+  "055550": {
+   "label": "신한지주(금융)",
+   "found": true,
+   "dart_name": "신한지주",
+   "regular_reports": 118,
+   "regular_first": "20011114",
+   "corrections": 25,
+   "correction_examples": [
+    [
+     "20240502",
+     "[기재정정]사업보고서 (2023.12)"
+    ],
+    [
+     "20200515",
+     "[기재정정]사업보고서 (2019.12)"
+    ],
+    [
+     "20190705",
+     "[기재정정]사업보고서 (2018.12)"
+    ],
+    [
+     "20190705",
+     "[기재정정]사업보고서 (2017.12)"
+    ],
+    [
+     "20161221",
+     "[기재정정]분기보고서 (2016.09)"
+    ]
+   ],
+   "provisional": 247,
+   "provisional_first": "20021211",
+   "provisional_corrected": 6,
+   "statements": 5,
+   "statements_first": "2023 3분기",
+   "statements_missing_from_2015": [
+    "2015 1분기",
+    "2015 반기",
+    "2015 3분기",
+    "2015 사업보고서",
+    "2016 1분기",
+    "2016 반기",
+    "2016 3분기",
+    "2016 사업보고서",
+    "2017 1분기",
+    "2017 반기",
+    "2017 3분기",
+    "2017 사업보고서",
+    "2018 1분기",
+    "2018 반기",
+    "2018 3분기",
+    "2018 사업보고서",
+    "2019 1분기",
+    "2019 반기",
+    "2019 3분기",
+    "2019 사업보고서",
+    "2020 1분기",
+    "2020 반기",
+    "2020 3분기",
+    "2020 사업보고서",
+    "2021 1분기",
+    "2021 반기",
+    "2021 3분기",
+    "2021 사업보고서",
+    "2022 1분기",
+    "2022 반기",
+    "2022 3분기",
+    "2022 사업보고서",
+    "2023 1분기",
+    "2023 반기"
+   ],
+   "statements_only_as_corrected": [
+    "2023 사업보고서"
+   ],
+   "periods": [
+    {
+     "period": "2023 3분기",
+     "rcept_no": "20231114001992",
+     "rcept_dt": "20231114",
+     "accounts": 428,
+     "late": false
+    },
+    {
+     "period": "2023 사업보고서",
+     "rcept_no": "20240502000081",
+     "rcept_dt": "20240502",
+     "accounts": 483,
+     "late": false
+    },
+    {
+     "period": "2024 1분기",
+     "rcept_no": "20240516001651",
+     "rcept_dt": "20240516",
+     "accounts": 397,
+     "late": false
+    },
+    {
+     "period": "2024 반기",
+     "rcept_no": "20240814003880",
+     "rcept_dt": "20240814",
+     "accounts": 436,
+     "late": false
+    },
+    {
+     "period": "2024 3분기",
+     "rcept_no": "20241114001711",
+     "rcept_dt": "20241114",
+     "accounts": 436,
+     "late": false
+    }
+   ]
+  },
+  "003450": {
+   "label": "현대증권(상장폐지)",
+   "found": true,
+   "dart_name": "케이비증권",
+   "regular_reports": 112,
+   "regular_first": "19990629",
+   "corrections": 11,
+   "correction_examples": [
+    [
+     "20230919",
+     "[기재정정]반기보고서 (2023.06)"
+    ],
+    [
+     "20190618",
+     "[기재정정]사업보고서 (2018.12)"
+    ],
+    [
+     "20180405",
+     "[기재정정]사업보고서 (2017.12)"
+    ],
+    [
+     "20140515",
+     "[기재정정]사업보고서 (2013.12)"
+    ],
+    [
+     "20131128",
+     "[기재정정]반기보고서 (2013.09)"
+    ]
+   ],
+   "provisional": 99,
+   "provisional_first": "20021119",
+   "provisional_corrected": 4,
+   "statements": 5,
+   "statements_first": "2023 3분기",
+   "statements_missing_from_2015": [
+    "2015 1분기",
+    "2015 반기",
+    "2015 3분기",
+    "2015 사업보고서",
+    "2016 1분기",
+    "2016 반기",
+    "2016 3분기",
+    "2016 사업보고서",
+    "2017 1분기",
+    "2017 반기",
+    "2017 3분기",
+    "2017 사업보고서",
+    "2018 1분기",
+    "2018 반기",
+    "2018 3분기",
+    "2018 사업보고서",
+    "2019 1분기",
+    "2019 반기",
+    "2019 3분기",
+    "2019 사업보고서",
+    "2020 1분기",
+    "2020 반기",
+    "2020 3분기",
+    "2020 사업보고서",
+    "2021 1분기",
+    "2021 반기",
+    "2021 3분기",
+    "2021 사업보고서",
+    "2022 1분기",
+    "2022 반기",
+    "2022 3분기",
+    "2022 사업보고서",
+    "2023 1분기",
+    "2023 반기"
+   ],
+   "statements_only_as_corrected": [],
+   "periods": [
+    {
+     "period": "2023 3분기",
+     "rcept_no": "20231114001526",
+     "rcept_dt": "20231114",
+     "accounts": 252,
+     "late": false
+    },
+    {
+     "period": "2023 사업보고서",
+     "rcept_no": "20240321001123",
+     "rcept_dt": "20240321",
+     "accounts": 259,
+     "late": false
+    },
+    {
+     "period": "2024 1분기",
+     "rcept_no": "20240516001301",
+     "rcept_dt": "20240516",
+     "accounts": 227,
+     "late": false
+    },
+    {
+     "period": "2024 반기",
+     "rcept_no": "20240814003712",
+     "rcept_dt": "20240814",
+     "accounts": 228,
+     "late": false
+    },
+    {
+     "period": "2024 3분기",
+     "rcept_no": "20241114001543",
+     "rcept_dt": "20241114",
+     "accounts": 228,
+     "late": false
+    }
+   ]
+  }
+ }
+}

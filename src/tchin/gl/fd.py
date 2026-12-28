@@ -129,13 +129,16 @@ def stock_alphas(e: np.ndarray, g: np.ndarray, stock: np.ndarray, h: int, common
 # ------------------------------------------------------------------ LightGBM
 
 
-def boosted(x: np.ndarray, z: np.ndarray, day: np.ndarray, member: np.ndarray, masks: dict, q: int, new: np.ndarray, params: dict, trees, seed: int, threads: int = 16) -> tuple[np.ndarray, int]:
+def boosted(x: np.ndarray, z: np.ndarray, day: np.ndarray, member: np.ndarray, masks: dict, q: int, new: np.ndarray, params: dict, trees, seed: int, threads: int = 16, time_weight=None) -> tuple[np.ndarray, int]:
     """(forecast of the rows ``new``, number of trees). Missing inputs stay missing."""
     import lightgbm as lgb
 
     def rows(part):
         at = np.flatnonzero(member & masks[part][day, q] & np.isfinite(z))
         w = 1 / np.bincount(day[at], minlength=len(masks[part]))[day[at]]
+        if time_weight and part != "search":
+            w = w * time_weight(part)[day[at]]
+            at, w = at[w > 0], w[w > 0]
         return at, w / w.mean()
 
     def fit(part, count):

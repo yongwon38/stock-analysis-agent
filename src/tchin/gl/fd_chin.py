@@ -63,17 +63,19 @@ def scaled(x: np.ndarray, fit: np.ndarray, device, size: int = 100) -> torch.Ten
     return out
 
 
-def noise(z: torch.Tensor, y: torch.Tensor, g: torch.Tensor, day: torch.Tensor, om: torch.Tensor, lag: int, size: int = 200) -> torch.Tensor:
+def noise(z: torch.Tensor, y: torch.Tensor, g: torch.Tensor, day: torch.Tensor, om: torch.Tensor, lag: int, size: int = 200, weighted: bool = False) -> torch.Tensor:
     """[A] Bartlett variance of the daily scores of the loss: covariance within the day + omega x product of the day means."""
     used = g > 0
     days = day[used].unique()
     ym = se.day_means(y[:, None], g, day, len(om))[0][days]
-    p, out, T = om[days], [], len(days)
+    d = se.day_means(y[:, None], g, day, len(om))[1][days]
+    wt = d / d.mean() if weighted else torch.ones_like(d)      # weight of the day in the loss, mean one
+    p, out, T = om[days] * wt, [], len(days)
     for i in range(0, z.shape[1], size):
         a = z[:, i : i + size]
         xm, xy = se.day_means(a, g, day, len(om))[0][days], se.day_means(a * y[:, None], g, day, len(om))[0][days]
         mx, my = (p @ xm) / p.sum(), (p @ ym) / p.sum()
-        e = xy - xm * ym + p[:, None] * (xm - mx) * (ym - my)
+        e = wt[:, None] * (xy - xm * ym) + p[:, None] * (xm - mx) * (ym - my)
         e = e - e.mean(0)
         v = (e**2).sum(0)
         for k in range(1, min(lag, T - 1) + 1):
@@ -97,11 +99,14 @@ def window(u: rf.Setup, x: np.ndarray, group: np.ndarray, blocks: list[str], k: 
         v = Z[keep, q]
         ok = member & masks[part][day, q] & np.isfinite(v)
         g = np.where(ok, 1 / np.maximum(np.bincount(day[ok], minlength=n), 1)[day], 0.0)
+        weight = getattr(u, "time_weight", None)      # configs/fd_recency.yaml
+        if weight:
+            g = g * weight(start - search if part == "fit" else start)[day]
         y, g = (torch.as_tensor(a, device=device, dtype=torch.float32) for a in (np.where(ok, v, 0.0), g / g.sum()))
         split = se.fold_variances(z2, y, D, g > 0, np.arange(z2.shape[1]), purges[q], v4["fold"], v4["alpha"], n)     # as the ridge: errors of a plain E2
         om = se.omega(*split, torch.bincount(D[g > 0], minlength=n))
         G, b, mx, my = se.gram(z, y, g, D, om)
-        w = ow.block_weights(noise(z, y, g, D, om, 2 * purges[q]), gr)
+        w = ow.block_weights(noise(z, y, g, D, om, 2 * purges[q], weighted=bool(weight)), gr)
         B, info = ow.path(G, b, gr, fractions, weight=w)
         return B, my - mx @ B, split, info
 

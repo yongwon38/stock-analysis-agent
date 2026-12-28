@@ -1,0 +1,16 @@
+# Training stocks put right: the TRUE yearly top 100 by past traded value minus Samsung. Written on 2026-12-28 before any result; approved by the user the same day.
+# Found after the results of configs/fd_residual.yaml: 'rank_train' of panel_v2 leaves out about 20% of all stocks (a hash of the code, made for the "unseen stock"
+# test of T-CHIN), so the 99 stocks of a year went down to rank 125 and Samsung SDI, Samsung Electro-Mechanics, Kakao, SK Telecom and others were never trained on.
+# The earlier results stay as they are. ONLY the training stocks change here; everything else is configs/fd_residual.yaml.
+structure: configs/fd_residual.yaml
+panel: {from: panel_v2, name: panel_v2_full, member: rank <= 100 without Samsung}      # prices, features and labels are the same files
+out: experiments/fd_full
+scored: [A, B, B_plain, B_lgbm, C, C_plain, C_lgbm]                 # with P6
+planted_test: not repeated; the estimators, inputs and rules passed it in experiments/fd_residual and none of them changes
+judgement:
+  effect: >
+    B and C (ridge) with the true stocks against the same model with the old stocks. (1) the stocks that are members in both lists on the day,
+    (2) Samsung. Squared error of a day first, date-block interval (blocks of max(20, h) days, 10000 draws, 1 - 0.05/12), windows 0-7 and 8-16.
+  tests: 12                               # B, C x 3 horizons x (common stocks, Samsung)
+  against_r0: the rule of configs/fd_residual.yaml (24 tests) on the true 99 stocks and on Samsung
+  after: the true list is used from here on whatever the result, because it is the list that was meant; it is not chosen by its score

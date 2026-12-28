@@ -1,0 +1,34 @@
+# Do recent years deserve more weight in training? Written on 2026-12-28 before any result of configs/flow_panel.yaml, fd_full.yaml, fd_compact.yaml or this file;
+# approved by the user the same day. ONLY the weight of a training day changes. Target: the stock's OWN future return. 2025-2026 is not looked at.
+# Seen before on Samsung alone (experiments/hr_chin_real, linear model, equal / 5-year half-life): R2 0.25 / 0.26% at 1 day, 0.25 / 0.40% at 5, -0.11 / -0.07% at 20.
+structure: configs/fd_compact.yaml        # stocks, windows, labels, learners, structures B and C, money
+inputs: B3                                # 36 columns, whatever the result of configs/fd_compact.yaml
+seed: 0
+weights:                                  # w(t) = 2 ^ -(age / half-life); age in trading days from the last day of the training part; 250 days = a year
+  W0: equal (the finished models)
+  W1: {last: 1250}                        # only the last 5 years
+  W2: {last: 2500}                        # only the last 10 years; the same as W0 before window 4
+  W3: {half_life: 500}
+  W4: {half_life: 1250}                   # the main one, fixed beforehand; no half-life is chosen by a score
+  W5: {half_life: 2500}
+learners: {W4: [ridge, lgbm, chin], others: [ridge]}
+rules:
+  scale: weights sum to one within a training part, so the penalties keep their meaning; the stocks of a day share the weight of the day as before
+  unchanged: loss with the shared shock of a day and its variances, scaling of the inputs (all past training days), penalty grid, choice on the search year (no weight),
+             alpha of C (no weight), KOSPI part of B, scores (no weight)
+  R0_W4: the R0 procedure of each stock with the half-life of W4 in its fits (age counted in its own labelled days); its past mean and shrinkage unchanged
+  C_W4: residual of the UNCHANGED R0
+synthetic:                                # before realized returns; noise, share and windows of configs/fd_compact.yaml
+  draws: [23, 24]
+  signals:
+    stable: response gap of 5 days, the same effect on all days
+    drift: the same input, effect moving in a straight line from -1 on the first to +1 on the last day
+  gates: {recovery: 0.5, signal: stable, recovery_of: [ridge, chin], quiet: 0.005}       # for W4; the drift result is reported beside W0
+judgement:
+  main: W4 against W0 for B and C with three learners, and R0_W4 against R0
+  tests: 21                               # (2 structures x 3 learners + R0) x 3 horizons
+  stocks: smaller squared error, interval (1 - 0.05/21) above zero, smaller in windows 0-7 and in 8-16
+  others: W1, W2, W3, W5 against W0 (ridge) are reported with the same interval and cannot become the result
+  candidate: against each stock's R0 and the past mean, and Samsung apart, by the rules of configs/fd_residual.yaml
+report: also the days that a weight leaves, (sum w)^2 / sum w^2, per window (overlap of labels is not in it)
+stop: a leak, or much more than 20 minutes of model computation -> tell the user first

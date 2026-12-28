@@ -1,0 +1,63 @@
+# Few inputs with a meaning instead of 430: does a compact set help, and do derived inputs add to it? Written on 2026-12-28 before any result of
+# configs/flow_panel.yaml, configs/fd_full.yaml or this file; approved by the user the same day, with the review they passed on (steps B0-B4, three learners).
+# Research evaluation, stage S0, no orders. Target: the stock's OWN future return. No other single stock is an input. 2025-2026 is not looked at.
+structure: configs/fd_residual.yaml       # labels, windows, loss, choice of the penalty, alpha of C, money
+stocks: configs/fd_full.yaml              # the true yearly top 100 minus Samsung
+seed: 0
+horizons: [1, 5, 20]
+
+groups:                                   # sign: + means a stronger dollar, higher rates, higher shares, more fear, dearer commodities. Fixed by meaning, nothing is estimated
+  dollar: [usd_krw, dxy, jpy_krw]
+  rate: [ust_10y, ust_2y10y]
+  equity: [kospi, sp500, sox]
+  fear: [vix]
+  commodity: [wti, gold, copper]
+daily_shock: (change - mean of the 60 days before) / sd of the 60 days before; a group is the mean of its members; at least 40 days
+
+inputs:
+  own: [ret1, ret5, ret20, ret60, gap, volume60, vol5, vol60, down60, fall60]          # 10, already used before, picked by meaning and not by past scores
+  factor: 20-day sum of the daily shock of each group / sqrt(20)                       # 5
+  response_gap: >
+    6. D(k) = sum over the last k days of (expected - actual daily return) / (past daily sd x sqrt(k)), k = 1, 5, 20.
+    expected(s) = a + sum of b_j x change_j(s); a, b from the 250 days up to s-1 (at least 125), ridge with penalty 0.1 on standardized changes.
+    Two versions: all 12 series, and without KOSPI. The sign of its effect is left to the model: late reaction (+) or overreaction (-)
+  shock: daily shock of each group on the last day                                     # 5
+  level: >
+    5. (level - mean of the 252 days before) / sd of the 252 days before (at least 126), mean over the members; level = summed changes (log price or rate)
+  level_x_shock: level of the day BEFORE x shock of the day                            # 5
+  flow: [foreign_net5, foreign_net20, inst_net5, inst_net20, both_net5_x_ret5]         # 5, one day late as in configs/flow_panel.yaml
+  clip: 5                                 # all standardized values
+sets:
+  B1: the inputs of configs/fd_residual.yaml (ridge 430 columns, LightGBM 190, CHIN 862)
+  B2: own + factor                        # 15
+  B3: B2 + response_gap + shock + level + level_x_shock      # 36
+  B4: B3 + flow                           # 41
+  left_out: [earnings and filings (no key yet), foreign stocks (time, currency, other markets), a 60-day encoder (a test of its own)]
+learners:
+  ridge: as the structure; all columns of a set with the plain penalty for B2; what B3 and B4 add has the extra penalty (1, 10, 100 or left out)
+  lgbm: as the structure; without level_x_shock, it has to find products itself
+  chin: >
+    exact group lasso as configs/fd_chin.yaml. Blocks: own returns, own volume, own volatility, factor, gap, shock, level, flow, and the products
+    level x shock (same group), state x shock, state x factor, state x gap (state: 20-day volatility and 20-day return, the fixed centers of the structure)
+structures: [B, C]                        # market + stock part; R0 + pooled residual
+
+synthetic:                                # before realized returns
+  horizon: 5
+  windows: [0, 8, 16]
+  draws: [21, 22]
+  rho: 0.01
+  signals: {gap: response gap of 5 days (12 series), regime: level x shock of the rate group}
+  gates: {recovery: 0.5, recovery_of: [ridge, chin], signal: gap, quiet: 0.005}
+  # 'regime' is equal for all stocks of a day, so few independent days tell about it; its recovery is reported, not a gate. LightGBM: reported
+  size: C counts the part added to R0
+
+judgement:
+  questions: {smaller: B2 against B1, derived: B3 against B2, flow: B4 against B3 (windows 2-16 only, both fitted on the same rows and days)}
+  main: derived
+  tests: 54                               # 3 questions x 3 learners x 2 structures x 3 horizons
+  stocks: smaller squared error, interval (1 - 0.05/54) above zero, and smaller in both halves
+  candidate: >
+    B3 or B4 against each stock's R0 and the past mean, 1 - 0.05/36 (2 sets x 3 learners x 2 structures x 3 horizons), both halves;
+    Samsung apart: R2 above 0 and above R0 at two or more horizons and in both halves
+  status: 2007-2024 has been used many times, so a pass is evidence of the development stage, not a confirmation
+stop: a leak, or more than 1 hour of model computation in all -> tell the user first
