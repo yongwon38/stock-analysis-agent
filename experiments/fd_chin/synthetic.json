@@ -1,0 +1,1564 @@
+{
+  "chin_code_sha256": "d71de86f699f785d0f1ce1f3cc4ced03a3928eeb69076cecf7a00870defe4aad",
+  "chin_config_sha256": "9ab1721fb5c15d46b2a2c9e04687f8a0bc719074de8101fbe6cdf46859f71bdd",
+  "code_sha256": {
+    "src/tchin/gl/data.py": "ae2cbcb7d40ae5cf7f4313448c7bf7d277ef14587cf21de4504ede94641a1655",
+    "src/tchin/gl/fd.py": "2be875a732b0ce875a5a041d0bc7b048d7e0581532599c6514a0d9a169cc52e8",
+    "src/tchin/gl/own.py": "157b059d5c1fead79eb685726b0b9df02c4b29417285bd580eada2fac7e8edae",
+    "src/tchin/gl/run_ds.py": "7d8b1950644bfc66bfd6ed3aaacf3cd0541ac9506107dfef30e221a5d5772cc0",
+    "src/tchin/gl/run_fd.py": "6a713e307bab974dcb771126d588209de0ed5986bd0fff27986d491c37503119",
+    "src/tchin/gl/sense.py": "e4ee5deeed2c2ac862c9c3fa7197be2a239120324d717ad5a64a1d318425a952"
+  },
+  "columns": [
+    "ret1",
+    "ret5",
+    "ret20",
+    "ret60",
+    "ret120",
+    "gap",
+    "high",
+    "low",
+    "volume",
+    "volume60",
+    "vol5",
+    "vol20",
+    "vol60",
+    "trend20",
+    "trend60",
+    "down20",
+    "down60",
+    "fall60",
+    "usd_krw_move1",
+    "usd_krw_move5",
+    "usd_krw_move20",
+    "usd_krw_move60",
+    "usd_krw_corr20_lag0",
+    "usd_krw_corr20_lag1",
+    "usd_krw_corr60_lag0",
+    "usd_krw_beta60_lag0",
+    "usd_krw_corr60_lag1",
+    "usd_krw_beta60_lag1",
+    "usd_krw_corr120_lag0",
+    "usd_krw_corr120_lag1",
+    "usd_krw_corr120_lag3",
+    "usd_krw_corr120_lag5",
+    "usd_krw_corr60_lag0_x_move1",
+    "usd_krw_corr60_lag0_x_move5",
+    "usd_krw_corr60_lag0_x_move20",
+    "usd_krw_corr60_lag1_x_move1",
+    "usd_krw_corr60_lag1_x_move5",
+    "usd_krw_corr60_lag1_x_move20",
+    "usd_krw_corr120_lag0_x_move1",
+    "usd_krw_corr120_lag0_x_move5",
+    "usd_krw_corr120_lag0_x_move20",
+    "usd_krw_corr120_lag1_x_move1",
+    "usd_krw_corr120_lag1_x_move5",
+    "usd_krw_corr120_lag1_x_move20",
+    "usd_krw_corr60_lag0_x_vol20",
+    "usd_krw_corr60_lag1_x_vol20",
+    "dxy_move1",
+    "dxy_move5",
+    "dxy_move20",
+    "dxy_move60",
+    "dxy_corr20_lag0",
+    "dxy_corr20_lag1",
+    "dxy_corr60_lag0",
+    "dxy_beta60_lag0",
+    "dxy_corr60_lag1",
+    "dxy_beta60_lag1",
+    "dxy_corr120_lag0",
+    "dxy_corr120_lag1",
+    "dxy_corr120_lag3",
+    "dxy_corr120_lag5",
+    "dxy_corr60_lag0_x_move1",
+    "dxy_corr60_lag0_x_move5",
+    "dxy_corr60_lag0_x_move20",
+    "dxy_corr60_lag1_x_move1",
+    "dxy_corr60_lag1_x_move5",
+    "dxy_corr60_lag1_x_move20",
+    "dxy_corr120_lag0_x_move1",
+    "dxy_corr120_lag0_x_move5",
+    "dxy_corr120_lag0_x_move20",
+    "dxy_corr120_lag1_x_move1",
+    "dxy_corr120_lag1_x_move5",
+    "dxy_corr120_lag1_x_move20",
+    "dxy_corr60_lag0_x_vol20",
+    "dxy_corr60_lag1_x_vol20",
+    "jpy_krw_move1",
+    "jpy_krw_move5",
+    "jpy_krw_move20",
+    "jpy_krw_move60",
+    "jpy_krw_corr20_lag0",
+    "jpy_krw_corr20_lag1",
+    "jpy_krw_corr60_lag0",
+    "jpy_krw_beta60_lag0",
+    "jpy_krw_corr60_lag1",
+    "jpy_krw_beta60_lag1",
+    "jpy_krw_corr120_lag0",
+    "jpy_krw_corr120_lag1",
+    "jpy_krw_corr120_lag3",
+    "jpy_krw_corr120_lag5",
+    "jpy_krw_corr60_lag0_x_move1",
+    "jpy_krw_corr60_lag0_x_move5",
+    "jpy_krw_corr60_lag0_x_move20",
+    "jpy_krw_corr60_lag1_x_move1",
+    "jpy_krw_corr60_lag1_x_move5",
+    "jpy_krw_corr60_lag1_x_move20",
+    "jpy_krw_corr120_lag0_x_move1",
+    "jpy_krw_corr120_lag0_x_move5",
+    "jpy_krw_corr120_lag0_x_move20",
+    "jpy_krw_corr120_lag1_x_move1",
+    "jpy_krw_corr120_lag1_x_move5",
+    "jpy_krw_corr120_lag1_x_move20",
+    "jpy_krw_corr60_lag0_x_vol20",
+    "jpy_krw_corr60_lag1_x_vol20",
+    "ust_10y_move1",
+    "ust_10y_move5",
+    "ust_10y_move20",
+    "ust_10y_move60",
+    "ust_10y_corr20_lag0",
+    "ust_10y_corr20_lag1",
+    "ust_10y_corr60_lag0",
+    "ust_10y_beta60_lag0",
+    "ust_10y_corr60_lag1",
+    "ust_10y_beta60_lag1",
+    "ust_10y_corr120_lag0",
+    "ust_10y_corr120_lag1",
+    "ust_10y_corr120_lag3",
+    "ust_10y_corr120_lag5",
+    "ust_10y_corr60_lag0_x_move1",
+    "ust_10y_corr60_lag0_x_move5",
+    "ust_10y_corr60_lag0_x_move20",
+    "ust_10y_corr60_lag1_x_move1",
+    "ust_10y_corr60_lag1_x_move5",
+    "ust_10y_corr60_lag1_x_move20",
+    "ust_10y_corr120_lag0_x_move1",
+    "ust_10y_corr120_lag0_x_move5",
+    "ust_10y_corr120_lag0_x_move20",
+    "ust_10y_corr120_lag1_x_move1",
+    "ust_10y_corr120_lag1_x_move5",
+    "ust_10y_corr120_lag1_x_move20",
+    "ust_10y_corr60_lag0_x_vol20",
+    "ust_10y_corr60_lag1_x_vol20",
+    "ust_2y10y_move1",
+    "ust_2y10y_move5",
+    "ust_2y10y_move20",
+    "ust_2y10y_move60",
+    "ust_2y10y_corr20_lag0",
+    "ust_2y10y_corr20_lag1",
+    "ust_2y10y_corr60_lag0",
+    "ust_2y10y_beta60_lag0",
+    "ust_2y10y_corr60_lag1",
+    "ust_2y10y_beta60_lag1",
+    "ust_2y10y_corr120_lag0",
+    "ust_2y10y_corr120_lag1",
+    "ust_2y10y_corr120_lag3",
+    "ust_2y10y_corr120_lag5",
+    "ust_2y10y_corr60_lag0_x_move1",
+    "ust_2y10y_corr60_lag0_x_move5",
+    "ust_2y10y_corr60_lag0_x_move20",
+    "ust_2y10y_corr60_lag1_x_move1",
+    "ust_2y10y_corr60_lag1_x_move5",
+    "ust_2y10y_corr60_lag1_x_move20",
+    "ust_2y10y_corr120_lag0_x_move1",
+    "ust_2y10y_corr120_lag0_x_move5",
+    "ust_2y10y_corr120_lag0_x_move20",
+    "ust_2y10y_corr120_lag1_x_move1",
+    "ust_2y10y_corr120_lag1_x_move5",
+    "ust_2y10y_corr120_lag1_x_move20",
+    "ust_2y10y_corr60_lag0_x_vol20",
+    "ust_2y10y_corr60_lag1_x_vol20",
+    "vix_move1",
+    "vix_move5",
+    "vix_move20",
+    "vix_move60",
+    "vix_corr20_lag0",
+    "vix_corr20_lag1",
+    "vix_corr60_lag0",
+    "vix_beta60_lag0",
+    "vix_corr60_lag1",
+    "vix_beta60_lag1",
+    "vix_corr120_lag0",
+    "vix_corr120_lag1",
+    "vix_corr120_lag3",
+    "vix_corr120_lag5",
+    "vix_corr60_lag0_x_move1",
+    "vix_corr60_lag0_x_move5",
+    "vix_corr60_lag0_x_move20",
+    "vix_corr60_lag1_x_move1",
+    "vix_corr60_lag1_x_move5",
+    "vix_corr60_lag1_x_move20",
+    "vix_corr120_lag0_x_move1",
+    "vix_corr120_lag0_x_move5",
+    "vix_corr120_lag0_x_move20",
+    "vix_corr120_lag1_x_move1",
+    "vix_corr120_lag1_x_move5",
+    "vix_corr120_lag1_x_move20",
+    "vix_corr60_lag0_x_vol20",
+    "vix_corr60_lag1_x_vol20",
+    "wti_move1",
+    "wti_move5",
+    "wti_move20",
+    "wti_move60",
+    "wti_corr20_lag0",
+    "wti_corr20_lag1",
+    "wti_corr60_lag0",
+    "wti_beta60_lag0",
+    "wti_corr60_lag1",
+    "wti_beta60_lag1",
+    "wti_corr120_lag0",
+    "wti_corr120_lag1",
+    "wti_corr120_lag3",
+    "wti_corr120_lag5",
+    "wti_corr60_lag0_x_move1",
+    "wti_corr60_lag0_x_move5",
+    "wti_corr60_lag0_x_move20",
+    "wti_corr60_lag1_x_move1",
+    "wti_corr60_lag1_x_move5",
+    "wti_corr60_lag1_x_move20",
+    "wti_corr120_lag0_x_move1",
+    "wti_corr120_lag0_x_move5",
+    "wti_corr120_lag0_x_move20",
+    "wti_corr120_lag1_x_move1",
+    "wti_corr120_lag1_x_move5",
+    "wti_corr120_lag1_x_move20",
+    "wti_corr60_lag0_x_vol20",
+    "wti_corr60_lag1_x_vol20",
+    "gold_move1",
+    "gold_move5",
+    "gold_move20",
+    "gold_move60",
+    "gold_corr20_lag0",
+    "gold_corr20_lag1",
+    "gold_corr60_lag0",
+    "gold_beta60_lag0",
+    "gold_corr60_lag1",
+    "gold_beta60_lag1",
+    "gold_corr120_lag0",
+    "gold_corr120_lag1",
+    "gold_corr120_lag3",
+    "gold_corr120_lag5",
+    "gold_corr60_lag0_x_move1",
+    "gold_corr60_lag0_x_move5",
+    "gold_corr60_lag0_x_move20",
+    "gold_corr60_lag1_x_move1",
+    "gold_corr60_lag1_x_move5",
+    "gold_corr60_lag1_x_move20",
+    "gold_corr120_lag0_x_move1",
+    "gold_corr120_lag0_x_move5",
+    "gold_corr120_lag0_x_move20",
+    "gold_corr120_lag1_x_move1",
+    "gold_corr120_lag1_x_move5",
+    "gold_corr120_lag1_x_move20",
+    "gold_corr60_lag0_x_vol20",
+    "gold_corr60_lag1_x_vol20",
+    "copper_move1",
+    "copper_move5",
+    "copper_move20",
+    "copper_move60",
+    "copper_corr20_lag0",
+    "copper_corr20_lag1",
+    "copper_corr60_lag0",
+    "copper_beta60_lag0",
+    "copper_corr60_lag1",
+    "copper_beta60_lag1",
+    "copper_corr120_lag0",
+    "copper_corr120_lag1",
+    "copper_corr120_lag3",
+    "copper_corr120_lag5",
+    "copper_corr60_lag0_x_move1",
+    "copper_corr60_lag0_x_move5",
+    "copper_corr60_lag0_x_move20",
+    "copper_corr60_lag1_x_move1",
+    "copper_corr60_lag1_x_move5",
+    "copper_corr60_lag1_x_move20",
+    "copper_corr120_lag0_x_move1",
+    "copper_corr120_lag0_x_move5",
+    "copper_corr120_lag0_x_move20",
+    "copper_corr120_lag1_x_move1",
+    "copper_corr120_lag1_x_move5",
+    "copper_corr120_lag1_x_move20",
+    "copper_corr60_lag0_x_vol20",
+    "copper_corr60_lag1_x_vol20",
+    "vix_level_move1",
+    "vix_level_move5",
+    "vix_level_move20",
+    "vix_level_move60",
+    "kospi_move1",
+    "kospi_move5",
+    "kospi_move20",
+    "kospi_move60",
+    "kospi_corr20_lag0",
+    "kospi_corr20_lag1",
+    "kospi_corr60_lag0",
+    "kospi_beta60_lag0",
+    "kospi_corr60_lag1",
+    "kospi_beta60_lag1",
+    "kospi_corr120_lag0",
+    "kospi_corr120_lag1",
+    "kospi_corr120_lag3",
+    "kospi_corr120_lag5",
+    "kospi_corr60_lag0_x_move1",
+    "kospi_corr60_lag0_x_move5",
+    "kospi_corr60_lag0_x_move20",
+    "kospi_corr60_lag1_x_move1",
+    "kospi_corr60_lag1_x_move5",
+    "kospi_corr60_lag1_x_move20",
+    "kospi_corr120_lag0_x_move1",
+    "kospi_corr120_lag0_x_move5",
+    "kospi_corr120_lag0_x_move20",
+    "kospi_corr120_lag1_x_move1",
+    "kospi_corr120_lag1_x_move5",
+    "kospi_corr120_lag1_x_move20",
+    "kospi_corr60_lag0_x_vol20",
+    "kospi_corr60_lag1_x_vol20",
+    "sp500_move1",
+    "sp500_move5",
+    "sp500_move20",
+    "sp500_move60",
+    "sp500_corr20_lag0",
+    "sp500_corr20_lag1",
+    "sp500_corr60_lag0",
+    "sp500_beta60_lag0",
+    "sp500_corr60_lag1",
+    "sp500_beta60_lag1",
+    "sp500_corr120_lag0",
+    "sp500_corr120_lag1",
+    "sp500_corr120_lag3",
+    "sp500_corr120_lag5",
+    "sp500_corr60_lag0_x_move1",
+    "sp500_corr60_lag0_x_move5",
+    "sp500_corr60_lag0_x_move20",
+    "sp500_corr60_lag1_x_move1",
+    "sp500_corr60_lag1_x_move5",
+    "sp500_corr60_lag1_x_move20",
+    "sp500_corr120_lag0_x_move1",
+    "sp500_corr120_lag0_x_move5",
+    "sp500_corr120_lag0_x_move20",
+    "sp500_corr120_lag1_x_move1",
+    "sp500_corr120_lag1_x_move5",
+    "sp500_corr120_lag1_x_move20",
+    "sp500_corr60_lag0_x_vol20",
+    "sp500_corr60_lag1_x_vol20",
+    "sox_move1",
+    "sox_move5",
+    "sox_move20",
+    "sox_move60",
+    "sox_corr20_lag0",
+    "sox_corr20_lag1",
+    "sox_corr60_lag0",
+    "sox_beta60_lag0",
+    "sox_corr60_lag1",
+    "sox_beta60_lag1",
+    "sox_corr120_lag0",
+    "sox_corr120_lag1",
+    "sox_corr120_lag3",
+    "sox_corr120_lag5",
+    "sox_corr60_lag0_x_move1",
+    "sox_corr60_lag0_x_move5",
+    "sox_corr60_lag0_x_move20",
+    "sox_corr60_lag1_x_move1",
+    "sox_corr60_lag1_x_move5",
+    "sox_corr60_lag1_x_move20",
+    "sox_corr120_lag0_x_move1",
+    "sox_corr120_lag0_x_move5",
+    "sox_corr120_lag0_x_move20",
+    "sox_corr120_lag1_x_move1",
+    "sox_corr120_lag1_x_move5",
+    "sox_corr120_lag1_x_move20",
+    "sox_corr60_lag0_x_vol20",
+    "sox_corr60_lag1_x_vol20",
+    "vol20_x_usd_krw_move1",
+    "vol20_x_usd_krw_move5",
+    "vol20_x_usd_krw_move20",
+    "vol20_x_dxy_move1",
+    "vol20_x_dxy_move5",
+    "vol20_x_dxy_move20",
+    "vol20_x_jpy_krw_move1",
+    "vol20_x_jpy_krw_move5",
+    "vol20_x_jpy_krw_move20",
+    "vol20_x_ust_10y_move1",
+    "vol20_x_ust_10y_move5",
+    "vol20_x_ust_10y_move20",
+    "vol20_x_ust_2y10y_move1",
+    "vol20_x_ust_2y10y_move5",
+    "vol20_x_ust_2y10y_move20",
+    "vol20_x_vix_move1",
+    "vol20_x_vix_move5",
+    "vol20_x_vix_move20",
+    "vol20_x_wti_move1",
+    "vol20_x_wti_move5",
+    "vol20_x_wti_move20",
+    "vol20_x_gold_move1",
+    "vol20_x_gold_move5",
+    "vol20_x_gold_move20",
+    "vol20_x_copper_move1",
+    "vol20_x_copper_move5",
+    "vol20_x_copper_move20",
+    "vol20_x_kospi_move1",
+    "vol20_x_kospi_move5",
+    "vol20_x_kospi_move20",
+    "vol20_x_sp500_move1",
+    "vol20_x_sp500_move5",
+    "vol20_x_sp500_move20",
+    "vol20_x_sox_move1",
+    "vol20_x_sox_move5",
+    "vol20_x_sox_move20",
+    "ret20_x_usd_krw_move1",
+    "ret20_x_usd_krw_move5",
+    "ret20_x_usd_krw_move20",
+    "ret20_x_dxy_move1",
+    "ret20_x_dxy_move5",
+    "ret20_x_dxy_move20",
+    "ret20_x_jpy_krw_move1",
+    "ret20_x_jpy_krw_move5",
+    "ret20_x_jpy_krw_move20",
+    "ret20_x_ust_10y_move1",
+    "ret20_x_ust_10y_move5",
+    "ret20_x_ust_10y_move20",
+    "ret20_x_ust_2y10y_move1",
+    "ret20_x_ust_2y10y_move5",
+    "ret20_x_ust_2y10y_move20",
+    "ret20_x_vix_move1",
+    "ret20_x_vix_move5",
+    "ret20_x_vix_move20",
+    "ret20_x_wti_move1",
+    "ret20_x_wti_move5",
+    "ret20_x_wti_move20",
+    "ret20_x_gold_move1",
+    "ret20_x_gold_move5",
+    "ret20_x_gold_move20",
+    "ret20_x_copper_move1",
+    "ret20_x_copper_move5",
+    "ret20_x_copper_move20",
+    "ret20_x_kospi_move1",
+    "ret20_x_kospi_move5",
+    "ret20_x_kospi_move20",
+    "ret20_x_sp500_move1",
+    "ret20_x_sp500_move5",
+    "ret20_x_sp500_move20",
+    "ret20_x_sox_move1",
+    "ret20_x_sox_move5",
+    "ret20_x_sox_move20"
+  ],
+  "config": {
+    "base": "configs/gl_chin.yaml",
+    "chin": {
+      "blocks": "for each series sensitivity x move, state x move, state x sensitivity x move; exact group lasso, penalties and block weights as gl_chin4; on the u of B and on the label of C",
+      "starts": "B or C (products) below B_plain or C_plain, or B_lgbm or C_lgbm below them, in mean error at one or more horizons and there in windows 0-7 and in 8-16; no significance needed. Only models that passed the planted test count\n"
+    },
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "inputs": {
+      "sets": {
+        "A": [
+          [
+            "own"
+          ],
+          []
+        ],
+        "B": [
+          [
+            "own",
+            "macro",
+            "index"
+          ],
+          [
+            "sense",
+            "product",
+            "state"
+          ]
+        ],
+        "B_lgbm": "the columns of B_plain; it has to find products itself",
+        "B_plain": [
+          [
+            "own",
+            "macro",
+            "index"
+          ],
+          [
+            "sense"
+          ]
+        ],
+        "C": "as B",
+        "C_lgbm": "the columns of B_plain",
+        "C_plain": "as B_plain"
+      },
+      "state_products": {
+        "move_windows": [
+          1,
+          5,
+          20
+        ],
+        "state": {
+          "ret20": 0.0,
+          "vol20": -3.65
+        }
+      }
+    },
+    "inputs_from": "configs/ds_gl_chin.yaml",
+    "judgement": {
+      "apart": "both verdicts are reported on their own",
+      "final": "2025-2026 is not looked at here",
+      "samsung": "R2 above 0 and above R0 at two or more horizons, above R0 in windows 0-7 and in 8-16 there",
+      "stocks": "99 stocks of the year, squared error of a day first: below the stock's own R0 with the date-block interval (blocks of max(20, h) days, 10000 draws, 1 - 0.05/24) above zero, below it in windows 0-7 and in 8-16, and below the own past mean, at one or more of the horizons\n",
+      "tests": 24
+    },
+    "lgbm": {
+      "params": "models.lgbm of 'base'",
+      "trees": [
+        10,
+        25,
+        50,
+        100,
+        200
+      ]
+    },
+    "locked_from": "2024-12-19",
+    "money": {
+      "cost_per_side": 0.0015,
+      "fill": "next open",
+      "rule": "1-day forecast > +0.30% buy < -0.30% sell else keep",
+      "start": "cash",
+      "start_krw": 10000000
+    },
+    "parts": {
+      "beta": {
+        "days": 250,
+        "min_share": 0.5,
+        "missing": 1.0
+      },
+      "forecast": "past mean + Beta x KOSPI forecast (minus its past mean) + u forecast; no realized future KOSPI",
+      "kospi": "ridge on macro and index moves, one row a day; the same alphas and \"past mean\" (forecast 0), smallest squared error on the search year",
+      "stock": "u = (return - past mean) - Beta x (KOSPI return - its past mean), over past daily sd x sqrt(h), clipped at 5 in training only"
+    },
+    "r0_from": "configs/ra_tchin_g22.yaml",
+    "residual": {
+      "P6": "alpha of each stock = common alpha + v / (v + s2) x (own alpha - common alpha), cut to 0..1; own alpha from the stock's own earlier labels (120 days or more, else common), s2 = its sampling variance x h, v = spread of the own alphas of the 99 stocks beyond s2 (0 or more). Samsung: same rule, v from the other stocks. On model C\n",
+      "alpha": "0..1 per horizon and model; least squares of the label on the forecasts of all earlier windows (labels ended, days have weight one), with the h-day overlap allowance of R0 (eta = h x mean squared forecast). One warm window before the first test window; it is not scored\n",
+      "label": "(return - forecast of the stock's R0) / (past daily sd x sqrt(h)), clipped at 5; days of its forecast blocks only, never a fitted day",
+      "own_r0": "the unchanged R0 procedure for each stock (own return, KOSPI, SOX); blocks of 250 days, first forecast block on day 1159; past mean where it has too few labels",
+      "p6_min_days": 120
+    },
+    "seed": 0,
+    "synthetic": {
+      "draws": [
+        19,
+        20
+      ],
+      "gates": {
+        "quiet": 0.005,
+        "recovery": 0.5,
+        "recovery_of": [
+          "B",
+          "C"
+        ],
+        "signal": "reaction"
+      },
+      "horizon": 5,
+      "noise": "b x KOSPI shock + own shock, b = Beta x sd ratio of the day; 5-day sums of daily normal shocks",
+      "rho": 0.01,
+      "signals": {
+        "market": "5-day move of USD/KRW inside the KOSPI shock",
+        "own": "5-day return of the stock",
+        "reaction": "correlation with USD/KRW (60 days, lag 1) x its 5-day move"
+      },
+      "size": "C counts the part added to R0, for recovery too; the whole forecast is reported beside it",
+      "windows": [
+        0,
+        8,
+        16
+      ]
+    },
+    "target_from": "configs/gl_chin4.yaml",
+    "teacher": "none"
+  },
+  "config_sha256": "8a2bb6980f02e591202bed140c10b13d465b753da46836faf0805391b7c1ca17",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    "?? configs/fd_chin.yaml",
+    "?? configs/fd_residual.yaml",
+    "?? configs/flow_panel.yaml",
+    "?? docs/research/s0/r0_recheck_results.md",
+    "?? experiments/fd_chin/",
+    "?? experiments/fd_residual/",
+    "?? experiments/r0_check/",
+    "?? src/tchin/data/panel_flow.py",
+    "?? src/tchin/gl/check_r0.py",
+    "?? src/tchin/gl/fd.py",
+    "?? src/tchin/gl/fd_chin.py",
+    "?? src/tchin/gl/run_fd.py",
+    "?? src/tchin/gl/run_flow.py",
+    "?? tests/unit/tchin/test_fd.py",
+    "?? tests/unit/tchin/test_panel_flow.py"
+  ],
+  "git_commit": "b333cf311f7e0d7794531bc708d0b660d831ac64",
+  "git_dirty": true,
+  "last_day": "2024-12-18",
+  "logs": {
+    "-1": {
+      "C_chin/0": {
+        "blocks": [],
+        "penalty": null
+      },
+      "C_chin/1": {
+        "blocks": [],
+        "penalty": null
+      },
+      "C_chin/2": {
+        "blocks": [],
+        "penalty": null
+      },
+      "C_chin/3": {
+        "blocks": [],
+        "penalty": null
+      },
+      "C_chin/4": {
+        "blocks": {
+          "copper sensitivity": 0.0055,
+          "own returns": 0.0418,
+          "own volatility": 0.0011,
+          "ust_2y10y sensitivity x move": 0.0064
+        },
+        "gap": 2.253574641529409e-13,
+        "penalty": 0.3
+      },
+      "C_chin/5": {
+        "blocks": [],
+        "penalty": null
+      },
+      "C_chin/6": {
+        "blocks": {
+          "copper move": 0.0098,
+          "copper sensitivity": 0.0138,
+          "dxy sensitivity x move": 0.004,
+          "jpy_krw move": 0.0,
+          "kospi sensitivity x move": 0.0036,
+          "own returns": 0.003,
+          "own volatility": 0.0049,
+          "own volume": 0.011,
+          "sox sensitivity": 0.0018,
+          "usd_krw sensitivity x move": 0.0877,
+          "ust_10y move": 0.0195,
+          "ust_10y state x move": 0.0126,
+          "ust_2y10y sensitivity x move": 0.0107,
+          "ust_2y10y state x sensitivity x move": 0.0032,
+          "vix sensitivity": 0.0056,
+          "wti move": 0.0083
+        },
+        "gap": 2.4761694615468746e-05,
+        "penalty": 0.2
+      },
+      "C_chin/7": {
+        "blocks": [],
+        "penalty": null
+      }
+    },
+    "0": {
+      "B_chin/0": {
+        "blocks": {
+          "own day": 0.0051,
+          "own returns": 0.0552
+        },
+        "gap": 1.0347363325041366e-09,
+        "penalty": 0.2
+      },
+      "B_chin/1": {
+        "blocks": [],
+        "penalty": null
+      },
+      "B_chin/2": {
+        "blocks": {
+          "copper sensitivity x move": 0.0009,
+          "copper state x sensitivity x move": 0.001,
+          "dxy move": 0.0037,
+          "dxy sensitivity": 0.0006,
+          "jpy_krw sensitivity": 0.0019,
+          "kospi state x sensitivity x move": 0.0007,
+          "own day": 0.0014,
+          "sox sensitivity x move": 0.0011,
+          "usd_krw sensitivity x move": 0.0851,
+          "ust_10y sensitivity x move": 0.0018,
+          "ust_10y state x move": 0.0036,
+          "ust_2y10y sensitivity": 0.0038,
+          "ust_2y10y sensitivity x move": 0.0016,
+          "ust_2y10y state x sensitivity x move": 0.0005,
+          "wti state x sensitivity x move": 0.0002
+        },
+        "gap": 6.727301057967084e-06,
+        "penalty": 0.2
+      },
+      "B_chin/3": {
+        "blocks": [],
+        "penalty": null
+      },
+      "B_chin/4": {
+        "blocks": {
+          "own day": 0.0016,
+          "own returns": 0.0505
+        },
+        "gap": 6.692979601478658e-11,
+        "penalty": 0.2
+      },
+      "B_chin/5": {
+        "blocks": [],
+        "penalty": null
+      },
+      "B_chin/6": {
+        "blocks": {
+          "copper state x move": 0.0001,
+          "dxy move": 0.0022,
+          "gold move": 0.0006,
+          "kospi sensitivity": 0.0005,
+          "kospi state x move": 0.002,
+          "kospi state x sensitivity x move": 0.0001,
+          "usd_krw sensitivity": 0.0032,
+          "usd_krw sensitivity x move": 0.0836,
+          "ust_2y10y sensitivity": 0.0046,
+          "ust_2y10y sensitivity x move": 0.004,
+          "vix move": 0.0009,
+          "vix sensitivity": 0.003,
+          "wti move": 0.002,
+          "wti state x sensitivity x move": 0.0017
+        },
+        "gap": 3.2924283840403116e-06,
+        "penalty": 0.2
+      },
+      "B_chin/7": {
+        "blocks": [],
+        "penalty": null
+      },
+      "C_chin/0": {
+        "blocks": {
+          "own day": 0.0096,
+          "own returns": 0.0265,
+          "wti move": 0.0016
+        },
+        "gap": 1.18730916491851e-06,
+        "penalty": 0.3
+      },
+      "C_chin/1": {
+        "blocks": [],
+        "penalty": null
+      },
+      "C_chin/2": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.0493,
+          "wti move": 0.0049
+        },
+        "gap": 7.169353031862326e-08,
+        "penalty": 0.45
+      },
+      "C_chin/3": {
+        "blocks": [],
+        "penalty": null
+      },
+      "C_chin/4": {
+        "blocks": {
+          "own day": 0.0006,
+          "own returns": 0.0363
+        },
+        "gap": 2.5175956682070644e-12,
+        "penalty": 0.3
+      },
+      "C_chin/5": {
+        "blocks": [],
+        "penalty": null
+      },
+      "C_chin/6": {
+        "blocks": {
+          "copper sensitivity": 0.0036,
+          "copper state x move": 0.0035,
+          "kospi sensitivity x move": 0.001,
+          "own volume": 0.0103,
+          "usd_krw sensitivity": 0.0011,
+          "usd_krw sensitivity x move": 0.0845,
+          "ust_10y move": 0.0045,
+          "ust_10y state x move": 0.0025,
+          "ust_2y10y sensitivity": 0.0002,
+          "ust_2y10y sensitivity x move": 0.007,
+          "ust_2y10y state x sensitivity x move": 0.0019,
+          "vix sensitivity": 0.0002,
+          "wti move": 0.0134
+        },
+        "gap": 1.3845850340627003e-06,
+        "penalty": 0.2
+      },
+      "C_chin/7": {
+        "blocks": [],
+        "penalty": null
+      }
+    },
+    "15": {
+      "C_chin/0": {
+        "blocks": {
+          "own day": 0.0042,
+          "own returns": 0.0383
+        },
+        "gap": 3.863453800720351e-11,
+        "penalty": 0.2
+      },
+      "C_chin/1": {
+        "blocks": {
+          "usd_krw move": 0.0487
+        },
+        "gap": 1.0622968402425924e-18,
+        "penalty": 0.6
+      },
+      "C_chin/2": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.1163
+        },
+        "gap": 1.0918983734111223e-10,
+        "penalty": 0.2
+      },
+      "C_chin/3": {
+        "blocks": {
+          "copper sensitivity x move": 0.002,
+          "kospi sensitivity x move": 0.0004,
+          "sox sensitivity x move": 0.0019,
+          "sox state x sensitivity x move": 0.0019,
+          "usd_krw move": 0.0019,
+          "usd_krw sensitivity": 0.0006,
+          "ust_2y10y move": 0.0111,
+          "ust_2y10y sensitivity x move": 0.0023,
+          "ust_2y10y state x move": 0.0027,
+          "ust_2y10y state x sensitivity x move": 0.0015,
+          "vix sensitivity": 0.0,
+          "wti move": 0.0026
+        },
+        "gap": 4.769666390166874e-06,
+        "penalty": 0.6
+      },
+      "C_chin/4": {
+        "blocks": {
+          "own day": 0.0069,
+          "own returns": 0.0154
+        },
+        "gap": 7.869939435634273e-13,
+        "penalty": 0.45
+      },
+      "C_chin/5": {
+        "blocks": {
+          "copper sensitivity x move": 0.0018,
+          "dxy move": 0.0029,
+          "dxy sensitivity x move": 0.0017,
+          "jpy_krw sensitivity x move": 0.0004,
+          "jpy_krw state x move": 0.0005,
+          "kospi sensitivity x move": 0.0035,
+          "own volatility": 0.0005,
+          "sox sensitivity x move": 0.0013,
+          "sox state x sensitivity x move": 0.0,
+          "sp500 state x sensitivity x move": 0.003,
+          "usd_krw move": 0.1451,
+          "usd_krw sensitivity x move": 0.0018,
+          "usd_krw state x move": 0.0094,
+          "ust_10y move": 0.0038,
+          "ust_2y10y move": 0.0069,
+          "ust_2y10y sensitivity": 0.0007,
+          "vix sensitivity": 0.0023,
+          "vix sensitivity x move": 0.0017,
+          "wti state x sensitivity x move": 0.0013
+        },
+        "gap": 7.059719685557265e-06,
+        "penalty": 0.2
+      },
+      "C_chin/6": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.1091
+        },
+        "gap": 1.0003428527361922e-10,
+        "penalty": 0.2
+      },
+      "C_chin/7": {
+        "blocks": [],
+        "penalty": null
+      }
+    },
+    "16": {
+      "B_chin/0": {
+        "blocks": {
+          "own day": 0.0029,
+          "own returns": 0.0527
+        },
+        "gap": 1.1321770531654151e-10,
+        "penalty": 0.2
+      },
+      "B_chin/1": {
+        "blocks": {
+          "copper move": 0.0001,
+          "copper sensitivity": 0.0058,
+          "copper sensitivity x move": 0.0028,
+          "copper state x move": 0.0026,
+          "copper state x sensitivity x move": 0.0039,
+          "dxy move": 0.005,
+          "dxy sensitivity": 0.0015,
+          "dxy sensitivity x move": 0.0016,
+          "dxy state x move": 0.0003,
+          "dxy state x sensitivity x move": 0.0051,
+          "gold move": 0.0034,
+          "gold sensitivity": 0.0024,
+          "gold sensitivity x move": 0.0036,
+          "gold state x move": 0.0015,
+          "gold state x sensitivity x move": 0.0046,
+          "jpy_krw sensitivity": 0.0005,
+          "jpy_krw sensitivity x move": 0.0034,
+          "jpy_krw state x move": 0.0008,
+          "jpy_krw state x sensitivity x move": 0.0016,
+          "kospi sensitivity": 0.0009,
+          "kospi sensitivity x move": 0.0017,
+          "kospi state x sensitivity x move": 0.0026,
+          "own day": 0.0008,
+          "own volume": 0.0032,
+          "sox sensitivity": 0.0056,
+          "sox sensitivity x move": 0.0029,
+          "sox state x move": 0.0049,
+          "sox state x sensitivity x move": 0.0032,
+          "sp500 sensitivity": 0.0005,
+          "sp500 state x move": 0.001,
+          "usd_krw move": 0.0054,
+          "usd_krw sensitivity": 0.0041,
+          "usd_krw state x move": 0.0027,
+          "usd_krw state x sensitivity x move": 0.0013,
+          "ust_10y move": 0.0001,
+          "ust_10y sensitivity": 0.0006,
+          "ust_10y sensitivity x move": 0.0017,
+          "ust_10y state x move": 0.0045,
+          "ust_10y state x sensitivity x move": 0.0053,
+          "ust_2y10y move": 0.0026,
+          "ust_2y10y sensitivity": 0.0038,
+          "ust_2y10y sensitivity x move": 0.004,
+          "ust_2y10y state x move": 0.001,
+          "ust_2y10y state x sensitivity x move": 0.0048,
+          "vix move": 0.0024,
+          "vix sensitivity": 0.0054,
+          "vix sensitivity x move": 0.0025,
+          "vix state x move": 0.0013,
+          "vix state x sensitivity x move": 0.0014,
+          "vix_level move": 0.0002,
+          "wti move": 0.0016,
+          "wti sensitivity": 0.0033,
+          "wti sensitivity x move": 0.0048,
+          "wti state x move": 0.0014,
+          "wti state x sensitivity x move": 0.0042
+        },
+        "gap": 3.3899155829203186e-06,
+        "penalty": 0.3
+      },
+      "B_chin/2": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.1083
+        },
+        "gap": 4.559896833582796e-11,
+        "penalty": 0.2
+      },
+      "B_chin/3": {
+        "blocks": {
+          "copper move": 0.0001,
+          "copper sensitivity": 0.0058,
+          "copper sensitivity x move": 0.0028,
+          "copper state x move": 0.0026,
+          "copper state x sensitivity x move": 0.0039,
+          "dxy move": 0.005,
+          "dxy sensitivity": 0.0015,
+          "dxy sensitivity x move": 0.0016,
+          "dxy state x move": 0.0003,
+          "dxy state x sensitivity x move": 0.0051,
+          "gold move": 0.0034,
+          "gold sensitivity": 0.0024,
+          "gold sensitivity x move": 0.0036,
+          "gold state x move": 0.0015,
+          "gold state x sensitivity x move": 0.0046,
+          "jpy_krw sensitivity": 0.0005,
+          "jpy_krw sensitivity x move": 0.0034,
+          "jpy_krw state x move": 0.0008,
+          "jpy_krw state x sensitivity x move": 0.0016,
+          "kospi sensitivity": 0.0009,
+          "kospi sensitivity x move": 0.0017,
+          "kospi state x sensitivity x move": 0.0026,
+          "own day": 0.0008,
+          "own volume": 0.0032,
+          "sox sensitivity": 0.0056,
+          "sox sensitivity x move": 0.0029,
+          "sox state x move": 0.0049,
+          "sox state x sensitivity x move": 0.0032,
+          "sp500 sensitivity": 0.0005,
+          "sp500 state x move": 0.001,
+          "usd_krw move": 0.0054,
+          "usd_krw sensitivity": 0.0041,
+          "usd_krw state x move": 0.0027,
+          "usd_krw state x sensitivity x move": 0.0013,
+          "ust_10y move": 0.0001,
+          "ust_10y sensitivity": 0.0006,
+          "ust_10y sensitivity x move": 0.0017,
+          "ust_10y state x move": 0.0045,
+          "ust_10y state x sensitivity x move": 0.0053,
+          "ust_2y10y move": 0.0026,
+          "ust_2y10y sensitivity": 0.0038,
+          "ust_2y10y sensitivity x move": 0.004,
+          "ust_2y10y state x move": 0.001,
+          "ust_2y10y state x sensitivity x move": 0.0048,
+          "vix move": 0.0024,
+          "vix sensitivity": 0.0054,
+          "vix sensitivity x move": 0.0025,
+          "vix state x move": 0.0013,
+          "vix state x sensitivity x move": 0.0014,
+          "vix_level move": 0.0002,
+          "wti move": 0.0016,
+          "wti sensitivity": 0.0033,
+          "wti sensitivity x move": 0.0048,
+          "wti state x move": 0.0014,
+          "wti state x sensitivity x move": 0.0042
+        },
+        "gap": 3.389915582916533e-06,
+        "penalty": 0.3
+      },
+      "B_chin/4": {
+        "blocks": {
+          "own day": 0.0025,
+          "own returns": 0.0507
+        },
+        "gap": 2.5922642355782146e-11,
+        "penalty": 0.2
+      },
+      "B_chin/5": {
+        "blocks": {
+          "copper move": 0.002,
+          "copper sensitivity": 0.004,
+          "copper sensitivity x move": 0.007,
+          "copper state x move": 0.0003,
+          "copper state x sensitivity x move": 0.0054,
+          "dxy move": 0.0025,
+          "dxy sensitivity": 0.0037,
+          "dxy sensitivity x move": 0.0056,
+          "dxy state x move": 0.0023,
+          "dxy state x sensitivity x move": 0.0103,
+          "gold move": 0.0035,
+          "gold sensitivity": 0.0046,
+          "gold sensitivity x move": 0.0047,
+          "gold state x move": 0.0012,
+          "gold state x sensitivity x move": 0.005,
+          "jpy_krw move": 0.0003,
+          "jpy_krw sensitivity": 0.0034,
+          "jpy_krw sensitivity x move": 0.0029,
+          "jpy_krw state x move": 0.003,
+          "jpy_krw state x sensitivity x move": 0.0002,
+          "kospi sensitivity": 0.0057,
+          "kospi sensitivity x move": 0.0026,
+          "kospi state x move": 0.0004,
+          "kospi state x sensitivity x move": 0.0071,
+          "own day": 0.0008,
+          "own returns": 0.0054,
+          "own volatility": 0.002,
+          "own volume": 0.0022,
+          "sox move": 0.0002,
+          "sox sensitivity": 0.0056,
+          "sox sensitivity x move": 0.0045,
+          "sox state x sensitivity x move": 0.003,
+          "sp500 sensitivity": 0.004,
+          "sp500 sensitivity x move": 0.0046,
+          "sp500 state x move": 0.0011,
+          "sp500 state x sensitivity x move": 0.0068,
+          "usd_krw move": 0.0037,
+          "usd_krw sensitivity": 0.0044,
+          "usd_krw sensitivity x move": 0.0055,
+          "usd_krw state x move": 0.0043,
+          "usd_krw state x sensitivity x move": 0.0051,
+          "ust_10y move": 0.006,
+          "ust_10y sensitivity": 0.0038,
+          "ust_10y sensitivity x move": 0.0073,
+          "ust_10y state x move": 0.0016,
+          "ust_10y state x sensitivity x move": 0.0071,
+          "ust_2y10y move": 0.0092,
+          "ust_2y10y sensitivity": 0.0058,
+          "ust_2y10y sensitivity x move": 0.0018,
+          "ust_2y10y state x move": 0.0029,
+          "ust_2y10y state x sensitivity x move": 0.0045,
+          "vix sensitivity": 0.0055,
+          "vix sensitivity x move": 0.0022,
+          "vix state x move": 0.0038,
+          "vix state x sensitivity x move": 0.002,
+          "wti move": 0.0066,
+          "wti sensitivity": 0.0057,
+          "wti sensitivity x move": 0.0044,
+          "wti state x move": 0.0031,
+          "wti state x sensitivity x move": 0.0064
+        },
+        "gap": 1.0662118793416745e-06,
+        "penalty": 0.2
+      },
+      "B_chin/6": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.1069
+        },
+        "gap": 4.8586347153054885e-11,
+        "penalty": 0.2
+      },
+      "B_chin/7": {
+        "blocks": {
+          "copper move": 0.002,
+          "copper sensitivity": 0.004,
+          "copper sensitivity x move": 0.007,
+          "copper state x move": 0.0003,
+          "copper state x sensitivity x move": 0.0054,
+          "dxy move": 0.0025,
+          "dxy sensitivity": 0.0037,
+          "dxy sensitivity x move": 0.0056,
+          "dxy state x move": 0.0023,
+          "dxy state x sensitivity x move": 0.0103,
+          "gold move": 0.0035,
+          "gold sensitivity": 0.0046,
+          "gold sensitivity x move": 0.0047,
+          "gold state x move": 0.0012,
+          "gold state x sensitivity x move": 0.005,
+          "jpy_krw move": 0.0003,
+          "jpy_krw sensitivity": 0.0034,
+          "jpy_krw sensitivity x move": 0.0029,
+          "jpy_krw state x move": 0.003,
+          "jpy_krw state x sensitivity x move": 0.0002,
+          "kospi sensitivity": 0.0057,
+          "kospi sensitivity x move": 0.0026,
+          "kospi state x move": 0.0004,
+          "kospi state x sensitivity x move": 0.0071,
+          "own day": 0.0008,
+          "own returns": 0.0054,
+          "own volatility": 0.002,
+          "own volume": 0.0022,
+          "sox move": 0.0002,
+          "sox sensitivity": 0.0056,
+          "sox sensitivity x move": 0.0045,
+          "sox state x sensitivity x move": 0.003,
+          "sp500 sensitivity": 0.004,
+          "sp500 sensitivity x move": 0.0046,
+          "sp500 state x move": 0.0011,
+          "sp500 state x sensitivity x move": 0.0068,
+          "usd_krw move": 0.0037,
+          "usd_krw sensitivity": 0.0044,
+          "usd_krw sensitivity x move": 0.0055,
+          "usd_krw state x move": 0.0043,
+          "usd_krw state x sensitivity x move": 0.0051,
+          "ust_10y move": 0.006,
+          "ust_10y sensitivity": 0.0038,
+          "ust_10y sensitivity x move": 0.0073,
+          "ust_10y state x move": 0.0016,
+          "ust_10y state x sensitivity x move": 0.0071,
+          "ust_2y10y move": 0.0092,
+          "ust_2y10y sensitivity": 0.0058,
+          "ust_2y10y sensitivity x move": 0.0018,
+          "ust_2y10y state x move": 0.0029,
+          "ust_2y10y state x sensitivity x move": 0.0045,
+          "vix sensitivity": 0.0055,
+          "vix sensitivity x move": 0.0022,
+          "vix state x move": 0.0038,
+          "vix state x sensitivity x move": 0.002,
+          "wti move": 0.0066,
+          "wti sensitivity": 0.0057,
+          "wti sensitivity x move": 0.0044,
+          "wti state x move": 0.0031,
+          "wti state x sensitivity x move": 0.0064
+        },
+        "gap": 1.0662118793461668e-06,
+        "penalty": 0.2
+      },
+      "C_chin/0": {
+        "blocks": {
+          "own day": 0.0043,
+          "own returns": 0.0385
+        },
+        "gap": 6.62070430346456e-11,
+        "penalty": 0.2
+      },
+      "C_chin/1": {
+        "blocks": {
+          "copper sensitivity x move": 0.0006,
+          "dxy state x sensitivity x move": 0.0014,
+          "jpy_krw sensitivity x move": 0.0025,
+          "kospi sensitivity x move": 0.0043,
+          "own day": 0.001,
+          "sox state x sensitivity x move": 0.0025,
+          "usd_krw move": 0.111,
+          "usd_krw sensitivity": 0.0006,
+          "usd_krw state x move": 0.0082,
+          "usd_krw state x sensitivity x move": 0.0009,
+          "ust_2y10y move": 0.0078,
+          "ust_2y10y sensitivity x move": 0.0024,
+          "ust_2y10y state x move": 0.0004,
+          "ust_2y10y state x sensitivity x move": 0.0014,
+          "wti move": 0.006
+        },
+        "gap": 3.786250611178406e-06,
+        "penalty": 0.2
+      },
+      "C_chin/2": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.1151
+        },
+        "gap": 7.468610317798988e-11,
+        "penalty": 0.2
+      },
+      "C_chin/3": {
+        "blocks": {
+          "copper sensitivity": 0.0008,
+          "copper sensitivity x move": 0.0056,
+          "copper state x move": 0.0027,
+          "copper state x sensitivity x move": 0.0017,
+          "dxy move": 0.0089,
+          "dxy sensitivity": 0.0001,
+          "dxy state x move": 0.0024,
+          "dxy state x sensitivity x move": 0.0057,
+          "gold sensitivity": 0.0059,
+          "gold sensitivity x move": 0.006,
+          "gold state x move": 0.0041,
+          "gold state x sensitivity x move": 0.0028,
+          "jpy_krw sensitivity x move": 0.0057,
+          "jpy_krw state x move": 0.0024,
+          "jpy_krw state x sensitivity x move": 0.0005,
+          "kospi move": 0.0125,
+          "kospi sensitivity": 0.0043,
+          "kospi sensitivity x move": 0.0015,
+          "kospi state x sensitivity x move": 0.0026,
+          "own day": 0.0021,
+          "own returns": 0.0005,
+          "sox move": 0.0085,
+          "sox sensitivity": 0.0024,
+          "sox sensitivity x move": 0.0071,
+          "sox state x move": 0.0056,
+          "sox state x sensitivity x move": 0.0053,
+          "sp500 state x sensitivity x move": 0.0008,
+          "usd_krw move": 0.0235,
+          "usd_krw sensitivity": 0.0055,
+          "usd_krw sensitivity x move": 0.0023,
+          "usd_krw state x sensitivity x move": 0.0051,
+          "ust_10y sensitivity x move": 0.0016,
+          "ust_10y state x move": 0.0003,
+          "ust_10y state x sensitivity x move": 0.0041,
+          "ust_2y10y move": 0.0181,
+          "ust_2y10y sensitivity": 0.0047,
+          "ust_2y10y sensitivity x move": 0.0081,
+          "ust_2y10y state x move": 0.0032,
+          "ust_2y10y state x sensitivity x move": 0.0062,
+          "vix sensitivity": 0.0041,
+          "vix sensitivity x move": 0.0017,
+          "vix state x sensitivity x move": 0.0012,
+          "vix_level move": 0.0007,
+          "wti move": 0.0119,
+          "wti sensitivity": 0.0055,
+          "wti sensitivity x move": 0.0031,
+          "wti state x move": 0.002,
+          "wti state x sensitivity x move": 0.004
+        },
+        "gap": 5.115716806425346e-06,
+        "penalty": 0.3
+      },
+      "C_chin/4": {
+        "blocks": {
+          "own day": 0.0017,
+          "own returns": 0.0396
+        },
+        "gap": 2.2175687493188827e-11,
+        "penalty": 0.2
+      },
+      "C_chin/5": {
+        "blocks": {
+          "copper sensitivity x move": 0.0011,
+          "dxy move": 0.0017,
+          "dxy sensitivity x move": 0.0005,
+          "jpy_krw sensitivity x move": 0.0004,
+          "kospi sensitivity x move": 0.0017,
+          "own volatility": 0.0007,
+          "own volume": 0.0002,
+          "sox sensitivity x move": 0.0011,
+          "sox state x sensitivity x move": 0.0008,
+          "sp500 sensitivity": 0.0011,
+          "sp500 state x sensitivity x move": 0.0027,
+          "usd_krw move": 0.1485,
+          "usd_krw sensitivity x move": 0.0015,
+          "usd_krw state x move": 0.0103,
+          "ust_2y10y move": 0.0059,
+          "ust_2y10y sensitivity": 0.0007,
+          "vix sensitivity x move": 0.0013,
+          "wti state x sensitivity x move": 0.0013
+        },
+        "gap": 4.97591386585338e-06,
+        "penalty": 0.2
+      },
+      "C_chin/6": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.108
+        },
+        "gap": 9.623106085464743e-11,
+        "penalty": 0.2
+      },
+      "C_chin/7": {
+        "blocks": {
+          "dxy move": 0.0048,
+          "dxy sensitivity x move": 0.0015,
+          "dxy state x move": 0.0006,
+          "own volatility": 0.0021,
+          "own volume": 0.0001,
+          "sox state x sensitivity x move": 0.0024,
+          "sp500 sensitivity": 0.0006,
+          "sp500 state x sensitivity x move": 0.0017,
+          "usd_krw move": 0.0026,
+          "usd_krw sensitivity x move": 0.001,
+          "ust_10y move": 0.0036,
+          "ust_2y10y move": 0.0078,
+          "ust_2y10y sensitivity": 0.0005,
+          "vix move": 0.0041,
+          "wti state x sensitivity x move": 0.0012
+        },
+        "gap": 5.591141347775149e-07,
+        "penalty": 0.6
+      }
+    },
+    "7": {
+      "C_chin/0": {
+        "blocks": {
+          "own day": 0.0046,
+          "own returns": 0.0394
+        },
+        "gap": 3.3721675483630175e-11,
+        "penalty": 0.2
+      },
+      "C_chin/1": {
+        "blocks": {
+          "copper sensitivity x move": 0.0011,
+          "jpy_krw sensitivity x move": 0.0001,
+          "kospi sensitivity x move": 0.0078,
+          "own day": 0.0002,
+          "sox state x sensitivity x move": 0.0001,
+          "usd_krw move": 0.1104,
+          "usd_krw state x move": 0.0038,
+          "ust_2y10y move": 0.0052,
+          "ust_2y10y sensitivity x move": 0.0034,
+          "ust_2y10y state x sensitivity x move": 0.001,
+          "wti move": 0.0017
+        },
+        "gap": 5.214469636579343e-06,
+        "penalty": 0.3
+      },
+      "C_chin/2": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.131
+        },
+        "gap": 9.727263257927012e-11,
+        "penalty": 0.2
+      },
+      "C_chin/3": {
+        "blocks": [],
+        "penalty": null
+      },
+      "C_chin/4": {
+        "blocks": {
+          "own returns": 0.0452
+        },
+        "gap": 1.863782272590234e-12,
+        "penalty": 0.2
+      },
+      "C_chin/5": {
+        "blocks": {
+          "usd_krw move": 0.1067
+        },
+        "gap": 2.1694991289354332e-13,
+        "penalty": 0.45
+      },
+      "C_chin/6": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.1201,
+          "ust_2y10y move": 0.0037
+        },
+        "gap": 2.174529625134401e-06,
+        "penalty": 0.2
+      },
+      "C_chin/7": {
+        "blocks": [],
+        "penalty": null
+      }
+    },
+    "8": {
+      "B_chin/0": {
+        "blocks": {
+          "own day": 0.0028,
+          "own returns": 0.0527
+        },
+        "gap": 1.215997118461041e-10,
+        "penalty": 0.2
+      },
+      "B_chin/1": {
+        "blocks": [],
+        "penalty": null
+      },
+      "B_chin/2": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.1174
+        },
+        "gap": 6.993686943564572e-11,
+        "penalty": 0.2
+      },
+      "B_chin/3": {
+        "blocks": [],
+        "penalty": null
+      },
+      "B_chin/4": {
+        "blocks": {
+          "own day": 0.0016,
+          "own returns": 0.0519
+        },
+        "gap": 8.661202359912927e-11,
+        "penalty": 0.2
+      },
+      "B_chin/5": {
+        "blocks": {
+          "dxy state x sensitivity x move": 0.0002,
+          "jpy_krw sensitivity": 0.0013,
+          "kospi state x move": 0.0011,
+          "ust_2y10y move": 0.0018,
+          "vix sensitivity": 0.0002,
+          "wti state x move": 0.0001
+        },
+        "gap": 6.712085411658577e-09,
+        "penalty": 0.8
+      },
+      "B_chin/6": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.1171
+        },
+        "gap": 8.700996071534328e-11,
+        "penalty": 0.2
+      },
+      "B_chin/7": {
+        "blocks": {
+          "dxy state x sensitivity x move": 0.0002,
+          "jpy_krw sensitivity": 0.0013,
+          "kospi state x move": 0.0011,
+          "ust_2y10y move": 0.0018,
+          "vix sensitivity": 0.0002,
+          "wti state x move": 0.0001
+        },
+        "gap": 6.712085410062555e-09,
+        "penalty": 0.8
+      },
+      "C_chin/0": {
+        "blocks": {
+          "own day": 0.0043,
+          "own returns": 0.0386
+        },
+        "gap": 5.17283627857668e-11,
+        "penalty": 0.2
+      },
+      "C_chin/1": {
+        "blocks": {
+          "copper sensitivity x move": 0.0031,
+          "dxy sensitivity": 0.0007,
+          "dxy state x move": 0.0022,
+          "dxy state x sensitivity x move": 0.0008,
+          "gold sensitivity x move": 0.0006,
+          "gold state x sensitivity x move": 0.0008,
+          "jpy_krw sensitivity x move": 0.0039,
+          "jpy_krw state x move": 0.0012,
+          "kospi sensitivity x move": 0.0161,
+          "own day": 0.0006,
+          "own volatility": 0.0034,
+          "sox state x sensitivity x move": 0.004,
+          "usd_krw move": 0.1262,
+          "usd_krw sensitivity": 0.0011,
+          "usd_krw state x move": 0.0101,
+          "usd_krw state x sensitivity x move": 0.0033,
+          "ust_10y sensitivity": 0.0011,
+          "ust_10y state x move": 0.0017,
+          "ust_2y10y move": 0.0127,
+          "ust_2y10y sensitivity": 0.0012,
+          "ust_2y10y sensitivity x move": 0.0061,
+          "ust_2y10y state x move": 0.0009,
+          "ust_2y10y state x sensitivity x move": 0.0059,
+          "vix sensitivity": 0.003,
+          "wti move": 0.0111,
+          "wti sensitivity": 0.0016,
+          "wti state x sensitivity x move": 0.0016
+        },
+        "gap": 4.196444588898451e-06,
+        "penalty": 0.2
+      },
+      "C_chin/2": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.1283
+        },
+        "gap": 1.245615137240336e-10,
+        "penalty": 0.2
+      },
+      "C_chin/3": {
+        "blocks": [],
+        "penalty": null
+      },
+      "C_chin/4": {
+        "blocks": {
+          "own day": 0.0,
+          "own returns": 0.0435
+        },
+        "gap": 8.272190136805778e-11,
+        "penalty": 0.2
+      },
+      "C_chin/5": {
+        "blocks": {
+          "usd_krw move": 0.1015
+        },
+        "gap": 1.1006788202360487e-18,
+        "penalty": 0.45
+      },
+      "C_chin/6": {
+        "blocks": {
+          "usd_krw sensitivity x move": 0.1184,
+          "ust_2y10y move": 0.0032
+        },
+        "gap": 3.9083256834653053e-08,
+        "penalty": 0.2
+      },
+      "C_chin/7": {
+        "blocks": [],
+        "penalty": null
+      }
+    }
+  },
+  "verdict": {
+    "gates": {
+      "B_chin": {
+        "quiet": true,
+        "recovery": true
+      },
+      "C_chin": {
+        "quiet": true,
+        "recovery": true
+      }
+    },
+    "scored": [
+      "B_chin",
+      "C_chin"
+    ]
+  },
+  "written_at": "2026-12-28T02:10:48+00:00"
+}

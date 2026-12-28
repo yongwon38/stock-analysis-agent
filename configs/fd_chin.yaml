@@ -1,0 +1,19 @@
+# CHIN on the stock part of B and on the residual of R0 (P5 of configs/fd_residual.yaml). Written on 2026-12-28 after the ridge and LightGBM results
+# (B_lgbm below B_plain at 1, 5 and 20 days and in both halves, so the start rule held) and before any result of this model.
+# Data, labels, windows, alpha of C, planted draws, gates and judgement are those of 'structure'; nothing of them is changed.
+structure: configs/fd_residual.yaml
+form: a + sum of main blocks + for each series sensitivity x move + state x move + state x sensitivity x move; every product of the columns below, all learned together
+own_blocks:
+  returns: [ret1, ret5, ret20, ret60, ret120, trend20, trend60, fall60]
+  day: [gap, high, low]
+  volume: [volume, volume60]
+  volatility: [vol5, vol20, vol60, down20, down60]
+series_blocks:                            # 9 macro and 3 index series; the VIX level has moves only
+  move: [1, 5, 20, 60]
+  sensitivity: all 10 columns of configs/ds_gl_chin.yaml
+  sensitivity_in_products: [[60, 0], [60, 1], [120, 0], [120, 1]]      # correlation over [days, lag]
+  state: {vol20: -3.65, ret20: 0.0}       # fixed centers, as in 'structure'
+solver: exact group lasso (src/tchin/gl/own.py path)
+penalties_over_smallest_zero_penalty: [0.8, 0.6, 0.45, 0.3, 0.2]       # of gl_chin4, or the past mean (B) and R0 (C); chosen on the search year by the rule of the ridge
+block_weight: chance size of the gradient of the block (Bartlett variance of its daily scores, 2h days), as gl_chin4
+loss: that of the ridge (the stocks of a day share a shock)

@@ -1,0 +1,23 @@
+# Do foreign and institution flows help, with the structure held fixed? Written on 2026-12-28 before any result; plan approved by the user the same day.
+# Everything not named here is that of configs/fd_residual.yaml. Research evaluation, stage S0, no orders.
+structure: configs/fd_residual.yaml
+source: {provider: KIS quotation (investor trading by stock, daily), raw: data/raw/kis_flow, samsung: data/raw/kis_investor/005930.parquet, first: 2005-10-26, last: 2024-12-18}
+lag_days: 1                               # the publication time before 18:00 is not confirmed: row t uses flows up to the trading day before t
+features:                                 # for foreign and for institution; net buying and traded amount in KRW
+  net1: net buying / traded amount, 1 day
+  net5: sums over 5 days
+  net20: sums over 20 days
+  change5: net5 minus net5 of 5 days earlier
+  net5_x_ret5: net5 x own 5-day return (in units of past volatility, return up to the forecast day)
+missing: a day before 'first', a stock without data, or a window with a missing day stays missing; never filled
+models:                                   # each with and without the 10 columns, on the same rows and dates
+  R0: the R0 procedure of each stock; 10 more inputs
+  E2: pooled ridge on own + macro + index
+  B: as fd_residual
+  C: as fd_residual on the R0 WITHOUT flows; the flows enter the pooled residual part
+penalty: the columns join the group with the extra penalty (1, 10, 100 times or left out, chosen on the search year); for R0 they are plain inputs
+windows: [2, 16]                          # from about 3 years after the first flow; the models are fitted as before, rows without flows count as average
+judgement:
+  tests: 12                               # 4 structures x 3 horizons
+  stocks: error with flows below the error without, interval (1 - 0.05/12) above zero, and below it in windows 2-9 and in 10-16, at one or more horizons
+  samsung: the same comparison, R2 and money beside it; reported apart

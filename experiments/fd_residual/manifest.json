@@ -1,0 +1,4101 @@
+{
+  "code_sha256": {
+    "src/tchin/gl/data.py": "ae2cbcb7d40ae5cf7f4313448c7bf7d277ef14587cf21de4504ede94641a1655",
+    "src/tchin/gl/fd.py": "2be875a732b0ce875a5a041d0bc7b048d7e0581532599c6514a0d9a169cc52e8",
+    "src/tchin/gl/own.py": "157b059d5c1fead79eb685726b0b9df02c4b29417285bd580eada2fac7e8edae",
+    "src/tchin/gl/run_ds.py": "7d8b1950644bfc66bfd6ed3aaacf3cd0541ac9506107dfef30e221a5d5772cc0",
+    "src/tchin/gl/run_fd.py": "6a713e307bab974dcb771126d588209de0ed5986bd0fff27986d491c37503119",
+    "src/tchin/gl/sense.py": "e4ee5deeed2c2ac862c9c3fa7197be2a239120324d717ad5a64a1d318425a952"
+  },
+  "columns": [
+    "ret1",
+    "ret5",
+    "ret20",
+    "ret60",
+    "ret120",
+    "gap",
+    "high",
+    "low",
+    "volume",
+    "volume60",
+    "vol5",
+    "vol20",
+    "vol60",
+    "trend20",
+    "trend60",
+    "down20",
+    "down60",
+    "fall60",
+    "usd_krw_move1",
+    "usd_krw_move5",
+    "usd_krw_move20",
+    "usd_krw_move60",
+    "usd_krw_corr20_lag0",
+    "usd_krw_corr20_lag1",
+    "usd_krw_corr60_lag0",
+    "usd_krw_beta60_lag0",
+    "usd_krw_corr60_lag1",
+    "usd_krw_beta60_lag1",
+    "usd_krw_corr120_lag0",
+    "usd_krw_corr120_lag1",
+    "usd_krw_corr120_lag3",
+    "usd_krw_corr120_lag5",
+    "usd_krw_corr60_lag0_x_move1",
+    "usd_krw_corr60_lag0_x_move5",
+    "usd_krw_corr60_lag0_x_move20",
+    "usd_krw_corr60_lag1_x_move1",
+    "usd_krw_corr60_lag1_x_move5",
+    "usd_krw_corr60_lag1_x_move20",
+    "usd_krw_corr120_lag0_x_move1",
+    "usd_krw_corr120_lag0_x_move5",
+    "usd_krw_corr120_lag0_x_move20",
+    "usd_krw_corr120_lag1_x_move1",
+    "usd_krw_corr120_lag1_x_move5",
+    "usd_krw_corr120_lag1_x_move20",
+    "usd_krw_corr60_lag0_x_vol20",
+    "usd_krw_corr60_lag1_x_vol20",
+    "dxy_move1",
+    "dxy_move5",
+    "dxy_move20",
+    "dxy_move60",
+    "dxy_corr20_lag0",
+    "dxy_corr20_lag1",
+    "dxy_corr60_lag0",
+    "dxy_beta60_lag0",
+    "dxy_corr60_lag1",
+    "dxy_beta60_lag1",
+    "dxy_corr120_lag0",
+    "dxy_corr120_lag1",
+    "dxy_corr120_lag3",
+    "dxy_corr120_lag5",
+    "dxy_corr60_lag0_x_move1",
+    "dxy_corr60_lag0_x_move5",
+    "dxy_corr60_lag0_x_move20",
+    "dxy_corr60_lag1_x_move1",
+    "dxy_corr60_lag1_x_move5",
+    "dxy_corr60_lag1_x_move20",
+    "dxy_corr120_lag0_x_move1",
+    "dxy_corr120_lag0_x_move5",
+    "dxy_corr120_lag0_x_move20",
+    "dxy_corr120_lag1_x_move1",
+    "dxy_corr120_lag1_x_move5",
+    "dxy_corr120_lag1_x_move20",
+    "dxy_corr60_lag0_x_vol20",
+    "dxy_corr60_lag1_x_vol20",
+    "jpy_krw_move1",
+    "jpy_krw_move5",
+    "jpy_krw_move20",
+    "jpy_krw_move60",
+    "jpy_krw_corr20_lag0",
+    "jpy_krw_corr20_lag1",
+    "jpy_krw_corr60_lag0",
+    "jpy_krw_beta60_lag0",
+    "jpy_krw_corr60_lag1",
+    "jpy_krw_beta60_lag1",
+    "jpy_krw_corr120_lag0",
+    "jpy_krw_corr120_lag1",
+    "jpy_krw_corr120_lag3",
+    "jpy_krw_corr120_lag5",
+    "jpy_krw_corr60_lag0_x_move1",
+    "jpy_krw_corr60_lag0_x_move5",
+    "jpy_krw_corr60_lag0_x_move20",
+    "jpy_krw_corr60_lag1_x_move1",
+    "jpy_krw_corr60_lag1_x_move5",
+    "jpy_krw_corr60_lag1_x_move20",
+    "jpy_krw_corr120_lag0_x_move1",
+    "jpy_krw_corr120_lag0_x_move5",
+    "jpy_krw_corr120_lag0_x_move20",
+    "jpy_krw_corr120_lag1_x_move1",
+    "jpy_krw_corr120_lag1_x_move5",
+    "jpy_krw_corr120_lag1_x_move20",
+    "jpy_krw_corr60_lag0_x_vol20",
+    "jpy_krw_corr60_lag1_x_vol20",
+    "ust_10y_move1",
+    "ust_10y_move5",
+    "ust_10y_move20",
+    "ust_10y_move60",
+    "ust_10y_corr20_lag0",
+    "ust_10y_corr20_lag1",
+    "ust_10y_corr60_lag0",
+    "ust_10y_beta60_lag0",
+    "ust_10y_corr60_lag1",
+    "ust_10y_beta60_lag1",
+    "ust_10y_corr120_lag0",
+    "ust_10y_corr120_lag1",
+    "ust_10y_corr120_lag3",
+    "ust_10y_corr120_lag5",
+    "ust_10y_corr60_lag0_x_move1",
+    "ust_10y_corr60_lag0_x_move5",
+    "ust_10y_corr60_lag0_x_move20",
+    "ust_10y_corr60_lag1_x_move1",
+    "ust_10y_corr60_lag1_x_move5",
+    "ust_10y_corr60_lag1_x_move20",
+    "ust_10y_corr120_lag0_x_move1",
+    "ust_10y_corr120_lag0_x_move5",
+    "ust_10y_corr120_lag0_x_move20",
+    "ust_10y_corr120_lag1_x_move1",
+    "ust_10y_corr120_lag1_x_move5",
+    "ust_10y_corr120_lag1_x_move20",
+    "ust_10y_corr60_lag0_x_vol20",
+    "ust_10y_corr60_lag1_x_vol20",
+    "ust_2y10y_move1",
+    "ust_2y10y_move5",
+    "ust_2y10y_move20",
+    "ust_2y10y_move60",
+    "ust_2y10y_corr20_lag0",
+    "ust_2y10y_corr20_lag1",
+    "ust_2y10y_corr60_lag0",
+    "ust_2y10y_beta60_lag0",
+    "ust_2y10y_corr60_lag1",
+    "ust_2y10y_beta60_lag1",
+    "ust_2y10y_corr120_lag0",
+    "ust_2y10y_corr120_lag1",
+    "ust_2y10y_corr120_lag3",
+    "ust_2y10y_corr120_lag5",
+    "ust_2y10y_corr60_lag0_x_move1",
+    "ust_2y10y_corr60_lag0_x_move5",
+    "ust_2y10y_corr60_lag0_x_move20",
+    "ust_2y10y_corr60_lag1_x_move1",
+    "ust_2y10y_corr60_lag1_x_move5",
+    "ust_2y10y_corr60_lag1_x_move20",
+    "ust_2y10y_corr120_lag0_x_move1",
+    "ust_2y10y_corr120_lag0_x_move5",
+    "ust_2y10y_corr120_lag0_x_move20",
+    "ust_2y10y_corr120_lag1_x_move1",
+    "ust_2y10y_corr120_lag1_x_move5",
+    "ust_2y10y_corr120_lag1_x_move20",
+    "ust_2y10y_corr60_lag0_x_vol20",
+    "ust_2y10y_corr60_lag1_x_vol20",
+    "vix_move1",
+    "vix_move5",
+    "vix_move20",
+    "vix_move60",
+    "vix_corr20_lag0",
+    "vix_corr20_lag1",
+    "vix_corr60_lag0",
+    "vix_beta60_lag0",
+    "vix_corr60_lag1",
+    "vix_beta60_lag1",
+    "vix_corr120_lag0",
+    "vix_corr120_lag1",
+    "vix_corr120_lag3",
+    "vix_corr120_lag5",
+    "vix_corr60_lag0_x_move1",
+    "vix_corr60_lag0_x_move5",
+    "vix_corr60_lag0_x_move20",
+    "vix_corr60_lag1_x_move1",
+    "vix_corr60_lag1_x_move5",
+    "vix_corr60_lag1_x_move20",
+    "vix_corr120_lag0_x_move1",
+    "vix_corr120_lag0_x_move5",
+    "vix_corr120_lag0_x_move20",
+    "vix_corr120_lag1_x_move1",
+    "vix_corr120_lag1_x_move5",
+    "vix_corr120_lag1_x_move20",
+    "vix_corr60_lag0_x_vol20",
+    "vix_corr60_lag1_x_vol20",
+    "wti_move1",
+    "wti_move5",
+    "wti_move20",
+    "wti_move60",
+    "wti_corr20_lag0",
+    "wti_corr20_lag1",
+    "wti_corr60_lag0",
+    "wti_beta60_lag0",
+    "wti_corr60_lag1",
+    "wti_beta60_lag1",
+    "wti_corr120_lag0",
+    "wti_corr120_lag1",
+    "wti_corr120_lag3",
+    "wti_corr120_lag5",
+    "wti_corr60_lag0_x_move1",
+    "wti_corr60_lag0_x_move5",
+    "wti_corr60_lag0_x_move20",
+    "wti_corr60_lag1_x_move1",
+    "wti_corr60_lag1_x_move5",
+    "wti_corr60_lag1_x_move20",
+    "wti_corr120_lag0_x_move1",
+    "wti_corr120_lag0_x_move5",
+    "wti_corr120_lag0_x_move20",
+    "wti_corr120_lag1_x_move1",
+    "wti_corr120_lag1_x_move5",
+    "wti_corr120_lag1_x_move20",
+    "wti_corr60_lag0_x_vol20",
+    "wti_corr60_lag1_x_vol20",
+    "gold_move1",
+    "gold_move5",
+    "gold_move20",
+    "gold_move60",
+    "gold_corr20_lag0",
+    "gold_corr20_lag1",
+    "gold_corr60_lag0",
+    "gold_beta60_lag0",
+    "gold_corr60_lag1",
+    "gold_beta60_lag1",
+    "gold_corr120_lag0",
+    "gold_corr120_lag1",
+    "gold_corr120_lag3",
+    "gold_corr120_lag5",
+    "gold_corr60_lag0_x_move1",
+    "gold_corr60_lag0_x_move5",
+    "gold_corr60_lag0_x_move20",
+    "gold_corr60_lag1_x_move1",
+    "gold_corr60_lag1_x_move5",
+    "gold_corr60_lag1_x_move20",
+    "gold_corr120_lag0_x_move1",
+    "gold_corr120_lag0_x_move5",
+    "gold_corr120_lag0_x_move20",
+    "gold_corr120_lag1_x_move1",
+    "gold_corr120_lag1_x_move5",
+    "gold_corr120_lag1_x_move20",
+    "gold_corr60_lag0_x_vol20",
+    "gold_corr60_lag1_x_vol20",
+    "copper_move1",
+    "copper_move5",
+    "copper_move20",
+    "copper_move60",
+    "copper_corr20_lag0",
+    "copper_corr20_lag1",
+    "copper_corr60_lag0",
+    "copper_beta60_lag0",
+    "copper_corr60_lag1",
+    "copper_beta60_lag1",
+    "copper_corr120_lag0",
+    "copper_corr120_lag1",
+    "copper_corr120_lag3",
+    "copper_corr120_lag5",
+    "copper_corr60_lag0_x_move1",
+    "copper_corr60_lag0_x_move5",
+    "copper_corr60_lag0_x_move20",
+    "copper_corr60_lag1_x_move1",
+    "copper_corr60_lag1_x_move5",
+    "copper_corr60_lag1_x_move20",
+    "copper_corr120_lag0_x_move1",
+    "copper_corr120_lag0_x_move5",
+    "copper_corr120_lag0_x_move20",
+    "copper_corr120_lag1_x_move1",
+    "copper_corr120_lag1_x_move5",
+    "copper_corr120_lag1_x_move20",
+    "copper_corr60_lag0_x_vol20",
+    "copper_corr60_lag1_x_vol20",
+    "vix_level_move1",
+    "vix_level_move5",
+    "vix_level_move20",
+    "vix_level_move60",
+    "kospi_move1",
+    "kospi_move5",
+    "kospi_move20",
+    "kospi_move60",
+    "kospi_corr20_lag0",
+    "kospi_corr20_lag1",
+    "kospi_corr60_lag0",
+    "kospi_beta60_lag0",
+    "kospi_corr60_lag1",
+    "kospi_beta60_lag1",
+    "kospi_corr120_lag0",
+    "kospi_corr120_lag1",
+    "kospi_corr120_lag3",
+    "kospi_corr120_lag5",
+    "kospi_corr60_lag0_x_move1",
+    "kospi_corr60_lag0_x_move5",
+    "kospi_corr60_lag0_x_move20",
+    "kospi_corr60_lag1_x_move1",
+    "kospi_corr60_lag1_x_move5",
+    "kospi_corr60_lag1_x_move20",
+    "kospi_corr120_lag0_x_move1",
+    "kospi_corr120_lag0_x_move5",
+    "kospi_corr120_lag0_x_move20",
+    "kospi_corr120_lag1_x_move1",
+    "kospi_corr120_lag1_x_move5",
+    "kospi_corr120_lag1_x_move20",
+    "kospi_corr60_lag0_x_vol20",
+    "kospi_corr60_lag1_x_vol20",
+    "sp500_move1",
+    "sp500_move5",
+    "sp500_move20",
+    "sp500_move60",
+    "sp500_corr20_lag0",
+    "sp500_corr20_lag1",
+    "sp500_corr60_lag0",
+    "sp500_beta60_lag0",
+    "sp500_corr60_lag1",
+    "sp500_beta60_lag1",
+    "sp500_corr120_lag0",
+    "sp500_corr120_lag1",
+    "sp500_corr120_lag3",
+    "sp500_corr120_lag5",
+    "sp500_corr60_lag0_x_move1",
+    "sp500_corr60_lag0_x_move5",
+    "sp500_corr60_lag0_x_move20",
+    "sp500_corr60_lag1_x_move1",
+    "sp500_corr60_lag1_x_move5",
+    "sp500_corr60_lag1_x_move20",
+    "sp500_corr120_lag0_x_move1",
+    "sp500_corr120_lag0_x_move5",
+    "sp500_corr120_lag0_x_move20",
+    "sp500_corr120_lag1_x_move1",
+    "sp500_corr120_lag1_x_move5",
+    "sp500_corr120_lag1_x_move20",
+    "sp500_corr60_lag0_x_vol20",
+    "sp500_corr60_lag1_x_vol20",
+    "sox_move1",
+    "sox_move5",
+    "sox_move20",
+    "sox_move60",
+    "sox_corr20_lag0",
+    "sox_corr20_lag1",
+    "sox_corr60_lag0",
+    "sox_beta60_lag0",
+    "sox_corr60_lag1",
+    "sox_beta60_lag1",
+    "sox_corr120_lag0",
+    "sox_corr120_lag1",
+    "sox_corr120_lag3",
+    "sox_corr120_lag5",
+    "sox_corr60_lag0_x_move1",
+    "sox_corr60_lag0_x_move5",
+    "sox_corr60_lag0_x_move20",
+    "sox_corr60_lag1_x_move1",
+    "sox_corr60_lag1_x_move5",
+    "sox_corr60_lag1_x_move20",
+    "sox_corr120_lag0_x_move1",
+    "sox_corr120_lag0_x_move5",
+    "sox_corr120_lag0_x_move20",
+    "sox_corr120_lag1_x_move1",
+    "sox_corr120_lag1_x_move5",
+    "sox_corr120_lag1_x_move20",
+    "sox_corr60_lag0_x_vol20",
+    "sox_corr60_lag1_x_vol20",
+    "vol20_x_usd_krw_move1",
+    "vol20_x_usd_krw_move5",
+    "vol20_x_usd_krw_move20",
+    "vol20_x_dxy_move1",
+    "vol20_x_dxy_move5",
+    "vol20_x_dxy_move20",
+    "vol20_x_jpy_krw_move1",
+    "vol20_x_jpy_krw_move5",
+    "vol20_x_jpy_krw_move20",
+    "vol20_x_ust_10y_move1",
+    "vol20_x_ust_10y_move5",
+    "vol20_x_ust_10y_move20",
+    "vol20_x_ust_2y10y_move1",
+    "vol20_x_ust_2y10y_move5",
+    "vol20_x_ust_2y10y_move20",
+    "vol20_x_vix_move1",
+    "vol20_x_vix_move5",
+    "vol20_x_vix_move20",
+    "vol20_x_wti_move1",
+    "vol20_x_wti_move5",
+    "vol20_x_wti_move20",
+    "vol20_x_gold_move1",
+    "vol20_x_gold_move5",
+    "vol20_x_gold_move20",
+    "vol20_x_copper_move1",
+    "vol20_x_copper_move5",
+    "vol20_x_copper_move20",
+    "vol20_x_kospi_move1",
+    "vol20_x_kospi_move5",
+    "vol20_x_kospi_move20",
+    "vol20_x_sp500_move1",
+    "vol20_x_sp500_move5",
+    "vol20_x_sp500_move20",
+    "vol20_x_sox_move1",
+    "vol20_x_sox_move5",
+    "vol20_x_sox_move20",
+    "ret20_x_usd_krw_move1",
+    "ret20_x_usd_krw_move5",
+    "ret20_x_usd_krw_move20",
+    "ret20_x_dxy_move1",
+    "ret20_x_dxy_move5",
+    "ret20_x_dxy_move20",
+    "ret20_x_jpy_krw_move1",
+    "ret20_x_jpy_krw_move5",
+    "ret20_x_jpy_krw_move20",
+    "ret20_x_ust_10y_move1",
+    "ret20_x_ust_10y_move5",
+    "ret20_x_ust_10y_move20",
+    "ret20_x_ust_2y10y_move1",
+    "ret20_x_ust_2y10y_move5",
+    "ret20_x_ust_2y10y_move20",
+    "ret20_x_vix_move1",
+    "ret20_x_vix_move5",
+    "ret20_x_vix_move20",
+    "ret20_x_wti_move1",
+    "ret20_x_wti_move5",
+    "ret20_x_wti_move20",
+    "ret20_x_gold_move1",
+    "ret20_x_gold_move5",
+    "ret20_x_gold_move20",
+    "ret20_x_copper_move1",
+    "ret20_x_copper_move5",
+    "ret20_x_copper_move20",
+    "ret20_x_kospi_move1",
+    "ret20_x_kospi_move5",
+    "ret20_x_kospi_move20",
+    "ret20_x_sp500_move1",
+    "ret20_x_sp500_move5",
+    "ret20_x_sp500_move20",
+    "ret20_x_sox_move1",
+    "ret20_x_sox_move5",
+    "ret20_x_sox_move20"
+  ],
+  "config": {
+    "base": "configs/gl_chin.yaml",
+    "chin": {
+      "blocks": "for each series sensitivity x move, state x move, state x sensitivity x move; exact group lasso, penalties and block weights as gl_chin4; on the u of B and on the label of C",
+      "starts": "B or C (products) below B_plain or C_plain, or B_lgbm or C_lgbm below them, in mean error at one or more horizons and there in windows 0-7 and in 8-16; no significance needed. Only models that passed the planted test count\n"
+    },
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "inputs": {
+      "sets": {
+        "A": [
+          [
+            "own"
+          ],
+          []
+        ],
+        "B": [
+          [
+            "own",
+            "macro",
+            "index"
+          ],
+          [
+            "sense",
+            "product",
+            "state"
+          ]
+        ],
+        "B_lgbm": "the columns of B_plain; it has to find products itself",
+        "B_plain": [
+          [
+            "own",
+            "macro",
+            "index"
+          ],
+          [
+            "sense"
+          ]
+        ],
+        "C": "as B",
+        "C_lgbm": "the columns of B_plain",
+        "C_plain": "as B_plain"
+      },
+      "state_products": {
+        "move_windows": [
+          1,
+          5,
+          20
+        ],
+        "state": {
+          "ret20": 0.0,
+          "vol20": -3.65
+        }
+      }
+    },
+    "inputs_from": "configs/ds_gl_chin.yaml",
+    "judgement": {
+      "apart": "both verdicts are reported on their own",
+      "final": "2025-2026 is not looked at here",
+      "samsung": "R2 above 0 and above R0 at two or more horizons, above R0 in windows 0-7 and in 8-16 there",
+      "stocks": "99 stocks of the year, squared error of a day first: below the stock's own R0 with the date-block interval (blocks of max(20, h) days, 10000 draws, 1 - 0.05/24) above zero, below it in windows 0-7 and in 8-16, and below the own past mean, at one or more of the horizons\n",
+      "tests": 24
+    },
+    "lgbm": {
+      "params": "models.lgbm of 'base'",
+      "trees": [
+        10,
+        25,
+        50,
+        100,
+        200
+      ]
+    },
+    "locked_from": "2024-12-19",
+    "money": {
+      "cost_per_side": 0.0015,
+      "fill": "next open",
+      "rule": "1-day forecast > +0.30% buy < -0.30% sell else keep",
+      "start": "cash",
+      "start_krw": 10000000
+    },
+    "parts": {
+      "beta": {
+        "days": 250,
+        "min_share": 0.5,
+        "missing": 1.0
+      },
+      "forecast": "past mean + Beta x KOSPI forecast (minus its past mean) + u forecast; no realized future KOSPI",
+      "kospi": "ridge on macro and index moves, one row a day; the same alphas and \"past mean\" (forecast 0), smallest squared error on the search year",
+      "stock": "u = (return - past mean) - Beta x (KOSPI return - its past mean), over past daily sd x sqrt(h), clipped at 5 in training only"
+    },
+    "r0_from": "configs/ra_tchin_g22.yaml",
+    "residual": {
+      "P6": "alpha of each stock = common alpha + v / (v + s2) x (own alpha - common alpha), cut to 0..1; own alpha from the stock's own earlier labels (120 days or more, else common), s2 = its sampling variance x h, v = spread of the own alphas of the 99 stocks beyond s2 (0 or more). Samsung: same rule, v from the other stocks. On model C\n",
+      "alpha": "0..1 per horizon and model; least squares of the label on the forecasts of all earlier windows (labels ended, days have weight one), with the h-day overlap allowance of R0 (eta = h x mean squared forecast). One warm window before the first test window; it is not scored\n",
+      "label": "(return - forecast of the stock's R0) / (past daily sd x sqrt(h)), clipped at 5; days of its forecast blocks only, never a fitted day",
+      "own_r0": "the unchanged R0 procedure for each stock (own return, KOSPI, SOX); blocks of 250 days, first forecast block on day 1159; past mean where it has too few labels",
+      "p6_min_days": 120
+    },
+    "seed": 0,
+    "synthetic": {
+      "draws": [
+        19,
+        20
+      ],
+      "gates": {
+        "quiet": 0.005,
+        "recovery": 0.5,
+        "recovery_of": [
+          "B",
+          "C"
+        ],
+        "signal": "reaction"
+      },
+      "horizon": 5,
+      "noise": "b x KOSPI shock + own shock, b = Beta x sd ratio of the day; 5-day sums of daily normal shocks",
+      "rho": 0.01,
+      "signals": {
+        "market": "5-day move of USD/KRW inside the KOSPI shock",
+        "own": "5-day return of the stock",
+        "reaction": "correlation with USD/KRW (60 days, lag 1) x its 5-day move"
+      },
+      "size": "C counts the part added to R0, for recovery too; the whole forecast is reported beside it",
+      "windows": [
+        0,
+        8,
+        16
+      ]
+    },
+    "target_from": "configs/gl_chin4.yaml",
+    "teacher": "none"
+  },
+  "config_sha256": "8a2bb6980f02e591202bed140c10b13d465b753da46836faf0805391b7c1ca17",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    "?? configs/fd_residual.yaml",
+    "?? configs/flow_panel.yaml",
+    "?? docs/research/s0/r0_recheck_results.md",
+    "?? experiments/fd_residual/",
+    "?? experiments/r0_check/",
+    "?? src/tchin/data/panel_flow.py",
+    "?? src/tchin/gl/check_r0.py",
+    "?? src/tchin/gl/fd.py",
+    "?? src/tchin/gl/run_fd.py",
+    "?? src/tchin/gl/run_flow.py",
+    "?? tests/unit/tchin/test_fd.py",
+    "?? tests/unit/tchin/test_panel_flow.py"
+  ],
+  "git_commit": "b333cf311f7e0d7794531bc708d0b660d831ac64",
+  "git_dirty": true,
+  "last_day": "2024-12-18",
+  "logs": {
+    "-1": {
+      "C/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.0031516417370396344
+      },
+      "C/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.004227360717321327
+      },
+      "C/2": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": -0.07959730339164883
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        25
+      ],
+      "C_plain/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.0031516417370396344
+      },
+      "C_plain/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.004227360717321327
+      },
+      "C_plain/2": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": -0.07959730339164883
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.1826513737412742,
+          "omega": 0.04906429991916659,
+          "own": 0.9248084187375738
+        },
+        "fit/1": {
+          "common": 0.20127480617041632,
+          "omega": 0.046566856322050244,
+          "own": 0.9634335133220809
+        },
+        "fit/2": {
+          "common": 0.29458714831991084,
+          "omega": 0.033705701496558514,
+          "own": 1.003036730411642
+        },
+        "refit/0": {
+          "common": 0.22246115037359906,
+          "omega": 0.0356009369084213,
+          "own": 0.8063596380957193
+        },
+        "refit/1": {
+          "common": 0.23299933592970196,
+          "omega": 0.03495659257284557,
+          "own": 0.8277764882941872
+        },
+        "refit/2": {
+          "common": 0.3214962842420059,
+          "omega": 0.024715575091940716,
+          "own": 0.7964371554678039
+        }
+      }
+    },
+    "0": {
+      "A/0": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.0038978261178629348
+      },
+      "A/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0011469214709457498
+      },
+      "A/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": 0.00030931312268556166
+      },
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.004002559194871691
+      },
+      "B/1": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.0015644131409728868
+      },
+      "B/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": 0.0003071808844652413
+      },
+      "B_lgbm_trees": [
+        200,
+        25,
+        10
+      ],
+      "B_plain/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.00408689443701038
+      },
+      "B_plain/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0007013855659137036
+      },
+      "B_plain/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": 0.0003071808844652413
+      },
+      "C/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.008291693154262147
+      },
+      "C/1": {
+        "alpha": 0.3,
+        "extra": 100,
+        "search_gain": 0.0072512680560382625
+      },
+      "C/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.03401505428245677
+      },
+      "C_lgbm_trees": [
+        25,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.008239986875107852
+      },
+      "C_plain/1": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.011102822421031444
+      },
+      "C_plain/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.03467345723058679
+      },
+      "kospi_alpha": [
+        0.3,
+        1.0,
+        1.0
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.02704928683154272,
+          "omega": 0.23083094747718316,
+          "own": 0.7966310980338733
+        },
+        "fit/1": {
+          "common": 0.03505314662649716,
+          "omega": 0.18782157311514505,
+          "own": 0.7943346498541406
+        },
+        "fit/2": {
+          "common": 0.03574765930479316,
+          "omega": 0.17495820112764282,
+          "own": 0.7404411081933074
+        },
+        "refit/0": {
+          "common": 0.025487735791809817,
+          "omega": 0.2498386656181558,
+          "own": 0.8327126868453827
+        },
+        "refit/1": {
+          "common": 0.03270880637232423,
+          "omega": 0.20713220752947256,
+          "own": 0.8370425194859673
+        },
+        "refit/2": {
+          "common": 0.03197557389194592,
+          "omega": 0.20294398577688164,
+          "own": 0.7949883666557447
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.2224611503133346,
+          "omega": 0.035600936919163134,
+          "own": 0.8063596381295618
+        },
+        "fit/1": {
+          "common": 0.2329993373732219,
+          "omega": 0.034956592356977505,
+          "own": 0.82777648812562
+        },
+        "fit/2": {
+          "common": 0.3214962854933305,
+          "omega": 0.024715575016354848,
+          "own": 0.7964371560702724
+        },
+        "refit/0": {
+          "common": 0.25852657436818005,
+          "omega": 0.03327986097392181,
+          "own": 0.8729085716141116
+        },
+        "refit/1": {
+          "common": 0.28271188473467224,
+          "omega": 0.031605862800165675,
+          "own": 0.9039505886268897
+        },
+        "refit/2": {
+          "common": 0.33567768493033895,
+          "omega": 0.026437690871884224,
+          "own": 0.890141628565847
+        }
+      }
+    },
+    "1": {
+      "A/0": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.009256803509864464
+      },
+      "A/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.0058713073258953585
+      },
+      "A/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.015763531540607723
+      },
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.012936281425770746
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.012326342282957481
+      },
+      "B/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.011706395961883165
+      },
+      "B_lgbm_trees": [
+        200,
+        50,
+        10
+      ],
+      "B_plain/0": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.01280721560190523
+      },
+      "B_plain/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.012385175034020035
+      },
+      "B_plain/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.011706395961883165
+      },
+      "C/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": -0.01357067535068035
+      },
+      "C/1": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": -0.04250676328236902
+      },
+      "C/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": -0.24045813946785266
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.009759238074156684
+      },
+      "C_plain/1": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": -0.04361304250802789
+      },
+      "C_plain/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": -0.24045813946785266
+      },
+      "kospi_alpha": [
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.02548773587016319,
+          "omega": 0.24983866505679134,
+          "own": 0.8327126869105985
+        },
+        "fit/1": {
+          "common": 0.03270880658940718,
+          "omega": 0.20713220646763514,
+          "own": 0.8370425196280902
+        },
+        "fit/2": {
+          "common": 0.03197557392825149,
+          "omega": 0.20294398558242663,
+          "own": 0.7949883666024843
+        },
+        "refit/0": {
+          "common": 0.023950112864197605,
+          "omega": 0.26173369423095055,
+          "own": 0.8305731360387929
+        },
+        "refit/1": {
+          "common": 0.02908251013459912,
+          "omega": 0.22932207039137478,
+          "own": 0.8452858768629272
+        },
+        "refit/2": {
+          "common": 0.02667886709266669,
+          "omega": 0.2341792899777952,
+          "own": 0.7942114479247215
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.25852657378760524,
+          "omega": 0.033279861049684466,
+          "own": 0.8729085717094377
+        },
+        "fit/1": {
+          "common": 0.28271188569215727,
+          "omega": 0.0316058626964015,
+          "own": 0.9039505886237762
+        },
+        "fit/2": {
+          "common": 0.3356776851615136,
+          "omega": 0.026437690853487347,
+          "own": 0.8901416285426352
+        },
+        "refit/0": {
+          "common": 0.29982778232120333,
+          "omega": 0.027631666091042617,
+          "own": 0.8310934650480638
+        },
+        "refit/1": {
+          "common": 0.337719665359613,
+          "omega": 0.025789833546742098,
+          "own": 0.8709801757436016
+        },
+        "refit/2": {
+          "common": 0.42820049012290173,
+          "omega": 0.01939493611130962,
+          "own": 0.8221111570066447
+        }
+      }
+    },
+    "10": {
+      "A/0": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0014417162469868572
+      },
+      "A/1": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.0068210469389548
+      },
+      "A/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.02477891028052004
+      },
+      "B/0": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.0023465778348932265
+      },
+      "B/1": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.010892673837463285
+      },
+      "B/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.01985129818475939
+      },
+      "B_lgbm_trees": [
+        100,
+        50,
+        10
+      ],
+      "B_plain/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.0023115827379330822
+      },
+      "B_plain/1": {
+        "alpha": 0.01,
+        "extra": 10,
+        "search_gain": 0.010905167782884972
+      },
+      "B_plain/2": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.02539515341136378
+      },
+      "C/0": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.0001720796996154128
+      },
+      "C/1": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0004542091471478882
+      },
+      "C/2": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0014466554195641246
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.0002124951170143774
+      },
+      "C_plain/1": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.0005182055286353515
+      },
+      "C_plain/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": -0.0008099673216181991
+      },
+      "kospi_alpha": [
+        100.0,
+        100.0,
+        0.003
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.021583444123853303,
+          "omega": 0.2819145815442419,
+          "own": 0.8250826040384514
+        },
+        "fit/1": {
+          "common": 0.024419552408974792,
+          "omega": 0.2541602044206202,
+          "own": 0.8092785233644407
+        },
+        "fit/2": {
+          "common": 0.024151727169626613,
+          "omega": 0.25017524316590406,
+          "own": 0.7809609875119478
+        },
+        "refit/0": {
+          "common": 0.023737025868202383,
+          "omega": 0.2642129426275685,
+          "own": 0.8294650520609783
+        },
+        "refit/1": {
+          "common": 0.026628700166707094,
+          "omega": 0.2383807107754966,
+          "own": 0.810069763202516
+        },
+        "refit/2": {
+          "common": 0.024139969682190354,
+          "omega": 0.24988294533846156,
+          "own": 0.779029876023904
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.24044907948431532,
+          "omega": 0.03395182542460906,
+          "own": 0.8208815382421392
+        },
+        "fit/1": {
+          "common": 0.2844649541186926,
+          "omega": 0.02805183539463767,
+          "own": 0.7966375279951936
+        },
+        "fit/2": {
+          "common": 0.3285131040581939,
+          "omega": 0.02371343300331105,
+          "own": 0.7715372557425001
+        },
+        "refit/0": {
+          "common": 0.2283907727115506,
+          "omega": 0.036268603957248235,
+          "own": 0.8344271121889366
+        },
+        "refit/1": {
+          "common": 0.2684085044660613,
+          "omega": 0.030088388028339488,
+          "own": 0.8074567485737528
+        },
+        "refit/2": {
+          "common": 0.3041318713070777,
+          "omega": 0.026135405379512765,
+          "own": 0.7888111978400455
+        }
+      }
+    },
+    "11": {
+      "A/0": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.00026815010509173565
+      },
+      "A/1": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.0016874521333443138
+      },
+      "A/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.012609731087229514
+      },
+      "B/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0021045425918904126
+      },
+      "B/1": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.0070481502147906605
+      },
+      "B/2": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.015476926645492495
+      },
+      "B_lgbm_trees": [
+        50,
+        50,
+        10
+      ],
+      "B_plain/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.000888506919421661
+      },
+      "B_plain/1": {
+        "alpha": 0.3,
+        "extra": 100,
+        "search_gain": 0.005310361848301581
+      },
+      "B_plain/2": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.014006759569136551
+      },
+      "C/0": {
+        "alpha": 0.03,
+        "extra": 10,
+        "search_gain": 0.004213854258423688
+      },
+      "C/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.01071838491111965
+      },
+      "C/2": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.039189988465775705
+      },
+      "C_lgbm_trees": [
+        10,
+        25,
+        100
+      ],
+      "C_plain/0": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0013591325535561305
+      },
+      "C_plain/1": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.00747681128840938
+      },
+      "C_plain/2": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.05133559737167159
+      },
+      "kospi_alpha": [
+        0.1,
+        0.03,
+        0.1
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.02373702584329544,
+          "omega": 0.2642129428297958,
+          "own": 0.8294650520535736
+        },
+        "fit/1": {
+          "common": 0.02662870018859274,
+          "omega": 0.2383807106225254,
+          "own": 0.8100697631856851
+        },
+        "fit/2": {
+          "common": 0.02413996974305911,
+          "omega": 0.24988294486474777,
+          "own": 0.7790298760191688
+        },
+        "refit/0": {
+          "common": 0.02560155642799379,
+          "omega": 0.25188870648821066,
+          "own": 0.8390389131496452
+        },
+        "refit/1": {
+          "common": 0.02858804219345524,
+          "omega": 0.2271331372830371,
+          "own": 0.8167887609090888
+        },
+        "refit/2": {
+          "common": 0.02457926401783646,
+          "omega": 0.24862609904435515,
+          "own": 0.7880933132749588
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.22839077280571937,
+          "omega": 0.03626860394290218,
+          "own": 0.8344271121905007
+        },
+        "fit/1": {
+          "common": 0.26840850427369156,
+          "omega": 0.03008838804972121,
+          "own": 0.8074567485866524
+        },
+        "fit/2": {
+          "common": 0.30413187050404705,
+          "omega": 0.026135405447823088,
+          "own": 0.7888111978743325
+        },
+        "refit/0": {
+          "common": 0.22420540319732804,
+          "omega": 0.03743515509064492,
+          "own": 0.8469035622618585
+        },
+        "refit/1": {
+          "common": 0.2671141230193024,
+          "omega": 0.030495668701995878,
+          "own": 0.8151514806261605
+        },
+        "refit/2": {
+          "common": 0.29446369715584747,
+          "omega": 0.027278429617121052,
+          "own": 0.7983560798052604
+        }
+      }
+    },
+    "12": {
+      "A/0": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.0013644258035598877
+      },
+      "A/1": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.005248212324792112
+      },
+      "A/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": 0.01747716171172331
+      },
+      "B/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0021077055787080967
+      },
+      "B/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.004789187154068619
+      },
+      "B/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.01782910266469928
+      },
+      "B_lgbm_trees": [
+        100,
+        25,
+        10
+      ],
+      "B_plain/0": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.0016357287613927296
+      },
+      "B_plain/1": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.004648442557397381
+      },
+      "B_plain/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": 0.01718567391120951
+      },
+      "C/0": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.003380986250303253
+      },
+      "C/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.005658798756224326
+      },
+      "C/2": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.040716103147732885
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.0025171393333903724
+      },
+      "C_plain/1": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": 0.004675222831253989
+      },
+      "C_plain/2": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.04190977169302712
+      },
+      "kospi_alpha": [
+        3.0,
+        0.003,
+        0.003
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.025601556422347644,
+          "omega": 0.25188870652643386,
+          "own": 0.8390389131348133
+        },
+        "fit/1": {
+          "common": 0.028588042193774393,
+          "omega": 0.2271331372818697,
+          "own": 0.8167887609127749
+        },
+        "fit/2": {
+          "common": 0.024579264114420973,
+          "omega": 0.24862609829888765,
+          "own": 0.7880933132265339
+        },
+        "refit/0": {
+          "common": 0.026090351112584967,
+          "omega": 0.24624420169481545,
+          "own": 0.8302406153322422
+        },
+        "refit/1": {
+          "common": 0.028634850564096606,
+          "omega": 0.2242712666608836,
+          "own": 0.8054714022445072
+        },
+        "refit/2": {
+          "common": 0.025541281966637346,
+          "omega": 0.2397434336171458,
+          "own": 0.7811947722565289
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.22420540311986606,
+          "omega": 0.03743515510213851,
+          "own": 0.8469035622393938
+        },
+        "fit/1": {
+          "common": 0.26711412282835784,
+          "omega": 0.030495668723339333,
+          "own": 0.8151514806319176
+        },
+        "fit/2": {
+          "common": 0.2944636968110908,
+          "omega": 0.027278429653543476,
+          "own": 0.798356079966423
+        },
+        "refit/0": {
+          "common": 0.22030035215850838,
+          "omega": 0.03778920195719627,
+          "own": 0.8412150446611102
+        },
+        "refit/1": {
+          "common": 0.25902158497227795,
+          "omega": 0.03109917934502401,
+          "own": 0.8075014673098956
+        },
+        "refit/2": {
+          "common": 0.2802065638395334,
+          "omega": 0.028601435407758207,
+          "own": 0.7986885399753695
+        }
+      }
+    },
+    "13": {
+      "A/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0015177859843493735
+      },
+      "A/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00666710353301192
+      },
+      "A/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.023997709587629257
+      },
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.007572528779185794
+      },
+      "B/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00672703041208933
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.024643719926808583
+      },
+      "B_lgbm_trees": [
+        100,
+        10,
+        100
+      ],
+      "B_plain/0": {
+        "alpha": 0.03,
+        "extra": 1,
+        "search_gain": 0.006221474831922369
+      },
+      "B_plain/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00672703041208933
+      },
+      "B_plain/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.024198602964787708
+      },
+      "C/0": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.0011925752825793223
+      },
+      "C/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0027103850301939403
+      },
+      "C/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.04217499071229647
+      },
+      "C_lgbm_trees": [
+        25,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0007284479691875845
+      },
+      "C_plain/1": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0028233471658251075
+      },
+      "C_plain/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.04217499071229647
+      },
+      "kospi_alpha": [
+        3.0,
+        0.003,
+        10.0
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.02609035110456415,
+          "omega": 0.24624420174700704,
+          "own": 0.8302406153104883
+        },
+        "fit/1": {
+          "common": 0.02863485060443804,
+          "omega": 0.22427126640795025,
+          "own": 0.805471402208103
+        },
+        "fit/2": {
+          "common": 0.02554128195280348,
+          "omega": 0.2397434337203428,
+          "own": 0.7811947722757656
+        },
+        "refit/0": {
+          "common": 0.027551679912210476,
+          "omega": 0.2346095125646795,
+          "own": 0.8232243520184689
+        },
+        "refit/1": {
+          "common": 0.03016347902784133,
+          "omega": 0.2145386837045798,
+          "own": 0.8022145179126576
+        },
+        "refit/2": {
+          "common": 0.027578620203882465,
+          "omega": 0.22606428871782142,
+          "own": 0.7820244708122066
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.22030035209952345,
+          "omega": 0.03778920196722641,
+          "own": 0.841215044667926
+        },
+        "fit/1": {
+          "common": 0.25902158464928926,
+          "omega": 0.031099179382014962,
+          "own": 0.8075014672942962
+        },
+        "fit/2": {
+          "common": 0.28020656424140816,
+          "omega": 0.028601435370858967,
+          "own": 0.7986885400601063
+        },
+        "refit/0": {
+          "common": 0.2309335141474491,
+          "omega": 0.03567605877269667,
+          "own": 0.8315328760939843
+        },
+        "refit/1": {
+          "common": 0.2892107748514037,
+          "omega": 0.027635762444225265,
+          "own": 0.7992028102199109
+        },
+        "refit/2": {
+          "common": 0.29117723055438177,
+          "omega": 0.027264063677793014,
+          "own": 0.7910274513130358
+        }
+      }
+    },
+    "14": {
+      "A/0": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": 0.001308307280068366
+      },
+      "A/1": {
+        "alpha": 30.0,
+        "extra": Infinity,
+        "search_gain": 0.004667984623452082
+      },
+      "A/2": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.013555946153468557
+      },
+      "B/0": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0014432287292154289
+      },
+      "B/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.004915693943970734
+      },
+      "B/2": {
+        "alpha": 3.0,
+        "extra": 100,
+        "search_gain": 0.013223784260687044
+      },
+      "B_lgbm_trees": [
+        100,
+        10,
+        10
+      ],
+      "B_plain/0": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.00139342895716843
+      },
+      "B_plain/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.00470611072080096
+      },
+      "B_plain/2": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.013222917163479786
+      },
+      "C/0": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.004036710865482851
+      },
+      "C/1": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.003974717549717566
+      },
+      "C/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.004051397198892581
+      },
+      "C_lgbm_trees": [
+        200,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.0030400422920642267
+      },
+      "C_plain/1": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.0027589505388313507
+      },
+      "C_plain/2": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.0034960245963813197
+      },
+      "kospi_alpha": [
+        0.003,
+        0.03,
+        0.003
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.027551679905251474,
+          "omega": 0.23460951260265556,
+          "own": 0.8232243519846574
+        },
+        "fit/1": {
+          "common": 0.03016347900774713,
+          "omega": 0.21453868382099608,
+          "own": 0.8022145179325095
+        },
+        "fit/2": {
+          "common": 0.02757862033861511,
+          "omega": 0.22606428786398294,
+          "own": 0.7820244708158365
+        },
+        "refit/0": {
+          "common": 0.02859533505147689,
+          "omega": 0.22798155269247683,
+          "own": 0.8234663447082807
+        },
+        "refit/1": {
+          "common": 0.031045830653329286,
+          "omega": 0.20988534390704366,
+          "own": 0.8033249875001691
+        },
+        "refit/2": {
+          "common": 0.028363393275255368,
+          "omega": 0.2225289647664623,
+          "own": 0.7884017470634185
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.2309335141414586,
+          "omega": 0.03567605877353476,
+          "own": 0.831532876092671
+        },
+        "fit/1": {
+          "common": 0.2892107750232456,
+          "omega": 0.027635762428793422,
+          "own": 0.7992028102358151
+        },
+        "fit/2": {
+          "common": 0.29117723074832214,
+          "omega": 0.027264063659711367,
+          "own": 0.7910274513005835
+        },
+        "refit/0": {
+          "common": 0.21659452001114712,
+          "omega": 0.03810643100522297,
+          "own": 0.8356153619932638
+        },
+        "refit/1": {
+          "common": 0.26643098199515397,
+          "omega": 0.030128764761402357,
+          "own": 0.8051815811783046
+        },
+        "refit/2": {
+          "common": 0.2820013111489254,
+          "omega": 0.02864636574600793,
+          "own": 0.8065347827199025
+        }
+      }
+    },
+    "15": {
+      "A/0": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 2.6407751879897745e-05
+      },
+      "A/1": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": -0.0022578360161038535
+      },
+      "A/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.00419072697692624
+      },
+      "B/0": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.0006400133812559661
+      },
+      "B/1": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": -0.0007655352782096614
+      },
+      "B/2": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0028243446884059775
+      },
+      "B_lgbm_trees": [
+        25,
+        50,
+        50
+      ],
+      "B_plain/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0005628051592302397
+      },
+      "B_plain/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": -0.0002555640141559401
+      },
+      "B_plain/2": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.005589833273533129
+      },
+      "C/0": {
+        "alpha": 1.0,
+        "extra": 100,
+        "search_gain": 0.0022301133158791897
+      },
+      "C/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.005406700353482119
+      },
+      "C/2": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.019409124315392767
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        100
+      ],
+      "C_plain/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.002312698266793478
+      },
+      "C_plain/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.005860634197577652
+      },
+      "C_plain/2": {
+        "alpha": 0.03,
+        "extra": 10,
+        "search_gain": 0.0306436343980252
+      },
+      "kospi_alpha": [
+        1.0,
+        Infinity,
+        0.01
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.028595335059369578,
+          "omega": 0.22798155264388237,
+          "own": 0.8234663447081899
+        },
+        "fit/1": {
+          "common": 0.031045830633643544,
+          "omega": 0.20988534402453762,
+          "own": 0.8033249875600099
+        },
+        "fit/2": {
+          "common": 0.028363393351344315,
+          "omega": 0.22252896430925828,
+          "own": 0.7884017470947294
+        },
+        "refit/0": {
+          "common": 0.02870990748990867,
+          "omega": 0.22614428429309177,
+          "own": 0.8186272041661852
+        },
+        "refit/1": {
+          "common": 0.031126716025648097,
+          "omega": 0.20854608668006025,
+          "own": 0.7994058328962681
+        },
+        "refit/2": {
+          "common": 0.029159946421655286,
+          "omega": 0.21771888602082715,
+          "own": 0.7886677052234227
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.21659452001172178,
+          "omega": 0.0381064310035883,
+          "own": 0.8356153619582147
+        },
+        "fit/1": {
+          "common": 0.2664309819363825,
+          "omega": 0.0301287647685758,
+          "own": 0.8051815811983559
+        },
+        "fit/2": {
+          "common": 0.2820013117630107,
+          "omega": 0.028646365685830552,
+          "own": 0.8065347827319445
+        },
+        "refit/0": {
+          "common": 0.22351508829206418,
+          "omega": 0.036976607654846255,
+          "own": 0.8364093334316389
+        },
+        "refit/1": {
+          "common": 0.27207238896777847,
+          "omega": 0.029627136686903578,
+          "own": 0.8087810303833122
+        },
+        "refit/2": {
+          "common": 0.28454696932495194,
+          "omega": 0.028472835659084005,
+          "own": 0.8095311744849017
+        }
+      }
+    },
+    "16": {
+      "A/0": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.0005588822715828501
+      },
+      "A/1": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.000815248826867454
+      },
+      "A/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.0007735937582036279
+      },
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0018184501859388469
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0007441827371319487
+      },
+      "B/2": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": -0.00021451948908945973
+      },
+      "B_lgbm_trees": [
+        50,
+        25,
+        50
+      ],
+      "B_plain/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0016787583707156273
+      },
+      "B_plain/1": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 5.895316257009675e-05
+      },
+      "B_plain/2": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": -0.001138443606802264
+      },
+      "C/0": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.0014790406894653607
+      },
+      "C/1": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": -0.0017588914530679567
+      },
+      "C/2": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": -0.0054144428233695585
+      },
+      "C_lgbm_trees": [
+        50,
+        10,
+        25
+      ],
+      "C_plain/0": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.0014901705428830292
+      },
+      "C_plain/1": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": -0.0013620746904514647
+      },
+      "C_plain/2": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": -0.005912581213018742
+      },
+      "kospi_alpha": [
+        0.3,
+        1.0,
+        3.0
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.028709907494137158,
+          "omega": 0.22614428426819738,
+          "own": 0.8186272041702931
+        },
+        "fit/1": {
+          "common": 0.031126716021527067,
+          "omega": 0.20854608670304065,
+          "own": 0.7994058329017422
+        },
+        "fit/2": {
+          "common": 0.029159946336197194,
+          "omega": 0.2177188865223131,
+          "own": 0.7886677052345152
+        },
+        "refit/0": {
+          "common": 0.029228461966225524,
+          "omega": 0.2244026239219501,
+          "own": 0.8253688423757585
+        },
+        "refit/1": {
+          "common": 0.031430938818671234,
+          "omega": 0.2080442881399122,
+          "own": 0.8050106357500916
+        },
+        "refit/2": {
+          "common": 0.02836759770848172,
+          "omega": 0.2244017079626696,
+          "own": 0.7979095540602528
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.22351508831681888,
+          "omega": 0.03697660765012972,
+          "own": 0.8364093334134877
+        },
+        "fit/1": {
+          "common": 0.27207238892794255,
+          "omega": 0.029627136691118355,
+          "own": 0.8087810303834646
+        },
+        "fit/2": {
+          "common": 0.2845469695934656,
+          "omega": 0.028472835631766436,
+          "own": 0.8095311744493646
+        },
+        "refit/0": {
+          "common": 0.22135969622511012,
+          "omega": 0.037608016940935685,
+          "own": 0.843375294387649
+        },
+        "refit/1": {
+          "common": 0.27032576251157353,
+          "omega": 0.030065698683502468,
+          "own": 0.8161925295698295
+        },
+        "refit/2": {
+          "common": 0.28050245939368934,
+          "omega": 0.029296194713708167,
+          "own": 0.8222124995026521
+        }
+      }
+    },
+    "2": {
+      "A/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.0025459812192122344
+      },
+      "A/1": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.002678172911603438
+      },
+      "A/2": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.01603169956493622
+      },
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.009757589086916818
+      },
+      "B/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.020326936584964983
+      },
+      "B/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.02647324244010496
+      },
+      "B_lgbm_trees": [
+        50,
+        25,
+        10
+      ],
+      "B_plain/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.009691817011501791
+      },
+      "B_plain/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.020326936584964983
+      },
+      "B_plain/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.02647324244010496
+      },
+      "C/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.006745330030909713
+      },
+      "C/1": {
+        "alpha": 0.3,
+        "extra": 100,
+        "search_gain": 0.002105887950864971
+      },
+      "C/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0046051424659258045
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.006745330030909713
+      },
+      "C_plain/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.003911000017487565
+      },
+      "C_plain/2": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.003519781408521938
+      },
+      "kospi_alpha": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.023950112877921013,
+          "omega": 0.26173369412385034,
+          "own": 0.8305731360542645
+        },
+        "fit/1": {
+          "common": 0.029082510063038775,
+          "omega": 0.22932207084022357,
+          "own": 0.845285876930221
+        },
+        "fit/2": {
+          "common": 0.026678867434183975,
+          "omega": 0.23417928768135418,
+          "own": 0.7942114479194767
+        },
+        "refit/0": {
+          "common": 0.02214383447321609,
+          "omega": 0.26961670337412125,
+          "own": 0.7992073177133626
+        },
+        "refit/1": {
+          "common": 0.02683290110236671,
+          "omega": 0.23504513650710668,
+          "own": 0.805008867670945
+        },
+        "refit/2": {
+          "common": 0.026260715197916087,
+          "omega": 0.22851269808590272,
+          "own": 0.7568635393664523
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.2998277819964021,
+          "omega": 0.027631666120351606,
+          "own": 0.8310934650543476
+        },
+        "fit/1": {
+          "common": 0.3377196692131128,
+          "omega": 0.025789833257400783,
+          "own": 0.8709801756513402
+        },
+        "fit/2": {
+          "common": 0.428200491822289,
+          "omega": 0.01939493603803509,
+          "own": 0.8221111571019301
+        },
+        "refit/0": {
+          "common": 0.33264585298651567,
+          "omega": 0.023184530645405398,
+          "own": 0.769905049321218
+        },
+        "refit/1": {
+          "common": 0.3920083891865585,
+          "omega": 0.02022420087443248,
+          "own": 0.7881420745415818
+        },
+        "refit/2": {
+          "common": 0.5122045234126605,
+          "omega": 0.01448260771889039,
+          "own": 0.7304524911024202
+        }
+      }
+    },
+    "3": {
+      "A/0": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.004610693856112236
+      },
+      "A/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": -0.0008136890845622524
+      },
+      "A/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.005406238543315012
+      },
+      "B/0": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.006193588954858886
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.004246885889800156
+      },
+      "B/2": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.004566906191835751
+      },
+      "B_lgbm_trees": [
+        100,
+        25,
+        25
+      ],
+      "B_plain/0": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.006315066400190417
+      },
+      "B_plain/1": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.004897989851851303
+      },
+      "B_plain/2": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.004871191483011517
+      },
+      "C/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.0009751911836963778
+      },
+      "C/1": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.015126862507753414
+      },
+      "C/2": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.02907463822306855
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.0012202124373863477
+      },
+      "C_plain/1": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.015126862507753414
+      },
+      "C_plain/2": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.02907463822306855
+      },
+      "kospi_alpha": [
+        0.3,
+        0.1,
+        100.0
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.02214383444816211,
+          "omega": 0.26961670359197554,
+          "own": 0.7992073176934271
+        },
+        "fit/1": {
+          "common": 0.02683290112679197,
+          "omega": 0.2350451363677196,
+          "own": 0.8050088677795368
+        },
+        "fit/2": {
+          "common": 0.026260715340119714,
+          "omega": 0.22851269709693564,
+          "own": 0.7568635392183266
+        },
+        "refit/0": {
+          "common": 0.021429187718013425,
+          "omega": 0.27857909934230796,
+          "own": 0.8069763430937344
+        },
+        "refit/1": {
+          "common": 0.02607487531009427,
+          "omega": 0.24076979911719282,
+          "own": 0.805313604122294
+        },
+        "refit/2": {
+          "common": 0.023859162738957506,
+          "omega": 0.2470729680199049,
+          "own": 0.759927198247703
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.33264585321989854,
+          "omega": 0.023184530630168478,
+          "own": 0.7699050493433844
+        },
+        "fit/1": {
+          "common": 0.39200838887830985,
+          "omega": 0.02022420089099314,
+          "own": 0.7881420745805382
+        },
+        "fit/2": {
+          "common": 0.5122045260495847,
+          "omega": 0.014482607648516029,
+          "own": 0.7304524912613132
+        },
+        "refit/0": {
+          "common": 0.30988773741243575,
+          "omega": 0.02519454390469282,
+          "own": 0.7780960235731348
+        },
+        "refit/1": {
+          "common": 0.36303345196617864,
+          "omega": 0.021726227265051957,
+          "own": 0.7823706133987277
+        },
+        "refit/2": {
+          "common": 0.47116020259148844,
+          "omega": 0.015930691821011634,
+          "own": 0.7374870950829788
+        }
+      }
+    },
+    "4": {
+      "A/0": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0018634416972480583
+      },
+      "A/1": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.003524628254445328
+      },
+      "A/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.012123901214968424
+      },
+      "B/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.004394137068334247
+      },
+      "B/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.005427254087269073
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.012151223603249162
+      },
+      "B_lgbm_trees": [
+        100,
+        10,
+        10
+      ],
+      "B_plain/0": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.003755487341163599
+      },
+      "B_plain/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.004594109556108283
+      },
+      "B_plain/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.012273504466172813
+      },
+      "C/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.005961904322354994
+      },
+      "C/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0012456080411658021
+      },
+      "C/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0013364944613034613
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.006420652050098563
+      },
+      "C_plain/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0012456080411658021
+      },
+      "C_plain/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0013364944613034613
+      },
+      "kospi_alpha": [
+        1.0,
+        Infinity,
+        Infinity
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.021429187716902914,
+          "omega": 0.27857909934916875,
+          "own": 0.8069763430794679
+        },
+        "fit/1": {
+          "common": 0.02607487540390881,
+          "omega": 0.24076979845230664,
+          "own": 0.8053136040901026
+        },
+        "fit/2": {
+          "common": 0.023859162982369887,
+          "omega": 0.24707296611465712,
+          "own": 0.7599271982161778
+        },
+        "refit/0": {
+          "common": 0.02102528836678077,
+          "omega": 0.2847343625013331,
+          "own": 0.8158961768920815
+        },
+        "refit/1": {
+          "common": 0.02686554093975243,
+          "omega": 0.2371777832301388,
+          "own": 0.8131905807613808
+        },
+        "refit/2": {
+          "common": 0.025736656274557554,
+          "omega": 0.23443966618061327,
+          "own": 0.7646626216813028
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.30988773724748314,
+          "omega": 0.025194543917700415,
+          "own": 0.7780960235710617
+        },
+        "fit/1": {
+          "common": 0.3630334530827318,
+          "omega": 0.02172622719820892,
+          "own": 0.7823706133444852
+        },
+        "fit/2": {
+          "common": 0.47116020432229055,
+          "omega": 0.01593069176433054,
+          "own": 0.7374870951256749
+        },
+        "refit/0": {
+          "common": 0.31237342402304114,
+          "omega": 0.025666003052547025,
+          "own": 0.7993343101949407
+        },
+        "refit/1": {
+          "common": 0.3701969669191412,
+          "omega": 0.021874932337895767,
+          "own": 0.8033421749630422
+        },
+        "refit/2": {
+          "common": 0.4301936569807687,
+          "omega": 0.017972710291543664,
+          "own": 0.761224230595934
+        }
+      }
+    },
+    "5": {
+      "A/0": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.002008438659531153
+      },
+      "A/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.004863856695104807
+      },
+      "A/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.02126617633359873
+      },
+      "B/0": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.004482851066004101
+      },
+      "B/1": {
+        "alpha": 0.3,
+        "extra": 100,
+        "search_gain": 0.012355225646090706
+      },
+      "B/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.02325625380614771
+      },
+      "B_lgbm_trees": [
+        200,
+        100,
+        50
+      ],
+      "B_plain/0": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0039099247965119766
+      },
+      "B_plain/1": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.011882735056774396
+      },
+      "B_plain/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.02325625380614771
+      },
+      "C/0": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": -6.861858824369627e-05
+      },
+      "C/1": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.0019800361735182737
+      },
+      "C/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": 0.005730342084155127
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": -6.861858824369627e-05
+      },
+      "C_plain/1": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.0019800361735182737
+      },
+      "C_plain/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": 0.005730342084155127
+      },
+      "kospi_alpha": [
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.021025288366873767,
+          "omega": 0.28473436249081,
+          "own": 0.8158961768535268
+        },
+        "fit/1": {
+          "common": 0.026865540932641662,
+          "omega": 0.23717778325906136,
+          "own": 0.813190580676163
+        },
+        "fit/2": {
+          "common": 0.025736656475994452,
+          "omega": 0.23443966479248018,
+          "own": 0.7646626217510938
+        },
+        "refit/0": {
+          "common": 0.020581485628719615,
+          "omega": 0.2832006280436515,
+          "own": 0.7931518918446067
+        },
+        "refit/1": {
+          "common": 0.026520842691248686,
+          "omega": 0.23405585925788297,
+          "own": 0.7895051816122896
+        },
+        "refit/2": {
+          "common": 0.025179664963024158,
+          "omega": 0.23187520170139522,
+          "own": 0.7380757844466136
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.31237342369320015,
+          "omega": 0.025666003079937067,
+          "own": 0.7993343102264122
+        },
+        "fit/1": {
+          "common": 0.370196967125898,
+          "omega": 0.021874932325749854,
+          "own": 0.8033421749556839
+        },
+        "fit/2": {
+          "common": 0.43019365750590344,
+          "omega": 0.01797271027129557,
+          "own": 0.761224230651859
+        },
+        "refit/0": {
+          "common": 0.3060472951146458,
+          "omega": 0.025640600178402733,
+          "own": 0.7833852106670021
+        },
+        "refit/1": {
+          "common": 0.36084850370225924,
+          "omega": 0.021750691862091883,
+          "own": 0.7796194671501279
+        },
+        "refit/2": {
+          "common": 0.42026079545702877,
+          "omega": 0.017621311599391027,
+          "own": 0.7301148501644219
+        }
+      }
+    },
+    "6": {
+      "A/0": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.0009758555631201871
+      },
+      "A/1": {
+        "alpha": 30.0,
+        "extra": Infinity,
+        "search_gain": 0.0035687168711876494
+      },
+      "A/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.011202551252869952
+      },
+      "B/0": {
+        "alpha": 0.3,
+        "extra": 100,
+        "search_gain": 0.0020243934897256066
+      },
+      "B/1": {
+        "alpha": 30.0,
+        "extra": Infinity,
+        "search_gain": 0.0036665501697914493
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.011318105191247207
+      },
+      "B_lgbm_trees": [
+        100,
+        10,
+        25
+      ],
+      "B_plain/0": {
+        "alpha": 0.3,
+        "extra": 100,
+        "search_gain": 0.0020004451647414045
+      },
+      "B_plain/1": {
+        "alpha": 30.0,
+        "extra": Infinity,
+        "search_gain": 0.0036665501697914493
+      },
+      "B_plain/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.011250256998162733
+      },
+      "C/0": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.000918421750292997
+      },
+      "C/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0021567061256193565
+      },
+      "C/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.007109173784281886
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.000918421750292997
+      },
+      "C_plain/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0021567061256193565
+      },
+      "C_plain/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.007109173784281886
+      },
+      "kospi_alpha": [
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.020581485624772678,
+          "omega": 0.28320062807508367,
+          "own": 0.7931518918153317
+        },
+        "fit/1": {
+          "common": 0.02652084272168387,
+          "omega": 0.23405585905269155,
+          "own": 0.7895051816145431
+        },
+        "fit/2": {
+          "common": 0.025179665513429494,
+          "omega": 0.23187519781321564,
+          "own": 0.738075784465379
+        },
+        "refit/0": {
+          "common": 0.020826481270540844,
+          "omega": 0.2813515901370198,
+          "own": 0.7953470891685458
+        },
+        "refit/1": {
+          "common": 0.02641544435670446,
+          "omega": 0.23428993879927598,
+          "own": 0.7874819924919232
+        },
+        "refit/2": {
+          "common": 0.026187001383779794,
+          "omega": 0.22550334732046773,
+          "own": 0.7405284277308273
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.306047295156487,
+          "omega": 0.02564060017538863,
+          "own": 0.78338521067959
+        },
+        "fit/1": {
+          "common": 0.36084850423364473,
+          "omega": 0.021750691830254413,
+          "own": 0.7796194671316522
+        },
+        "fit/2": {
+          "common": 0.4202607959406128,
+          "omega": 0.01762131157950325,
+          "own": 0.7301148501657403
+        },
+        "refit/0": {
+          "common": 0.2906023307959726,
+          "omega": 0.02723006281726375,
+          "own": 0.7915596037116778
+        },
+        "refit/1": {
+          "common": 0.3480848453342119,
+          "omega": 0.022597384883141742,
+          "own": 0.7823375333339808
+        },
+        "refit/2": {
+          "common": 0.414246237146557,
+          "omega": 0.01819925521604501,
+          "own": 0.7441506484985513
+        }
+      }
+    },
+    "7": {
+      "A/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0005334674589306809
+      },
+      "A/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.002392158641367992
+      },
+      "A/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.006214563542355611
+      },
+      "B/0": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0005539463092958385
+      },
+      "B/1": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.002433347060344704
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.006226770047152996
+      },
+      "B_lgbm_trees": [
+        100,
+        10,
+        10
+      ],
+      "B_plain/0": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0005454569533266396
+      },
+      "B_plain/1": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0024200577229427367
+      },
+      "B_plain/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.006210167074675477
+      },
+      "C/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.0007066814671184973
+      },
+      "C/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.003882329850414812
+      },
+      "C/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.011622400889272133
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0007150288945124705
+      },
+      "C_plain/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.003882329850414812
+      },
+      "C_plain/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.011622400889272133
+      },
+      "kospi_alpha": [
+        Infinity,
+        Infinity,
+        Infinity
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.02082648127096599,
+          "omega": 0.2813515901345541,
+          "own": 0.7953470891750812
+        },
+        "fit/1": {
+          "common": 0.026415444288896226,
+          "omega": 0.234289939276091,
+          "own": 0.7874819925637704
+        },
+        "fit/2": {
+          "common": 0.026187000656536185,
+          "omega": 0.22550335218924397,
+          "own": 0.7405284278122443
+        },
+        "refit/0": {
+          "common": 0.020785216056367458,
+          "omega": 0.2856906837109433,
+          "own": 0.8098606404917942
+        },
+        "refit/1": {
+          "common": 0.025967974123756867,
+          "omega": 0.2409077327202555,
+          "own": 0.801899468914032
+        },
+        "refit/2": {
+          "common": 0.02717698721424683,
+          "omega": 0.22493906398070504,
+          "own": 0.7649430973159445
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.29060233071076386,
+          "omega": 0.027230062826240634,
+          "own": 0.7915596037478396
+        },
+        "fit/1": {
+          "common": 0.3480848440204131,
+          "omega": 0.022597384965887198,
+          "own": 0.7823375333121082
+        },
+        "fit/2": {
+          "common": 0.4142462372565965,
+          "omega": 0.01819925521396975,
+          "own": 0.7441506486097971
+        },
+        "refit/0": {
+          "common": 0.26923817345895845,
+          "omega": 0.030104128463894028,
+          "own": 0.8119220066302962
+        },
+        "refit/1": {
+          "common": 0.3205307401568735,
+          "omega": 0.025080411140247342,
+          "own": 0.8003385242427254
+        },
+        "refit/2": {
+          "common": 0.37352690946771755,
+          "omega": 0.02077469420156088,
+          "own": 0.7666328948518566
+        }
+      }
+    },
+    "8": {
+      "A/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00038988987342314374
+      },
+      "A/1": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.003810050473354809
+      },
+      "A/2": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.008137515050584576
+      },
+      "B/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00038350100133988096
+      },
+      "B/1": {
+        "alpha": 1.0,
+        "extra": 100,
+        "search_gain": 0.0027091225326032475
+      },
+      "B/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.005207780979982202
+      },
+      "B_lgbm_trees": [
+        50,
+        50,
+        50
+      ],
+      "B_plain/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00038350100133988096
+      },
+      "B_plain/1": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.0026771056866302656
+      },
+      "B_plain/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.005207780979982202
+      },
+      "C/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00026124376104386116
+      },
+      "C/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.00014854850965695388
+      },
+      "C/2": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.006964675696405909
+      },
+      "C_lgbm_trees": [
+        10,
+        10,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 0.00026124376104386116
+      },
+      "C_plain/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.00014854850965695388
+      },
+      "C_plain/2": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.006964675696405909
+      },
+      "kospi_alpha": [
+        Infinity,
+        Infinity,
+        0.03
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.020785216013187634,
+          "omega": 0.285690684146906,
+          "own": 0.809860640539711
+        },
+        "fit/1": {
+          "common": 0.025967974179360583,
+          "omega": 0.24090773231194615,
+          "own": 0.8018994688403961
+        },
+        "fit/2": {
+          "common": 0.027176987180000178,
+          "omega": 0.22493906419539736,
+          "own": 0.7649430972941317
+        },
+        "refit/0": {
+          "common": 0.021234814730376434,
+          "omega": 0.28569700416750893,
+          "own": 0.8267281488419835
+        },
+        "refit/1": {
+          "common": 0.02527628027337642,
+          "omega": 0.24900808708687522,
+          "own": 0.8147884504438354
+        },
+        "refit/2": {
+          "common": 0.026011367716763288,
+          "omega": 0.23804407892269985,
+          "own": 0.7873052683522265
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.26923817329445165,
+          "omega": 0.030104128481368578,
+          "own": 0.8119220066201335
+        },
+        "fit/1": {
+          "common": 0.32053074069574344,
+          "omega": 0.02508041109786591,
+          "own": 0.8003385242010086
+        },
+        "fit/2": {
+          "common": 0.3735269106022061,
+          "omega": 0.020774694138522863,
+          "own": 0.7666328948046904
+        },
+        "refit/0": {
+          "common": 0.25631220293429097,
+          "omega": 0.03181511684220401,
+          "own": 0.81761753047861
+        },
+        "refit/1": {
+          "common": 0.30489161717080715,
+          "omega": 0.02630762763367897,
+          "own": 0.7988030995219418
+        },
+        "refit/2": {
+          "common": 0.35788353587110516,
+          "omega": 0.021879392892473565,
+          "own": 0.7735606304280879
+        }
+      }
+    },
+    "9": {
+      "A/0": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": 0.0007959431131179251
+      },
+      "A/1": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.0036300319377909895
+      },
+      "A/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.01785788256717835
+      },
+      "B/0": {
+        "alpha": 10.0,
+        "extra": 100,
+        "search_gain": 0.0008479748505986207
+      },
+      "B/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.004593929170428446
+      },
+      "B/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.01980946352742252
+      },
+      "B_lgbm_trees": [
+        10,
+        50,
+        25
+      ],
+      "B_plain/0": {
+        "alpha": 10.0,
+        "extra": 10,
+        "search_gain": 0.0008474389766143231
+      },
+      "B_plain/1": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.003951756731417677
+      },
+      "B_plain/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.01980946352742252
+      },
+      "C/0": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0009537617910717611
+      },
+      "C/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0054836243347548
+      },
+      "C/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.017070367890410165
+      },
+      "C_lgbm_trees": [
+        10,
+        25,
+        10
+      ],
+      "C_plain/0": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0009341743577151451
+      },
+      "C_plain/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.004472996052072076
+      },
+      "C_plain/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.015670562397643528
+      },
+      "kospi_alpha": [
+        0.03,
+        0.01,
+        0.03
+      ],
+      "variances_A": {
+        "fit/0": {
+          "common": 0.021234814746578443,
+          "omega": 0.28569700401647163,
+          "own": 0.8267281488608256
+        },
+        "fit/1": {
+          "common": 0.025276280311382793,
+          "omega": 0.24900808679021916,
+          "own": 0.8147884503762606
+        },
+        "fit/2": {
+          "common": 0.02601136756438495,
+          "omega": 0.23804407996051963,
+          "own": 0.7873052682455071
+        },
+        "refit/0": {
+          "common": 0.021583444127465164,
+          "omega": 0.2819145815050545,
+          "own": 0.8250826040167882
+        },
+        "refit/1": {
+          "common": 0.02441955237056802,
+          "omega": 0.2541602047283089,
+          "own": 0.8092785234053578
+        },
+        "refit/2": {
+          "common": 0.024151726911261297,
+          "omega": 0.2501752451831684,
+          "own": 0.780960987556856
+        }
+      },
+      "variances_C": {
+        "fit/0": {
+          "common": 0.2563122029106738,
+          "omega": 0.031815116844514546,
+          "own": 0.8176175304646031
+        },
+        "fit/1": {
+          "common": 0.30489161851498625,
+          "omega": 0.02630762752213854,
+          "own": 0.7988030995652988
+        },
+        "fit/2": {
+          "common": 0.3578835348592313,
+          "omega": 0.02187939295155481,
+          "own": 0.7735606303765304
+        },
+        "refit/0": {
+          "common": 0.24044907954000988,
+          "omega": 0.03395182541782776,
+          "own": 0.8208815382625569
+        },
+        "refit/1": {
+          "common": 0.2844649532902453,
+          "omega": 0.028051835473886712,
+          "own": 0.796637527990692
+        },
+        "refit/2": {
+          "common": 0.328513102678827,
+          "omega": 0.023713433098984875,
+          "own": 0.7715372556914156
+        }
+      }
+    },
+    "alpha_C": {
+      "0/0": {
+        "alpha": 1.0
+      },
+      "0/1": {
+        "alpha": 0.46705785682636514
+      },
+      "0/2": {
+        "alpha": 1.0
+      },
+      "1/0": {
+        "alpha": 0.4941194189836394
+      },
+      "1/1": {
+        "alpha": 0.0
+      },
+      "1/2": {
+        "alpha": 0.0
+      },
+      "10/0": {
+        "alpha": 0.4619042523672562
+      },
+      "10/1": {
+        "alpha": 0.0
+      },
+      "10/2": {
+        "alpha": 0.0
+      },
+      "11/0": {
+        "alpha": 0.48959343887451184
+      },
+      "11/1": {
+        "alpha": 0.0
+      },
+      "11/2": {
+        "alpha": 0.0
+      },
+      "12/0": {
+        "alpha": 0.5134006765827133
+      },
+      "12/1": {
+        "alpha": 0.02313965664715927
+      },
+      "12/2": {
+        "alpha": 0.0
+      },
+      "13/0": {
+        "alpha": 0.5243579368880046
+      },
+      "13/1": {
+        "alpha": 0.03421398877935277
+      },
+      "13/2": {
+        "alpha": 0.0
+      },
+      "14/0": {
+        "alpha": 0.5549665320073477
+      },
+      "14/1": {
+        "alpha": 0.0519316450965661
+      },
+      "14/2": {
+        "alpha": 0.0
+      },
+      "15/0": {
+        "alpha": 0.5593502117060918
+      },
+      "15/1": {
+        "alpha": 0.08227462570978886
+      },
+      "15/2": {
+        "alpha": 0.024698176040874282
+      },
+      "16/0": {
+        "alpha": 0.5692045405026693
+      },
+      "16/1": {
+        "alpha": 0.08864554399400591
+      },
+      "16/2": {
+        "alpha": 0.03248742675641621
+      },
+      "2/0": {
+        "alpha": 0.33399781973518355
+      },
+      "2/1": {
+        "alpha": 0.0
+      },
+      "2/2": {
+        "alpha": 0.0
+      },
+      "3/0": {
+        "alpha": 0.3641109098030571
+      },
+      "3/1": {
+        "alpha": 0.0
+      },
+      "3/2": {
+        "alpha": 0.0
+      },
+      "4/0": {
+        "alpha": 0.45021952757210265
+      },
+      "4/1": {
+        "alpha": 0.0
+      },
+      "4/2": {
+        "alpha": 0.0
+      },
+      "5/0": {
+        "alpha": 0.4397341965177662
+      },
+      "5/1": {
+        "alpha": 0.0
+      },
+      "5/2": {
+        "alpha": 0.0
+      },
+      "6/0": {
+        "alpha": 0.448381049964256
+      },
+      "6/1": {
+        "alpha": 0.0
+      },
+      "6/2": {
+        "alpha": 0.0
+      },
+      "7/0": {
+        "alpha": 0.4534362973717957
+      },
+      "7/1": {
+        "alpha": 0.0
+      },
+      "7/2": {
+        "alpha": 0.0
+      },
+      "8/0": {
+        "alpha": 0.4554664035730258
+      },
+      "8/1": {
+        "alpha": 0.0
+      },
+      "8/2": {
+        "alpha": 0.0
+      },
+      "9/0": {
+        "alpha": 0.4635119370100333
+      },
+      "9/1": {
+        "alpha": 0.0
+      },
+      "9/2": {
+        "alpha": 0.0
+      }
+    },
+    "alpha_C_lgbm": {
+      "0/0": {
+        "alpha": 0.5529310516807175
+      },
+      "0/1": {
+        "alpha": 0.0
+      },
+      "0/2": {
+        "alpha": 0.0
+      },
+      "1/0": {
+        "alpha": 0.21053627023073124
+      },
+      "1/1": {
+        "alpha": 0.0
+      },
+      "1/2": {
+        "alpha": 0.0
+      },
+      "10/0": {
+        "alpha": 0.017072901856896524
+      },
+      "10/1": {
+        "alpha": 0.0
+      },
+      "10/2": {
+        "alpha": 0.0
+      },
+      "11/0": {
+        "alpha": 0.05762693041372768
+      },
+      "11/1": {
+        "alpha": 0.0
+      },
+      "11/2": {
+        "alpha": 0.0
+      },
+      "12/0": {
+        "alpha": 0.08289620855635282
+      },
+      "12/1": {
+        "alpha": 0.0
+      },
+      "12/2": {
+        "alpha": 0.0
+      },
+      "13/0": {
+        "alpha": 0.16882176841767005
+      },
+      "13/1": {
+        "alpha": 0.0
+      },
+      "13/2": {
+        "alpha": 0.0
+      },
+      "14/0": {
+        "alpha": 0.22516892186036586
+      },
+      "14/1": {
+        "alpha": 0.0
+      },
+      "14/2": {
+        "alpha": 0.0
+      },
+      "15/0": {
+        "alpha": 0.12690447154494935
+      },
+      "15/1": {
+        "alpha": 0.028943606116853798
+      },
+      "15/2": {
+        "alpha": 0.0
+      },
+      "16/0": {
+        "alpha": 0.14071264845234951
+      },
+      "16/1": {
+        "alpha": 0.020815128220958164
+      },
+      "16/2": {
+        "alpha": 0.0
+      },
+      "2/0": {
+        "alpha": 0.2569573481750331
+      },
+      "2/1": {
+        "alpha": 0.0
+      },
+      "2/2": {
+        "alpha": 0.0
+      },
+      "3/0": {
+        "alpha": 0.12893181174056337
+      },
+      "3/1": {
+        "alpha": 0.0
+      },
+      "3/2": {
+        "alpha": 0.0
+      },
+      "4/0": {
+        "alpha": 0.1279732560809211
+      },
+      "4/1": {
+        "alpha": 0.0
+      },
+      "4/2": {
+        "alpha": 0.0
+      },
+      "5/0": {
+        "alpha": 0.048400611461271406
+      },
+      "5/1": {
+        "alpha": 0.05611007879967236
+      },
+      "5/2": {
+        "alpha": 0.0
+      },
+      "6/0": {
+        "alpha": 0.04519244512920129
+      },
+      "6/1": {
+        "alpha": 0.0
+      },
+      "6/2": {
+        "alpha": 0.0
+      },
+      "7/0": {
+        "alpha": 0.03784133459260358
+      },
+      "7/1": {
+        "alpha": 0.0
+      },
+      "7/2": {
+        "alpha": 0.0
+      },
+      "8/0": {
+        "alpha": 0.026859062050164955
+      },
+      "8/1": {
+        "alpha": 0.0
+      },
+      "8/2": {
+        "alpha": 0.0
+      },
+      "9/0": {
+        "alpha": 0.0077331614086696065
+      },
+      "9/1": {
+        "alpha": 0.0
+      },
+      "9/2": {
+        "alpha": 0.0
+      }
+    },
+    "alpha_C_plain": {
+      "0/0": {
+        "alpha": 1.0
+      },
+      "0/1": {
+        "alpha": 0.46705785682636514
+      },
+      "0/2": {
+        "alpha": 1.0
+      },
+      "1/0": {
+        "alpha": 0.4671631114142727
+      },
+      "1/1": {
+        "alpha": 0.0
+      },
+      "1/2": {
+        "alpha": 0.0
+      },
+      "10/0": {
+        "alpha": 0.6494191738638787
+      },
+      "10/1": {
+        "alpha": 0.0
+      },
+      "10/2": {
+        "alpha": 0.0
+      },
+      "11/0": {
+        "alpha": 0.6742076119852289
+      },
+      "11/1": {
+        "alpha": 0.028689869320078155
+      },
+      "11/2": {
+        "alpha": 0.0
+      },
+      "12/0": {
+        "alpha": 0.6854854397842476
+      },
+      "12/1": {
+        "alpha": 0.056024803518377124
+      },
+      "12/2": {
+        "alpha": 0.0
+      },
+      "13/0": {
+        "alpha": 0.7106651133941976
+      },
+      "13/1": {
+        "alpha": 0.0878582005084064
+      },
+      "13/2": {
+        "alpha": 0.0
+      },
+      "14/0": {
+        "alpha": 0.7186016466572136
+      },
+      "14/1": {
+        "alpha": 0.10908845500887614
+      },
+      "14/2": {
+        "alpha": 0.0
+      },
+      "15/0": {
+        "alpha": 0.7427615222309726
+      },
+      "15/1": {
+        "alpha": 0.15466143412066566
+      },
+      "15/2": {
+        "alpha": 0.0288596082656343
+      },
+      "16/0": {
+        "alpha": 0.7538677150707986
+      },
+      "16/1": {
+        "alpha": 0.16824010090806918
+      },
+      "16/2": {
+        "alpha": 0.03672588094593562
+      },
+      "2/0": {
+        "alpha": 0.5824853680959747
+      },
+      "2/1": {
+        "alpha": 0.0
+      },
+      "2/2": {
+        "alpha": 0.0
+      },
+      "3/0": {
+        "alpha": 0.5859323278240187
+      },
+      "3/1": {
+        "alpha": 0.0
+      },
+      "3/2": {
+        "alpha": 0.0
+      },
+      "4/0": {
+        "alpha": 0.6652149356082606
+      },
+      "4/1": {
+        "alpha": 0.0
+      },
+      "4/2": {
+        "alpha": 0.0
+      },
+      "5/0": {
+        "alpha": 0.6251916839869702
+      },
+      "5/1": {
+        "alpha": 0.0
+      },
+      "5/2": {
+        "alpha": 0.0
+      },
+      "6/0": {
+        "alpha": 0.6357121901627478
+      },
+      "6/1": {
+        "alpha": 0.0
+      },
+      "6/2": {
+        "alpha": 0.0
+      },
+      "7/0": {
+        "alpha": 0.6410400940223517
+      },
+      "7/1": {
+        "alpha": 0.0
+      },
+      "7/2": {
+        "alpha": 0.0
+      },
+      "8/0": {
+        "alpha": 0.6429488064842465
+      },
+      "8/1": {
+        "alpha": 0.0
+      },
+      "8/2": {
+        "alpha": 0.0
+      },
+      "9/0": {
+        "alpha": 0.6525780330145246
+      },
+      "9/1": {
+        "alpha": 0.0
+      },
+      "9/2": {
+        "alpha": 0.0
+      }
+    },
+    "alpha_P6": {
+      "0/0": {
+        "alpha": 1.0,
+        "samsung": 1.0,
+        "spread": 0.07621529544049153
+      },
+      "0/1": {
+        "alpha": 0.46705785682636514,
+        "samsung": 0.46705785682636514,
+        "spread": 0.0
+      },
+      "0/2": {
+        "alpha": 1.0,
+        "samsung": 0.0,
+        "spread": 1.0874310143537746
+      },
+      "1/0": {
+        "alpha": 0.4941194189836394,
+        "samsung": 0.4849598199180257,
+        "spread": 0.09848376028938668
+      },
+      "1/1": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.0
+      },
+      "1/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.0
+      },
+      "10/0": {
+        "alpha": 0.4619042523672562,
+        "samsung": 0.29859088416919477,
+        "spread": 0.06770707051418601
+      },
+      "10/1": {
+        "alpha": 0.0,
+        "samsung": 0.006335574520490737,
+        "spread": 0.027147437995791775
+      },
+      "10/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.0
+      },
+      "11/0": {
+        "alpha": 0.48959343887451184,
+        "samsung": 0.2915275614381867,
+        "spread": 0.09141341291898054
+      },
+      "11/1": {
+        "alpha": 0.0,
+        "samsung": 0.014255131819083132,
+        "spread": 0.0842786543766987
+      },
+      "11/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.01469791704148625
+      },
+      "12/0": {
+        "alpha": 0.5134006765827133,
+        "samsung": 0.30154011873531045,
+        "spread": 0.08216911742275783
+      },
+      "12/1": {
+        "alpha": 0.02313965664715927,
+        "samsung": 0.05330731106013095,
+        "spread": 0.13461769084817932
+      },
+      "12/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.05302788499314156
+      },
+      "13/0": {
+        "alpha": 0.5243579368880046,
+        "samsung": 0.31779462822579085,
+        "spread": 0.08779984875949286
+      },
+      "13/1": {
+        "alpha": 0.03421398877935277,
+        "samsung": 0.03554299820610054,
+        "spread": 0.08437120255539801
+      },
+      "13/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.08362073439872209
+      },
+      "14/0": {
+        "alpha": 0.5549665320073477,
+        "samsung": 0.31106034819774364,
+        "spread": 0.11038122575758595
+      },
+      "14/1": {
+        "alpha": 0.0519316450965661,
+        "samsung": 0.05369683774378507,
+        "spread": 0.14034181000648258
+      },
+      "14/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.06707880943142724
+      },
+      "15/0": {
+        "alpha": 0.5593502117060918,
+        "samsung": 0.23854542815334356,
+        "spread": 0.1106652841780439
+      },
+      "15/1": {
+        "alpha": 0.08227462570978886,
+        "samsung": 0.06331582619338508,
+        "spread": 0.16765917921948012
+      },
+      "15/2": {
+        "alpha": 0.024698176040874282,
+        "samsung": 0.0,
+        "spread": 0.10954909249464052
+      },
+      "16/0": {
+        "alpha": 0.5692045405026693,
+        "samsung": 0.2156524574810697,
+        "spread": 0.13014650202492578
+      },
+      "16/1": {
+        "alpha": 0.08864554399400591,
+        "samsung": 0.04855298041114252,
+        "spread": 0.2182984212028231
+      },
+      "16/2": {
+        "alpha": 0.03248742675641621,
+        "samsung": 0.0,
+        "spread": 0.10422852817676191
+      },
+      "2/0": {
+        "alpha": 0.33399781973518355,
+        "samsung": 0.32105260886296266,
+        "spread": 0.0107350280257645
+      },
+      "2/1": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.0
+      },
+      "2/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.0
+      },
+      "3/0": {
+        "alpha": 0.3641109098030571,
+        "samsung": 0.3234091271124815,
+        "spread": 0.01835770862898534
+      },
+      "3/1": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.0
+      },
+      "3/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.0
+      },
+      "4/0": {
+        "alpha": 0.45021952757210265,
+        "samsung": 0.3216533757532987,
+        "spread": 0.06254234621220006
+      },
+      "4/1": {
+        "alpha": 0.0,
+        "samsung": 0.012097912653272624,
+        "spread": 0.04720055682262897
+      },
+      "4/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.0
+      },
+      "5/0": {
+        "alpha": 0.4397341965177662,
+        "samsung": 0.31504976762961173,
+        "spread": 0.05495627345561142
+      },
+      "5/1": {
+        "alpha": 0.0,
+        "samsung": 0.004352737714638281,
+        "spread": 0.013105594098614606
+      },
+      "5/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.0
+      },
+      "6/0": {
+        "alpha": 0.448381049964256,
+        "samsung": 0.2991761084882297,
+        "spread": 0.07104051443928695
+      },
+      "6/1": {
+        "alpha": 0.0,
+        "samsung": 0.014219245473463626,
+        "spread": 0.03516514264395014
+      },
+      "6/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.0028476582490336642
+      },
+      "7/0": {
+        "alpha": 0.4534362973717957,
+        "samsung": 0.3298953500387682,
+        "spread": 0.061321740157858504
+      },
+      "7/1": {
+        "alpha": 0.0,
+        "samsung": 0.04401534216416207,
+        "spread": 0.07831220068746812
+      },
+      "7/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.01130560667328305
+      },
+      "8/0": {
+        "alpha": 0.4554664035730258,
+        "samsung": 0.3297886993350039,
+        "spread": 0.06024211611199608
+      },
+      "8/1": {
+        "alpha": 0.0,
+        "samsung": 0.03720391242900511,
+        "spread": 0.07035971120978173
+      },
+      "8/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.013844694608818693
+      },
+      "9/0": {
+        "alpha": 0.4635119370100333,
+        "samsung": 0.32515722087255394,
+        "spread": 0.06405369969793341
+      },
+      "9/1": {
+        "alpha": 0.0,
+        "samsung": 0.0410778710954289,
+        "spread": 0.05732943996962443
+      },
+      "9/2": {
+        "alpha": 0.0,
+        "samsung": 0.0,
+        "spread": 0.0
+      }
+    }
+  },
+  "scored": [
+    "A",
+    "B",
+    "B_plain",
+    "B_lgbm",
+    "C",
+    "C_plain",
+    "C_lgbm"
+  ],
+  "verdict": {
+    "chin_starts": [
+      "B_lgbm < B_plain h1",
+      "B_lgbm < B_plain h5",
+      "B_lgbm < B_plain h20"
+    ],
+    "samsung": {
+      "A": [],
+      "B": [],
+      "B_lgbm": [],
+      "B_plain": [],
+      "C": [],
+      "C_lgbm": [],
+      "C_plain": [],
+      "P6": []
+    },
+    "samsung_r0_gap": 2.8493592142860014e-09,
+    "stocks": {
+      "A": [],
+      "B": [],
+      "B_lgbm": [],
+      "B_plain": [],
+      "C": [],
+      "C_lgbm": [],
+      "C_plain": [],
+      "P6": []
+    }
+  },
+  "written_at": "2026-12-28T02:05:04+00:00"
+}

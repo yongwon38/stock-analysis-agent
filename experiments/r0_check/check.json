@@ -1,0 +1,69 @@
+{
+  "clock": {
+    "equal_to_session_before_the_row": 0.9597652975691534,
+    "equal_to_session_of_the_same_date": 0.0,
+    "published_by_cutoff": 1.0,
+    "rows": 5965
+  },
+  "git_changed": [
+    "?? src/tchin/data/panel_flow.py",
+    "?? src/tchin/gl/check_r0.py"
+  ],
+  "git_commit": "b333cf311f7e0d7794531bc708d0b660d831ac64",
+  "git_dirty": true,
+  "horizons": {
+    "1": {
+      "days": 4220,
+      "label_difference": 1.8006429680639258e-15,
+      "label_end_gap_days": "0",
+      "largest_change_when_the_future_changes": 0.0,
+      "largest_difference_from_saved": 3.625572064791527e-16,
+      "r2_against_daily_updated_mean": 0.010381156790530421,
+      "r2_against_saved_mean": 0.010241620906697335
+    },
+    "120": {
+      "days": 4096,
+      "label_difference": 1.8318679906315083e-15,
+      "label_end_gap_days": "0",
+      "largest_change_when_the_future_changes": 0.0,
+      "largest_difference_from_saved": 0.0,
+      "r2_against_daily_updated_mean": -0.01291500513243271,
+      "r2_against_saved_mean": -0.019873453485979464
+    },
+    "20": {
+      "days": 4198,
+      "label_difference": 1.8110513089197866e-15,
+      "label_end_gap_days": "0",
+      "largest_change_when_the_future_changes": 0.0,
+      "largest_difference_from_saved": 0.0,
+      "r2_against_daily_updated_mean": -0.003624213707588808,
+      "r2_against_saved_mean": -0.004912597622792614
+    },
+    "5": {
+      "days": 4213,
+      "label_difference": 1.8110513089197866e-15,
+      "label_end_gap_days": "0",
+      "largest_change_when_the_future_changes": 0.0,
+      "largest_difference_from_saved": 0.0,
+      "r2_against_daily_updated_mean": 0.004345183898823435,
+      "r2_against_saved_mean": 0.004096217613855813
+    },
+    "60": {
+      "days": 4156,
+      "label_difference": 1.8318679906315083e-15,
+      "label_end_gap_days": "0",
+      "largest_change_when_the_future_changes": 0.0,
+      "largest_difference_from_saved": 0.0,
+      "r2_against_daily_updated_mean": -0.012365425196490865,
+      "r2_against_saved_mean": -0.015773321027856335
+    }
+  },
+  "last_day": "2024-12-18",
+  "leak": false,
+  "money": {
+    "hold_krw": 49474524.67508124,
+    "r0_krw": 64985214.32498786
+  },
+  "saved_sha256": "40d597f897a7a1f0866e6f15eaebbe0a287f41e79985edacdc3cb29d51b368c9",
+  "written_at": "2026-12-28T01:21:04+00:00"
+}

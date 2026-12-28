@@ -1,0 +1,72 @@
+# How to use many stocks for the OWN future return of one stock: market/stock parts (A, B) and R0 + pooled residual (C).
+# Research evaluation, stage S0, no orders. Written on 2026-12-28 before any result; plan approved by the user the same day.
+# No single stock is an input of another one. Panel, members, windows: 'base'. Raw inputs, two-penalty ridge, loss and choice: 'inputs_from'.
+base: configs/gl_chin.yaml
+target_from: configs/gl_chin4.yaml
+inputs_from: configs/ds_gl_chin.yaml
+r0_from: configs/ra_tchin_g22.yaml
+seed: 0
+locked_from: 2024-12-19
+horizons: [1, 5, 20]
+teacher: none                             # C learns from realized errors of R0, never from forecasts of another model as a label
+
+inputs:
+  state_products:                         # state of the stock x move of the series, added to the products of 'inputs_from' (correlation x move, correlation x volatility)
+    state: {vol20: -3.65, ret20: 0.0}     # value subtracted before the product; exp(-3.65) = 2.6% daily volatility, a fixed number, not estimated
+    move_windows: [1, 5, 20]              # not for the VIX level, which has no move of its own
+  sets:                                   # [columns with the plain penalty, columns with the extra penalty]
+    A: [[own], []]
+    B: [[own, macro, index], [sense, product, state]]
+    B_plain: [[own, macro, index], [sense]]       # no products
+    C: as B
+    C_plain: as B_plain
+    B_lgbm: the columns of B_plain; it has to find products itself
+    C_lgbm: the columns of B_plain
+
+parts:                                    # A and B
+  stock: u = (return - past mean) - Beta x (KOSPI return - its past mean), over past daily sd x sqrt(h), clipped at 5 in training only
+  forecast: past mean + Beta x KOSPI forecast (minus its past mean) + u forecast; no realized future KOSPI
+  beta: {days: 250, min_share: 0.5, missing: 1.0}         # daily returns up to the forecast day
+  kospi: ridge on macro and index moves, one row a day; the same alphas and "past mean" (forecast 0), smallest squared error on the search year
+
+residual:                                 # C
+  own_r0: the unchanged R0 procedure for each stock (own return, KOSPI, SOX); blocks of 250 days, first forecast block on day 1159; past mean where it has too few labels
+  label: (return - forecast of the stock's R0) / (past daily sd x sqrt(h)), clipped at 5; days of its forecast blocks only, never a fitted day
+  alpha: >
+    0..1 per horizon and model; least squares of the label on the forecasts of all earlier windows (labels ended, days have weight one),
+    with the h-day overlap allowance of R0 (eta = h x mean squared forecast). One warm window before the first test window; it is not scored
+  P6: >
+    alpha of each stock = common alpha + v / (v + s2) x (own alpha - common alpha), cut to 0..1; own alpha from the stock's own earlier labels (120 days or more, else common),
+    s2 = its sampling variance x h, v = spread of the own alphas of the 99 stocks beyond s2 (0 or more). Samsung: same rule, v from the other stocks. On model C
+  p6_min_days: 120
+
+lgbm: {params: models.lgbm of 'base', trees: [10, 25, 50, 100, 200]}     # number of trees by the smallest squared error on the search year, like the penalty of the ridge
+
+chin:                                     # P5, built only if 'starts' holds
+  starts: >
+    B or C (products) below B_plain or C_plain, or B_lgbm or C_lgbm below them, in mean error at one or more horizons and there in windows 0-7 and in 8-16; no significance needed.
+    Only models that passed the planted test count
+  blocks: for each series sensitivity x move, state x move, state x sensitivity x move; exact group lasso, penalties and block weights as gl_chin4; on the u of B and on the label of C
+
+synthetic:                                # before realized returns are scored
+  horizon: 5
+  windows: [0, 8, 16]                     # alpha of C from the window just before each (-1, 7, 15), so three more windows are fitted
+  draws: [19, 20]
+  rho: 0.01                               # planted share of the label variance, each signal alone
+  noise: b x KOSPI shock + own shock, b = Beta x sd ratio of the day; 5-day sums of daily normal shocks
+  signals:
+    own: 5-day return of the stock
+    market: 5-day move of USD/KRW inside the KOSPI shock
+    reaction: correlation with USD/KRW (60 days, lag 1) x its 5-day move
+  size: C counts the part added to R0, for recovery too; the whole forecast is reported beside it
+  gates: {recovery: 0.5, recovery_of: [B, C], signal: reaction, quiet: 0.005}      # quiet: all models. A model that misses a gate is left out of the scoring; P6 follows C
+
+judgement:
+  stocks: >
+    99 stocks of the year, squared error of a day first: below the stock's own R0 with the date-block interval (blocks of max(20, h) days, 10000 draws, 1 - 0.05/24) above zero,
+    below it in windows 0-7 and in 8-16, and below the own past mean, at one or more of the horizons
+  tests: 24                               # A, B, C, B_lgbm, C_lgbm, B_chin, C_chin, P6 x 3 horizons, also if some are not built
+  samsung: R2 above 0 and above R0 at two or more horizons, above R0 in windows 0-7 and in 8-16 there
+  apart: both verdicts are reported on their own
+  final: 2025-2026 is not looked at here
+money: {rule: 1-day forecast > +0.30% buy < -0.30% sell else keep, fill: next open, cost_per_side: 0.0015, start_krw: 10000000, start: cash}

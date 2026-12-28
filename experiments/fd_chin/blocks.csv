@@ -1,0 +1,66 @@
+block,times_used
+own day,90
+own returns,70
+kospi state x move,63
+kospi move,53
+copper sensitivity x move,52
+usd_krw move,39
+kospi sensitivity x move,36
+kospi state x sensitivity x move,36
+own volume,35
+sox state x move,31
+sox move,30
+ust_10y sensitivity,27
+ust_10y sensitivity x move,25
+dxy sensitivity x move,24
+copper sensitivity,23
+ust_2y10y move,23
+vix sensitivity x move,23
+dxy sensitivity,22
+ust_10y move,22
+kospi sensitivity,22
+jpy_krw state x move,21
+jpy_krw state x sensitivity x move,21
+jpy_krw sensitivity x move,20
+sp500 sensitivity x move,20
+vix move,18
+gold state x move,18
+vix sensitivity,18
+wti sensitivity x move,18
+gold move,17
+dxy state x move,17
+sp500 state x move,17
+gold sensitivity,17
+jpy_krw sensitivity,16
+gold sensitivity x move,16
+ust_2y10y state x sensitivity x move,15
+ust_2y10y state x move,14
+sox state x sensitivity x move,14
+copper move,14
+sp500 move,13
+ust_10y state x sensitivity x move,13
+copper state x move,12
+ust_2y10y sensitivity x move,12
+dxy state x sensitivity x move,12
+vix state x move,11
+jpy_krw move,11
+wti move,11
+sp500 state x sensitivity x move,11
+wti state x move,10
+copper state x sensitivity x move,10
+wti state x sensitivity x move,9
+wti sensitivity,9
+sox sensitivity x move,7
+usd_krw sensitivity,7
+sox sensitivity,7
+gold state x sensitivity x move,7
+ust_2y10y sensitivity,6
+sp500 sensitivity,6
+own volatility,5
+usd_krw sensitivity x move,5
+usd_krw state x sensitivity x move,5
+vix_level move,3
+vix state x sensitivity x move,3
+usd_krw state x move,2
+ust_10y state x move,2
+dxy move,1
