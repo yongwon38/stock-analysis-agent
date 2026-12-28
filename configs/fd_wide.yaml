@@ -1,0 +1,27 @@
+# Do more training stocks help, with all years and with recent years only? K0-K3. Written on 2026-12-28 before any result; approved by the user the same day.
+# Target: the stock's OWN future return. ONLY the training stocks and the training days change. 2025-2026 is not looked at.
+structure: configs/fd_residual.yaml       # inputs, labels, windows, learners, KOSPI part and Beta of B, money
+reference: experiments/fd_full            # K0: its saved forecasts, not fitted again
+seed: 0
+panel: {raw: panel_v2, snapshot: s0_v4, name: panel_v2_300, size: 300}      # yearly top 300 by PAST traded value (250 days), Samsung counted in the 300 but never trained on
+out: experiments/fd_wide
+runs:
+  K0: {stocks: 100, days: all}            # 99 without Samsung
+  K1: {stocks: 300, days: all}            # the main one, fixed beforehand
+  K2: {stocks: 300, last: 2500}           # last 10 years of each training part; the same as K1 while there are no more days than that
+  K3: {stocks: 300, last: 1250}           # last 5 years
+models: {B_lgbm: 190 columns without products (main), B: ridge on 430 columns}     # B = Beta x KOSPI forecast + pooled stock part
+rules:
+  unchanged: inputs, labels, loss (mean over the stocks of a day, each day the same weight), penalty and tree grids, LightGBM settings, choice on the search year, scaling on all past training days
+  kospi: the KOSPI part does not depend on the training stocks and is taken from K0
+  choice: penalty and number of trees are chosen on the training stocks of the run itself (299 in K1-K3)
+planted_test: not repeated; the estimators and inputs passed it in experiments/fd_residual
+scoring: the rows of K0 only (the 99 stocks of the year, and Samsung), 2007-10-05 to 2024-12-18, 17 windows; the added stocks are never scored
+judgement:
+  main: K1 against K0 for both models at 1, 5 and 20 days
+  tests: 18                               # 3 runs x 2 models x 3 horizons; all intervals against K0 use it
+  helps: smaller squared error of a day on the 99 stocks, date-block interval (blocks of max(20, h) days, 10000 draws, 1 - 0.05/18) above zero, smaller in windows 0-7 and in 8-16
+  others: K2 and K3 against K0 and against K1 are reported with the same interval and cannot become the result
+  samsung: the same comparison on Samsung's rows is reported apart
+  candidate: against each stock's R0 and the past mean, and Samsung apart, by the rules of configs/fd_residual.yaml (24 tests)
+stop: a leak, or more than 90 minutes of model computation expected after timing one window -> ask the user first

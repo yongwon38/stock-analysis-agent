@@ -130,7 +130,8 @@ def yearly_ranks(value: pd.DataFrame, holdout: pd.Series) -> pd.DataFrame:
     return pd.concat(out, ignore_index=True)
 
 
-def build(panel: str, snapshot: str, horizons=(1, 5, 20, 60, 120)) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+def build(panel: str, snapshot: str, horizons=(1, 5, 20, 60, 120), max_rank: int = MAX_RANK, holdout=is_holdout) -> tuple[pd.DataFrame, pd.DataFrame, dict]:
+    """``holdout`` symbol -> bool: stocks that may never be trained on."""
     raw = Path("data/raw") / panel
     man = json.loads(Path(f"data/manifests/{panel}.json").read_text("utf-8"))
     snap = pd.read_parquet(f"data/clean/{snapshot}/dataset.parquet")
@@ -148,8 +149,8 @@ def build(panel: str, snapshot: str, horizons=(1, 5, 20, 60, 120)) -> tuple[pd.D
             continue
         prices[s] = f
         value[s] = ranking_value(f, days, info[s]["listing_date"])
-    ranks = yearly_ranks(pd.DataFrame(value), pd.Series({s: is_holdout(s) for s in prices}))
-    ranks = ranks[(ranks["rank"] <= MAX_RANK) | (ranks["rank_train"] <= MAX_RANK)].reset_index(drop=True)
+    ranks = yearly_ranks(pd.DataFrame(value), pd.Series({s: holdout(s) for s in prices}))
+    ranks = ranks[(ranks["rank"] <= max_rank) | (ranks["rank_train"] <= max_rank)].reset_index(drop=True)
     sectors = sorted({info[s]["industry"] or "" for s in use})
     frames = []
     for s in sorted(ranks["symbol"].unique()):
@@ -168,7 +169,7 @@ def build(panel: str, snapshot: str, horizons=(1, 5, 20, 60, 120)) -> tuple[pd.D
         o.insert(0, "symbol", s)
         frames.append(o.rename_axis("trade_date").reset_index())
     table = pd.concat(frames, ignore_index=True)
-    meta = {s: {"sector": sectors.index(info[s]["industry"] or ""), "holdout": is_holdout(s), "name": info[s]["name"],
+    meta = {s: {"sector": sectors.index(info[s]["industry"] or ""), "holdout": holdout(s), "name": info[s]["name"],
                 "status": info[s]["status"]} for s in ranks["symbol"].unique()}
     return table, ranks, {"assets": meta, "n_sectors": len(sectors), "raw_sha256": man["sha256"],
                           "snapshot": snapshot, "p_start": man["locked_from"]}

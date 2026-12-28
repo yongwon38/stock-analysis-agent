@@ -1,0 +1,1754 @@
+{
+  "code_sha256": {
+    "src/tchin/gl/data.py": "ae2cbcb7d40ae5cf7f4313448c7bf7d277ef14587cf21de4504ede94641a1655",
+    "src/tchin/gl/fd.py": "128687bcf384f53fc8d3ba8927b5c2a3f64bd4dbd4e270055e0a53f445483c90",
+    "src/tchin/gl/own.py": "157b059d5c1fead79eb685726b0b9df02c4b29417285bd580eada2fac7e8edae",
+    "src/tchin/gl/run_ds.py": "24f0a1eaf510a85962d80ec77371ba9219659e0d53ccbf3abae85f741fec630f",
+    "src/tchin/gl/run_fd.py": "6a713e307bab974dcb771126d588209de0ed5986bd0fff27986d491c37503119",
+    "src/tchin/gl/sense.py": "9ac914440800d7c9b1b10469ce40490856be6b5eb76ff1a372f1cad01552c874"
+  },
+  "columns": [
+    "ret1",
+    "ret5",
+    "ret20",
+    "ret60",
+    "ret120",
+    "gap",
+    "high",
+    "low",
+    "volume",
+    "volume60",
+    "vol5",
+    "vol20",
+    "vol60",
+    "trend20",
+    "trend60",
+    "down20",
+    "down60",
+    "fall60",
+    "usd_krw_move1",
+    "usd_krw_move5",
+    "usd_krw_move20",
+    "usd_krw_move60",
+    "usd_krw_corr20_lag0",
+    "usd_krw_corr20_lag1",
+    "usd_krw_corr60_lag0",
+    "usd_krw_beta60_lag0",
+    "usd_krw_corr60_lag1",
+    "usd_krw_beta60_lag1",
+    "usd_krw_corr120_lag0",
+    "usd_krw_corr120_lag1",
+    "usd_krw_corr120_lag3",
+    "usd_krw_corr120_lag5",
+    "usd_krw_corr60_lag0_x_move1",
+    "usd_krw_corr60_lag0_x_move5",
+    "usd_krw_corr60_lag0_x_move20",
+    "usd_krw_corr60_lag1_x_move1",
+    "usd_krw_corr60_lag1_x_move5",
+    "usd_krw_corr60_lag1_x_move20",
+    "usd_krw_corr120_lag0_x_move1",
+    "usd_krw_corr120_lag0_x_move5",
+    "usd_krw_corr120_lag0_x_move20",
+    "usd_krw_corr120_lag1_x_move1",
+    "usd_krw_corr120_lag1_x_move5",
+    "usd_krw_corr120_lag1_x_move20",
+    "usd_krw_corr60_lag0_x_vol20",
+    "usd_krw_corr60_lag1_x_vol20",
+    "dxy_move1",
+    "dxy_move5",
+    "dxy_move20",
+    "dxy_move60",
+    "dxy_corr20_lag0",
+    "dxy_corr20_lag1",
+    "dxy_corr60_lag0",
+    "dxy_beta60_lag0",
+    "dxy_corr60_lag1",
+    "dxy_beta60_lag1",
+    "dxy_corr120_lag0",
+    "dxy_corr120_lag1",
+    "dxy_corr120_lag3",
+    "dxy_corr120_lag5",
+    "dxy_corr60_lag0_x_move1",
+    "dxy_corr60_lag0_x_move5",
+    "dxy_corr60_lag0_x_move20",
+    "dxy_corr60_lag1_x_move1",
+    "dxy_corr60_lag1_x_move5",
+    "dxy_corr60_lag1_x_move20",
+    "dxy_corr120_lag0_x_move1",
+    "dxy_corr120_lag0_x_move5",
+    "dxy_corr120_lag0_x_move20",
+    "dxy_corr120_lag1_x_move1",
+    "dxy_corr120_lag1_x_move5",
+    "dxy_corr120_lag1_x_move20",
+    "dxy_corr60_lag0_x_vol20",
+    "dxy_corr60_lag1_x_vol20",
+    "jpy_krw_move1",
+    "jpy_krw_move5",
+    "jpy_krw_move20",
+    "jpy_krw_move60",
+    "jpy_krw_corr20_lag0",
+    "jpy_krw_corr20_lag1",
+    "jpy_krw_corr60_lag0",
+    "jpy_krw_beta60_lag0",
+    "jpy_krw_corr60_lag1",
+    "jpy_krw_beta60_lag1",
+    "jpy_krw_corr120_lag0",
+    "jpy_krw_corr120_lag1",
+    "jpy_krw_corr120_lag3",
+    "jpy_krw_corr120_lag5",
+    "jpy_krw_corr60_lag0_x_move1",
+    "jpy_krw_corr60_lag0_x_move5",
+    "jpy_krw_corr60_lag0_x_move20",
+    "jpy_krw_corr60_lag1_x_move1",
+    "jpy_krw_corr60_lag1_x_move5",
+    "jpy_krw_corr60_lag1_x_move20",
+    "jpy_krw_corr120_lag0_x_move1",
+    "jpy_krw_corr120_lag0_x_move5",
+    "jpy_krw_corr120_lag0_x_move20",
+    "jpy_krw_corr120_lag1_x_move1",
+    "jpy_krw_corr120_lag1_x_move5",
+    "jpy_krw_corr120_lag1_x_move20",
+    "jpy_krw_corr60_lag0_x_vol20",
+    "jpy_krw_corr60_lag1_x_vol20",
+    "ust_10y_move1",
+    "ust_10y_move5",
+    "ust_10y_move20",
+    "ust_10y_move60",
+    "ust_10y_corr20_lag0",
+    "ust_10y_corr20_lag1",
+    "ust_10y_corr60_lag0",
+    "ust_10y_beta60_lag0",
+    "ust_10y_corr60_lag1",
+    "ust_10y_beta60_lag1",
+    "ust_10y_corr120_lag0",
+    "ust_10y_corr120_lag1",
+    "ust_10y_corr120_lag3",
+    "ust_10y_corr120_lag5",
+    "ust_10y_corr60_lag0_x_move1",
+    "ust_10y_corr60_lag0_x_move5",
+    "ust_10y_corr60_lag0_x_move20",
+    "ust_10y_corr60_lag1_x_move1",
+    "ust_10y_corr60_lag1_x_move5",
+    "ust_10y_corr60_lag1_x_move20",
+    "ust_10y_corr120_lag0_x_move1",
+    "ust_10y_corr120_lag0_x_move5",
+    "ust_10y_corr120_lag0_x_move20",
+    "ust_10y_corr120_lag1_x_move1",
+    "ust_10y_corr120_lag1_x_move5",
+    "ust_10y_corr120_lag1_x_move20",
+    "ust_10y_corr60_lag0_x_vol20",
+    "ust_10y_corr60_lag1_x_vol20",
+    "ust_2y10y_move1",
+    "ust_2y10y_move5",
+    "ust_2y10y_move20",
+    "ust_2y10y_move60",
+    "ust_2y10y_corr20_lag0",
+    "ust_2y10y_corr20_lag1",
+    "ust_2y10y_corr60_lag0",
+    "ust_2y10y_beta60_lag0",
+    "ust_2y10y_corr60_lag1",
+    "ust_2y10y_beta60_lag1",
+    "ust_2y10y_corr120_lag0",
+    "ust_2y10y_corr120_lag1",
+    "ust_2y10y_corr120_lag3",
+    "ust_2y10y_corr120_lag5",
+    "ust_2y10y_corr60_lag0_x_move1",
+    "ust_2y10y_corr60_lag0_x_move5",
+    "ust_2y10y_corr60_lag0_x_move20",
+    "ust_2y10y_corr60_lag1_x_move1",
+    "ust_2y10y_corr60_lag1_x_move5",
+    "ust_2y10y_corr60_lag1_x_move20",
+    "ust_2y10y_corr120_lag0_x_move1",
+    "ust_2y10y_corr120_lag0_x_move5",
+    "ust_2y10y_corr120_lag0_x_move20",
+    "ust_2y10y_corr120_lag1_x_move1",
+    "ust_2y10y_corr120_lag1_x_move5",
+    "ust_2y10y_corr120_lag1_x_move20",
+    "ust_2y10y_corr60_lag0_x_vol20",
+    "ust_2y10y_corr60_lag1_x_vol20",
+    "vix_move1",
+    "vix_move5",
+    "vix_move20",
+    "vix_move60",
+    "vix_corr20_lag0",
+    "vix_corr20_lag1",
+    "vix_corr60_lag0",
+    "vix_beta60_lag0",
+    "vix_corr60_lag1",
+    "vix_beta60_lag1",
+    "vix_corr120_lag0",
+    "vix_corr120_lag1",
+    "vix_corr120_lag3",
+    "vix_corr120_lag5",
+    "vix_corr60_lag0_x_move1",
+    "vix_corr60_lag0_x_move5",
+    "vix_corr60_lag0_x_move20",
+    "vix_corr60_lag1_x_move1",
+    "vix_corr60_lag1_x_move5",
+    "vix_corr60_lag1_x_move20",
+    "vix_corr120_lag0_x_move1",
+    "vix_corr120_lag0_x_move5",
+    "vix_corr120_lag0_x_move20",
+    "vix_corr120_lag1_x_move1",
+    "vix_corr120_lag1_x_move5",
+    "vix_corr120_lag1_x_move20",
+    "vix_corr60_lag0_x_vol20",
+    "vix_corr60_lag1_x_vol20",
+    "wti_move1",
+    "wti_move5",
+    "wti_move20",
+    "wti_move60",
+    "wti_corr20_lag0",
+    "wti_corr20_lag1",
+    "wti_corr60_lag0",
+    "wti_beta60_lag0",
+    "wti_corr60_lag1",
+    "wti_beta60_lag1",
+    "wti_corr120_lag0",
+    "wti_corr120_lag1",
+    "wti_corr120_lag3",
+    "wti_corr120_lag5",
+    "wti_corr60_lag0_x_move1",
+    "wti_corr60_lag0_x_move5",
+    "wti_corr60_lag0_x_move20",
+    "wti_corr60_lag1_x_move1",
+    "wti_corr60_lag1_x_move5",
+    "wti_corr60_lag1_x_move20",
+    "wti_corr120_lag0_x_move1",
+    "wti_corr120_lag0_x_move5",
+    "wti_corr120_lag0_x_move20",
+    "wti_corr120_lag1_x_move1",
+    "wti_corr120_lag1_x_move5",
+    "wti_corr120_lag1_x_move20",
+    "wti_corr60_lag0_x_vol20",
+    "wti_corr60_lag1_x_vol20",
+    "gold_move1",
+    "gold_move5",
+    "gold_move20",
+    "gold_move60",
+    "gold_corr20_lag0",
+    "gold_corr20_lag1",
+    "gold_corr60_lag0",
+    "gold_beta60_lag0",
+    "gold_corr60_lag1",
+    "gold_beta60_lag1",
+    "gold_corr120_lag0",
+    "gold_corr120_lag1",
+    "gold_corr120_lag3",
+    "gold_corr120_lag5",
+    "gold_corr60_lag0_x_move1",
+    "gold_corr60_lag0_x_move5",
+    "gold_corr60_lag0_x_move20",
+    "gold_corr60_lag1_x_move1",
+    "gold_corr60_lag1_x_move5",
+    "gold_corr60_lag1_x_move20",
+    "gold_corr120_lag0_x_move1",
+    "gold_corr120_lag0_x_move5",
+    "gold_corr120_lag0_x_move20",
+    "gold_corr120_lag1_x_move1",
+    "gold_corr120_lag1_x_move5",
+    "gold_corr120_lag1_x_move20",
+    "gold_corr60_lag0_x_vol20",
+    "gold_corr60_lag1_x_vol20",
+    "copper_move1",
+    "copper_move5",
+    "copper_move20",
+    "copper_move60",
+    "copper_corr20_lag0",
+    "copper_corr20_lag1",
+    "copper_corr60_lag0",
+    "copper_beta60_lag0",
+    "copper_corr60_lag1",
+    "copper_beta60_lag1",
+    "copper_corr120_lag0",
+    "copper_corr120_lag1",
+    "copper_corr120_lag3",
+    "copper_corr120_lag5",
+    "copper_corr60_lag0_x_move1",
+    "copper_corr60_lag0_x_move5",
+    "copper_corr60_lag0_x_move20",
+    "copper_corr60_lag1_x_move1",
+    "copper_corr60_lag1_x_move5",
+    "copper_corr60_lag1_x_move20",
+    "copper_corr120_lag0_x_move1",
+    "copper_corr120_lag0_x_move5",
+    "copper_corr120_lag0_x_move20",
+    "copper_corr120_lag1_x_move1",
+    "copper_corr120_lag1_x_move5",
+    "copper_corr120_lag1_x_move20",
+    "copper_corr60_lag0_x_vol20",
+    "copper_corr60_lag1_x_vol20",
+    "vix_level_move1",
+    "vix_level_move5",
+    "vix_level_move20",
+    "vix_level_move60",
+    "kospi_move1",
+    "kospi_move5",
+    "kospi_move20",
+    "kospi_move60",
+    "kospi_corr20_lag0",
+    "kospi_corr20_lag1",
+    "kospi_corr60_lag0",
+    "kospi_beta60_lag0",
+    "kospi_corr60_lag1",
+    "kospi_beta60_lag1",
+    "kospi_corr120_lag0",
+    "kospi_corr120_lag1",
+    "kospi_corr120_lag3",
+    "kospi_corr120_lag5",
+    "kospi_corr60_lag0_x_move1",
+    "kospi_corr60_lag0_x_move5",
+    "kospi_corr60_lag0_x_move20",
+    "kospi_corr60_lag1_x_move1",
+    "kospi_corr60_lag1_x_move5",
+    "kospi_corr60_lag1_x_move20",
+    "kospi_corr120_lag0_x_move1",
+    "kospi_corr120_lag0_x_move5",
+    "kospi_corr120_lag0_x_move20",
+    "kospi_corr120_lag1_x_move1",
+    "kospi_corr120_lag1_x_move5",
+    "kospi_corr120_lag1_x_move20",
+    "kospi_corr60_lag0_x_vol20",
+    "kospi_corr60_lag1_x_vol20",
+    "sp500_move1",
+    "sp500_move5",
+    "sp500_move20",
+    "sp500_move60",
+    "sp500_corr20_lag0",
+    "sp500_corr20_lag1",
+    "sp500_corr60_lag0",
+    "sp500_beta60_lag0",
+    "sp500_corr60_lag1",
+    "sp500_beta60_lag1",
+    "sp500_corr120_lag0",
+    "sp500_corr120_lag1",
+    "sp500_corr120_lag3",
+    "sp500_corr120_lag5",
+    "sp500_corr60_lag0_x_move1",
+    "sp500_corr60_lag0_x_move5",
+    "sp500_corr60_lag0_x_move20",
+    "sp500_corr60_lag1_x_move1",
+    "sp500_corr60_lag1_x_move5",
+    "sp500_corr60_lag1_x_move20",
+    "sp500_corr120_lag0_x_move1",
+    "sp500_corr120_lag0_x_move5",
+    "sp500_corr120_lag0_x_move20",
+    "sp500_corr120_lag1_x_move1",
+    "sp500_corr120_lag1_x_move5",
+    "sp500_corr120_lag1_x_move20",
+    "sp500_corr60_lag0_x_vol20",
+    "sp500_corr60_lag1_x_vol20",
+    "sox_move1",
+    "sox_move5",
+    "sox_move20",
+    "sox_move60",
+    "sox_corr20_lag0",
+    "sox_corr20_lag1",
+    "sox_corr60_lag0",
+    "sox_beta60_lag0",
+    "sox_corr60_lag1",
+    "sox_beta60_lag1",
+    "sox_corr120_lag0",
+    "sox_corr120_lag1",
+    "sox_corr120_lag3",
+    "sox_corr120_lag5",
+    "sox_corr60_lag0_x_move1",
+    "sox_corr60_lag0_x_move5",
+    "sox_corr60_lag0_x_move20",
+    "sox_corr60_lag1_x_move1",
+    "sox_corr60_lag1_x_move5",
+    "sox_corr60_lag1_x_move20",
+    "sox_corr120_lag0_x_move1",
+    "sox_corr120_lag0_x_move5",
+    "sox_corr120_lag0_x_move20",
+    "sox_corr120_lag1_x_move1",
+    "sox_corr120_lag1_x_move5",
+    "sox_corr120_lag1_x_move20",
+    "sox_corr60_lag0_x_vol20",
+    "sox_corr60_lag1_x_vol20",
+    "vol20_x_usd_krw_move1",
+    "vol20_x_usd_krw_move5",
+    "vol20_x_usd_krw_move20",
+    "vol20_x_dxy_move1",
+    "vol20_x_dxy_move5",
+    "vol20_x_dxy_move20",
+    "vol20_x_jpy_krw_move1",
+    "vol20_x_jpy_krw_move5",
+    "vol20_x_jpy_krw_move20",
+    "vol20_x_ust_10y_move1",
+    "vol20_x_ust_10y_move5",
+    "vol20_x_ust_10y_move20",
+    "vol20_x_ust_2y10y_move1",
+    "vol20_x_ust_2y10y_move5",
+    "vol20_x_ust_2y10y_move20",
+    "vol20_x_vix_move1",
+    "vol20_x_vix_move5",
+    "vol20_x_vix_move20",
+    "vol20_x_wti_move1",
+    "vol20_x_wti_move5",
+    "vol20_x_wti_move20",
+    "vol20_x_gold_move1",
+    "vol20_x_gold_move5",
+    "vol20_x_gold_move20",
+    "vol20_x_copper_move1",
+    "vol20_x_copper_move5",
+    "vol20_x_copper_move20",
+    "vol20_x_kospi_move1",
+    "vol20_x_kospi_move5",
+    "vol20_x_kospi_move20",
+    "vol20_x_sp500_move1",
+    "vol20_x_sp500_move5",
+    "vol20_x_sp500_move20",
+    "vol20_x_sox_move1",
+    "vol20_x_sox_move5",
+    "vol20_x_sox_move20",
+    "ret20_x_usd_krw_move1",
+    "ret20_x_usd_krw_move5",
+    "ret20_x_usd_krw_move20",
+    "ret20_x_dxy_move1",
+    "ret20_x_dxy_move5",
+    "ret20_x_dxy_move20",
+    "ret20_x_jpy_krw_move1",
+    "ret20_x_jpy_krw_move5",
+    "ret20_x_jpy_krw_move20",
+    "ret20_x_ust_10y_move1",
+    "ret20_x_ust_10y_move5",
+    "ret20_x_ust_10y_move20",
+    "ret20_x_ust_2y10y_move1",
+    "ret20_x_ust_2y10y_move5",
+    "ret20_x_ust_2y10y_move20",
+    "ret20_x_vix_move1",
+    "ret20_x_vix_move5",
+    "ret20_x_vix_move20",
+    "ret20_x_wti_move1",
+    "ret20_x_wti_move5",
+    "ret20_x_wti_move20",
+    "ret20_x_gold_move1",
+    "ret20_x_gold_move5",
+    "ret20_x_gold_move20",
+    "ret20_x_copper_move1",
+    "ret20_x_copper_move5",
+    "ret20_x_copper_move20",
+    "ret20_x_kospi_move1",
+    "ret20_x_kospi_move5",
+    "ret20_x_kospi_move20",
+    "ret20_x_sp500_move1",
+    "ret20_x_sp500_move5",
+    "ret20_x_sp500_move20",
+    "ret20_x_sox_move1",
+    "ret20_x_sox_move5",
+    "ret20_x_sox_move20"
+  ],
+  "config": {
+    "base": "configs/gl_chin.yaml",
+    "chin": {
+      "blocks": "for each series sensitivity x move, state x move, state x sensitivity x move; exact group lasso, penalties and block weights as gl_chin4; on the u of B and on the label of C",
+      "starts": "B or C (products) below B_plain or C_plain, or B_lgbm or C_lgbm below them, in mean error at one or more horizons and there in windows 0-7 and in 8-16; no significance needed. Only models that passed the planted test count\n"
+    },
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "inputs": {
+      "sets": {
+        "A": [
+          [
+            "own"
+          ],
+          []
+        ],
+        "B": [
+          [
+            "own",
+            "macro",
+            "index"
+          ],
+          [
+            "sense",
+            "product",
+            "state"
+          ]
+        ],
+        "B_lgbm": "the columns of B_plain; it has to find products itself",
+        "B_plain": [
+          [
+            "own",
+            "macro",
+            "index"
+          ],
+          [
+            "sense"
+          ]
+        ],
+        "C": "as B",
+        "C_lgbm": "the columns of B_plain",
+        "C_plain": "as B_plain"
+      },
+      "state_products": {
+        "move_windows": [
+          1,
+          5,
+          20
+        ],
+        "state": {
+          "ret20": 0.0,
+          "vol20": -3.65
+        }
+      }
+    },
+    "inputs_from": "configs/ds_gl_chin.yaml",
+    "judgement": {
+      "apart": "both verdicts are reported on their own",
+      "final": "2025-2026 is not looked at here",
+      "samsung": "R2 above 0 and above R0 at two or more horizons, above R0 in windows 0-7 and in 8-16 there",
+      "stocks": "99 stocks of the year, squared error of a day first: below the stock's own R0 with the date-block interval (blocks of max(20, h) days, 10000 draws, 1 - 0.05/24) above zero, below it in windows 0-7 and in 8-16, and below the own past mean, at one or more of the horizons\n",
+      "tests": 24
+    },
+    "lgbm": {
+      "params": "models.lgbm of 'base'",
+      "trees": [
+        10,
+        25,
+        50,
+        100,
+        200
+      ]
+    },
+    "locked_from": "2024-12-19",
+    "money": {
+      "cost_per_side": 0.0015,
+      "fill": "next open",
+      "rule": "1-day forecast > +0.30% buy < -0.30% sell else keep",
+      "start": "cash",
+      "start_krw": 10000000
+    },
+    "parts": {
+      "beta": {
+        "days": 250,
+        "min_share": 0.5,
+        "missing": 1.0
+      },
+      "forecast": "past mean + Beta x KOSPI forecast (minus its past mean) + u forecast; no realized future KOSPI",
+      "kospi": "ridge on macro and index moves, one row a day; the same alphas and \"past mean\" (forecast 0), smallest squared error on the search year",
+      "stock": "u = (return - past mean) - Beta x (KOSPI return - its past mean), over past daily sd x sqrt(h), clipped at 5 in training only"
+    },
+    "r0_from": "configs/ra_tchin_g22.yaml",
+    "residual": {
+      "P6": "alpha of each stock = common alpha + v / (v + s2) x (own alpha - common alpha), cut to 0..1; own alpha from the stock's own earlier labels (120 days or more, else common), s2 = its sampling variance x h, v = spread of the own alphas of the 99 stocks beyond s2 (0 or more). Samsung: same rule, v from the other stocks. On model C\n",
+      "alpha": "0..1 per horizon and model; least squares of the label on the forecasts of all earlier windows (labels ended, days have weight one), with the h-day overlap allowance of R0 (eta = h x mean squared forecast). One warm window before the first test window; it is not scored\n",
+      "label": "(return - forecast of the stock's R0) / (past daily sd x sqrt(h)), clipped at 5; days of its forecast blocks only, never a fitted day",
+      "own_r0": "the unchanged R0 procedure for each stock (own return, KOSPI, SOX); blocks of 250 days, first forecast block on day 1159; past mean where it has too few labels",
+      "p6_min_days": 120
+    },
+    "seed": 0,
+    "synthetic": {
+      "draws": [
+        19,
+        20
+      ],
+      "gates": {
+        "quiet": 0.005,
+        "recovery": 0.5,
+        "recovery_of": [
+          "B",
+          "C"
+        ],
+        "signal": "reaction"
+      },
+      "horizon": 5,
+      "noise": "b x KOSPI shock + own shock, b = Beta x sd ratio of the day; 5-day sums of daily normal shocks",
+      "rho": 0.01,
+      "signals": {
+        "market": "5-day move of USD/KRW inside the KOSPI shock",
+        "own": "5-day return of the stock",
+        "reaction": "correlation with USD/KRW (60 days, lag 1) x its 5-day move"
+      },
+      "size": "C counts the part added to R0, for recovery too; the whole forecast is reported beside it",
+      "windows": [
+        0,
+        8,
+        16
+      ]
+    },
+    "target_from": "configs/gl_chin4.yaml",
+    "teacher": "none"
+  },
+  "config_sha256": "8a2bb6980f02e591202bed140c10b13d465b753da46836faf0805391b7c1ca17",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    " M src/tchin/data/panel_dataset.py",
+    " M src/tchin/gl/sense.py",
+    "?? configs/fd_wide.yaml",
+    "?? data/manifests/panel_v2_300_train.json",
+    "?? experiments/fd_wide/",
+    "?? src/tchin/gl/run_wide.py",
+    "?? tests/unit/tchin/test_run_wide.py"
+  ],
+  "git_commit": "4266a4d4fa2248dcb7d8c1a9addaad611eaf1c50",
+  "git_dirty": true,
+  "last_day": "2024-12-18",
+  "logs": {
+    "K1/0": {
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.002023334205917271
+      },
+      "B/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0008541959286652023
+      },
+      "B/2": {
+        "alpha": 30.0,
+        "extra": 10,
+        "search_gain": -0.0003358605364645051
+      },
+      "trees": [
+        50,
+        25,
+        10
+      ]
+    },
+    "K1/1": {
+      "B/0": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.006439021879689588
+      },
+      "B/1": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.007319838109354437
+      },
+      "B/2": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.003492970666872819
+      },
+      "trees": [
+        100,
+        100,
+        25
+      ]
+    },
+    "K1/10": {
+      "B/0": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.0017615319363656345
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.005633816247405665
+      },
+      "B/2": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.007348979782777154
+      },
+      "trees": [
+        200,
+        200,
+        10
+      ]
+    },
+    "K1/11": {
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.0032937408380137034
+      },
+      "B/1": {
+        "alpha": 0.003,
+        "extra": 100,
+        "search_gain": 0.008991660968144188
+      },
+      "B/2": {
+        "alpha": 0.03,
+        "extra": 10,
+        "search_gain": 0.010301621692821561
+      },
+      "trees": [
+        100,
+        10,
+        10
+      ]
+    },
+    "K1/12": {
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.003245965666087147
+      },
+      "B/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.005056395840999484
+      },
+      "B/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.01020193498864741
+      },
+      "trees": [
+        200,
+        100,
+        10
+      ]
+    },
+    "K1/13": {
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 1,
+        "search_gain": 0.005702607274769456
+      },
+      "B/1": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.002531061457610395
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.00907359261470575
+      },
+      "trees": [
+        200,
+        10,
+        10
+      ]
+    },
+    "K1/14": {
+      "B/0": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.0015020683386385292
+      },
+      "B/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.002235200954070593
+      },
+      "B/2": {
+        "alpha": 1.0,
+        "extra": 100,
+        "search_gain": 0.0032895714920531116
+      },
+      "trees": [
+        100,
+        10,
+        10
+      ]
+    },
+    "K1/15": {
+      "B/0": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.002054777184008705
+      },
+      "B/1": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.0007342260643867782
+      },
+      "B/2": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 5.7508884730661514e-05
+      },
+      "trees": [
+        25,
+        100,
+        25
+      ]
+    },
+    "K1/16": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.002658625575312934
+      },
+      "B/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0011933485771975505
+      },
+      "B/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.004084857361177141
+      },
+      "trees": [
+        50,
+        25,
+        25
+      ]
+    },
+    "K1/2": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.009259641752133563
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.016738149501675847
+      },
+      "B/2": {
+        "alpha": 3.0,
+        "extra": 10,
+        "search_gain": 0.00352772845528615
+      },
+      "trees": [
+        25,
+        25,
+        25
+      ]
+    },
+    "K1/3": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0026053432174202307
+      },
+      "B/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0015917145049010317
+      },
+      "B/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.003950721293767723
+      },
+      "trees": [
+        100,
+        50,
+        10
+      ]
+    },
+    "K1/4": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 10,
+        "search_gain": 0.007330175862864219
+      },
+      "B/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.007439393520281223
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0063483154037344836
+      },
+      "trees": [
+        200,
+        50,
+        50
+      ]
+    },
+    "K1/5": {
+      "B/0": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0008970125637846049
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.004914930338303258
+      },
+      "B/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.00623863124887003
+      },
+      "trees": [
+        200,
+        50,
+        50
+      ]
+    },
+    "K1/6": {
+      "B/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0007531650322509797
+      },
+      "B/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.0013300322965719147
+      },
+      "B/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.010857962426480183
+      },
+      "trees": [
+        200,
+        200,
+        50
+      ]
+    },
+    "K1/7": {
+      "B/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 1.2978351106585073e-05
+      },
+      "B/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.00011521036559236641
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0007365900957556626
+      },
+      "trees": [
+        200,
+        10,
+        10
+      ]
+    },
+    "K1/8": {
+      "B/0": {
+        "alpha": 10.0,
+        "extra": 10,
+        "search_gain": -8.978543055770949e-05
+      },
+      "B/1": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": -0.0005845817631739969
+      },
+      "B/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.0028090789422580142
+      },
+      "trees": [
+        200,
+        10,
+        50
+      ]
+    },
+    "K1/9": {
+      "B/0": {
+        "alpha": 3.0,
+        "extra": 10,
+        "search_gain": 0.0006559578834008928
+      },
+      "B/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0019800128442142295
+      },
+      "B/2": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.004671909296337873
+      },
+      "trees": [
+        25,
+        25,
+        10
+      ]
+    },
+    "K2/10": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0030234349444844266
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.007099590881309958
+      },
+      "B/2": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.01301322050572129
+      },
+      "trees": [
+        100,
+        100,
+        10
+      ]
+    },
+    "K2/11": {
+      "B/0": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.004320528891877062
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": 10,
+        "search_gain": 0.007690271002222637
+      },
+      "B/2": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.011566937832787838
+      },
+      "trees": [
+        100,
+        10,
+        10
+      ]
+    },
+    "K2/12": {
+      "B/0": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.004899991189099007
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.006879079980681713
+      },
+      "B/2": {
+        "alpha": 1.0,
+        "extra": 100,
+        "search_gain": 0.012079718133078954
+      },
+      "trees": [
+        200,
+        100,
+        10
+      ]
+    },
+    "K2/13": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 10,
+        "search_gain": 0.0037927558546663187
+      },
+      "B/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0024987335862128868
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.011635373266348892
+      },
+      "trees": [
+        25,
+        10,
+        25
+      ]
+    },
+    "K2/14": {
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.0015505566133110493
+      },
+      "B/1": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.00212283563362059
+      },
+      "B/2": {
+        "alpha": 3.0,
+        "extra": Infinity,
+        "search_gain": 0.0026792242060833527
+      },
+      "trees": [
+        100,
+        50,
+        10
+      ]
+    },
+    "K2/15": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 10,
+        "search_gain": 0.0019363177224930306
+      },
+      "B/1": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 2.377086345706214e-05
+      },
+      "B/2": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": -0.010033087445287192
+      },
+      "trees": [
+        25,
+        50,
+        25
+      ]
+    },
+    "K2/16": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.003055021320301221
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0009254845169264225
+      },
+      "B/2": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.006674527405853392
+      },
+      "trees": [
+        100,
+        10,
+        50
+      ]
+    },
+    "K2/3": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0026053432174202307
+      },
+      "B/1": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0015917145049010317
+      },
+      "B/2": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.003950721293767723
+      },
+      "trees": [
+        100,
+        50,
+        10
+      ]
+    },
+    "K2/4": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 10,
+        "search_gain": 0.007330175862864219
+      },
+      "B/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.007439393520281223
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.0063483154037344836
+      },
+      "trees": [
+        200,
+        50,
+        50
+      ]
+    },
+    "K2/5": {
+      "B/0": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.0014666231315446643
+      },
+      "B/1": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.004786895326121643
+      },
+      "B/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.006450602220604118
+      },
+      "trees": [
+        200,
+        100,
+        10
+      ]
+    },
+    "K2/6": {
+      "B/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0008433035351814722
+      },
+      "B/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0014862162544906354
+      },
+      "B/2": {
+        "alpha": 0.003,
+        "extra": 1,
+        "search_gain": 0.008075742025795862
+      },
+      "trees": [
+        200,
+        10,
+        10
+      ]
+    },
+    "K2/7": {
+      "B/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": 1.6341980264233946e-05
+      },
+      "B/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -6.840990269174618e-05
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0005502171753293261
+      },
+      "trees": [
+        200,
+        10,
+        10
+      ]
+    },
+    "K2/8": {
+      "B/0": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": -0.00010678497488858518
+      },
+      "B/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.00041293426797339716
+      },
+      "B/2": {
+        "alpha": 0.01,
+        "extra": Infinity,
+        "search_gain": 0.003015936378915063
+      },
+      "trees": [
+        200,
+        10,
+        50
+      ]
+    },
+    "K2/9": {
+      "B/0": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0008150210126612878
+      },
+      "B/1": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": 0.002361940659395323
+      },
+      "B/2": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.0070876148886867
+      },
+      "trees": [
+        25,
+        10,
+        10
+      ]
+    },
+    "K3/0": {
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.0019910802365243896
+      },
+      "B/1": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": -0.00017330458525899317
+      },
+      "B/2": {
+        "alpha": 10.0,
+        "extra": Infinity,
+        "search_gain": -0.0004948648060147942
+      },
+      "trees": [
+        100,
+        10,
+        10
+      ]
+    },
+    "K3/1": {
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.005472582473992849
+      },
+      "B/1": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.004707071864078927
+      },
+      "B/2": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.004812245924560976
+      },
+      "trees": [
+        100,
+        10,
+        25
+      ]
+    },
+    "K3/10": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.003485069302627375
+      },
+      "B/1": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.006698305526402382
+      },
+      "B/2": {
+        "alpha": 0.003,
+        "extra": Infinity,
+        "search_gain": 0.017454427913641046
+      },
+      "trees": [
+        200,
+        100,
+        10
+      ]
+    },
+    "K3/11": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.002127493325573049
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0013446149483741232
+      },
+      "B/2": {
+        "alpha": 0.3,
+        "extra": 10,
+        "search_gain": 0.007858512089020997
+      },
+      "trees": [
+        200,
+        25,
+        10
+      ]
+    },
+    "K3/12": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.004252133948918879
+      },
+      "B/1": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.00559716124206755
+      },
+      "B/2": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.010461117159952793
+      },
+      "trees": [
+        200,
+        100,
+        10
+      ]
+    },
+    "K3/13": {
+      "B/0": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.0002129739514074025
+      },
+      "B/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": -0.0001894465991738592
+      },
+      "B/2": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.013913942663235979
+      },
+      "trees": [
+        50,
+        10,
+        25
+      ]
+    },
+    "K3/14": {
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.0010251908596075054
+      },
+      "B/1": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.002244917157990578
+      },
+      "B/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.001115661104441834
+      },
+      "trees": [
+        10,
+        10,
+        50
+      ]
+    },
+    "K3/15": {
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": 0.0025748361438255873
+      },
+      "B/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.0018249350467639536
+      },
+      "B/2": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": -0.01227195197515285
+      },
+      "trees": [
+        10,
+        10,
+        25
+      ]
+    },
+    "K3/16": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0032149903885384523
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.0009567120381862582
+      },
+      "B/2": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": 0.0009214747114000277
+      },
+      "trees": [
+        10,
+        10,
+        10
+      ]
+    },
+    "K3/2": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": 100,
+        "search_gain": 0.006066734951780117
+      },
+      "B/1": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.010045447791750983
+      },
+      "B/2": {
+        "alpha": 0.3,
+        "extra": 100,
+        "search_gain": -0.0013926675836148927
+      },
+      "trees": [
+        10,
+        25,
+        10
+      ]
+    },
+    "K3/3": {
+      "B/0": {
+        "alpha": 0.1,
+        "extra": 100,
+        "search_gain": 0.0025510480606375507
+      },
+      "B/1": {
+        "alpha": 1.0,
+        "extra": 10,
+        "search_gain": 0.0012670622776517204
+      },
+      "B/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.0034814324092018456
+      },
+      "trees": [
+        200,
+        50,
+        10
+      ]
+    },
+    "K3/4": {
+      "B/0": {
+        "alpha": 0.3,
+        "extra": 1,
+        "search_gain": 0.005745843370113635
+      },
+      "B/1": {
+        "alpha": 1.0,
+        "extra": 1,
+        "search_gain": 0.00929243017116299
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": 1,
+        "search_gain": 0.011735331309708275
+      },
+      "trees": [
+        200,
+        100,
+        25
+      ]
+    },
+    "K3/5": {
+      "B/0": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.0013282110294715599
+      },
+      "B/1": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.004712667925450664
+      },
+      "B/2": {
+        "alpha": 1.0,
+        "extra": Infinity,
+        "search_gain": 0.0020831254978821434
+      },
+      "trees": [
+        200,
+        50,
+        10
+      ]
+    },
+    "K3/6": {
+      "B/0": {
+        "alpha": 3.0,
+        "extra": 1,
+        "search_gain": 0.0009879427168449917
+      },
+      "B/1": {
+        "alpha": 30.0,
+        "extra": 1,
+        "search_gain": 0.0016964945828651379
+      },
+      "B/2": {
+        "alpha": 10.0,
+        "extra": 1,
+        "search_gain": 0.003238517367945115
+      },
+      "trees": [
+        100,
+        10,
+        10
+      ]
+    },
+    "K3/7": {
+      "B/0": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -6.914501314225774e-05
+      },
+      "B/1": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0005516270398426837
+      },
+      "B/2": {
+        "alpha": 100.0,
+        "extra": Infinity,
+        "search_gain": -0.0022941698288401202
+      },
+      "trees": [
+        200,
+        10,
+        10
+      ]
+    },
+    "K3/8": {
+      "B/0": {
+        "alpha": 0.03,
+        "extra": Infinity,
+        "search_gain": 0.0010866972607523895
+      },
+      "B/1": {
+        "alpha": 0.1,
+        "extra": 10,
+        "search_gain": -0.0008658579004199307
+      },
+      "B/2": {
+        "alpha": 0.01,
+        "extra": 100,
+        "search_gain": -0.00024278904109675814
+      },
+      "trees": [
+        200,
+        100,
+        25
+      ]
+    },
+    "K3/9": {
+      "B/0": {
+        "alpha": 0.1,
+        "extra": Infinity,
+        "search_gain": 0.0015857623600145088
+      },
+      "B/1": {
+        "alpha": 30.0,
+        "extra": Infinity,
+        "search_gain": 0.0021222265298053156
+      },
+      "B/2": {
+        "alpha": 0.3,
+        "extra": Infinity,
+        "search_gain": 0.005109666780035549
+      },
+      "trees": [
+        100,
+        10,
+        10
+      ]
+    }
+  },
+  "training": {
+    "rows": 1761907,
+    "rows_K0": 583312,
+    "stocks": 838
+  },
+  "verdict": {
+    "more_stocks_help": [],
+    "samsung": {
+      "K0 B": [],
+      "K0 B_lgbm": [],
+      "K1 B": [],
+      "K1 B_lgbm": [],
+      "K2 B": [],
+      "K2 B_lgbm": [],
+      "K3 B": [],
+      "K3 B_lgbm": []
+    },
+    "stocks": {
+      "K0 B": [],
+      "K0 B_lgbm": [
+        1
+      ],
+      "K1 B": [],
+      "K1 B_lgbm": [],
+      "K2 B": [],
+      "K2 B_lgbm": [],
+      "K3 B": [],
+      "K3 B_lgbm": []
+    }
+  },
+  "wide_code_sha256": "a3ce4d790eb4da35812a8a40ca674c080a578038ae617d03f7115a49767a3f6f",
+  "wide_config": {
+    "judgement": {
+      "candidate": "against each stock's R0 and the past mean, and Samsung apart, by the rules of configs/fd_residual.yaml (24 tests)",
+      "helps": "smaller squared error of a day on the 99 stocks, date-block interval (blocks of max(20, h) days, 10000 draws, 1 - 0.05/18) above zero, smaller in windows 0-7 and in 8-16",
+      "main": "K1 against K0 for both models at 1, 5 and 20 days",
+      "others": "K2 and K3 against K0 and against K1 are reported with the same interval and cannot become the result",
+      "samsung": "the same comparison on Samsung's rows is reported apart",
+      "tests": 18
+    },
+    "models": {
+      "B": "ridge on 430 columns",
+      "B_lgbm": "190 columns without products (main)"
+    },
+    "out": "experiments/fd_wide",
+    "panel": {
+      "name": "panel_v2_300",
+      "raw": "panel_v2",
+      "size": 300,
+      "snapshot": "s0_v4"
+    },
+    "planted_test": "not repeated; the estimators and inputs passed it in experiments/fd_residual",
+    "reference": "experiments/fd_full",
+    "rules": {
+      "choice": "penalty and number of trees are chosen on the training stocks of the run itself (299 in K1-K3)",
+      "kospi": "the KOSPI part does not depend on the training stocks and is taken from K0",
+      "unchanged": "inputs, labels, loss (mean over the stocks of a day, each day the same weight), penalty and tree grids, LightGBM settings, choice on the search year, scaling on all past training days"
+    },
+    "runs": {
+      "K0": {
+        "days": "all",
+        "stocks": 100
+      },
+      "K1": {
+        "days": "all",
+        "stocks": 300
+      },
+      "K2": {
+        "last": 2500,
+        "stocks": 300
+      },
+      "K3": {
+        "last": 1250,
+        "stocks": 300
+      }
+    },
+    "scoring": "the rows of K0 only (the 99 stocks of the year, and Samsung), 2007-10-05 to 2024-12-18, 17 windows; the added stocks are never scored",
+    "seed": 0,
+    "stop": "a leak, or more than 90 minutes of model computation expected after timing one window -> ask the user first",
+    "structure": "configs/fd_residual.yaml"
+  },
+  "wide_config_sha256": "dc845c114c98db82d6b229625d451e1b0621ddab3e158b5873d422b14d3381ed",
+  "written_at": "2026-12-28T10:26:20+00:00"
+}

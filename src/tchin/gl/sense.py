@@ -124,9 +124,15 @@ def build(store, day_x, sd: np.ndarray, rows: np.ndarray, c: dict) -> Inputs:
 # ------------------------------------------------------------------ ridge with two penalties
 
 
-def scaled(x: Tensor, fit: Tensor) -> Tensor:
-    """Winsorized at the training quantiles, mean 0 and sd 1 over the training rows; missing = 0."""
+def scaled(x: Tensor, fit: Tensor, large: int = 1_000_000, block: int = 32) -> Tensor:
+    """Winsorized at the training quantiles, mean 0 and sd 1 over the training rows; missing = 0.
+    Above ``large`` rows the columns go in blocks, to hold one copy of ``x`` instead of three."""
     # REQ: SPEC-§1.2-06
+    if len(x) > large and x.shape[1] > block:
+        out = torch.empty_like(x)
+        for i in range(0, x.shape[1], block):
+            out[:, i : i + block] = scaled(x[:, i : i + block], fit, large, block)
+        return out
     f = x[fit]
     s = f[:: max(1, len(f) // 100000)].sort(0).values  # NaN goes last
     n = torch.isfinite(s).sum(0).clamp(min=1)
