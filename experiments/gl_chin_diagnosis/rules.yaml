@@ -1,0 +1,81 @@
+# Why does GL-CHIN fail? Diagnosis only: no new model, no new data, no change of any existing model, result or web page.
+# Written on 2026-12-28 before any number of this diagnosis was computed, except: the saved scores of the finished tests and the stability of the saved
+# coefficients (number of pairs, Jaccard, signs, chosen penalties, intercepts), which had been read. 2025-2026 is not read.
+model: configs/gl_chin_derived.yaml      # rows, 40 columns, target, windows, penalties, selection rule are taken from there and not changed unless a variant says so
+data: {last_day: 2024-12-18, windows: 17, horizons: [1, 5, 20], stocks: 99 of each year for training and scoring, judged_stock: Samsung, seed: 0}
+
+error: >
+  99 stocks: squared error of the label z (own h-day log return - own past mean, over past daily sd x sqrt(h), clipped at 5), mean over the stocks of a day, then over days.
+  Samsung: squared error of the own h-day log return, R2 against the own past mean.
+interval: date blocks of max(20, 2h) days, 5000 draws, 95 percent, no correction for the number of comparisons (said in the report)
+words:
+  confirmed: the interval of a paired difference on the 99 stocks lies on one side of 0 AND both halves (windows 0-7, 8-16) have that sign
+  supported: both halves have the same sign, the interval contains 0
+  not supported: the halves differ in sign
+  samsung: shown beside it; one stock alone never makes a cause "confirmed"
+  planted signals: shown beside it; they prove what the procedure can find, not what the market holds
+
+variants:                                 # each changes ONE thing of static F4 (GLS, half-life 1250, 40 columns, 780 pairs), all 17 windows
+  static: none (must reproduce the saved static_F4)
+  linear: no pairs
+  pairs12: only the 12 pairs sensitivity x shock of the same series
+  no_market_pairs: without the 120 pairs of two market-wide columns
+  only_stock_columns: the 24 columns that differ between stocks, with their pairs
+  mse: every row weighted alike, no shared shock (own + common, 0), also in the selection
+  no_decay: all days alike
+  mse_no_decay: both
+  wide_ridge: the ridge grid goes on to 100, 300, 1000, 3000
+  ewma: each column replaced by its mean over 60 days with weights 2^(-lag/5)
+  static_plus_ewma: 40 more columns (that mean), no more pairs
+  static_plus_splines: 240 more columns (the 6 splines of each, freed of the last value), no more pairs
+  F3: without the 3 regime columns
+  no_ust_10y_level, no_spread_level, no_usd_krw_position: without one of them
+  temporal, temporal_mse: the learned encoder with GLS and with mse
+  r0_columns: the 15 input columns of R0, no pairs, all stocks
+  samsung_static, samsung_pairs12, samsung_linear, samsung_r0_columns: the same procedure trained on Samsung's own ended labels only
+layers: [Global, Global + Local, Global + Sector, Global + Sector + Local]
+own_model: R0 of every stock (experiments/fd_full/artifacts/final.npz) against pooled Global, stock by stock
+left_out: {stocks: 4 fixed groups by position in the list of codes, windows: [0, 4, 8, 12, 16], question: does Global forecast a stock it never saw as well as one it saw}
+r0_on_40: the unchanged R0 procedure of Samsung (ridge, penalty on 250 days, lambda from past forecasts) on the 40 columns, with and without lambda
+lambda_walk: the forecast of static times lambda = clip(sum y f / sum f^2, 0, 1) over earlier windows. A test of "the size is wrong", not a proposal
+lightgbm: {columns: 40, windows: [0, 4, 8, 12, 16], params: as configs/fd_residual.yaml}
+grid_regret: test error of every penalty of the grid, to see how much the choice on 250 days costs. Never used to choose
+
+hypotheses:
+  H1: "the size of the forecast, not only its direction, is wrong: slope of y on f below 1 and variance term of the error larger than the covariance gain"
+  H2: "market-wide columns carry most of the error at 20 days (a day is one observation, labels overlap)"
+  H3: "the three regime columns extrapolate: their test values leave the training range"
+  H4: "pairs add nothing measurable on realized returns"
+  H5: "the choice on 250 days is close to random at 20 days"
+  H6: "the learned encoder replaces the present value where that hurts, and adds nothing where it could help"
+  H7: "GLS takes weight from the common movement, which is part of the target"
+  H8: "the free intercept adds a bias"
+  H9: "pooling does not help Samsung against its own model"
+  H10: "R0 is better because of inputs / own training / lambda (separated by the variants above)"
+
+planted:                                  # one label of 5 days, one run, no tuning
+  draws: [42, 43, 44]                     # 31-34 were used while building; 41 only to check that the code runs
+  windows: [0, 8, 16]
+  noise: as configs/gl_chin_derived.yaml (5-day sums of normal draws, 25 percent shared by all stocks)
+  size: 1 percent of the label variance before the first test day, unless given
+  signals:
+    S0: none
+    S1: gap5
+    S2: sens_usd_krw x shock_usd_krw
+    S3a: volume60 averaged over the days 5 to 19 before
+    S3b: ret1 averaged over the days 5 to 9 before
+    S4: (shock_sox averaged over the days 5 to 9 before) x vol20
+    S5: gap5 x sign(spread_level - its median before the first test day)
+    S6a: gap5 x a number of the stock, drawn from N(0, 1)
+    S6b: gap5 for the electric and electronic stocks (and Samsung) only
+    S7: half gap5, half shock_sox
+    S8: S1 and S2 at 0.3 and 0.1 percent
+  models: [linear, static, temporal, static_mse]   # temporal_mse was taken out after the time test (about 70 minutes in all) and before any result; it stays on realized returns
+  reported: [recovery, size, ceiling = recovery when the label is the planted part without noise, share of |coefficient| on wrong pairs, Jaccard over draws]
+first_encoder: the first try (free Adam steps, 5 rounds of 20, rate 0.02) is run again on S3a, S0 and S1 of draw 31, window 16, to record loss, gradient and change of W
+time: measured first; more than 60 minutes in all -> ask the user
+
+added_after_first_results:                # written on 2026-12-28 AFTER the tables of the variants had been read; exploratory, never "confirmed"
+  without_window_0: all scores again without 2007-10-05 to 2008-10-09, because almost the whole 20-day loss comes from that window; the earlier GL-CHIN by window beside it
+  samsung_columns: the same linear procedure on Samsung's own labels with (a) R0's 15 columns, without the lags 1-4 / without SOX / without KOSPI, (b) the 24 stock columns, (c) 40 + 15 columns
+  no_choice: the penalty is not chosen on 250 days but by all earlier windows together

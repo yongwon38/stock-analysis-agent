@@ -1,0 +1,10 @@
+h,choice,gain,without_window_0,past_mean_chosen
+1,mean search error of this and earlier windows,0.00021249161289160767,0.001384014692085933,0
+1,"search error of this window only, no one-standard-error rule",5.2118960055524965e-06,0.0011627495050160475,1
+1,as built,-0.0011457970069703727,-0.0001326312709994948,0
+5,mean search error of this and earlier windows,-0.007075061348724709,0.00032567571702335485,0
+5,"search error of this window only, no one-standard-error rule",-0.010260021310102285,-0.0030856188252614825,3
+5,as built,-0.0036858067702005837,-0.0027185277578154476,0
+20,mean search error of this and earlier windows,-0.028965167281798987,0.00813547883917154,6
+20,"search error of this window only, no one-standard-error rule",-0.03572055562130805,0.0007917807699341362,4
+20,as built,-0.03527077589164129,0.0008211065171147558,3
