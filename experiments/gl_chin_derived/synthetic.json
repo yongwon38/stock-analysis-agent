@@ -1,0 +1,8378 @@
+{
+  "code_sha256": {
+    "src/tchin/gl/chin40.py": "a0207882ed7cdf414b78ef09efd219918faf374a596e5bca96dd055b64db9746",
+    "src/tchin/gl/compact.py": "fcfbbfa236ca324068aa482b19a873c1e8ff79ae882b053f66e25f84c70b9716",
+    "src/tchin/gl/derived.py": "8660ca5be0780664f2f063c46d4e87ef902103a3883c5fafd17c9b46099f9ff0",
+    "src/tchin/gl/own.py": "157b059d5c1fead79eb685726b0b9df02c4b29417285bd580eada2fac7e8edae",
+    "src/tchin/gl/run_derived.py": "4354d2d687920a8d7705fe2350a0decff190a61b8ad9460acf65eda293ea22de",
+    "src/tchin/gl/sense.py": "9ac914440800d7c9b1b10469ce40490856be6b5eb76ff1a372f1cad01552c874"
+  },
+  "config": {
+    "encoder": {
+      "basis": {
+        "lag_splines": 6,
+        "last_value": 1
+      },
+      "chosen": "one of these or the static model, on the search year",
+      "days": 60,
+      "penalty_over_smallest_that_moves_no_encoder": [
+        0.8,
+        0.6,
+        0.45,
+        0.3,
+        0.2
+      ],
+      "rounds": 2,
+      "start": "the last value, so round 0 IS the static model",
+      "training": "rounds of (1) a step on W with beta and alpha held fixed: the forecast is linear in a small change of W, which is fitted with the same loss and an exact group lasso, one group per variable (its 6 splines, freed of the last value), penalty weight = chance size of the gradient of the group; (2) the exact solution for beta and alpha\n"
+    },
+    "given": "configs/ds_gl_chin.yaml",
+    "global": {
+      "chosen": "l1, l2 or \"past mean\" on the 250 days before the window by the rule 'choice' of the given file; then fitted again with those days",
+      "form": "b + sum beta_j z_j + sum_jk alpha_jk z_j z_k over all pairs j < k (780 with 40 variables)",
+      "half_life": 1250,
+      "l1": [
+        0.01,
+        0.03,
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0,
+        30.0
+      ],
+      "l2_over_smallest_that_gives_no_pair": [
+        1.0,
+        0.8,
+        0.6,
+        0.45,
+        0.3,
+        0.2
+      ],
+      "loss": "time weight x squared error with the shared shock of a day (equal correlation of all stocks of a day) + l1 |beta|^2 + l2 sum |alpha|",
+      "pair_weight": "chance size of the gradient of the pair (Bartlett, 2h days), as in configs/gl_chin4.yaml"
+    },
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "inputs": {
+      "change": "the last h days of the 9 macro and 3 index series, over sqrt(h)",
+      "days": {
+        "position": 252,
+        "sensitivity": 60,
+        "shock": 60
+      },
+      "gap": "expected minus actual return of the last 1, 5, 20 days given the series, with KOSPI and without (sensitivities of the 250 days before)",
+      "level": [
+        "vix_level"
+      ],
+      "own": [
+        "ret1",
+        "ret5",
+        "ret20",
+        "ret60",
+        "vol20",
+        "volume60"
+      ],
+      "regime": [
+        "level of the US 10-year yield",
+        "level of the 2-10-year spread",
+        "USD/KRW against its last 252 days"
+      ],
+      "sensitivity": "correlation of 60 days of the daily return with the 12 series (US series - session that ended before the Korean day)",
+      "shock": "(change of the last h days - h x mean) / (sd x sqrt(h)), mean and sd of the 60 daily changes before those h days, clipped at 5",
+      "yields": "the daily change of the two US yields is empty where no new value arrived; after a US holiday the first new value has no stored change although the level moved. There the change is taken from the level. Days without a new value stay empty (SPEC-1.2-04: a repeated value is not a zero change). No stored file is altered.\n"
+    },
+    "judgement": {
+      "note": "these days were used by many earlier tests, so a pass is not an independent confirmation",
+      "pass": "R2 above 0 and above R0 at two or more of 1, 5, 20 days, and above R0 there in windows 0-7 and in 8-16",
+      "shown": [
+        "R2",
+        "up and down precision",
+        "money for 10000000 KRW",
+        "after Global / + Sector / + Local",
+        "SK hynix for reference"
+      ]
+    },
+    "local": "the same on Samsung's own ended labels, after Sector",
+    "models": {
+      "linear": "F4 without pairs",
+      "main": "temporal",
+      "static": {
+        "F0": "pairs",
+        "F1": "pairs",
+        "F2": "pairs",
+        "F3": "pairs",
+        "F4": "pairs"
+      },
+      "temporal": "F4"
+    },
+    "out": "experiments/gl_chin_derived",
+    "sector": {
+      "prior": "N(0, tau^2), tau by marginal likelihood, 0 allowed; information over h; time weight and shared shock as in Global",
+      "stocks": "electric and electronic, codes of configs/gl_chin4.yaml, without Samsung"
+    },
+    "seed": 0,
+    "sets": {
+      "F0": [
+        "own",
+        "change",
+        "level"
+      ],
+      "F1": [
+        "own",
+        "change",
+        "level",
+        "sensitivity"
+      ],
+      "F2": [
+        "own",
+        "shock",
+        "level",
+        "sensitivity"
+      ],
+      "F3": [
+        "own",
+        "shock",
+        "level",
+        "sensitivity",
+        "gap"
+      ],
+      "F4": [
+        "own",
+        "shock",
+        "level",
+        "sensitivity",
+        "gap",
+        "regime"
+      ]
+    },
+    "stop": "a leak, or more than 1 hour of computation in all -> tell the user first",
+    "synthetic": {
+      "common_noise": 0.25,
+      "draws": [
+        33,
+        34
+      ],
+      "repeated": "once; the result of the second try stands",
+      "rho": 0.01,
+      "signals": {
+        "none": "noise",
+        "pair": "sens_usd_krw x shock_usd_krw",
+        "path": "volume60, mean of the days 5 to 19 before",
+        "single": "gap5"
+      },
+      "wanted": {
+        "pair": 0.5,
+        "quiet": 0.005,
+        "single": 0.5
+      },
+      "windows": [
+        0,
+        8,
+        16
+      ]
+    },
+    "teacher": "none"
+  },
+  "config_sha256": "5a4d0ce4c6029740f059df655d4da0f7cee51aa00554d60c788a7410f1418756",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    "?? configs/gl_chin_derived.yaml",
+    "?? experiments/gl_chin_derived/",
+    "?? src/tchin/gl/chin40.py",
+    "?? src/tchin/gl/derived.py",
+    "?? src/tchin/gl/run_derived.py",
+    "?? tests/unit/tchin/test_derived.py"
+  ],
+  "git_commit": "95fc89a875392c09bf26f5f1ba7b28db28e72730",
+  "git_dirty": true,
+  "last_day": "2024-12-18",
+  "logs": {
+    "none/33/0/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 3.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24615689870184096,
+        "days": 1663,
+        "own": 0.7452728495502676,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": true,
+      "search_gain": [
+        -0.005233601443448643
+      ],
+      "sector": {
+        "common": 0.277380658297515,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7198587869298726,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/33/0/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 3.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24615689870184096,
+        "days": 1663,
+        "own": 0.7452728495502676,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": true,
+      "search_gain": [
+        -0.005233601412174549,
+        -0.005267796251986923,
+        -0.005278366464181783,
+        -0.005111497927235753,
+        -0.004885710996604731,
+        -0.004811761548680238
+      ],
+      "sector": {
+        "common": 0.277380658297515,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7198587869298726,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/33/0/temporal_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 3.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24615689870184096,
+        "days": 1663,
+        "own": 0.7452728495502676,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": true,
+      "search_gain": [
+        -0.005233601412174549,
+        -0.005267796251986923,
+        -0.005278366464181783,
+        -0.005111497927235753,
+        -0.004885710996604731,
+        -0.004811761548680238
+      ],
+      "sector": {
+        "common": 0.277380658297515,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7198587869298726,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/33/16/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.22964572668464675,
+        "days": 5663,
+        "own": 0.7384404316807356,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": true,
+      "search_gain": [
+        -0.0023437350477284458
+      ],
+      "sector": {
+        "common": 0.2589404707318978,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.728502712896885,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/33/16/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.22964572668464675,
+        "days": 5663,
+        "own": 0.7384404316807356,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": true,
+      "search_gain": [
+        -0.0023437350485189246,
+        -0.0023415024616604274,
+        -0.0023545552583636997,
+        -0.002365236803670845,
+        -0.002350933624217122,
+        -0.0023656072528139838
+      ],
+      "sector": {
+        "common": 0.2589404707318978,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.728502712896885,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/33/16/temporal_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.22964572668464675,
+        "days": 5663,
+        "own": 0.7384404316807356,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": true,
+      "search_gain": [
+        -0.0023437350485189246,
+        -0.0023415024616604274,
+        -0.0023545552583636997,
+        -0.002365236803670845,
+        -0.002350933624217122,
+        -0.0023656072528139838
+      ],
+      "sector": {
+        "common": 0.2589404707318978,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.728502712896885,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/33/8/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23275880437136315,
+        "days": 3663,
+        "own": 0.7399271504396264,
+        "rows": 357282
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        -0.0001420273028740482
+      ],
+      "sector": {
+        "common": 0.26521997942428865,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7230097929702503,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/33/8/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 0.45,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23275880437136315,
+        "days": 3663,
+        "own": 0.7399271504396264,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret20 x sens_usd_krw",
+        "ret60 x sens_wti",
+        "vol20 x sens_gold",
+        "volume60 x vix_level",
+        "shock_usd_krw x shock_jpy_krw",
+        "shock_dxy x sens_sox",
+        "shock_ust_10y x shock_wti",
+        "shock_ust_10y x sens_gold",
+        "shock_ust_2y10y x shock_wti",
+        "shock_ust_2y10y x sens_jpy_krw",
+        "shock_gold x sens_kospi",
+        "shock_gold x sens_sp500",
+        "shock_gold x gap20",
+        "shock_copper x shock_sox",
+        "shock_copper x vix_level",
+        "shock_kospi x sens_gold",
+        "shock_sp500 x sens_gold",
+        "shock_sp500 x gap20_no_kospi",
+        "sens_ust_10y x sens_vix",
+        "sens_ust_2y10y x sens_wti",
+        "sens_ust_2y10y x sens_kospi",
+        "sens_ust_2y10y x usd_krw_position",
+        "sens_vix x gap20_no_kospi",
+        "sens_wti x spread_level",
+        "sens_gold x sens_kospi",
+        "sens_gold x sens_sp500",
+        "sens_copper x gap20_no_kospi",
+        "sens_copper x ust_10y_level",
+        "sens_sp500 x usd_krw_position",
+        "sens_sox x gap5",
+        "gap20 x gap20_no_kospi",
+        "ust_10y_level x usd_krw_position"
+      ],
+      "pairs": 32,
+      "past_mean": false,
+      "search_gain": [
+        0.0012229907123285644,
+        0.0008722170730737222,
+        0.001970632625048485,
+        0.0035383736287163403,
+        0.0021507729070833204,
+        -0.0022586341879624605
+      ],
+      "sector": {
+        "common": 0.2624309448619071,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7222673319000531,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.00026731988487058335,
+        "iterations": 150
+      }
+    },
+    "none/33/8/temporal_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 0.45,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23275880437136315,
+        "days": 3663,
+        "own": 0.7399271504396264,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret20 x sens_usd_krw",
+        "ret60 x sens_wti",
+        "vol20 x sens_gold",
+        "volume60 x vix_level",
+        "shock_usd_krw x shock_jpy_krw",
+        "shock_dxy x sens_sox",
+        "shock_ust_10y x shock_wti",
+        "shock_ust_10y x sens_gold",
+        "shock_ust_2y10y x shock_wti",
+        "shock_ust_2y10y x sens_jpy_krw",
+        "shock_gold x sens_kospi",
+        "shock_gold x sens_sp500",
+        "shock_gold x gap20",
+        "shock_copper x shock_sox",
+        "shock_copper x vix_level",
+        "shock_kospi x sens_gold",
+        "shock_sp500 x sens_gold",
+        "shock_sp500 x gap20_no_kospi",
+        "sens_ust_10y x sens_vix",
+        "sens_ust_2y10y x sens_wti",
+        "sens_ust_2y10y x sens_kospi",
+        "sens_ust_2y10y x usd_krw_position",
+        "sens_vix x gap20_no_kospi",
+        "sens_wti x spread_level",
+        "sens_gold x sens_kospi",
+        "sens_gold x sens_sp500",
+        "sens_copper x gap20_no_kospi",
+        "sens_copper x ust_10y_level",
+        "sens_sp500 x usd_krw_position",
+        "sens_sox x gap5",
+        "gap20 x gap20_no_kospi",
+        "ust_10y_level x usd_krw_position"
+      ],
+      "pairs": 32,
+      "past_mean": false,
+      "search_gain": [
+        0.0012229907123285644,
+        0.0008722170730737222,
+        0.001970632625048485,
+        0.0035383736287163403,
+        0.0021507729070833204,
+        -0.0022586341879624605
+      ],
+      "sector": {
+        "common": 0.2624309448619071,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7222673319000531,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.00026731988487058335,
+        "iterations": 150
+      }
+    },
+    "none/34/0/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.26782498002595456,
+        "days": 1663,
+        "own": 0.7433094339744887,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": true,
+      "search_gain": [
+        0.0007744116777780308
+      ],
+      "sector": {
+        "common": 0.23554302332538413,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7402663852261833,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/34/0/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 0.8,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.26782498002595456,
+        "days": 1663,
+        "own": 0.7433094339744887,
+        "rows": 163063
+      },
+      "pair_names": [
+        "shock_wti x shock_gold",
+        "shock_kospi x sens_ust_10y",
+        "sens_ust_10y x sens_vix",
+        "sens_vix x usd_krw_position"
+      ],
+      "pairs": 4,
+      "past_mean": true,
+      "search_gain": [
+        0.0009029131472606533,
+        0.0007662909414494212,
+        0.0008347652512026293,
+        0.000694517141507256,
+        0.0018509506849906376,
+        0.0007819872531693584
+      ],
+      "sector": {
+        "common": 0.23554302332538413,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7402663852261833,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0006880382675732787,
+        "iterations": 50
+      }
+    },
+    "none/34/0/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          -2.221100091934204,
+          -7.863800048828125,
+          -7.492300033569336,
+          0.02630000002682209,
+          12.885700225830078,
+          18.07360076904297
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret20": [
+          1.0,
+          0.16750000417232513,
+          -0.8827999830245972,
+          -2.3359999656677246,
+          -1.8847999572753906,
+          1.1366000175476074,
+          3.1268999576568604
+        ],
+        "ret5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_gold": [
+          1.0,
+          3.8048999309539795,
+          4.4984002113342285,
+          3.9267001152038574,
+          2.140500068664551,
+          0.3165999948978424,
+          1.2217999696731567
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sox": [
+          1.0,
+          -10.495499610900879,
+          -3.904900074005127,
+          16.377700805664062,
+          21.113399505615234,
+          12.567899703979492,
+          5.112500190734863
+        ],
+        "sens_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_usd_krw": [
+          1.0,
+          -6.6732001304626465,
+          -0.454800009727478,
+          0.15109999477863312,
+          -9.557900428771973,
+          -15.014399528503418,
+          -11.539199829101562
+        ],
+        "sens_ust_10y": [
+          1.0,
+          0.051500000059604645,
+          0.20000000298023224,
+          0.1907999962568283,
+          0.09350000321865082,
+          -0.013500000350177288,
+          -0.065700002014637
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_vix": [
+          1.0,
+          -0.164000004529953,
+          0.14380000531673431,
+          0.7501000165939331,
+          0.9156000018119812,
+          0.4162999987602234,
+          -0.06930000334978104
+        ],
+        "sens_wti": [
+          1.0,
+          4.278800010681152,
+          5.505199909210205,
+          5.5584001541137695,
+          6.61929988861084,
+          8.092900276184082,
+          7.8831000328063965
+        ],
+        "shock_copper": [
+          1.0,
+          -8.359399795532227,
+          196.42770385742188,
+          418.9314880371094,
+          29.040199279785156,
+          -403.2937927246094,
+          -271.651611328125
+        ],
+        "shock_dxy": [
+          1.0,
+          -84.0958023071289,
+          -112.02059936523438,
+          -68.31539916992188,
+          1.1785000562667847,
+          -60.3025016784668,
+          -97.7157974243164
+        ],
+        "shock_gold": [
+          1.0,
+          -27.17620086669922,
+          -41.510799407958984,
+          -46.72890090942383,
+          -26.380199432373047,
+          -0.5371000170707703,
+          -23.13719940185547
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_kospi": [
+          1.0,
+          -0.09019999951124191,
+          -0.31690001487731934,
+          0.4178999960422516,
+          1.4141000509262085,
+          0.04050000011920929,
+          -0.4977000057697296
+        ],
+        "shock_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sp500": [
+          1.0,
+          -12.570500373840332,
+          -33.864200592041016,
+          -19.154300689697266,
+          18.495899200439453,
+          7.294899940490723,
+          -35.61050033569336
+        ],
+        "shock_usd_krw": [
+          1.0,
+          44.11109924316406,
+          66.95680236816406,
+          -22.309799194335938,
+          -130.55850219726562,
+          -250.18629455566406,
+          -195.1033935546875
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          118.6781997680664,
+          90.37640380859375,
+          -4.6956000328063965,
+          -106.16680145263672,
+          -243.25819396972656,
+          9.016500473022461
+        ],
+        "shock_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_wti": [
+          1.0,
+          0.061900001019239426,
+          -0.10419999808073044,
+          -0.026799999177455902,
+          0.014999999664723873,
+          -0.2329999953508377,
+          -0.492000013589859
+        ],
+        "spread_level": [
+          1.0,
+          61.25979995727539,
+          315.8326110839844,
+          395.4873962402344,
+          301.8302001953125,
+          234.7218017578125,
+          259.1709899902344
+        ],
+        "usd_krw_position": [
+          1.0,
+          13.5556001663208,
+          31.05470085144043,
+          23.04319953918457,
+          -12.883500099182129,
+          -42.572200775146484,
+          -51.344200134277344
+        ],
+        "ust_10y_level": [
+          1.0,
+          20.6781005859375,
+          26.48419952392578,
+          4.045899868011475,
+          -11.49590015411377,
+          -10.62440013885498,
+          -11.348699569702148
+        ],
+        "vix_level": [
+          1.0,
+          3.8371999263763428,
+          26.65719985961914,
+          51.60300064086914,
+          71.90470123291016,
+          79.83540344238281,
+          70.23370361328125
+        ],
+        "vol20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "volume60": [
+          1.0,
+          -0.009100000374019146,
+          -0.013899999670684338,
+          -0.018400000408291817,
+          -0.01940000057220459,
+          -0.010099999606609344,
+          -0.002300000051036477
+        ]
+      },
+      "encoder_share": 0.3,
+      "encoders_moved": [
+        21,
+        8
+      ],
+      "l1": 30.0,
+      "l2_fraction": 0.8,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.26782498002595456,
+        "days": 1663,
+        "own": 0.7433094339744887,
+        "rows": 163063
+      },
+      "pair_names": [
+        "ret5 x vix_level",
+        "shock_usd_krw x sens_sp500",
+        "shock_ust_2y10y x shock_gold",
+        "shock_copper x vix_level",
+        "shock_kospi x sens_ust_10y"
+      ],
+      "pairs": 5,
+      "past_mean": false,
+      "search_gain": [
+        0.0009029131472606533,
+        0.0007662909414494212,
+        0.0008347652512026293,
+        0.000694517141507256,
+        0.0018509506849906376,
+        0.0007819872531693584
+      ],
+      "sector": {
+        "common": 0.23173295707033015,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7400761149329603,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 2.0611567732858484e-05,
+        "iterations": 100
+      }
+    },
+    "none/34/16/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.01,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2515184433681762,
+        "days": 5663,
+        "own": 0.7482897047297516,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.006413214126464117
+      ],
+      "sector": {
+        "common": 0.26414735512106485,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.745600825878061,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/34/16/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.01,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2515184433681762,
+        "days": 5663,
+        "own": 0.7482897047297516,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.006413242701672428,
+        0.008555446193767358,
+        0.011360200672024368,
+        0.00751609667554376,
+        0.0006352044188790984,
+        -0.0020857488345149555
+      ],
+      "sector": {
+        "common": 0.26414736647185416,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7456008266649253,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/34/16/temporal_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.01,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2515184433681762,
+        "days": 5663,
+        "own": 0.7482897047297516,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.006413242701672428,
+        0.008555446193767358,
+        0.011360200672024368,
+        0.00751609667554376,
+        0.0006352044188790984,
+        -0.0020857488345149555
+      ],
+      "sector": {
+        "common": 0.26414736647185416,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7456008266649253,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/34/8/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2611289935930707,
+        "days": 3663,
+        "own": 0.7534291908629672,
+        "rows": 357282
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        -0.0005922178210147067
+      ],
+      "sector": {
+        "common": 0.2632833981648191,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7429148628756098,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "none/34/8/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 0.8,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2611289935930707,
+        "days": 3663,
+        "own": 0.7534291908629672,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret5 x sens_copper",
+        "sens_usd_krw x sens_sp500"
+      ],
+      "pairs": 2,
+      "past_mean": false,
+      "search_gain": [
+        0.00015076774164524132,
+        6.774449822766204e-05,
+        0.00021851628133595646,
+        0.00038308054206670494,
+        0.00029008415933806653,
+        -0.0020964264919607345
+      ],
+      "sector": {
+        "common": 0.26412069854817755,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7428202182814708,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 1.2537199909285828e-05,
+        "iterations": 100
+      }
+    },
+    "none/34/8/temporal_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 0.8,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2611289935930707,
+        "days": 3663,
+        "own": 0.7534291908629672,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret5 x sens_copper",
+        "sens_usd_krw x sens_sp500"
+      ],
+      "pairs": 2,
+      "past_mean": false,
+      "search_gain": [
+        0.00015076774164524132,
+        6.774449822766204e-05,
+        0.00021851628133595646,
+        0.00038308054206670494,
+        0.00029008415933806653,
+        -0.0020964264919607345
+      ],
+      "sector": {
+        "common": 0.26412069854817755,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7428202182814708,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 1.2537199909285828e-05,
+        "iterations": 100
+      }
+    },
+    "pair/33/0/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 3.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2472875490079801,
+        "days": 1663,
+        "own": 0.7470253512066121,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": true,
+      "search_gain": [
+        -0.007009371153917421
+      ],
+      "sector": {
+        "common": 0.2788294448619275,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7198072220869758,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "pair/33/0/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 3.0,
+      "l2_fraction": 0.3,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2472875490079801,
+        "days": 1663,
+        "own": 0.7470253512066121,
+        "rows": 163063
+      },
+      "pair_names": [
+        "vol20 x shock_ust_2y10y",
+        "shock_usd_krw x sens_usd_krw",
+        "shock_usd_krw x ust_10y_level",
+        "shock_dxy x shock_sox",
+        "shock_dxy x sens_usd_krw",
+        "shock_dxy x sens_dxy",
+        "shock_ust_10y x sens_vix",
+        "shock_ust_10y x sens_gold",
+        "shock_wti x gap20",
+        "sens_dxy x sens_gold",
+        "sens_ust_10y x usd_krw_position",
+        "sens_gold x spread_level",
+        "gap1_no_kospi x spread_level"
+      ],
+      "pairs": 13,
+      "past_mean": false,
+      "search_gain": [
+        0.0059412682648981585,
+        0.006011985493813765,
+        -0.004332138514049788,
+        0.003029341876863878,
+        0.003895283382280179,
+        0.00730523626811852
+      ],
+      "sector": {
+        "common": 0.2715223680165867,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7133588948614892,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.00043605950050921234,
+        "iterations": 300
+      }
+    },
+    "pair/33/0/temporal_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 3.0,
+      "l2_fraction": 0.3,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2472875490079801,
+        "days": 1663,
+        "own": 0.7470253512066121,
+        "rows": 163063
+      },
+      "pair_names": [
+        "vol20 x shock_ust_2y10y",
+        "shock_usd_krw x sens_usd_krw",
+        "shock_usd_krw x ust_10y_level",
+        "shock_dxy x shock_sox",
+        "shock_dxy x sens_usd_krw",
+        "shock_dxy x sens_dxy",
+        "shock_ust_10y x sens_vix",
+        "shock_ust_10y x sens_gold",
+        "shock_wti x gap20",
+        "sens_dxy x sens_gold",
+        "sens_ust_10y x usd_krw_position",
+        "sens_gold x spread_level",
+        "gap1_no_kospi x spread_level"
+      ],
+      "pairs": 13,
+      "past_mean": false,
+      "search_gain": [
+        0.0059412682648981585,
+        0.006011985493813765,
+        -0.004332138514049788,
+        0.003029341876863878,
+        0.003895283382280179,
+        0.00730523626811852
+      ],
+      "sector": {
+        "common": 0.2715223680165867,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7133588948614892,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.00043605950050921234,
+        "iterations": 300
+      }
+    },
+    "pair/33/16/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 1.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23907534202106528,
+        "days": 5663,
+        "own": 0.7566486567734325,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        -0.0007078349902998049
+      ],
+      "sector": {
+        "common": 0.2713465643766363,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.741651802942183,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "pair/33/16/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 0.2,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23907534202106528,
+        "days": 5663,
+        "own": 0.7566486567734325,
+        "rows": 552980
+      },
+      "pair_names": [
+        "ret60 x sens_wti",
+        "shock_usd_krw x sens_usd_krw",
+        "shock_jpy_krw x sens_sp500",
+        "sens_sp500 x usd_krw_position"
+      ],
+      "pairs": 4,
+      "past_mean": false,
+      "search_gain": [
+        0.04513516951410457,
+        0.04508537350682085,
+        0.044797232646010876,
+        0.04507265020508733,
+        0.045283916458358164,
+        0.04573857923906044
+      ],
+      "sector": {
+        "common": 0.25837987240454363,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7231201918982736,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 2.556268752077519e-05,
+        "iterations": 300
+      }
+    },
+    "pair/33/16/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          3.3819000720977783,
+          8.418100357055664,
+          13.773599624633789,
+          12.281700134277344,
+          5.876200199127197,
+          9.599599838256836
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          21.33049964904785,
+          28.601299285888672,
+          23.287900924682617,
+          13.694100379943848,
+          15.611100196838379,
+          -15.723299980163574
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          -0.19089999794960022,
+          -0.28850001096725464,
+          -0.2865999937057495,
+          -0.1809999942779541,
+          -0.19539999961853027,
+          0.4327000081539154
+        ],
+        "gap5": [
+          1.0,
+          0.03350000083446503,
+          0.20059999823570251,
+          0.2761000096797943,
+          0.3212999999523163,
+          0.30070000886917114,
+          0.22599999606609344
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.000699999975040555,
+          9.999999747378752e-05,
+          -0.0005000000237487257,
+          -0.0007999999797903001,
+          0.0007999999797903001,
+          0.0010000000474974513
+        ],
+        "ret1": [
+          1.0,
+          -0.000699999975040555,
+          -0.06419999897480011,
+          -0.19509999454021454,
+          -0.20550000667572021,
+          0.06390000134706497,
+          0.10180000215768814
+        ],
+        "ret20": [
+          1.0,
+          23.689599990844727,
+          44.63740158081055,
+          32.46870040893555,
+          -3.3064000606536865,
+          -35.367801666259766,
+          79.0615005493164
+        ],
+        "ret5": [
+          1.0,
+          -13.208700180053711,
+          -17.40719985961914,
+          -33.60459899902344,
+          -27.332799911499023,
+          17.63479995727539,
+          5.0991997718811035
+        ],
+        "ret60": [
+          1.0,
+          3.9430999755859375,
+          6.39739990234375,
+          9.159799575805664,
+          6.802199840545654,
+          2.361599922180176,
+          4.595600128173828
+        ],
+        "sens_copper": [
+          1.0,
+          -1.1818000078201294,
+          -16.79290008544922,
+          -18.964000701904297,
+          18.726299285888672,
+          53.785099029541016,
+          18.036800384521484
+        ],
+        "sens_dxy": [
+          1.0,
+          -4.2606000900268555,
+          0.7365999817848206,
+          11.53380012512207,
+          4.95550012588501,
+          -6.605999946594238,
+          -2.413100004196167
+        ],
+        "sens_gold": [
+          1.0,
+          -2.044600009918213,
+          -1.9113999605178833,
+          1.2755999565124512,
+          -0.9789999723434448,
+          -4.5706000328063965,
+          -1.8645000457763672
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          -0.5511000156402588,
+          -1.6782000064849854,
+          -2.733099937438965,
+          -5.77370023727417,
+          -5.325099945068359,
+          3.4665000438690186
+        ],
+        "sens_kospi": [
+          1.0,
+          -16.206499099731445,
+          -35.22869873046875,
+          1.4638999700546265,
+          60.48640060424805,
+          90.61139678955078,
+          45.593299865722656
+        ],
+        "sens_sox": [
+          1.0,
+          -13.269599914550781,
+          -34.45330047607422,
+          -33.412200927734375,
+          -28.930299758911133,
+          -34.30590057373047,
+          -44.58679962158203
+        ],
+        "sens_sp500": [
+          1.0,
+          -0.824400007724762,
+          -3.949199914932251,
+          -2.1071999073028564,
+          -0.805400013923645,
+          -1.4083000421524048,
+          -3.221400022506714
+        ],
+        "sens_usd_krw": [
+          1.0,
+          -0.002899999963119626,
+          0.015799999237060547,
+          0.024000000208616257,
+          0.010999999940395355,
+          -0.013100000098347664,
+          -0.0272000003606081
+        ],
+        "sens_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.8689000010490417,
+          2.0018999576568604,
+          2.137500047683716,
+          1.6403000354766846,
+          1.5303000211715698,
+          -0.8037999868392944
+        ],
+        "sens_vix": [
+          1.0,
+          -1.8487999439239502,
+          -3.317500114440918,
+          -3.9151999950408936,
+          -2.2834999561309814,
+          -0.006800000090152025,
+          4.274799823760986
+        ],
+        "sens_wti": [
+          1.0,
+          -1.7750999927520752,
+          10.249500274658203,
+          11.315899848937988,
+          -4.366000175476074,
+          -7.548699855804443,
+          11.33549976348877
+        ],
+        "shock_copper": [
+          1.0,
+          25.939199447631836,
+          34.37220001220703,
+          53.440799713134766,
+          47.99610137939453,
+          15.982799530029297,
+          6.025000095367432
+        ],
+        "shock_dxy": [
+          1.0,
+          25.018999099731445,
+          34.371299743652344,
+          45.37839889526367,
+          54.18450164794922,
+          19.698200225830078,
+          -33.08869934082031
+        ],
+        "shock_gold": [
+          1.0,
+          10.363300323486328,
+          19.683900833129883,
+          53.21849822998047,
+          86.91629791259766,
+          72.87310028076172,
+          3.2186999320983887
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          6.01639986038208,
+          6.0005998611450195,
+          -0.1768999993801117,
+          1.6339000463485718,
+          10.577300071716309,
+          -0.6980999708175659
+        ],
+        "shock_kospi": [
+          1.0,
+          -18.861299514770508,
+          -42.50749969482422,
+          -60.15879821777344,
+          -23.56529998779297,
+          22.479999542236328,
+          -1.0082000494003296
+        ],
+        "shock_sox": [
+          1.0,
+          6.401800155639648,
+          11.080400466918945,
+          9.625,
+          0.9690999984741211,
+          -10.450900077819824,
+          10.938300132751465
+        ],
+        "shock_sp500": [
+          1.0,
+          0.029100000858306885,
+          0.3156999945640564,
+          0.11969999969005585,
+          -0.5321000218391418,
+          0.147599995136261,
+          1.076300024986267
+        ],
+        "shock_usd_krw": [
+          1.0,
+          0.0044999998062849045,
+          -0.01759999990463257,
+          0.00800000037997961,
+          0.024700000882148743,
+          0.01489999983459711,
+          -0.014700000174343586
+        ],
+        "shock_ust_10y": [
+          1.0,
+          -17.135299682617188,
+          -16.624000549316406,
+          24.328899383544922,
+          63.528099060058594,
+          43.7578010559082,
+          -19.42009925842285
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          3.5813000202178955,
+          3.8153998851776123,
+          -2.946199893951416,
+          -9.959699630737305,
+          -6.47160005569458,
+          4.850100040435791
+        ],
+        "shock_vix": [
+          1.0,
+          0.13459999859333038,
+          8.98270034790039,
+          8.219300270080566,
+          22.913999557495117,
+          43.080501556396484,
+          17.71030044555664
+        ],
+        "shock_wti": [
+          1.0,
+          31.876300811767578,
+          63.76179885864258,
+          65.7593994140625,
+          32.81890106201172,
+          37.812801361083984,
+          -6.684199810028076
+        ],
+        "spread_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "usd_krw_position": [
+          1.0,
+          3.500699996948242,
+          2.768199920654297,
+          3.0201001167297363,
+          6.4197001457214355,
+          10.07509994506836,
+          7.191999912261963
+        ],
+        "ust_10y_level": [
+          1.0,
+          16.032899856567383,
+          19.162599563598633,
+          21.876399993896484,
+          32.8291015625,
+          38.3129997253418,
+          29.827800750732422
+        ],
+        "vix_level": [
+          1.0,
+          6.741799831390381,
+          2.4856998920440674,
+          -23.3700008392334,
+          -39.88679885864258,
+          -55.35150146484375,
+          -61.61410140991211
+        ],
+        "vol20": [
+          1.0,
+          3.961699962615967,
+          5.346199989318848,
+          0.4478999972343445,
+          -1.5195000171661377,
+          0.9506999850273132,
+          4.434500217437744
+        ],
+        "volume60": [
+          1.0,
+          3.609600067138672,
+          -1.3097000122070312,
+          -6.475599765777588,
+          -0.6834999918937683,
+          1.2028000354766846,
+          2.8570001125335693
+        ]
+      },
+      "encoder_share": 0.2,
+      "encoders_moved": [
+        29,
+        37
+      ],
+      "l1": 30.0,
+      "l2_fraction": 0.2,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23907534202106528,
+        "days": 5663,
+        "own": 0.7566486567734325,
+        "rows": 552980
+      },
+      "pair_names": [
+        "shock_usd_krw x sens_usd_krw",
+        "shock_ust_10y x shock_sp500",
+        "shock_ust_2y10y x shock_sp500",
+        "shock_wti x usd_krw_position"
+      ],
+      "pairs": 4,
+      "past_mean": false,
+      "search_gain": [
+        0.04513516951410457,
+        0.04508537350682085,
+        0.044797232646010876,
+        0.04507265020508733,
+        0.045283916458358164,
+        0.04573857923906044
+      ],
+      "sector": {
+        "common": 0.2572424024747944,
+        "evidence_gain": 4.568206350086257e-06,
+        "n_effective": 3134.079584975482,
+        "norm": 8.335253665695821e-05,
+        "own": 0.7231879367995596,
+        "ratio": 3.548133892335753e-07
+      },
+      "solver": {
+        "gap": 0.0007551690003441744,
+        "iterations": 200
+      }
+    },
+    "pair/33/8/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 3.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24350777342017937,
+        "days": 3663,
+        "own": 0.7520992069112686,
+        "rows": 357282
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.00015860192657102257
+      ],
+      "sector": {
+        "common": 0.27587828831972433,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7316544374459053,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "pair/33/8/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 0.2,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24350777342017937,
+        "days": 3663,
+        "own": 0.7520992069112686,
+        "rows": 357282
+      },
+      "pair_names": [
+        "shock_usd_krw x sens_usd_krw",
+        "shock_ust_2y10y x shock_wti",
+        "shock_sp500 x sens_gold",
+        "gap20 x gap20_no_kospi"
+      ],
+      "pairs": 4,
+      "past_mean": false,
+      "search_gain": [
+        0.028097793675732285,
+        0.02785784225915744,
+        0.0279631210703295,
+        0.029735634871013494,
+        0.027798979464061513,
+        0.011293639419142742
+      ],
+      "sector": {
+        "common": 0.2647379372305623,
+        "evidence_gain": 0.0009703223739734312,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0007433223075653019,
+        "own": 0.7170566896037864,
+        "ratio": 3.5481338923357606e-06
+      },
+      "solver": {
+        "gap": 5.051971190213056e-05,
+        "iterations": 450
+      }
+    },
+    "pair/33/8/temporal_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 0.2,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24350777342017937,
+        "days": 3663,
+        "own": 0.7520992069112686,
+        "rows": 357282
+      },
+      "pair_names": [
+        "shock_usd_krw x sens_usd_krw",
+        "shock_ust_2y10y x shock_wti",
+        "shock_sp500 x sens_gold",
+        "gap20 x gap20_no_kospi"
+      ],
+      "pairs": 4,
+      "past_mean": false,
+      "search_gain": [
+        0.028097793675732285,
+        0.02785784225915744,
+        0.0279631210703295,
+        0.029735634871013494,
+        0.027798979464061513,
+        0.011293639419142742
+      ],
+      "sector": {
+        "common": 0.2647379372305623,
+        "evidence_gain": 0.0009703223739734312,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0007433223075653019,
+        "own": 0.7170566896037864,
+        "ratio": 3.5481338923357606e-06
+      },
+      "solver": {
+        "gap": 5.051971190213056e-05,
+        "iterations": 450
+      }
+    },
+    "pair/34/0/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2677702866226412,
+        "days": 1663,
+        "own": 0.7463635003453554,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": true,
+      "search_gain": [
+        0.0005232001133392838
+      ],
+      "sector": {
+        "common": 0.2349688800374604,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7404974351810018,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "pair/34/0/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 0.3,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2677702866226412,
+        "days": 1663,
+        "own": 0.7463635003453554,
+        "rows": 163063
+      },
+      "pair_names": [
+        "ret5 x usd_krw_position",
+        "ret60 x shock_wti",
+        "ret60 x sens_wti",
+        "vol20 x sens_sox",
+        "shock_usd_krw x sens_usd_krw",
+        "shock_dxy x sens_usd_krw",
+        "shock_ust_2y10y x sens_sp500",
+        "shock_vix x sens_gold",
+        "shock_wti x shock_gold",
+        "shock_kospi x sens_ust_10y",
+        "shock_sox x gap20",
+        "shock_sox x gap20_no_kospi",
+        "vix_level x sens_ust_2y10y",
+        "sens_dxy x spread_level",
+        "sens_ust_10y x sens_ust_2y10y",
+        "sens_ust_10y x sens_vix",
+        "sens_ust_2y10y x ust_10y_level",
+        "sens_vix x usd_krw_position"
+      ],
+      "pairs": 18,
+      "past_mean": false,
+      "search_gain": [
+        0.00989536819979886,
+        0.007568834604252506,
+        -0.0028998877950450197,
+        0.009629721448099815,
+        0.01366913794139124,
+        0.014733452406485492
+      ],
+      "sector": {
+        "common": 0.22988965567524228,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7340610931678682,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.00017698692260652632,
+        "iterations": 350
+      }
+    },
+    "pair/34/0/temporal_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 30.0,
+      "l2_fraction": 0.3,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2677702866226412,
+        "days": 1663,
+        "own": 0.7463635003453554,
+        "rows": 163063
+      },
+      "pair_names": [
+        "ret5 x usd_krw_position",
+        "ret60 x shock_wti",
+        "ret60 x sens_wti",
+        "vol20 x sens_sox",
+        "shock_usd_krw x sens_usd_krw",
+        "shock_dxy x sens_usd_krw",
+        "shock_ust_2y10y x sens_sp500",
+        "shock_vix x sens_gold",
+        "shock_wti x shock_gold",
+        "shock_kospi x sens_ust_10y",
+        "shock_sox x gap20",
+        "shock_sox x gap20_no_kospi",
+        "vix_level x sens_ust_2y10y",
+        "sens_dxy x spread_level",
+        "sens_ust_10y x sens_ust_2y10y",
+        "sens_ust_10y x sens_vix",
+        "sens_ust_2y10y x ust_10y_level",
+        "sens_vix x usd_krw_position"
+      ],
+      "pairs": 18,
+      "past_mean": false,
+      "search_gain": [
+        0.00989536819979886,
+        0.007568834604252506,
+        -0.0028998877950450197,
+        0.009629721448099815,
+        0.01366913794139124,
+        0.014733452406485492
+      ],
+      "sector": {
+        "common": 0.22988965567524228,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7340610931678682,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.00017698692260652632,
+        "iterations": 350
+      }
+    },
+    "pair/34/16/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.01,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2601449691570048,
+        "days": 5663,
+        "own": 0.76460436983978,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.004338785004328827
+      ],
+      "sector": {
+        "common": 0.26976343433514316,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7567976872346455,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "pair/34/16/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.01,
+      "l2_fraction": 0.2,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2601449691570048,
+        "days": 5663,
+        "own": 0.76460436983978,
+        "rows": 552980
+      },
+      "pair_names": [
+        "shock_usd_krw x sens_usd_krw",
+        "sens_ust_2y10y x sens_copper",
+        "sens_wti x sens_sp500",
+        "sens_copper x sens_kospi"
+      ],
+      "pairs": 4,
+      "past_mean": false,
+      "search_gain": [
+        0.03807282060595696,
+        0.03976112341608096,
+        0.04268712393582841,
+        0.04061037554777713,
+        0.034074333797451284,
+        0.030603739015627407
+      ],
+      "sector": {
+        "common": 0.26319296897605804,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7405931886061251,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.000298112887709966,
+        "iterations": 350
+      }
+    },
+    "pair/34/16/temporal_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.01,
+      "l2_fraction": 0.2,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2601449691570048,
+        "days": 5663,
+        "own": 0.76460436983978,
+        "rows": 552980
+      },
+      "pair_names": [
+        "shock_usd_krw x sens_usd_krw",
+        "sens_ust_2y10y x sens_copper",
+        "sens_wti x sens_sp500",
+        "sens_copper x sens_kospi"
+      ],
+      "pairs": 4,
+      "past_mean": false,
+      "search_gain": [
+        0.03807282060595696,
+        0.03976112341608096,
+        0.04268712393582841,
+        0.04061037554777713,
+        0.034074333797451284,
+        0.030603739015627407
+      ],
+      "sector": {
+        "common": 0.26319296897605804,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7405931886061251,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.000298112887709966,
+        "iterations": 350
+      }
+    },
+    "pair/34/8/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.1,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.27038502331713865,
+        "days": 3663,
+        "own": 0.7651703210705695,
+        "rows": 357282
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.0003136806647894286
+      ],
+      "sector": {
+        "common": 0.265726087904172,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7482968101449823,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "pair/34/8/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.1,
+      "l2_fraction": 0.2,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.27038502331713865,
+        "days": 3663,
+        "own": 0.7651703210705695,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret5 x sens_copper",
+        "shock_usd_krw x sens_usd_krw",
+        "shock_sp500 x sens_copper"
+      ],
+      "pairs": 3,
+      "past_mean": false,
+      "search_gain": [
+        0.02030928058817494,
+        0.019398296068405263,
+        0.021440697387514862,
+        0.019253382370108985,
+        0.014573825177072175,
+        0.017502629806993686
+      ],
+      "sector": {
+        "common": 0.26214095530677156,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7368058247963774,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.00030762769557238375,
+        "iterations": 400
+      }
+    },
+    "pair/34/8/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_dxy": [
+          1.0,
+          -0.10689999908208847,
+          -0.23569999635219574,
+          -0.23549999296665192,
+          -0.15119999647140503,
+          -0.05290000140666962,
+          0.03720000013709068
+        ],
+        "sens_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          0.027799999341368675,
+          0.03779999911785126,
+          0.01590000092983246,
+          0.006899999920278788,
+          0.009800000116229057,
+          -0.002199999988079071
+        ],
+        "sens_kospi": [
+          1.0,
+          -0.12160000205039978,
+          -0.22020000219345093,
+          -0.13840000331401825,
+          -0.0754999965429306,
+          -0.06159999966621399,
+          -0.04089999943971634
+        ],
+        "sens_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_usd_krw": [
+          1.0,
+          0.00139999995008111,
+          0.009999999776482582,
+          0.01119999960064888,
+          -0.0,
+          -0.01759999990463257,
+          -0.026499999687075615
+        ],
+        "sens_ust_10y": [
+          1.0,
+          -0.051100000739097595,
+          -0.13420000672340393,
+          -0.11190000176429749,
+          -0.066600002348423,
+          -0.06239999830722809,
+          -0.06549999862909317
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.030700000002980232,
+          0.07989999651908875,
+          -0.07599999755620956,
+          -0.19679999351501465,
+          -0.2231999933719635,
+          -0.1703999936580658
+        ],
+        "sens_vix": [
+          1.0,
+          -0.028599999845027924,
+          -0.0560000017285347,
+          -0.06729999929666519,
+          -0.03550000116229057,
+          -0.01769999973475933,
+          -0.033900000154972076
+        ],
+        "sens_wti": [
+          1.0,
+          0.010499999858438969,
+          -0.04179999977350235,
+          -0.07010000199079514,
+          -0.06870000064373016,
+          -0.060600001364946365,
+          -0.04439999908208847
+        ],
+        "shock_copper": [
+          1.0,
+          0.526199996471405,
+          0.9810000061988831,
+          0.36730000376701355,
+          0.4478999972343445,
+          0.37119999527931213,
+          -1.601699948310852
+        ],
+        "shock_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sox": [
+          1.0,
+          0.09009999781847,
+          -0.21209999918937683,
+          -1.382599949836731,
+          -1.1261999607086182,
+          -0.030400000512599945,
+          -0.6371999979019165
+        ],
+        "shock_sp500": [
+          1.0,
+          0.014399999752640724,
+          0.014499999582767487,
+          0.14100000262260437,
+          0.15780000388622284,
+          0.06360000371932983,
+          0.13009999692440033
+        ],
+        "shock_usd_krw": [
+          1.0,
+          -0.0010999999940395355,
+          -0.006899999920278788,
+          -0.013000000268220901,
+          -0.003700000001117587,
+          0.004100000020116568,
+          -0.0032999999821186066
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          0.4348999857902527,
+          0.5895000100135803,
+          0.6351000070571899,
+          -0.17229999601840973,
+          -1.427899956703186,
+          -0.8410000205039978
+        ],
+        "shock_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "usd_krw_position": [
+          1.0,
+          0.07460000365972519,
+          -0.4036000072956085,
+          -1.145900011062622,
+          -1.6998000144958496,
+          -2.115299940109253,
+          -1.7411999702453613
+        ],
+        "ust_10y_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vix_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vol20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "volume60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "encoder_share": 0.6,
+      "encoders_moved": [
+        9,
+        13
+      ],
+      "l1": 0.1,
+      "l2_fraction": 0.2,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.27038502331713865,
+        "days": 3663,
+        "own": 0.7651703210705695,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret5 x sens_copper",
+        "shock_usd_krw x sens_usd_krw",
+        "shock_copper x ust_10y_level",
+        "shock_sp500 x sens_copper"
+      ],
+      "pairs": 4,
+      "past_mean": false,
+      "search_gain": [
+        0.02030928058817494,
+        0.019398296068405263,
+        0.021440697387514862,
+        0.019253382370108985,
+        0.014573825177072175,
+        0.017502629806993686
+      ],
+      "sector": {
+        "common": 0.25769838817015744,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7367076612698639,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0006468683093914428,
+        "iterations": 400
+      }
+    },
+    "path/33/0/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 1.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24492908172174624,
+        "days": 1663,
+        "own": 0.7449602954717698,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": true,
+      "search_gain": [
+        -0.007705763008635458
+      ],
+      "sector": {
+        "common": 0.27467201306320627,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7212726513779589,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "path/33/0/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 1.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24492908172174624,
+        "days": 1663,
+        "own": 0.7449602954717698,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": true,
+      "search_gain": [
+        -0.0077057627661487604,
+        -0.004344143502911457,
+        -0.004455697115828272,
+        -0.004626099588300958,
+        -0.004819331069662036,
+        -0.0040824278848270446
+      ],
+      "sector": {
+        "common": 0.27467201306320627,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7212726513779589,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "path/33/0/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_dxy": [
+          1.0,
+          0.18860000371932983,
+          0.4690999984741211,
+          0.5371000170707703,
+          0.3709000051021576,
+          0.3111000061035156,
+          0.3240000009536743
+        ],
+        "sens_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sox": [
+          1.0,
+          -0.022700000554323196,
+          -0.017400000244379044,
+          -0.01889999955892563,
+          -0.065700002014637,
+          -0.11959999799728394,
+          -0.09929999709129333
+        ],
+        "sens_sp500": [
+          1.0,
+          -0.065700002014637,
+          -0.10289999842643738,
+          -0.08889999985694885,
+          -0.13420000672340393,
+          -0.19480000436306,
+          -0.16670000553131104
+        ],
+        "sens_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_vix": [
+          1.0,
+          -0.024700000882148743,
+          -0.04690000042319298,
+          -0.042399998754262924,
+          -0.06560000032186508,
+          -0.09690000116825104,
+          -0.08079999685287476
+        ],
+        "sens_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_dxy": [
+          1.0,
+          -0.07180000096559525,
+          -0.19169999659061432,
+          -1.1535999774932861,
+          -1.7647000551223755,
+          -1.8740999698638916,
+          -1.573099970817566
+        ],
+        "shock_gold": [
+          1.0,
+          -0.4731999933719635,
+          -0.3709000051021576,
+          0.11680000275373459,
+          0.01080000028014183,
+          -0.6376000046730042,
+          -0.3059999942779541
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "usd_krw_position": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ust_10y_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vix_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vol20": [
+          1.0,
+          0.10740000009536743,
+          0.1720000058412552,
+          -0.017500000074505806,
+          -0.22050000727176666,
+          -0.2791000008583069,
+          -0.1738000065088272
+        ],
+        "volume60": [
+          1.0,
+          -0.19900000095367432,
+          0.3953000009059906,
+          2.9793999195098877,
+          2.8236000537872314,
+          -0.2020999938249588,
+          -0.5436999797821045
+        ]
+      },
+      "encoder_share": 0.2,
+      "encoders_moved": [
+        1,
+        8
+      ],
+      "l1": 1.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24492908172174624,
+        "days": 1663,
+        "own": 0.7449602954717698,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        -0.0077057627661487604,
+        -0.004344143502911457,
+        -0.004455697115828272,
+        -0.004626099588300958,
+        -0.004819331069662036,
+        -0.0040824278848270446
+      ],
+      "sector": {
+        "common": 0.2706097719081042,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.714888882773086,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "path/33/16/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23514550063085732,
+        "days": 5663,
+        "own": 0.7357967763316141,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.0049469729512172655
+      ],
+      "sector": {
+        "common": 0.25979558950309045,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7274673852298714,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "path/33/16/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.1,
+      "l2_fraction": 0.8,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23514550063085732,
+        "days": 5663,
+        "own": 0.7357967763316141,
+        "rows": 552980
+      },
+      "pair_names": [
+        "ret60 x sens_wti",
+        "gap1 x gap1_no_kospi"
+      ],
+      "pairs": 2,
+      "past_mean": false,
+      "search_gain": [
+        0.0048230015536416815,
+        0.03229651508921261,
+        0.03733023008147551,
+        0.038033148687153795,
+        0.03728740065582381,
+        0.03596309221286209
+      ],
+      "sector": {
+        "common": 0.25901948771298466,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7274487436513568,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0009326500020348759,
+        "iterations": 50
+      }
+    },
+    "path/33/16/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "usd_krw_position": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ust_10y_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vix_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vol20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "volume60": [
+          1.0,
+          0.04410000145435333,
+          0.20739999413490295,
+          0.6445000171661377,
+          0.6281999945640564,
+          0.1200999990105629,
+          -0.13230000436306
+        ]
+      },
+      "encoder_share": 0.6,
+      "encoders_moved": [
+        1,
+        1
+      ],
+      "l1": 0.1,
+      "l2_fraction": 0.8,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23514550063085732,
+        "days": 5663,
+        "own": 0.7357967763316141,
+        "rows": 552980
+      },
+      "pair_names": [
+        "ret60 x sens_wti",
+        "shock_dxy x sens_gold",
+        "shock_jpy_krw x sens_sox",
+        "sens_sp500 x usd_krw_position",
+        "gap5 x gap5_no_kospi",
+        "gap20 x gap5_no_kospi"
+      ],
+      "pairs": 6,
+      "past_mean": false,
+      "search_gain": [
+        0.0048230015536416815,
+        0.03229651508921261,
+        0.03733023008147551,
+        0.038033148687153795,
+        0.03728740065582381,
+        0.03596309221286209
+      ],
+      "sector": {
+        "common": 0.25662966214393046,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7230194946964612,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0002664143872860403,
+        "iterations": 100
+      }
+    },
+    "path/33/8/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 3.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23532189998948014,
+        "days": 3663,
+        "own": 0.7370786390725971,
+        "rows": 357282
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        -0.00044932105396400246
+      ],
+      "sector": {
+        "common": 0.26358539783908513,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.723382113299836,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "path/33/8/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 1.0,
+      "l2_fraction": 0.45,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23532189998948014,
+        "days": 3663,
+        "own": 0.7370786390725971,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret1 x ret5",
+        "ret1 x gap5",
+        "ret5 x gap1",
+        "ret5 x gap5",
+        "ret20 x sens_usd_krw",
+        "ret60 x sens_wti",
+        "ret60 x gap5",
+        "vol20 x volume60",
+        "vol20 x sens_gold",
+        "volume60 x sens_vix",
+        "shock_usd_krw x shock_jpy_krw",
+        "shock_dxy x sens_sox",
+        "shock_ust_10y x shock_wti",
+        "shock_ust_10y x sens_gold",
+        "shock_ust_10y x gap1_no_kospi",
+        "shock_ust_2y10y x shock_wti",
+        "shock_ust_2y10y x sens_jpy_krw",
+        "shock_vix x shock_sox",
+        "shock_gold x sens_kospi",
+        "shock_gold x sens_sp500",
+        "shock_gold x sens_sox",
+        "shock_gold x gap20",
+        "shock_copper x shock_sox",
+        "shock_copper x vix_level",
+        "shock_kospi x sens_gold",
+        "shock_kospi x usd_krw_position",
+        "shock_sp500 x sens_gold",
+        "shock_sp500 x gap20_no_kospi",
+        "vix_level x sens_kospi",
+        "sens_ust_2y10y x sens_kospi",
+        "sens_ust_2y10y x gap1_no_kospi",
+        "sens_ust_2y10y x usd_krw_position",
+        "sens_vix x gap20_no_kospi",
+        "sens_wti x spread_level",
+        "sens_gold x gap5_no_kospi",
+        "sens_copper x gap20_no_kospi",
+        "sens_sp500 x usd_krw_position",
+        "sens_sox x gap5",
+        "gap5 x gap20_no_kospi",
+        "ust_10y_level x usd_krw_position"
+      ],
+      "pairs": 40,
+      "past_mean": false,
+      "search_gain": [
+        -0.0008994605388028543,
+        0.0021074135243247527,
+        0.00257265751184943,
+        0.0027161931967767394,
+        0.002886511578437334,
+        0.004687153070574213
+      ],
+      "sector": {
+        "common": 0.2602930515249853,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7221349624130647,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0009205462753396585,
+        "iterations": 150
+      }
+    },
+    "path/33/8/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          0.03060000017285347,
+          0.062300000339746475,
+          0.04320000112056732,
+          -0.07280000299215317,
+          -0.23420000076293945,
+          -0.4088999927043915
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_gold": [
+          1.0,
+          -0.008899999782443047,
+          -0.010200000368058681,
+          -0.014399999752640724,
+          -0.015699999406933784,
+          -0.013700000010430813,
+          -0.010200000368058681
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sox": [
+          1.0,
+          0.028300000354647636,
+          -0.13819999992847443,
+          -0.3479999899864197,
+          -0.3003999888896942,
+          -0.2955999970436096,
+          0.1437000036239624
+        ],
+        "shock_sp500": [
+          1.0,
+          0.07259999960660934,
+          0.09889999777078629,
+          0.08500000089406967,
+          0.07240000367164612,
+          0.06790000200271606,
+          -0.01590000092983246
+        ],
+        "shock_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          0.05779999867081642,
+          0.12219999730587006,
+          0.1492999941110611,
+          -0.10040000081062317,
+          -0.36059999465942383,
+          -0.27549999952316284
+        ],
+        "shock_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "usd_krw_position": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ust_10y_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vix_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vol20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "volume60": [
+          1.0,
+          -0.33390000462532043,
+          0.05990000069141388,
+          3.718400001525879,
+          3.209700107574463,
+          -0.49779999256134033,
+          -0.32330000400543213
+        ]
+      },
+      "encoder_share": 0.2,
+      "encoders_moved": [
+        1,
+        6
+      ],
+      "l1": 1.0,
+      "l2_fraction": 0.45,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23532189998948014,
+        "days": 3663,
+        "own": 0.7370786390725971,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret20 x sens_usd_krw",
+        "ret60 x sens_wti",
+        "vol20 x volume60",
+        "volume60 x sens_kospi",
+        "shock_usd_krw x shock_jpy_krw",
+        "shock_ust_2y10y x shock_wti",
+        "shock_copper x shock_sox",
+        "shock_sp500 x sens_gold",
+        "sens_ust_2y10y x usd_krw_position",
+        "sens_vix x gap20_no_kospi",
+        "sens_wti x spread_level",
+        "sens_copper x gap20_no_kospi",
+        "sens_sp500 x usd_krw_position",
+        "gap5 x gap20_no_kospi"
+      ],
+      "pairs": 14,
+      "past_mean": false,
+      "search_gain": [
+        -0.0008994605388028543,
+        0.0021074135243247527,
+        0.00257265751184943,
+        0.0027161931967767394,
+        0.002886511578437334,
+        0.004687153070574213
+      ],
+      "sector": {
+        "common": 0.26004600182988136,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7178684733802562,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.00036028808263716686,
+        "iterations": 100
+      }
+    },
+    "path/34/0/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 3.0,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.26726877648470154,
+        "days": 1663,
+        "own": 0.743386983856725,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.0005937139965723759
+      ],
+      "sector": {
+        "common": 0.23231116453234182,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7424123159522023,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "path/34/0/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 10.0,
+      "l2_fraction": 0.45,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.26726877648470154,
+        "days": 1663,
+        "own": 0.743386983856725,
+        "rows": 163063
+      },
+      "pair_names": [
+        "ret5 x shock_ust_10y",
+        "ret5 x sens_sp500",
+        "ret5 x usd_krw_position",
+        "ret20 x shock_sox",
+        "ret20 x gap20",
+        "ret60 x vol20",
+        "ret60 x shock_wti",
+        "ret60 x sens_wti",
+        "vol20 x volume60",
+        "vol20 x sens_kospi",
+        "vol20 x sens_sox",
+        "vol20 x gap20",
+        "volume60 x shock_usd_krw",
+        "volume60 x sens_vix",
+        "volume60 x sens_kospi",
+        "shock_jpy_krw x sens_gold",
+        "shock_ust_10y x sens_usd_krw",
+        "shock_ust_10y x spread_level",
+        "shock_ust_2y10y x sens_sp500",
+        "shock_vix x sens_gold",
+        "shock_wti x shock_gold",
+        "shock_wti x sens_jpy_krw",
+        "shock_kospi x sens_ust_10y",
+        "shock_sox x gap20",
+        "shock_sox x gap20_no_kospi",
+        "vix_level x sens_ust_2y10y",
+        "vix_level x ust_10y_level",
+        "sens_dxy x sens_gold",
+        "sens_dxy x spread_level",
+        "sens_dxy x usd_krw_position",
+        "sens_ust_10y x sens_ust_2y10y",
+        "sens_ust_10y x sens_vix",
+        "sens_ust_2y10y x ust_10y_level",
+        "sens_vix x sens_sox",
+        "sens_vix x usd_krw_position",
+        "sens_wti x sens_sox",
+        "sens_wti x ust_10y_level",
+        "sens_gold x ust_10y_level",
+        "sens_kospi x gap20_no_kospi",
+        "sens_sox x usd_krw_position",
+        "gap20 x gap5_no_kospi"
+      ],
+      "pairs": 41,
+      "past_mean": false,
+      "search_gain": [
+        0.001170019621187679,
+        0.0009829901470720381,
+        0.0012661888590408399,
+        0.0014840508247564443,
+        0.00131412072704562,
+        0.0026659730018664396
+      ],
+      "sector": {
+        "common": 0.229472534675468,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7405144845082114,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.000778928076904816,
+        "iterations": 250
+      }
+    },
+    "path/34/0/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          0.09440000355243683,
+          0.18039999902248383,
+          0.17970000207424164,
+          0.09960000216960907,
+          -0.061000000685453415,
+          -0.16840000450611115
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret1": [
+          1.0,
+          0.5835999846458435,
+          3.535399913787842,
+          -4.158699989318848,
+          -8.3725004196167,
+          -2.617799997329712,
+          0.8913000226020813
+        ],
+        "ret20": [
+          1.0,
+          0.12139999866485596,
+          0.10260000079870224,
+          0.03970000147819519,
+          -0.061500001698732376,
+          -0.12790000438690186,
+          -0.09740000218153
+        ],
+        "ret5": [
+          1.0,
+          -0.007300000172108412,
+          -0.014299999922513962,
+          -0.0414000004529953,
+          -0.06790000200271606,
+          -0.04989999905228615,
+          -0.03579999879002571
+        ],
+        "ret60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_dxy": [
+          1.0,
+          0.0608999989926815,
+          0.12070000171661377,
+          0.07370000332593918,
+          -0.33469998836517334,
+          -0.8676000237464905,
+          -0.8629999756813049
+        ],
+        "sens_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sp500": [
+          1.0,
+          -0.1736000031232834,
+          -0.1808999925851822,
+          -0.07930000126361847,
+          -0.07750000059604645,
+          -0.1867000013589859,
+          -0.24230000376701355
+        ],
+        "sens_usd_krw": [
+          1.0,
+          -0.4708000123500824,
+          -0.27219998836517334,
+          -0.4794999957084656,
+          -0.9437000155448914,
+          -0.972000002861023,
+          -0.5436000227928162
+        ],
+        "sens_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_wti": [
+          1.0,
+          -0.881600022315979,
+          -1.145300030708313,
+          -1.3768999576568604,
+          -1.8688000440597534,
+          -2.364300012588501,
+          -2.2939000129699707
+        ],
+        "shock_copper": [
+          1.0,
+          5.420899868011475,
+          34.489200592041016,
+          58.21269989013672,
+          1.667099952697754,
+          -61.37099838256836,
+          -43.28620147705078
+        ],
+        "shock_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_gold": [
+          1.0,
+          8.549200057983398,
+          13.064800262451172,
+          13.448399543762207,
+          5.645199775695801,
+          -4.240099906921387,
+          3.821500062942505
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_kospi": [
+          1.0,
+          -0.4934000074863434,
+          -0.9394000172615051,
+          0.8496000170707703,
+          3.263400077819824,
+          0.4778999984264374,
+          -1.2339999675750732
+        ],
+        "shock_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_usd_krw": [
+          1.0,
+          3.7518999576568604,
+          5.805799961090088,
+          -4.1707000732421875,
+          -17.76810073852539,
+          -27.545299530029297,
+          -19.9468994140625
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.5821999907493591,
+          0.9703999757766724,
+          0.7473999857902527,
+          1.6038000583648682,
+          1.733199954032898,
+          -0.5281000137329102
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          5.553400039672852,
+          5.385799884796143,
+          2.153700113296509,
+          -3.059999942779541,
+          -10.484000205993652,
+          -0.9417999982833862
+        ],
+        "shock_vix": [
+          1.0,
+          0.7355999946594238,
+          1.8746000528335571,
+          2.7532999515533447,
+          1.1275999546051025,
+          -0.9761000275611877,
+          -1.0044000148773193
+        ],
+        "shock_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_level": [
+          1.0,
+          0.5357999801635742,
+          0.41019999980926514,
+          0.048500001430511475,
+          0.31859999895095825,
+          0.9348999857902527,
+          1.2005000114440918
+        ],
+        "usd_krw_position": [
+          1.0,
+          1.1509000062942505,
+          1.7659000158309937,
+          1.1583000421524048,
+          -0.7700999975204468,
+          -2.5218000411987305,
+          -3.289400100708008
+        ],
+        "ust_10y_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vix_level": [
+          1.0,
+          0.39399999380111694,
+          0.7825000286102295,
+          1.164199948310852,
+          1.3945000171661377,
+          1.4005000591278076,
+          1.2610000371932983
+        ],
+        "vol20": [
+          1.0,
+          0.0038999998942017555,
+          0.024299999698996544,
+          0.036400001496076584,
+          0.027899999171495438,
+          0.0272000003606081,
+          0.03709999844431877
+        ],
+        "volume60": [
+          1.0,
+          -0.002400000113993883,
+          0.12489999830722809,
+          2.2822999954223633,
+          2.3090999126434326,
+          -0.12710000574588776,
+          -0.1949000060558319
+        ]
+      },
+      "encoder_share": 0.2,
+      "encoders_moved": [
+        12,
+        18
+      ],
+      "l1": 10.0,
+      "l2_fraction": 0.45,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.26726877648470154,
+        "days": 1663,
+        "own": 0.743386983856725,
+        "rows": 163063
+      },
+      "pair_names": [
+        "ret1 x sens_gold",
+        "ret1 x gap20",
+        "ret5 x vix_level",
+        "ret5 x gap20",
+        "ret20 x gap20",
+        "vol20 x volume60",
+        "volume60 x sens_kospi",
+        "shock_usd_krw x sens_vix",
+        "shock_ust_10y x gap5_no_kospi",
+        "shock_ust_2y10y x sens_kospi",
+        "shock_vix x sens_gold",
+        "shock_copper x vix_level",
+        "vix_level x sens_gold",
+        "sens_dxy x spread_level"
+      ],
+      "pairs": 14,
+      "past_mean": false,
+      "search_gain": [
+        0.001170019621187679,
+        0.0009829901470720381,
+        0.0012661888590408399,
+        0.0014840508247564443,
+        0.00131412072704562,
+        0.0026659730018664396
+      ],
+      "sector": {
+        "common": 0.23095197774255197,
+        "evidence_gain": 0.6492452326083935,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.017218265605123798,
+        "own": 0.7367393951761411,
+        "ratio": 7.943282347242822e-05
+      },
+      "solver": {
+        "gap": 0.0005646215005508969,
+        "iterations": 100
+      }
+    },
+    "path/34/16/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.01,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2511574439785311,
+        "days": 5663,
+        "own": 0.7454444852989368,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.009161181522971407
+      ],
+      "sector": {
+        "common": 0.26387403765254097,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7446866414222062,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "path/34/16/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.01,
+      "l2_fraction": 0.45,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2511574439785311,
+        "days": 5663,
+        "own": 0.7454444852989368,
+        "rows": 552980
+      },
+      "pair_names": [
+        "ret1 x ret5",
+        "ret1 x gap1",
+        "ret1 x gap1_no_kospi",
+        "ret5 x ret20",
+        "ret5 x ret60",
+        "shock_dxy x sens_jpy_krw",
+        "shock_vix x usd_krw_position",
+        "shock_wti x sens_dxy",
+        "sens_ust_2y10y x sens_copper",
+        "sens_wti x sens_sp500",
+        "sens_copper x sens_kospi"
+      ],
+      "pairs": 11,
+      "past_mean": false,
+      "search_gain": [
+        0.00972588257660656,
+        0.03213317674949301,
+        0.04497847962833901,
+        0.05493089032050891,
+        0.058748826674975496,
+        0.06156932843319862
+      ],
+      "sector": {
+        "common": 0.26384483601701886,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7444304719481788,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0009656169921672143,
+        "iterations": 150
+      }
+    },
+    "path/34/16/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          -0.0640999972820282,
+          0.10840000212192535,
+          0.0869000032544136,
+          -0.09449999779462814,
+          -0.06650000065565109,
+          -0.20110000669956207
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          -0.006000000052154064,
+          -0.012900000438094139,
+          -0.012299999594688416,
+          -0.00430000014603138,
+          -0.005799999926239252,
+          -0.003100000089034438
+        ],
+        "ret1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret20": [
+          1.0,
+          0.05400000140070915,
+          0.051100000739097595,
+          0.0421999990940094,
+          -0.021800000220537186,
+          -0.008200000040233135,
+          0.06639999896287918
+        ],
+        "ret5": [
+          1.0,
+          0.044199999421834946,
+          0.13860000669956207,
+          0.08030000329017639,
+          0.005200000014156103,
+          0.09009999781847,
+          0.038100000470876694
+        ],
+        "ret60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_copper": [
+          1.0,
+          -0.0007999999797903001,
+          -0.0008999999845400453,
+          -0.00019999999494757503,
+          0.000699999975040555,
+          0.0013000000035390258,
+          0.0012000000569969416
+        ],
+        "sens_dxy": [
+          1.0,
+          -0.07660000026226044,
+          0.19509999454021454,
+          0.2856999933719635,
+          0.07689999788999557,
+          -0.11069999635219574,
+          -0.2639000117778778
+        ],
+        "sens_gold": [
+          1.0,
+          0.018799999728798866,
+          0.01080000028014183,
+          -0.0035000001080334187,
+          0.03750000149011612,
+          0.08659999817609787,
+          0.06629999727010727
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          -0.0007999999797903001,
+          0.0015999999595806003,
+          -0.004000000189989805,
+          -0.005400000140070915,
+          -0.002899999963119626,
+          -0.007300000172108412
+        ],
+        "sens_kospi": [
+          1.0,
+          -0.006800000090152025,
+          -0.04690000042319298,
+          -0.024399999529123306,
+          -0.0024999999441206455,
+          0.016300000250339508,
+          0.055399999022483826
+        ],
+        "sens_sox": [
+          1.0,
+          -0.030400000512599945,
+          -0.04100000113248825,
+          -0.0357000008225441,
+          -0.006099999882280827,
+          0.03310000151395798,
+          0.062300000339746475
+        ],
+        "sens_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.042399998754262924,
+          0.15060000121593475,
+          0.15690000355243683,
+          0.12520000338554382,
+          0.0722000002861023,
+          0.04969999939203262
+        ],
+        "sens_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_wti": [
+          1.0,
+          0.0357000008225441,
+          0.09669999778270721,
+          0.07919999957084656,
+          0.007499999832361937,
+          -0.00419999985024333,
+          0.05339999869465828
+        ],
+        "shock_copper": [
+          1.0,
+          0.26579999923706055,
+          0.4717999994754791,
+          -0.3682999908924103,
+          -0.7009000182151794,
+          0.713100016117096,
+          0.991599977016449
+        ],
+        "shock_dxy": [
+          1.0,
+          0.15299999713897705,
+          -0.048900000751018524,
+          -0.0027000000700354576,
+          0.020600000396370888,
+          -0.18880000710487366,
+          0.1671999990940094
+        ],
+        "shock_gold": [
+          1.0,
+          0.352400004863739,
+          -1.0844999551773071,
+          -0.9656999707221985,
+          1.0192999839782715,
+          2.6535000801086426,
+          0.9312000274658203
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.015200000256299973,
+          -0.004000000189989805,
+          -0.09070000052452087,
+          -0.07649999856948853,
+          0.16509999334812164,
+          0.21209999918937683
+        ],
+        "shock_kospi": [
+          1.0,
+          0.32679998874664307,
+          -0.36059999465942383,
+          0.23909999430179596,
+          1.399899959564209,
+          -2.667799949645996,
+          -1.4023000001907349
+        ],
+        "shock_sox": [
+          1.0,
+          0.6700000166893005,
+          0.3537999987602234,
+          1.5842000246047974,
+          1.1230000257492065,
+          0.18129999935626984,
+          0.7135999798774719
+        ],
+        "shock_sp500": [
+          1.0,
+          0.8549000024795532,
+          1.4967000484466553,
+          0.5322999954223633,
+          0.6276999711990356,
+          -0.5667999982833862,
+          1.9282000064849854
+        ],
+        "shock_usd_krw": [
+          1.0,
+          0.18230000138282776,
+          0.053199999034404755,
+          -0.2547000050544739,
+          -0.31060001254081726,
+          -0.093299999833107,
+          -0.1632000058889389
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.024000000208616257,
+          -0.12720000743865967,
+          0.439300000667572,
+          0.42160001397132874,
+          -0.22390000522136688,
+          0.2298000007867813
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          -0.01850000023841858,
+          0.03909999877214432,
+          -0.10040000081062317,
+          -0.15440000593662262,
+          -0.11789999902248383,
+          -0.24770000576972961
+        ],
+        "shock_vix": [
+          1.0,
+          0.1703999936580658,
+          0.038600001484155655,
+          -0.22110000252723694,
+          -0.0007999999797903001,
+          0.2775999903678894,
+          -0.00279999990016222
+        ],
+        "shock_wti": [
+          1.0,
+          0.22310000658035278,
+          0.08139999955892563,
+          -0.17509999871253967,
+          -0.12319999933242798,
+          -0.019600000232458115,
+          0.006200000178068876
+        ],
+        "spread_level": [
+          1.0,
+          -0.03669999912381172,
+          -0.059300001710653305,
+          0.18850000202655792,
+          0.302700012922287,
+          0.15870000422000885,
+          0.07460000365972519
+        ],
+        "usd_krw_position": [
+          1.0,
+          0.00019999999494757503,
+          -0.021800000220537186,
+          -0.04879999905824661,
+          -0.05290000140666962,
+          -0.025200000032782555,
+          -0.021299999207258224
+        ],
+        "ust_10y_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vix_level": [
+          1.0,
+          -0.13539999723434448,
+          -0.11069999635219574,
+          0.07970000058412552,
+          0.10719999670982361,
+          0.029999999329447746,
+          0.07649999856948853
+        ],
+        "vol20": [
+          1.0,
+          0.03909999877214432,
+          0.019500000402331352,
+          -0.06719999760389328,
+          -0.094200000166893,
+          -0.03440000116825104,
+          0.0012000000569969416
+        ],
+        "volume60": [
+          1.0,
+          -0.08500000089406967,
+          -0.2337000072002411,
+          1.572100043296814,
+          1.2462999820709229,
+          -0.4884999990463257,
+          -0.093299999833107
+        ]
+      },
+      "encoder_share": 0.2,
+      "encoders_moved": [
+        4,
+        28
+      ],
+      "l1": 0.01,
+      "l2_fraction": 0.45,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2511574439785311,
+        "days": 5663,
+        "own": 0.7454444852989368,
+        "rows": 552980
+      },
+      "pair_names": [
+        "ret1 x gap1_no_kospi",
+        "ret5 x ret60",
+        "ret5 x volume60",
+        "ret5 x shock_sox",
+        "ret20 x shock_gold",
+        "ret60 x shock_vix",
+        "ret60 x gap5_no_kospi",
+        "vol20 x sens_sp500",
+        "shock_usd_krw x sens_sp500",
+        "shock_dxy x sens_jpy_krw",
+        "shock_ust_2y10y x sens_ust_10y",
+        "shock_ust_2y10y x sens_ust_2y10y",
+        "shock_ust_2y10y x sens_vix",
+        "shock_vix x usd_krw_position",
+        "shock_wti x shock_sox",
+        "shock_wti x sens_dxy",
+        "shock_gold x gap1",
+        "shock_gold x gap5",
+        "shock_gold x usd_krw_position",
+        "shock_copper x sens_ust_10y",
+        "shock_kospi x sens_jpy_krw",
+        "shock_sp500 x shock_sox",
+        "shock_sp500 x sens_ust_10y",
+        "shock_sp500 x sens_copper",
+        "shock_sox x sens_ust_2y10y",
+        "shock_sox x sens_wti",
+        "sens_usd_krw x sens_gold",
+        "sens_dxy x sens_sp500",
+        "sens_dxy x usd_krw_position",
+        "sens_ust_2y10y x sens_copper",
+        "sens_ust_2y10y x gap1",
+        "sens_ust_2y10y x gap5",
+        "sens_vix x usd_krw_position",
+        "sens_wti x sens_gold",
+        "sens_wti x sens_sp500",
+        "sens_copper x sens_kospi",
+        "sens_copper x sens_sox",
+        "sens_kospi x sens_sox",
+        "gap1 x ust_10y_level"
+      ],
+      "pairs": 39,
+      "past_mean": false,
+      "search_gain": [
+        0.00972588257660656,
+        0.03213317674949301,
+        0.04497847962833901,
+        0.05493089032050891,
+        0.058748826674975496,
+        0.06156932843319862
+      ],
+      "sector": {
+        "common": 0.2565337518464055,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.737462818747958,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.00043830629883792816,
+        "iterations": 200
+      }
+    },
+    "path/34/8/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2602311568594004,
+        "days": 3663,
+        "own": 0.7506588837797104,
+        "rows": 357282
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        -0.0003207757211831641
+      ],
+      "sector": {
+        "common": 0.2595642319312888,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7430150293957083,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "path/34/8/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 1.0,
+      "l2_fraction": 0.6,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2602311568594004,
+        "days": 3663,
+        "own": 0.7506588837797104,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret5 x sens_copper",
+        "ret20 x gap20",
+        "vol20 x volume60",
+        "shock_wti x sens_dxy",
+        "shock_sp500 x sens_copper",
+        "sens_usd_krw x sens_sp500",
+        "gap1 x gap20_no_kospi"
+      ],
+      "pairs": 7,
+      "past_mean": false,
+      "search_gain": [
+        0.00015291583595444802,
+        0.0004326681925360676,
+        -0.00043263488433953334,
+        -0.0008933367970340722,
+        -0.0013789731614832768,
+        -0.0015638059291191997
+      ],
+      "sector": {
+        "common": 0.26022214831265994,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7426553666134971,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 2.3090280129420454e-05,
+        "iterations": 200
+      }
+    },
+    "path/34/8/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "usd_krw_position": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ust_10y_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vix_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vol20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "volume60": [
+          1.0,
+          0.09880000352859497,
+          0.28060001134872437,
+          0.6470999717712402,
+          0.6004999876022339,
+          0.18230000138282776,
+          -0.06989999860525131
+        ]
+      },
+      "encoder_share": 0.8,
+      "encoders_moved": [
+        1,
+        1
+      ],
+      "l1": 1.0,
+      "l2_fraction": 0.6,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2602311568594004,
+        "days": 3663,
+        "own": 0.7506588837797104,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret5 x sens_copper",
+        "vol20 x volume60",
+        "volume60 x sens_kospi",
+        "shock_wti x sens_dxy",
+        "shock_sp500 x sens_dxy",
+        "shock_sp500 x sens_copper",
+        "sens_usd_krw x sens_sp500",
+        "gap1 x gap20_no_kospi"
+      ],
+      "pairs": 8,
+      "past_mean": false,
+      "search_gain": [
+        0.00015291583595444802,
+        0.0004326681925360676,
+        -0.00043263488433953334,
+        -0.0008933367970340722,
+        -0.0013789731614832768,
+        -0.0015638059291191997
+      ],
+      "sector": {
+        "common": 0.2603269966903195,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7388552937848897,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0007380163913738232,
+        "iterations": 100
+      }
+    },
+    "single/33/0/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24464686842050737,
+        "days": 1663,
+        "own": 0.7429221886666307,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.0077334654233019995
+      ],
+      "sector": {
+        "common": 0.26941347572388685,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7123685442476166,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/33/0/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24464686842050737,
+        "days": 1663,
+        "own": 0.7429221886666307,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.007733466174777437,
+        0.007456338955184161,
+        0.006514137517629193,
+        0.00609543844674898,
+        0.005925564189389498,
+        0.006563608568953216
+      ],
+      "sector": {
+        "common": 0.2694134763772857,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7123685441199423,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/33/0/temporal_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24464686842050737,
+        "days": 1663,
+        "own": 0.7429221886666307,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.007733466174777437,
+        0.007456338955184161,
+        0.006514137517629193,
+        0.00609543844674898,
+        0.005925564189389498,
+        0.006563608568953216
+      ],
+      "sector": {
+        "common": 0.2694134763772857,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7123685441199423,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/33/16/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2277957665342631,
+        "days": 5663,
+        "own": 0.7357064466984287,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.00030010497935795133
+      ],
+      "sector": {
+        "common": 0.25592101789692506,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7213845921603353,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/33/16/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2277957665342631,
+        "days": 5663,
+        "own": 0.7357064466984287,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.00030010213623610227,
+        0.0007417447640697405,
+        -0.00027231980936237576,
+        -0.000861024486756401,
+        -0.0015832682508496454,
+        -0.002352054886856747
+      ],
+      "sector": {
+        "common": 0.2559210175054372,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7213845922951232,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/33/16/temporal_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2277957665342631,
+        "days": 5663,
+        "own": 0.7357064466984287,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.00030010213623610227,
+        0.0007417447640697405,
+        -0.00027231980936237576,
+        -0.000861024486756401,
+        -0.0015832682508496454,
+        -0.002352054886856747
+      ],
+      "sector": {
+        "common": 0.2559210175054372,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7213845922951232,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/33/8/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23048586935743184,
+        "days": 3663,
+        "own": 0.7372415375386698,
+        "rows": 357282
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.008117086732045475
+      ],
+      "sector": {
+        "common": 0.2616089183138783,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7159871614605895,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/33/8/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 0.45,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23048586935743184,
+        "days": 3663,
+        "own": 0.7372415375386698,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret20 x sens_usd_krw",
+        "ret60 x sens_wti",
+        "vol20 x sens_gold",
+        "volume60 x vix_level",
+        "shock_usd_krw x shock_jpy_krw",
+        "shock_dxy x sens_sox",
+        "shock_ust_10y x shock_wti",
+        "shock_ust_10y x sens_gold",
+        "shock_ust_2y10y x shock_wti",
+        "shock_ust_2y10y x sens_jpy_krw",
+        "shock_vix x shock_sox",
+        "shock_gold x sens_kospi",
+        "shock_gold x sens_sp500",
+        "shock_copper x shock_sox",
+        "shock_kospi x sens_gold",
+        "shock_kospi x usd_krw_position",
+        "shock_sp500 x sens_gold",
+        "sens_ust_2y10y x sens_wti",
+        "sens_ust_2y10y x sens_kospi",
+        "sens_ust_2y10y x usd_krw_position",
+        "sens_vix x gap20_no_kospi",
+        "sens_wti x spread_level",
+        "sens_sp500 x usd_krw_position",
+        "gap20 x gap20_no_kospi",
+        "ust_10y_level x usd_krw_position"
+      ],
+      "pairs": 25,
+      "past_mean": false,
+      "search_gain": [
+        0.009789907330393977,
+        0.010846817893393257,
+        0.010128679676724706,
+        0.009470056249455183,
+        0.008552010909523733,
+        0.006056496026679792
+      ],
+      "sector": {
+        "common": 0.2587266114809096,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7153075022804585,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0003238156364968472,
+        "iterations": 100
+      }
+    },
+    "single/33/8/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.15489999949932098,
+          0.21490000188350677,
+          0.021900000050663948,
+          -0.07109999656677246,
+          0.03519999980926514,
+          0.019700000062584877
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret60": [
+          1.0,
+          0.061900001019239426,
+          0.16680000722408295,
+          -0.1136000007390976,
+          -0.2971999943256378,
+          -0.33559998869895935,
+          -0.3000999987125397
+        ],
+        "sens_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sox": [
+          1.0,
+          0.00430000014603138,
+          -0.010499999858438969,
+          -0.02979999966919422,
+          -0.027000000700354576,
+          -0.03359999880194664,
+          -0.013399999588727951
+        ],
+        "shock_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "usd_krw_position": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ust_10y_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vix_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vol20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "volume60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "encoder_share": 0.8,
+      "encoders_moved": [
+        3,
+        2
+      ],
+      "l1": 0.3,
+      "l2_fraction": 0.45,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.23048586935743184,
+        "days": 3663,
+        "own": 0.7372415375386698,
+        "rows": 357282
+      },
+      "pair_names": [
+        "ret20 x sens_usd_krw",
+        "ret60 x sens_ust_2y10y",
+        "vol20 x sens_gold",
+        "volume60 x vix_level",
+        "shock_usd_krw x shock_jpy_krw",
+        "shock_dxy x sens_sox",
+        "shock_ust_10y x shock_wti",
+        "shock_ust_10y x sens_gold",
+        "shock_ust_2y10y x shock_wti",
+        "shock_ust_2y10y x sens_jpy_krw",
+        "shock_vix x shock_sox",
+        "shock_gold x sens_kospi",
+        "shock_gold x sens_sp500",
+        "shock_copper x shock_sox",
+        "shock_kospi x sens_gold",
+        "shock_kospi x usd_krw_position",
+        "shock_sp500 x sens_gold",
+        "sens_ust_2y10y x sens_wti",
+        "sens_ust_2y10y x sens_kospi",
+        "sens_ust_2y10y x usd_krw_position",
+        "sens_vix x gap20_no_kospi",
+        "sens_wti x spread_level",
+        "sens_copper x gap20_no_kospi",
+        "sens_sp500 x usd_krw_position",
+        "gap20 x gap20_no_kospi",
+        "ust_10y_level x usd_krw_position"
+      ],
+      "pairs": 26,
+      "past_mean": false,
+      "search_gain": [
+        0.009789907330393977,
+        0.010846817893393257,
+        0.010128679676724706,
+        0.009470056249455183,
+        0.008552010909523733,
+        0.006056496026679792
+      ],
+      "sector": {
+        "common": 0.25823296262194595,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.71545452872922,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.00014578691248482434,
+        "iterations": 100
+      }
+    },
+    "single/34/0/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.26698207661535933,
+        "days": 1663,
+        "own": 0.7396519748436678,
+        "rows": 163063
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.013646277898682224
+      ],
+      "sector": {
+        "common": 0.2290550027659523,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7339757863334606,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/34/0/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.3,
+      "l2_fraction": 0.8,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.26698207661535933,
+        "days": 1663,
+        "own": 0.7396519748436678,
+        "rows": 163063
+      },
+      "pair_names": [
+        "shock_wti x shock_gold",
+        "shock_kospi x sens_ust_10y",
+        "sens_ust_10y x sens_vix",
+        "sens_vix x usd_krw_position"
+      ],
+      "pairs": 4,
+      "past_mean": false,
+      "search_gain": [
+        0.013824357192941616,
+        0.013686236793566509,
+        0.015182569768931953,
+        0.014889517718502776,
+        0.01618116387567159,
+        0.014837607500704841
+      ],
+      "sector": {
+        "common": 0.2286959789295308,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7337464385669162,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0002008199232929017,
+        "iterations": 50
+      }
+    },
+    "single/34/0/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.11509999632835388,
+          0.20739999413490295,
+          0.08860000222921371,
+          0.009499999694526196,
+          -0.007400000002235174,
+          -0.06920000165700912
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret60": [
+          1.0,
+          0.025800000876188278,
+          0.05939999967813492,
+          0.05739999935030937,
+          0.05420000106096268,
+          0.06560000032186508,
+          0.06859999895095825
+        ],
+        "sens_copper": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_copper": [
+          1.0,
+          0.4401000142097473,
+          1.8178000450134277,
+          3.051100015640259,
+          0.4896000027656555,
+          -2.7581000328063965,
+          -2.2809998989105225
+        ],
+        "shock_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_kospi": [
+          1.0,
+          -0.004699999932199717,
+          -0.00419999985024333,
+          0.0560000017285347,
+          0.10949999839067459,
+          0.006800000090152025,
+          -0.057999998331069946
+        ],
+        "shock_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_usd_krw": [
+          1.0,
+          0.02500000037252903,
+          0.033799998462200165,
+          -0.017500000074505806,
+          -0.09309999644756317,
+          -0.16590000689029694,
+          -0.12559999525547028
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_level": [
+          1.0,
+          0.682200014591217,
+          2.3526999950408936,
+          3.0831000804901123,
+          2.560699939727783,
+          2.0541000366210938,
+          2.026900053024292
+        ],
+        "usd_krw_position": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ust_10y_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vix_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vol20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "volume60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "encoder_share": 0.6,
+      "encoders_moved": [
+        4,
+        6
+      ],
+      "l1": 0.3,
+      "l2_fraction": 0.8,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 228.06543448548587,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.26698207661535933,
+        "days": 1663,
+        "own": 0.7396519748436678,
+        "rows": 163063
+      },
+      "pair_names": [
+        "shock_kospi x sens_ust_10y"
+      ],
+      "pairs": 1,
+      "past_mean": false,
+      "search_gain": [
+        0.013824357192941616,
+        0.013686236793566509,
+        0.015182569768931953,
+        0.014889517718502776,
+        0.01618116387567159,
+        0.014837607500704841
+      ],
+      "sector": {
+        "common": 0.22782135273975546,
+        "evidence_gain": 0.0,
+        "n_effective": 1979.4448476305731,
+        "norm": 0.0,
+        "own": 0.7335623203280898,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 1.7818675719031996e-05,
+        "iterations": 50
+      }
+    },
+    "single/34/16/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.01,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24991326419587526,
+        "days": 5663,
+        "own": 0.7458411339733796,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.014832202197461286
+      ],
+      "sector": {
+        "common": 0.26117187045997475,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7381435603998865,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/34/16/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.01,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24991326419587526,
+        "days": 5663,
+        "own": 0.7458411339733796,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.014832220255039164,
+        0.016412557020847762,
+        0.020476712043005718,
+        0.01796126545782084,
+        0.010431602664697781,
+        0.006936953638496557
+      ],
+      "sector": {
+        "common": 0.2611718784149015,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.7381435614552235,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/34/16/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          -0.00019999999494757503,
+          -0.005400000140070915,
+          -0.01360000018030405,
+          -0.009700000286102295,
+          -0.011800000444054604,
+          -0.02019999921321869
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_copper": [
+          1.0,
+          -0.011300000362098217,
+          -0.015399999916553497,
+          0.005799999926239252,
+          0.029999999329447746,
+          0.04809999838471413,
+          0.03929999843239784
+        ],
+        "sens_dxy": [
+          1.0,
+          0.03220000118017197,
+          0.07320000231266022,
+          0.06669999659061432,
+          0.025599999353289604,
+          0.006599999964237213,
+          0.007199999876320362
+        ],
+        "sens_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_10y": [
+          1.0,
+          0.0010999999940395355,
+          0.007699999958276749,
+          0.011300000362098217,
+          0.005799999926239252,
+          -0.002099999925121665,
+          -0.0006000000284984708
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          -0.0006000000284984708,
+          0.0007999999797903001,
+          0.0020000000949949026,
+          0.0020000000949949026,
+          0.0017000000225380063,
+          0.0008999999845400453
+        ],
+        "sens_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_wti": [
+          1.0,
+          0.03200000151991844,
+          0.06650000065565109,
+          0.0625,
+          0.05429999902844429,
+          0.08429999649524689,
+          0.14910000562667847
+        ],
+        "shock_copper": [
+          1.0,
+          0.03530000150203705,
+          -0.04100000113248825,
+          -0.5094000101089478,
+          -0.4480000138282776,
+          0.40639999508857727,
+          0.6031000018119812
+        ],
+        "shock_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_gold": [
+          1.0,
+          -0.3005000054836273,
+          -0.4172999858856201,
+          -0.4300000071525574,
+          -0.13840000331401825,
+          0.6313999891281128,
+          0.11599999666213989
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_kospi": [
+          1.0,
+          0.05649999901652336,
+          0.0430000014603138,
+          0.12250000238418579,
+          0.012000000104308128,
+          -0.5422999858856201,
+          -0.19949999451637268
+        ],
+        "shock_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sp500": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_usd_krw": [
+          1.0,
+          0.010700000450015068,
+          0.00930000003427267,
+          -0.02239999920129776,
+          -0.04340000078082085,
+          -0.017100000753998756,
+          -0.030300000682473183
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.036400001496076584,
+          0.01679999940097332,
+          0.42809998989105225,
+          0.4422999918460846,
+          -0.18320000171661377,
+          -0.1469999998807907
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_vix": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_level": [
+          1.0,
+          -0.05999999865889549,
+          -0.05700000002980232,
+          0.08269999921321869,
+          0.1543000042438507,
+          0.13439999520778656,
+          0.12330000102519989
+        ],
+        "usd_krw_position": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ust_10y_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vix_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vol20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "volume60": [
+          1.0,
+          0.054499998688697815,
+          0.061000000685453415,
+          0.05380000174045563,
+          0.11749999970197678,
+          0.14010000228881836,
+          0.020600000396370888
+        ]
+      },
+      "encoder_share": 0.6,
+      "encoders_moved": [
+        8,
+        9
+      ],
+      "l1": 0.01,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 341.1117494964419,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.24991326419587526,
+        "days": 5663,
+        "own": 0.7458411339733796,
+        "rows": 552980
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.014832220255039164,
+        0.016412557020847762,
+        0.020476712043005718,
+        0.01796126545782084,
+        0.010431602664697781,
+        0.006936953638496557
+      ],
+      "sector": {
+        "common": 0.2593872587232791,
+        "evidence_gain": 0.0,
+        "n_effective": 3134.079584975482,
+        "norm": 0.0,
+        "own": 0.738169775339909,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/34/8/linear_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.1,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2599406703451171,
+        "days": 3663,
+        "own": 0.7508824814343863,
+        "rows": 357282
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.00756687630586228
+      ],
+      "sector": {
+        "common": 0.25936227563191977,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7355171528562495,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/34/8/static_F4": {
+      "encoder": null,
+      "encoder_share": 1.0,
+      "encoders_moved": [],
+      "l1": 0.1,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2599406703451171,
+        "days": 3663,
+        "own": 0.7508824814343863,
+        "rows": 357282
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.0075668788025496925,
+        0.007354447143589016,
+        0.00789031809624352,
+        0.00685108108193333,
+        0.005080074071754703,
+        0.0034795907087998845
+      ],
+      "sector": {
+        "common": 0.259362276719946,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7355171532646473,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    },
+    "single/34/8/temporal_F4": {
+      "encoder": {
+        "gap1": [
+          1.0,
+          0.018200000748038292,
+          0.04600000008940697,
+          0.024800000712275505,
+          -0.003000000026077032,
+          -0.012299999594688416,
+          0.004900000058114529
+        ],
+        "gap1_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap20_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "gap5_no_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret1": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret20": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret5": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ret60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_copper": [
+          1.0,
+          -0.015300000086426735,
+          0.01269999984651804,
+          0.03889999911189079,
+          0.03519999980926514,
+          0.01679999940097332,
+          0.01269999984651804
+        ],
+        "sens_dxy": [
+          1.0,
+          -0.10760000348091125,
+          -0.3336000144481659,
+          -0.3276999890804291,
+          -0.18440000712871552,
+          -0.02459999918937683,
+          0.120899997651577
+        ],
+        "sens_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_jpy_krw": [
+          1.0,
+          0.09210000187158585,
+          0.12700000405311584,
+          0.03539999946951866,
+          0.005499999970197678,
+          0.02889999933540821,
+          -0.013500000350177288
+        ],
+        "sens_kospi": [
+          1.0,
+          -0.1818999946117401,
+          -0.4032000005245209,
+          -0.19699999690055847,
+          -0.0640999972820282,
+          -0.060600001364946365,
+          -0.03060000017285347
+        ],
+        "sens_sox": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_sp500": [
+          1.0,
+          0.04500000178813934,
+          0.05790000036358833,
+          0.013700000010430813,
+          -0.058800000697374344,
+          -0.08860000222921371,
+          -0.04639999940991402
+        ],
+        "sens_usd_krw": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "sens_ust_10y": [
+          1.0,
+          -0.07689999788999557,
+          -0.2736000120639801,
+          -0.22290000319480896,
+          -0.12120000272989273,
+          -0.13220000267028809,
+          -0.15809999406337738
+        ],
+        "sens_ust_2y10y": [
+          1.0,
+          0.02500000037252903,
+          0.1623000055551529,
+          -0.13529999554157257,
+          -0.3653999865055084,
+          -0.38920000195503235,
+          -0.26669999957084656
+        ],
+        "sens_vix": [
+          1.0,
+          -0.0575999990105629,
+          -0.13830000162124634,
+          -0.1842000037431717,
+          -0.09220000356435776,
+          -0.04349999874830246,
+          -0.09860000014305115
+        ],
+        "sens_wti": [
+          1.0,
+          0.02449999935925007,
+          -0.09200000017881393,
+          -0.13410000503063202,
+          -0.12229999899864197,
+          -0.1071000024676323,
+          -0.07900000363588333
+        ],
+        "shock_copper": [
+          1.0,
+          0.6460000276565552,
+          1.5872000455856323,
+          -0.011599999852478504,
+          0.3840999901294708,
+          1.2979999780654907,
+          -2.7767999172210693
+        ],
+        "shock_dxy": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_gold": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_jpy_krw": [
+          1.0,
+          0.1559000015258789,
+          0.18790000677108765,
+          0.02199999988079071,
+          -0.024900000542402267,
+          -0.04749999940395355,
+          -0.31380000710487366
+        ],
+        "shock_kospi": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_sox": [
+          1.0,
+          0.1826999932527542,
+          -0.349700003862381,
+          -2.968100070953369,
+          -2.101300001144409,
+          0.33970001339912415,
+          -1.4739999771118164
+        ],
+        "shock_sp500": [
+          1.0,
+          -0.06830000132322311,
+          -0.28189998865127563,
+          0.47029998898506165,
+          0.9697999954223633,
+          0.7028999924659729,
+          0.5052000284194946
+        ],
+        "shock_usd_krw": [
+          1.0,
+          0.6488000154495239,
+          0.7799000144004822,
+          1.0628000497817993,
+          1.4351999759674072,
+          0.7867000102996826,
+          0.5511999726295471
+        ],
+        "shock_ust_10y": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "shock_ust_2y10y": [
+          1.0,
+          0.5354999899864197,
+          0.6805999875068665,
+          0.7210000157356262,
+          -0.36090001463890076,
+          -2.0592000484466553,
+          -0.9473999738693237
+        ],
+        "shock_vix": [
+          1.0,
+          0.06419999897480011,
+          0.12710000574588776,
+          0.04540000110864639,
+          0.020099999383091927,
+          -0.0071000000461936,
+          -0.09149999916553497
+        ],
+        "shock_wti": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "spread_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "usd_krw_position": [
+          1.0,
+          -0.04100000113248825,
+          -0.21220000088214874,
+          -0.5008999705314636,
+          -0.9642999768257141,
+          -1.3883999586105347,
+          -1.1438000202178955
+        ],
+        "ust_10y_level": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "vix_level": [
+          1.0,
+          -0.004699999932199717,
+          -0.006899999920278788,
+          -0.005900000222027302,
+          -0.0032999999821186066,
+          -0.002300000051036477,
+          0.002400000113993883
+        ],
+        "vol20": [
+          1.0,
+          0.0019000000320374966,
+          0.012600000016391277,
+          0.027400000020861626,
+          0.03669999912381172,
+          0.03680000081658363,
+          0.02459999918937683
+        ],
+        "volume60": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "encoder_share": 0.45,
+      "encoders_moved": [
+        13,
+        20
+      ],
+      "l1": 0.1,
+      "l2_fraction": 1.0,
+      "local": {
+        "evidence_gain": 0.0,
+        "n_effective": 316.32696455684334,
+        "norm": 0.0,
+        "ratio": 0.0
+      },
+      "loss": {
+        "common": 0.2599406703451171,
+        "days": 3663,
+        "own": 0.7508824814343863,
+        "rows": 357282
+      },
+      "pair_names": [],
+      "pairs": 0,
+      "past_mean": false,
+      "search_gain": [
+        0.0075668788025496925,
+        0.007354447143589016,
+        0.00789031809624352,
+        0.00685108108193333,
+        0.005080074071754703,
+        0.0034795907087998845
+      ],
+      "sector": {
+        "common": 0.2550717998806255,
+        "evidence_gain": 0.0,
+        "n_effective": 2366.0718543197518,
+        "norm": 0.0,
+        "own": 0.7353113036911477,
+        "ratio": 0.0
+      },
+      "solver": {
+        "gap": 0.0,
+        "iterations": 0
+      }
+    }
+  },
+  "variables": {
+    "change": [
+      "change_usd_krw",
+      "change_dxy",
+      "change_jpy_krw",
+      "change_ust_10y",
+      "change_ust_2y10y",
+      "change_vix",
+      "change_wti",
+      "change_gold",
+      "change_copper",
+      "change_kospi",
+      "change_sp500",
+      "change_sox"
+    ],
+    "gap": [
+      "gap1",
+      "gap5",
+      "gap20",
+      "gap1_no_kospi",
+      "gap5_no_kospi",
+      "gap20_no_kospi"
+    ],
+    "level": [
+      "vix_level"
+    ],
+    "own": [
+      "ret1",
+      "ret5",
+      "ret20",
+      "ret60",
+      "vol20",
+      "volume60"
+    ],
+    "regime": [
+      "ust_10y_level",
+      "spread_level",
+      "usd_krw_position"
+    ],
+    "sensitivity": [
+      "sens_usd_krw",
+      "sens_dxy",
+      "sens_jpy_krw",
+      "sens_ust_10y",
+      "sens_ust_2y10y",
+      "sens_vix",
+      "sens_wti",
+      "sens_gold",
+      "sens_copper",
+      "sens_kospi",
+      "sens_sp500",
+      "sens_sox"
+    ],
+    "shock": [
+      "shock_usd_krw",
+      "shock_dxy",
+      "shock_jpy_krw",
+      "shock_ust_10y",
+      "shock_ust_2y10y",
+      "shock_vix",
+      "shock_wti",
+      "shock_gold",
+      "shock_copper",
+      "shock_kospi",
+      "shock_sp500",
+      "shock_sox"
+    ]
+  },
+  "verdict": {
+    "static_F4": {
+      "pair": true,
+      "quiet": true,
+      "single": true
+    },
+    "temporal_F4": {
+      "pair": true,
+      "quiet": true,
+      "single": true
+    }
+  },
+  "written_at": "2026-12-28T12:38:26+00:00",
+  "yield_changes_filled": {
+    "ust_10y": 29,
+    "ust_2y10y": 28
+  }
+}

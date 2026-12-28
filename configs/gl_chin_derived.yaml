@@ -1,0 +1,76 @@
+# GL-CHIN on 40 derived variables: Static (last value of each) and Temporal (last 60 days of each -> learned encoder). Research, stage S0, no orders.
+# Written on 2026-12-28 before any result, on the user's instruction ("implement it like this"). Target: the stock's OWN future return. 2025-2026 is not looked at.
+# Changed on 2026-12-28 after the first planted test and before any realized return was used: 'encoder.training' and new draws. With free Adam steps on all 40
+# encoders the temporal model fitted noise of the market series (recovery single 0.39, path -1.25, size without a signal 0.0056; first_try_* in 'out'). The form of the model is unchanged.
+# Stocks are rows only. No single stock is an input of another one. Every model of this file is a GL-CHIN except 'linear' (a control, not a CHIN).
+given: configs/ds_gl_chin.yaml            # series, loss with the shared shock of a day (fold, alpha), money rule, locked_from
+seed: 0                                   # nothing is random: starts are fixed, all steps use all rows
+horizons: [1, 5, 20]
+teacher: none
+
+inputs:                                   # 40 columns per horizon h
+  own: [ret1, ret5, ret20, ret60, vol20, volume60]                                          # 6
+  change: the last h days of the 9 macro and 3 index series, over sqrt(h)                    # 12, in F0 and F1 only
+  shock: (change of the last h days - h x mean) / (sd x sqrt(h)), mean and sd of the 60 daily changes before those h days, clipped at 5   # 12, in F2 to F4
+  level: [vix_level]                                                                        # 1
+  sensitivity: correlation of 60 days of the daily return with the 12 series (US series - session that ended before the Korean day)       # 12
+  gap: expected minus actual return of the last 1, 5, 20 days given the series, with KOSPI and without (sensitivities of the 250 days before)   # 6
+  regime: [level of the US 10-year yield, level of the 2-10-year spread, USD/KRW against its last 252 days]      # 3
+  days: {shock: 60, sensitivity: 60, position: 252}
+  yields: >
+    the daily change of the two US yields is empty where no new value arrived; after a US holiday the first new value has no stored change although the level moved.
+    There the change is taken from the level. Days without a new value stay empty (SPEC-1.2-04: a repeated value is not a zero change). No stored file is altered.
+sets:
+  F0: [own, change, level]                # 19
+  F1: [own, change, level, sensitivity]   # 31
+  F2: [own, shock, level, sensitivity]    # 31
+  F3: [own, shock, level, sensitivity, gap]            # 37
+  F4: [own, shock, level, sensitivity, gap, regime]    # 40, the main set, fixed beforehand
+
+models:
+  static: {F0: pairs, F1: pairs, F2: pairs, F3: pairs, F4: pairs}
+  temporal: F4                            # the same rows, target, loss, penalties, pairs, Sector and Local as static F4; only the encoder is added
+  linear: F4 without pairs                # control, NOT a CHIN
+  main: temporal                          # judged; static F4 is judged beside it and reported whatever comes out
+encoder:                                  # z_j = W_j' Phi' x_j, x_j = the last 60 days of variable j, one number per variable
+  days: 60
+  basis: {last_value: 1, lag_splines: 6}  # splines in log lag with knots at 5 and 20 days (src/tchin/model/temporal_basis.py)
+  start: the last value, so round 0 IS the static model
+  training: >
+    rounds of (1) a step on W with beta and alpha held fixed: the forecast is linear in a small change of W, which is fitted with the same loss and an exact group lasso,
+    one group per variable (its 6 splines, freed of the last value), penalty weight = chance size of the gradient of the group; (2) the exact solution for beta and alpha
+  # so only variables whose history helps leave their last value. A variable with beta near 0 enters step (1) with the typical size of beta, else it could never move
+  rounds: 2
+  penalty_over_smallest_that_moves_no_encoder: [0.8, 0.6, 0.45, 0.3, 0.2]
+  chosen: one of these or the static model, on the search year
+global:                                   # 99 stocks of each year, Samsung's label never used
+  form: b + sum beta_j z_j + sum_jk alpha_jk z_j z_k over all pairs j < k (780 with 40 variables)
+  loss: time weight x squared error with the shared shock of a day (equal correlation of all stocks of a day) + l1 |beta|^2 + l2 sum |alpha|
+  half_life: 1250                         # trading days; search year unweighted
+  l1: [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0]
+  l2_over_smallest_that_gives_no_pair: [1.0, 0.8, 0.6, 0.45, 0.3, 0.2]     # 1.0 = no pair
+  pair_weight: chance size of the gradient of the pair (Bartlett, 2h days), as in configs/gl_chin4.yaml
+  chosen: l1, l2 or "past mean" on the 250 days before the window by the rule 'choice' of the given file; then fitted again with those days
+sector:                                   # correction of the coefficients of Global (main effects and kept pairs) and of the intercept
+  stocks: electric and electronic, codes of configs/gl_chin4.yaml, without Samsung
+  prior: N(0, tau^2), tau by marginal likelihood, 0 allowed; information over h; time weight and shared shock as in Global
+local: the same on Samsung's own ended labels, after Sector
+
+synthetic:                                # before realized returns; F4, 5 days
+  windows: [0, 8, 16]
+  draws: [33, 34]                         # 31 and 32 were used by the first try
+  rho: 0.01
+  common_noise: 0.25
+  signals:
+    single: gap5
+    pair: sens_usd_krw x shock_usd_krw
+    path: volume60, mean of the days 5 to 19 before     # the last value alone shows a part of it only
+    none: noise
+  repeated: once; the result of the second try stands
+  wanted: {single: 0.5, pair: 0.5, quiet: 0.005}        # a miss is reported and marks the real result as exploratory; it does not stop
+judgement:                                # Samsung 2007-10-05 to 2024-12-18
+  pass: R2 above 0 and above R0 at two or more of 1, 5, 20 days, and above R0 there in windows 0-7 and in 8-16
+  shown: [R2, up and down precision, money for 10000000 KRW, after Global / + Sector / + Local, SK hynix for reference]
+  note: these days were used by many earlier tests, so a pass is not an independent confirmation
+stop: a leak, or more than 1 hour of computation in all -> tell the user first
+out: experiments/gl_chin_derived

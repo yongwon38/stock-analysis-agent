@@ -1,0 +1,327 @@
+{
+  "code_sha256": {
+    "src/tchin/gl/chin40.py": "a0207882ed7cdf414b78ef09efd219918faf374a596e5bca96dd055b64db9746",
+    "src/tchin/gl/compact.py": "fcfbbfa236ca324068aa482b19a873c1e8ff79ae882b053f66e25f84c70b9716",
+    "src/tchin/gl/derived.py": "8660ca5be0780664f2f063c46d4e87ef902103a3883c5fafd17c9b46099f9ff0",
+    "src/tchin/gl/own.py": "157b059d5c1fead79eb685726b0b9df02c4b29417285bd580eada2fac7e8edae",
+    "src/tchin/gl/run_derived.py": "4354d2d687920a8d7705fe2350a0decff190a61b8ad9460acf65eda293ea22de",
+    "src/tchin/gl/sense.py": "9ac914440800d7c9b1b10469ce40490856be6b5eb76ff1a372f1cad01552c874"
+  },
+  "config": {
+    "encoder": {
+      "basis": {
+        "lag_splines": 6,
+        "last_value": 1
+      },
+      "chosen": "one of these or the static model, on the search year",
+      "days": 60,
+      "penalty_over_smallest_that_moves_no_encoder": [
+        0.8,
+        0.6,
+        0.45,
+        0.3,
+        0.2
+      ],
+      "rounds": 2,
+      "start": "the last value, so round 0 IS the static model",
+      "training": "rounds of (1) a step on W with beta and alpha held fixed: the forecast is linear in a small change of W, which is fitted with the same loss and an exact group lasso, one group per variable (its 6 splines, freed of the last value), penalty weight = chance size of the gradient of the group; (2) the exact solution for beta and alpha\n"
+    },
+    "given": "configs/ds_gl_chin.yaml",
+    "global": {
+      "chosen": "l1, l2 or \"past mean\" on the 250 days before the window by the rule 'choice' of the given file; then fitted again with those days",
+      "form": "b + sum beta_j z_j + sum_jk alpha_jk z_j z_k over all pairs j < k (780 with 40 variables)",
+      "half_life": 1250,
+      "l1": [
+        0.01,
+        0.03,
+        0.1,
+        0.3,
+        1.0,
+        3.0,
+        10.0,
+        30.0
+      ],
+      "l2_over_smallest_that_gives_no_pair": [
+        1.0,
+        0.8,
+        0.6,
+        0.45,
+        0.3,
+        0.2
+      ],
+      "loss": "time weight x squared error with the shared shock of a day (equal correlation of all stocks of a day) + l1 |beta|^2 + l2 sum |alpha|",
+      "pair_weight": "chance size of the gradient of the pair (Bartlett, 2h days), as in configs/gl_chin4.yaml"
+    },
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "inputs": {
+      "change": "the last h days of the 9 macro and 3 index series, over sqrt(h)",
+      "days": {
+        "position": 252,
+        "sensitivity": 60,
+        "shock": 60
+      },
+      "gap": "expected minus actual return of the last 1, 5, 20 days given the series, with KOSPI and without (sensitivities of the 250 days before)",
+      "level": [
+        "vix_level"
+      ],
+      "own": [
+        "ret1",
+        "ret5",
+        "ret20",
+        "ret60",
+        "vol20",
+        "volume60"
+      ],
+      "regime": [
+        "level of the US 10-year yield",
+        "level of the 2-10-year spread",
+        "USD/KRW against its last 252 days"
+      ],
+      "sensitivity": "correlation of 60 days of the daily return with the 12 series (US series - session that ended before the Korean day)",
+      "shock": "(change of the last h days - h x mean) / (sd x sqrt(h)), mean and sd of the 60 daily changes before those h days, clipped at 5",
+      "yields": "the daily change of the two US yields is empty where no new value arrived; after a US holiday the first new value has no stored change although the level moved. There the change is taken from the level. Days without a new value stay empty (SPEC-1.2-04: a repeated value is not a zero change). No stored file is altered.\n"
+    },
+    "judgement": {
+      "note": "these days were used by many earlier tests, so a pass is not an independent confirmation",
+      "pass": "R2 above 0 and above R0 at two or more of 1, 5, 20 days, and above R0 there in windows 0-7 and in 8-16",
+      "shown": [
+        "R2",
+        "up and down precision",
+        "money for 10000000 KRW",
+        "after Global / + Sector / + Local",
+        "SK hynix for reference"
+      ]
+    },
+    "local": "the same on Samsung's own ended labels, after Sector",
+    "models": {
+      "linear": "F4 without pairs",
+      "main": "temporal",
+      "static": {
+        "F0": "pairs",
+        "F1": "pairs",
+        "F2": "pairs",
+        "F3": "pairs",
+        "F4": "pairs"
+      },
+      "temporal": "F4"
+    },
+    "out": "experiments/gl_chin_derived",
+    "sector": {
+      "prior": "N(0, tau^2), tau by marginal likelihood, 0 allowed; information over h; time weight and shared shock as in Global",
+      "stocks": "electric and electronic, codes of configs/gl_chin4.yaml, without Samsung"
+    },
+    "seed": 0,
+    "sets": {
+      "F0": [
+        "own",
+        "change",
+        "level"
+      ],
+      "F1": [
+        "own",
+        "change",
+        "level",
+        "sensitivity"
+      ],
+      "F2": [
+        "own",
+        "shock",
+        "level",
+        "sensitivity"
+      ],
+      "F3": [
+        "own",
+        "shock",
+        "level",
+        "sensitivity",
+        "gap"
+      ],
+      "F4": [
+        "own",
+        "shock",
+        "level",
+        "sensitivity",
+        "gap",
+        "regime"
+      ]
+    },
+    "stop": "a leak, or more than 1 hour of computation in all -> tell the user first",
+    "synthetic": {
+      "common_noise": 0.25,
+      "draws": [
+        33,
+        34
+      ],
+      "repeated": "once; the result of the second try stands",
+      "rho": 0.01,
+      "signals": {
+        "none": "noise",
+        "pair": "sens_usd_krw x shock_usd_krw",
+        "path": "volume60, mean of the days 5 to 19 before",
+        "single": "gap5"
+      },
+      "wanted": {
+        "pair": 0.5,
+        "quiet": 0.005,
+        "single": 0.5
+      },
+      "windows": [
+        0,
+        8,
+        16
+      ]
+    },
+    "teacher": "none"
+  },
+  "config_sha256": "5a4d0ce4c6029740f059df655d4da0f7cee51aa00554d60c788a7410f1418756",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    " M app/ForecastList.jsx",
+    " M app/ModelGuide.jsx",
+    " M app/api/forecastTables.js",
+    " M app/record/page.jsx",
+    "?? configs/gl_chin_derived.yaml",
+    "?? experiments/gl_chin_derived/",
+    "?? src/tchin/gl/chin40.py",
+    "?? src/tchin/gl/derived.py",
+    "?? src/tchin/gl/run_derived.py",
+    "?? tests/unit/tchin/test_derived.py"
+  ],
+  "git_commit": "95fc89a875392c09bf26f5f1ba7b28db28e72730",
+  "git_dirty": true,
+  "last_day": "2024-12-18",
+  "passing_horizons": {
+    "linear_F4/G": [],
+    "linear_F4/GS": [],
+    "linear_F4/GSL": [],
+    "static_F0/G": [],
+    "static_F0/GS": [],
+    "static_F0/GSL": [],
+    "static_F1/G": [],
+    "static_F1/GS": [],
+    "static_F1/GSL": [],
+    "static_F2/G": [],
+    "static_F2/GS": [],
+    "static_F2/GSL": [],
+    "static_F3/G": [],
+    "static_F3/GS": [],
+    "static_F3/GSL": [],
+    "static_F4/G": [],
+    "static_F4/GS": [],
+    "static_F4/GSL": [],
+    "temporal_F4/G": [],
+    "temporal_F4/GS": [],
+    "temporal_F4/GSL": []
+  },
+  "planted": {
+    "static_F4": {
+      "pair": true,
+      "quiet": true,
+      "single": true
+    },
+    "temporal_F4": {
+      "pair": true,
+      "quiet": true,
+      "single": true
+    }
+  },
+  "variables": {
+    "change": [
+      "change_usd_krw",
+      "change_dxy",
+      "change_jpy_krw",
+      "change_ust_10y",
+      "change_ust_2y10y",
+      "change_vix",
+      "change_wti",
+      "change_gold",
+      "change_copper",
+      "change_kospi",
+      "change_sp500",
+      "change_sox"
+    ],
+    "gap": [
+      "gap1",
+      "gap5",
+      "gap20",
+      "gap1_no_kospi",
+      "gap5_no_kospi",
+      "gap20_no_kospi"
+    ],
+    "level": [
+      "vix_level"
+    ],
+    "own": [
+      "ret1",
+      "ret5",
+      "ret20",
+      "ret60",
+      "vol20",
+      "volume60"
+    ],
+    "regime": [
+      "ust_10y_level",
+      "spread_level",
+      "usd_krw_position"
+    ],
+    "sensitivity": [
+      "sens_usd_krw",
+      "sens_dxy",
+      "sens_jpy_krw",
+      "sens_ust_10y",
+      "sens_ust_2y10y",
+      "sens_vix",
+      "sens_wti",
+      "sens_gold",
+      "sens_copper",
+      "sens_kospi",
+      "sens_sp500",
+      "sens_sox"
+    ],
+    "shock": [
+      "shock_usd_krw",
+      "shock_dxy",
+      "shock_jpy_krw",
+      "shock_ust_10y",
+      "shock_ust_2y10y",
+      "shock_vix",
+      "shock_wti",
+      "shock_gold",
+      "shock_copper",
+      "shock_kospi",
+      "shock_sp500",
+      "shock_sox"
+    ]
+  },
+  "written_at": "2026-12-28T12:47:56+00:00",
+  "yield_changes_filled": {
+    "ust_10y": 29,
+    "ust_2y10y": 28
+  }
+}
