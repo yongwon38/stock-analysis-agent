@@ -1,0 +1,101 @@
+# FD-GL-CHIN: how much should one stock share with the others? Research, stage S0, no orders.
+# Specification: docs/research/s0/fd_gl_chin_research_plan.md, taken literally. Written on 2026-12-29 before any result; plan approved by the user the same day.
+# "open:" marks what the specification leaves open and how it was fixed; [user] = chosen by the user, [plan] = proposed in the approved plan.
+# Target: the stock's OWN future log return over 1, 5, 20 days. Nothing after 2024-12-18 is read.
+rows: configs/gl_chin_derived.yaml        # rows, 40 derived columns, target, windows, penalty grid, loss (GLS, half-life 1250), choice on 250 days
+market: configs/fd_residual.yaml          # past mean, Beta (250 days), KOSPI label, market ridge of the earlier FD models
+r0: experiments/fd_full/artifacts/r0.npz  # forecasts of the R0 of each stock, made before the day came (blocks of 250 days from day 1159)
+seed: 0
+horizons: [1, 5, 20]
+last_day: 2024-12-18
+
+models:                                   # f in units of past daily sd x sqrt(h), past mean = 0
+  M0: R0 of the stock alone (linear, NOT a CHIN)
+  M1: GL-CHIN, 24 columns that differ between stocks and their 276 pairs (= only_stock_columns of the diagnosis)
+  M2: M1 + the 12 pairs sensitivity x shock of the same series; a shock enters only inside its pair, never alone
+  M3: inputs of M2, label = (r - mu - Beta x m) / unit, clipped at 5; market forecast 0
+  M4: M3 + lambda_m x Beta x market forecast
+  M5: M4 whose coefficients are Global + Sector + stock, with variances and penalties per group
+  M6: M0 + lambda_g x forecast of (r - R0) / unit, clipped at 5; inputs of M2; label only on the days R0 forecast before they came
+  M7: not built here
+  beside: [past mean, static GL-CHIN on 40 columns, the same without pairs, with 12 pairs, with 780 pairs]      # saved forecasts of experiments/gl_chin_diagnosis
+
+lambda: >
+  clip(sum(y x forecast) / sum(forecast^2), 0, 1) in log returns, one per horizon, from the forecasts of earlier test windows whose labels have ended.
+  No history or a zero denominator: 0. lambda_m: one row a day (KOSPI). No rule for a crisis.
+open_lambda:
+  history: the 17 test windows only, so lambda = 0 in window 0 (M4 = M3, M6 = M0 there)         # [plan]
+  lambda_g: all rows of the 99 stocks together, one per horizon, also used for Samsung          # [plan]
+
+penalty:
+  A: the 250 days before the window, rule of the existing models. Main judgement                 # [user]
+  B: >
+    all completed 250-day years since the first test day together (validation years of windows 1..k, whose days are the test days of windows 0..k-1).
+    Of the 48 penalties within one standard error of the best: the strongest, pairs first (largest l2 fraction), then the largest ridge.
+    The past mean only if its mean error is really smaller than that of the chosen penalty           # [user]
+  B_window_0: ridge 30, no pair (market ridge - the largest penalty)                                  # [plan]
+  market: its own ridge penalty; A = smallest error on the 250 days, past mean allowed; B as above
+  separate: ridge on main effects and L1 on pairs; market model and stock model each their own
+
+partial_pooling:                          # M5
+  groups:
+    own_returns: [ret1, ret5, ret20, ret60]
+    volatility_gap: [vol20, volume60, gap1, gap5, gap20, gap1_no_kospi, gap5_no_kospi, gap20_no_kospi]
+    macro_sensitivity: [sens_usd_krw, sens_dxy, sens_jpy_krw, sens_ust_10y, sens_ust_2y10y, sens_vix, sens_wti, sens_gold, sens_copper]
+    index_sensitivity: [sens_kospi, sens_sp500, sens_sox]
+    pairs: the pairs that Global keeps
+    intercept: correction only
+  steps: Global, then Sector on its errors, then stock on the errors left (the existing Sector and Local steps, one prior variance per group instead of one for all)
+  sector: Samsung - the 6 electric and electronic names of configs/gl_chin4.yaml; every other stock - its stored industry name    # [user]
+  global_ridge: the 8 values of the grid, per main group; pairs - the 6 fractions
+  variance_over_noise: [0.0, 0.0001, 0.0003, 0.001, 0.003, 0.01, 0.1]      # per group, for Sector and for stock
+  search: >
+    start: penalties of M3, all variances 0 (= M3). One group after the other in the order above, Global penalties, then Sector, then stock variances; the value with the
+    smallest mean squared error of the 99 stocks on the validation days; ties -> the stronger. Samsung uses the values of the 99 stocks
+  rounds: 2
+  past_mean: where M3 forecasts the past mean, Global stays 0 and only corrections are fitted (existing rule)
+  B: the same search on the validation years of all windows 1..k; window 0 = no correction
+  hold_if: mean error of M4 on the 99 stocks above that of M2 at two or more of the three horizons     # [plan] "market decomposition got worse"; then only M6 goes on
+
+planted:
+  horizon: 5
+  windows: [0, 8, 16]
+  before: [7, 15]                         # for lambda of windows 8 and 16
+  draws: [51, 52, 53]
+  noise: b x KOSPI shock + own shock (src/tchin/gl/run_fd.py), b = Beta x sd ratio of the day
+  rho: 0.01
+  signals:
+    S0: none
+    S1: gap5                              # the stock's own signal
+    S2: sens_usd_krw x shock_usd_krw
+    S6a: gap5 x a number of the stock, N(0, 1)
+    S7: half gap5, half shock_sox (the same for all stocks)
+    weak_market: the 5-day USD/KRW move inside the KOSPI shock
+    other_beta: weak_market, but the true Beta is the estimated one x a number of the stock, uniform 0.5 to 1.5
+    unstable_market: weak_market whose sign changes every 250 days
+    some_differ: half ret5 (same coefficient), half gap5 x a number of the stock
+    opposite: gap5, coefficient +1, for Samsung and every fifth stock -1
+    r0_residual: S2 on top of the noise, R0 fitted on that label first     # R0 cannot hold it: no sensitivity and no USD/KRW among its inputs
+  larger: {S6a: 0.03, some_differ: 0.03, opposite: 0.03}         # stage 2, M4 against M5
+  gates:                                  # a miss stops the real training until the cause is solved
+    quiet: 0.005                          # size of the forecast without a signal, all models
+    S1: {least: 0.5, models: [M1, M2, M3, M4]}
+    S2: {least: 0.5, models: [M2, M3, M4]}
+    r0_residual: {least: 0.5, models: [M6], windows: [8, 16]}         # the part added to R0
+    S6a_larger: {M5_minus_M4: 0.1}
+
+judgement:
+  stocks: label clipped at 5, squared error, mean of the stocks of a day, then of the days
+  samsung: log return
+  blocks: max(20, 2h) days, 5000 draws, 95 percent; the raw interval and the one for the family
+  families: {main: 12, steps: 15, samsung: 18}      # M1..M6 x (past mean, static) at 1 day; 5 steps x 3; M1..M6 against M0 x 3. Bonferroni   # [plan]
+  steps: [[M2, M1], [M3, M2], [M4, M3], [M5, M4], [M6, M0]]
+  halves: windows 0-7 and 8-16; also without window 0
+  success:
+    1: 99 stocks, 1 day - better than the past mean AND than static GL-CHIN, both after the correction for the family and in both halves
+    2: Samsung - smaller error than R0 in both halves at two or more of 1, 5, 20 days
+    3: the main improvements keep their sign without window 0; loss avoided by going back to the mean and forecast power beyond the mean are shown apart
+    4: no leak, no mix of units, nothing of the same day of another stock
+  note: 2007 to 2024 has been used by many earlier tests; comparisons added later are exploratory
+time: 80 minutes of computation in all; more -> ask the user first
+out: experiments/fd_gl_chin

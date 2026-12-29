@@ -1,0 +1,16 @@
+{
+  "Beta of earlier days after changing later days": 5.361293631267472e-10,
+  "Beta x KOSPI forecast, largest difference from fd_full": 0.0,
+  "KOSPI forecast, largest difference from fd_full": 9.992007221626409e-16,
+  "KOSPI mean and sd of earlier days after changing later days": 0.0,
+  "M1 window 16, 1 day, largest difference from the saved only_stock_columns": 2.235950583989732e-07,
+  "M5 without corrections and with equal penalties against the stock part of M4": 1.1102230246251565e-16,
+  "R0 in units, largest difference from fd_full": 0.0,
+  "Samsung's forecast without the same-day inputs of the others": 1.1102230246251565e-16,
+  "forecast after changing later rows and labels that end later": 1.6653345369377348e-16,
+  "labels that end after 2024-12-18": 0,
+  "return from its parts, largest difference": 8.881784197001252e-16,
+  "same run twice": 1.6653345369377348e-16,
+  "windows whose rows equal the saved ones": 17,
+  "written_at": "2026-12-29T13:51:42+00:00"
+}

@@ -1,0 +1,254 @@
+{
+  "code_sha256": {
+    "src/tchin/gl/chin40.py": "a0207882ed7cdf414b78ef09efd219918faf374a596e5bca96dd055b64db9746",
+    "src/tchin/gl/fd.py": "128687bcf384f53fc8d3ba8927b5c2a3f64bd4dbd4e270055e0a53f445483c90",
+    "src/tchin/gl/fd_gl.py": "86972958108d504f42d4cbfcaef931e6fbb7d7c4821891f3f5ec289a83a242e7",
+    "src/tchin/gl/own.py": "157b059d5c1fead79eb685726b0b9df02c4b29417285bd580eada2fac7e8edae",
+    "src/tchin/gl/run_derived.py": "4354d2d687920a8d7705fe2350a0decff190a61b8ad9460acf65eda293ea22de",
+    "src/tchin/gl/run_fd_gl.py": "59c148a341ff0300b7fb9c69de7f7ee6479e329838b01ac53268078d9eeb48ef",
+    "src/tchin/gl/sense.py": "9ac914440800d7c9b1b10469ce40490856be6b5eb76ff1a372f1cad01552c874"
+  },
+  "config": {
+    "horizons": [
+      1,
+      5,
+      20
+    ],
+    "judgement": {
+      "blocks": "max(20, 2h) days, 5000 draws, 95 percent; the raw interval and the one for the family",
+      "families": {
+        "main": 12,
+        "samsung": 18,
+        "steps": 15
+      },
+      "halves": "windows 0-7 and 8-16; also without window 0",
+      "note": "2007 to 2024 has been used by many earlier tests; comparisons added later are exploratory",
+      "samsung": "log return",
+      "steps": [
+        [
+          "M2",
+          "M1"
+        ],
+        [
+          "M3",
+          "M2"
+        ],
+        [
+          "M4",
+          "M3"
+        ],
+        [
+          "M5",
+          "M4"
+        ],
+        [
+          "M6",
+          "M0"
+        ]
+      ],
+      "stocks": "label clipped at 5, squared error, mean of the stocks of a day, then of the days",
+      "success": {
+        "1": "99 stocks, 1 day - better than the past mean AND than static GL-CHIN, both after the correction for the family and in both halves",
+        "2": "Samsung - smaller error than R0 in both halves at two or more of 1, 5, 20 days",
+        "3": "the main improvements keep their sign without window 0; loss avoided by going back to the mean and forecast power beyond the mean are shown apart",
+        "4": "no leak, no mix of units, nothing of the same day of another stock"
+      }
+    },
+    "lambda": "clip(sum(y x forecast) / sum(forecast^2), 0, 1) in log returns, one per horizon, from the forecasts of earlier test windows whose labels have ended. No history or a zero denominator: 0. lambda_m: one row a day (KOSPI). No rule for a crisis.\n",
+    "last_day": "2024-12-18",
+    "market": "configs/fd_residual.yaml",
+    "models": {
+      "M0": "R0 of the stock alone (linear, NOT a CHIN)",
+      "M1": "GL-CHIN, 24 columns that differ between stocks and their 276 pairs (= only_stock_columns of the diagnosis)",
+      "M2": "M1 + the 12 pairs sensitivity x shock of the same series; a shock enters only inside its pair, never alone",
+      "M3": "inputs of M2, label = (r - mu - Beta x m) / unit, clipped at 5; market forecast 0",
+      "M4": "M3 + lambda_m x Beta x market forecast",
+      "M5": "M4 whose coefficients are Global + Sector + stock, with variances and penalties per group",
+      "M6": "M0 + lambda_g x forecast of (r - R0) / unit, clipped at 5; inputs of M2; label only on the days R0 forecast before they came",
+      "M7": "not built here",
+      "beside": [
+        "past mean",
+        "static GL-CHIN on 40 columns",
+        "the same without pairs",
+        "with 12 pairs",
+        "with 780 pairs"
+      ]
+    },
+    "open_lambda": {
+      "history": "the 17 test windows only, so lambda = 0 in window 0 (M4 = M3, M6 = M0 there)",
+      "lambda_g": "all rows of the 99 stocks together, one per horizon, also used for Samsung"
+    },
+    "out": "experiments/fd_gl_chin",
+    "partial_pooling": {
+      "B": "the same search on the validation years of all windows 1..k; window 0 = no correction",
+      "global_ridge": "the 8 values of the grid, per main group; pairs - the 6 fractions",
+      "groups": {
+        "index_sensitivity": [
+          "sens_kospi",
+          "sens_sp500",
+          "sens_sox"
+        ],
+        "intercept": "correction only",
+        "macro_sensitivity": [
+          "sens_usd_krw",
+          "sens_dxy",
+          "sens_jpy_krw",
+          "sens_ust_10y",
+          "sens_ust_2y10y",
+          "sens_vix",
+          "sens_wti",
+          "sens_gold",
+          "sens_copper"
+        ],
+        "own_returns": [
+          "ret1",
+          "ret5",
+          "ret20",
+          "ret60"
+        ],
+        "pairs": "the pairs that Global keeps",
+        "volatility_gap": [
+          "vol20",
+          "volume60",
+          "gap1",
+          "gap5",
+          "gap20",
+          "gap1_no_kospi",
+          "gap5_no_kospi",
+          "gap20_no_kospi"
+        ]
+      },
+      "hold_if": "mean error of M4 on the 99 stocks above that of M2 at two or more of the three horizons",
+      "past_mean": "where M3 forecasts the past mean, Global stays 0 and only corrections are fitted (existing rule)",
+      "rounds": 2,
+      "search": "start: penalties of M3, all variances 0 (= M3). One group after the other in the order above, Global penalties, then Sector, then stock variances; the value with the smallest mean squared error of the 99 stocks on the validation days; ties -> the stronger. Samsung uses the values of the 99 stocks\n",
+      "sector": "Samsung - the 6 electric and electronic names of configs/gl_chin4.yaml; every other stock - its stored industry name",
+      "steps": "Global, then Sector on its errors, then stock on the errors left (the existing Sector and Local steps, one prior variance per group instead of one for all)",
+      "variance_over_noise": [
+        0.0,
+        0.0001,
+        0.0003,
+        0.001,
+        0.003,
+        0.01,
+        0.1
+      ]
+    },
+    "penalty": {
+      "A": "the 250 days before the window, rule of the existing models. Main judgement",
+      "B": "all completed 250-day years since the first test day together (validation years of windows 1..k, whose days are the test days of windows 0..k-1). Of the 48 penalties within one standard error of the best: the strongest, pairs first (largest l2 fraction), then the largest ridge. The past mean only if its mean error is really smaller than that of the chosen penalty           # [user]\n",
+      "B_window_0": "ridge 30, no pair (market ridge - the largest penalty)",
+      "market": "its own ridge penalty; A = smallest error on the 250 days, past mean allowed; B as above",
+      "separate": "ridge on main effects and L1 on pairs; market model and stock model each their own"
+    },
+    "planted": {
+      "before": [
+        7,
+        15
+      ],
+      "draws": [
+        51,
+        52,
+        53
+      ],
+      "gates": {
+        "S1": {
+          "least": 0.5,
+          "models": [
+            "M1",
+            "M2",
+            "M3",
+            "M4"
+          ]
+        },
+        "S2": {
+          "least": 0.5,
+          "models": [
+            "M2",
+            "M3",
+            "M4"
+          ]
+        },
+        "S6a_larger": {
+          "M5_minus_M4": 0.1
+        },
+        "quiet": 0.005,
+        "r0_residual": {
+          "least": 0.5,
+          "models": [
+            "M6"
+          ],
+          "windows": [
+            8,
+            16
+          ]
+        }
+      },
+      "horizon": 5,
+      "larger": {
+        "S6a": 0.03,
+        "opposite": 0.03,
+        "some_differ": 0.03
+      },
+      "noise": "b x KOSPI shock + own shock (src/tchin/gl/run_fd.py), b = Beta x sd ratio of the day",
+      "rho": 0.01,
+      "signals": {
+        "S0": "none",
+        "S1": "gap5",
+        "S2": "sens_usd_krw x shock_usd_krw",
+        "S6a": "gap5 x a number of the stock, N(0, 1)",
+        "S7": "half gap5, half shock_sox (the same for all stocks)",
+        "opposite": "gap5, coefficient +1, for Samsung and every fifth stock -1",
+        "other_beta": "weak_market, but the true Beta is the estimated one x a number of the stock, uniform 0.5 to 1.5",
+        "r0_residual": "S2 on top of the noise, R0 fitted on that label first",
+        "some_differ": "half ret5 (same coefficient), half gap5 x a number of the stock",
+        "unstable_market": "weak_market whose sign changes every 250 days",
+        "weak_market": "the 5-day USD/KRW move inside the KOSPI shock"
+      },
+      "windows": [
+        0,
+        8,
+        16
+      ]
+    },
+    "r0": "experiments/fd_full/artifacts/r0.npz",
+    "rows": "configs/gl_chin_derived.yaml",
+    "seed": 0,
+    "time": "80 minutes of computation in all; more -> ask the user first"
+  },
+  "config_sha256": "a375aa0ea84fe9f14ad37905d163e45f9140a70e8e884f5d928ac0388473cf68",
+  "environment": {
+    "gpu": {
+      "cuda": "12.6",
+      "memory_bytes": 12878086144,
+      "name": "NVIDIA GeForce RTX 4070 Ti"
+    },
+    "packages": {
+      "PyYAML": "6.0.3",
+      "arch": "9.0.0",
+      "lightgbm": "4.7.0",
+      "numpy": "2.5.0",
+      "pandas": "3.0.3",
+      "pyarrow": "26.0.1",
+      "scikit-learn": "1.10.0",
+      "scipy": "1.18.1",
+      "statsmodels": "0.15.0",
+      "threadpoolctl": "3.8.0",
+      "torch": "2.14.1+cu126",
+      "xgboost": "3.4.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3 | packaged by conda-forge | (main, Apr 15 2024, 18:20:11) [MSC v.1938 64 bit (AMD64)]"
+  },
+  "git_changed": [
+    "?? configs/fd_gl_chin.yaml",
+    "?? experiments/fd_gl_chin/",
+    "?? src/tchin/gl/fd_gl.py",
+    "?? src/tchin/gl/run_fd_gl.py",
+    "?? tests/unit/tchin/test_fd_gl.py"
+  ],
+  "git_commit": "f55ad882ab4479bd3a58daeaa480c23299397a27",
+  "git_dirty": true,
+  "last_day": "2024-12-18",
+  "written_at": "2026-12-29T14:20:51+00:00"
+}

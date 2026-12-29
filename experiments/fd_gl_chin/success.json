@@ -1,0 +1,50 @@
+{
+ "M1": {
+  "1": false,
+  "2": false,
+  "2_horizons": [],
+  "3": true,
+  "3_improvements": 2,
+  "3_kept": 2
+ },
+ "M2": {
+  "1": false,
+  "2": false,
+  "2_horizons": [],
+  "3": true,
+  "3_improvements": 2,
+  "3_kept": 2
+ },
+ "M3": {
+  "1": true,
+  "2": false,
+  "2_horizons": [],
+  "3": true,
+  "3_improvements": 2,
+  "3_kept": 2
+ },
+ "M4": {
+  "1": true,
+  "2": false,
+  "2_horizons": [],
+  "3": true,
+  "3_improvements": 2,
+  "3_kept": 2
+ },
+ "M5": {
+  "1": true,
+  "2": false,
+  "2_horizons": [],
+  "3": true,
+  "3_improvements": 2,
+  "3_kept": 2
+ },
+ "M6": {
+  "1": false,
+  "2": false,
+  "2_horizons": [],
+  "3": true,
+  "3_improvements": 4,
+  "3_kept": 4
+ }
+}
