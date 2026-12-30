@@ -1,0 +1,21 @@
+# Independent S0 research. Baselines use penalty selection A.
+lookback: 60
+embedding: 8
+rank: 8
+context: 8
+hidden: 32
+blocks: 2
+eta: 0.5
+rho_max: 0.5
+gate_penalty: 0.0001
+history_penalty: 0.0001
+lr: 0.001
+weight_decay: 0.0001
+batch_size: 2048
+epochs: 50
+patience: 5
+half_life: 1250
+seed: 0
+bf16: true
+draws: 5000
+horizons: [1, 5, 20]

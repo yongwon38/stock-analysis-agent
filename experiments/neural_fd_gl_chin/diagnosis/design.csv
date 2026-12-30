@@ -1,0 +1,11 @@
+model,inputs,stock_products,cross_products,total_products,parameters,market_extra,calibration_extra,scaling,target,loss,half_life,validation_days,refit_scaler,selection,regularization,max_epochs,patience
+R0,15,0,0,0,15,0,1,stock,return residual/MAD scale,stock MSE,0,250,True,"ridge or elastic net, past calibration","[{'kind': 'ridge', 'alpha': 0.01}, {'kind': 'ridge', 'alpha': 0.1}, {'kind': 'ridge', 'alpha': 0.3}, {'kind': 'ridge', 'alpha': 1.0}, {'kind': 'ridge', 'alpha': 3.0}, {'kind': 'ridge', 'alpha': 10.0}, {'kind': 'enet', 'alpha': 0.003, 'l1_ratio': 0.5}, {'kind': 'enet', 'alpha': 0.01, 'l1_ratio': 0.5}, {'kind': 'enet', 'alpha': 0.03, 'l1_ratio': 0.5}, {'kind': 'enet', 'alpha': 0.1, 'l1_ratio': 0.5}]",0,0
+M3,36,276,12,288,313,0,0,pooled + RMS,"market residual/unit, clipped +/-5",daily GLS,1250,250,True,A,"[0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0][1.0, 0.8, 0.6, 0.45, 0.3, 0.2]",0,0
+M4,36,276,12,288,313,53,1,pooled + RMS,"market residual/unit, clipped +/-5",daily GLS,1250,250,True,A,"[0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0][1.0, 0.8, 0.6, 0.45, 0.3, 0.2]",0,0
+N0-B,36,276,12,288,313,0,0,pooled + RMS,"market residual/unit, clipped +/-5",daily MSE,1250,250,True,A,"[0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0][1.0, 0.8, 0.6, 0.45, 0.3, 0.2]",0,0
+N1,24,0,0,0,25,0,0,pooled,"market residual/unit, clipped +/-5",daily MSE,1250,250,True,validation daily MSE,AdamW,50,5
+N2,24,0,0,0,577,0,0,pooled,"market residual/unit, clipped +/-5",daily MSE,1250,250,True,validation daily MSE,AdamW,50,5
+N3-A,36,276,288,564,2801,0,0,pooled,"market residual/unit, clipped +/-5",daily MSE,1250,250,True,validation daily MSE,AdamW,50,5
+N3-B,36,276,288,564,3089,0,0,pooled,"market residual/unit, clipped +/-5",daily MSE,1250,250,True,validation daily MSE,AdamW,50,5
+MLP,36,0,0,implicit,2273,0,0,pooled,"market residual/unit, clipped +/-5",daily MSE,1250,250,True,validation daily MSE,AdamW,50,5
+linear_M3,24,0,0,0,25,0,0,pooled + RMS,"market residual/unit, clipped +/-5",daily GLS,1250,250,True,A,"[0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0]",0,0

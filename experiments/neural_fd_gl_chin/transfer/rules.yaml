@@ -1,0 +1,70 @@
+# Fixed before transfer calculations. Known: phase 1 and 1.5 scores, M6 results,
+# reviewer's sensitivity findings. These are follow-up diagnostics on reused observations.
+seed: 0
+cutoff: '2024-12-18'
+horizon: 1
+windows: 17
+first_test: 1909
+step: 250
+signals: [M3, M4, linear_M3, N0-B, N1, N2, N3-A, N3-B, MLP, M6_part]
+parts: [all, first8, last9, without0]
+method: |
+  Samsung log returns minus known mean, original sigma units restored before all metrics.
+  e = own observed return minus R0. f = shared prediction above mean; M6_part is raw correction.
+  Report Pearson(e,f), Pearson(R0 above mean,f), squared overlap and partial correlation,
+  2*mean(e*f), mean(f^2), SDs, full-strength gain, historical and hindsight gains.
+  Addition only: gamma=clip(sum(e*f)/sum(f*f),0,1), zero for no history or zero energy.
+  Past gamma uses only previous Samsung observations with day+1 strictly before window start.
+  Never reset at half or without0. Oracle is one constant per reported subset, not live.
+  Also replay archived M6 common coefficient, verify against pooled historical log-return formula.
+  Gains are R2 differences in percentage points divided by past-mean MSE for the scored subset.
+  M6 breadth: minimum 250 scored observations as in FD; equal weight per stock.
+  Primary cross-stock comparison in original log returns for Samsung comparability.
+  Also report legacy clipped standardized benchmark and equal-date panel result separately.
+  Compare winner/loser medians for days, return SD, R0 R2, correction SD, correlation, oracle.
+  Rank Samsung by midpoint empirical percentile versus non-Samsung peers; short histories descriptive only.
+thresholds:
+  small_pp: 0.05
+  relation: 0.02
+  tie_pp: 0.00001
+  min_stock_days: 250
+  practical_boundary_pp: 0.005
+  rationale: |
+    0.05 pp is about 5% of known Samsung R0 R2 and close to the old panel M6 gain.
+    A 0.02 correlation corresponds to 0.04% explained variation for a centered one-factor regression;
+    this is a screen, not a significance test. Require positive signs in both halves and without0.
+    A 0.00001 pp tie absorbs float32 prediction rounding, well below reported 0.0001 pp precision.
+    A corrected endpoint within 0.005 pp of zero is borderline (one tenth of practical floor).
+inference:
+  family: 13
+  tests: 10 Samsung historical additions vs R0, archived common M6 vs R0, own M6 vs common M6, M3 vs N0-B
+  blocks: [20, 60]
+  draws: 100000
+  alpha: 0.05
+  method: |
+    Paired circular moving blocks of consecutive scored days, mean loss difference divided by
+    fixed full-period mean baseline loss. Percentile raw 95% and Bonferroni 13 per block length.
+    Both block lengths must pass; never select the more favorable. Fixed historical forecast paths.
+    Correlations, hindsight, segments, stocks and ranking descriptive only.
+  review_only: |
+    Separate phase 1.5 sensitivity, original family 22 per group, unchanged denominators.
+    Seed 0 at 20000 and 100000 for both blocks; also retain archived 5000 for comparison.
+    Panel M3-linear_M3; Samsung N0-B-M3 and N3-B-R0. Count wins/ties by absolute pp threshold.
+decisions:
+  related: full Pearson >= 0.02 and Pearson > 0 in first8,last9,without0
+  stable: full gain >= 0.05 pp and first8,last9,without0 gains each > tie_pp
+  strong: stable and adjusted lower bounds above 0.005 pp for both blocks
+  customize: require related M6_part, stable historical Samsung M6 vs R0 AND vs common; otherwise stop
+  direct_residual: |
+    M6 already targets errors. Another residual learner only if M6_part or at least one other
+    signal is related AND has stable historical addition vs R0 AND both raw lower bounds > 0.
+    Otherwise stop. The hindsight ceiling alone cannot qualify.
+  neural_GLS: |
+    Allow a later controlled loss experiment only if M3 vs N0-B stable on Samsung,
+    both raw lower bounds > 0 and at least one of N1,N2,N3-A,N3-B,MLP is related
+    with full oracle gain >= 0.05 pp. Otherwise stop. No attribution to GLS without a direct test.
+  interpretation: |
+    Oracle < 0.05 pp rules out a practical constant nonnegative addition on this sample.
+    If oracle clears the floor but past-only fails, flag instability or estimation risk;
+    claim weight mismatch actionable only if customize passes. No adoption or new fitting.
+    Anything added later is exploratory.

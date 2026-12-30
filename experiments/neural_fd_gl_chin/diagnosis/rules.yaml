@@ -1,0 +1,49 @@
+# Fixed before diagnosis calculations. Phase 1 aggregate outcomes are already known.
+cutoff: '2024-12-18'
+horizon: 1
+seed: 0
+run: e59af0f9ed89d97c
+groups: ['99', Samsung]
+windows: 17
+parts: [all, first8, last9, without0, each_window, each_stock]
+models: [R0, M3, M4, N0-B, N1, N2, N3-A, N3-B, MLP, linear_M3]
+only_fit: linear_M3
+linear_M3:
+  main: 24
+  pairs: 0
+  ridge: [0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30]
+  choice: A, original M3 choose including past mean, GLS and refit; search last 250 days with purged labels
+  half_life: 1250
+replay:
+  models: [N3-A, N3-B]
+  before_ablation: true
+  max_abs_error: 0.000001
+  precision: original CUDA BF16, same input, scaler and batches
+  variants: [main, main_stock, main_cross, products]
+  method: zero head inputs at inference after full replay passes; no new optimization
+metric:
+  reference: past mean. 99 uses clipped standardized y, Samsung uses log return minus mean and forecast times unit
+  weights: equal dates, equal eligible rows within date, stock results equal dates of that stock
+  level: window mean standardized prediction on all held rows within group, restored by row unit for Samsung, as FD level.py
+  movement: level MSE minus full MSE
+  components: daily cross-section mean and deviation on evaluated 99; Samsung is a singleton, common component trivial
+  by_stock: use same group levels and daily components; allocate common squared-error gain plus own and cross term to stock
+  moments: weighted Pearson, midrank Spearman, slope, intercept, SD, direction=2cov, size=var(f), bias=(mean_y-mean_f)^2-mean_y^2, divide gains by mean y^2
+  summary: by group and part, window and symbol; counts of positive differences, first versus last and excluding first
+  degenerate: undefined slope or correlation left blank
+comparisons:
+  # positive = first model better. All on both groups. A family per group, including the ablations.
+  pairs: [[M3,linear_M3],[linear_M3,N1],[linear_M3,N2],[M3,N1],[M3,N2],[N2,N1],[M4,M3],[N0-B,M3],[N3-A,N1],[N3-B,N2],[N3-B,N3-A],[N3-B,MLP],[N3-B,M3],[N3-B,R0]]
+  ablation: full minus each of main, main_stock, main_cross, products for each replay model
+  interval: paired circular moving block percentile on daily MSE differences / full baseline MSE
+  block: 20
+  draws: 5000
+  alpha: 0.05
+  family: 22
+  correction: Bonferroni within group, all 22 full-period contrasts; other breakdowns descriptive
+  strong: adjusted interval excludes zero, same sign in halves and without window zero
+  moderate: unadjusted interval excludes zero or stable signs on all time splits
+  weak: other patterns; not proof of causation
+  extra: label post-result additions exploratory
+audit: [scaling, label, loss, validation, refit, products, parameters, regularization]
+next: prioritize signal only if improvement holds in both halves and without first; require adjusted evidence before promotion

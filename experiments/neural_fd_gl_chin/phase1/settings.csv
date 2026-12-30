@@ -1,0 +1,103 @@
+model,window,ridge,fraction,past_mean,pairs,best_epoch,validation_mse
+N0-B,0,0.01,0.2,False,"['ret1 x sens_ust_10y', 'ret1 x sens_copper', 'ret1 x gap1_no_kospi', 'ret5 x ret60', 'ret5 x sens_sox', 'ret5 x gap5_no_kospi', 'ret20 x vol20', 'ret60 x vol20', 'ret60 x volume60', 'ret60 x sens_usd_krw', 'ret60 x sens_kospi', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'vol20 x sens_jpy_krw', 'vol20 x sens_ust_2y10y', 'vol20 x sens_kospi', 'vol20 x sens_sox', 'vol20 x gap1', 'volume60 x sens_dxy', 'volume60 x sens_ust_2y10y', 'volume60 x sens_gold', 'volume60 x sens_kospi', 'volume60 x gap20', 'volume60 x gap1_no_kospi', 'sens_usd_krw x sens_jpy_krw', 'sens_usd_krw x gap1', 'sens_usd_krw x gap5', 'sens_usd_krw x gap20', 'sens_dxy x sens_jpy_krw', 'sens_dxy x sens_ust_2y10y', 'sens_dxy x sens_gold', 'sens_dxy x sens_sox', 'sens_jpy_krw x sens_ust_10y', 'sens_ust_10y x sens_copper', 'sens_ust_10y x sens_kospi', 'sens_ust_10y x gap1', 'sens_ust_2y10y x sens_sp500', 'sens_ust_2y10y x gap20', 'sens_ust_2y10y x gap20_no_kospi', 'sens_vix x sens_gold', 'sens_vix x sens_sox', 'sens_wti x sens_gold', 'sens_wti x sens_sox', 'sens_gold x sens_copper', 'sens_gold x sens_sp500', 'sens_copper x sens_kospi', 'sens_copper x sens_sox', 'sens_kospi x gap5_no_kospi', 'sens_kospi x gap20_no_kospi', 'sens_sox x gap20', 'gap5 x gap5_no_kospi', 'gap20 x gap1_no_kospi', 'sens_jpy_krw x shock_jpy_krw', 'sens_ust_10y x shock_ust_10y', 'sens_kospi x shock_kospi', 'sens_sox x shock_sox']",,
+N0-B,1,0.01,0.2,False,"['ret5 x ret60', 'ret20 x vol20', 'ret20 x sens_kospi', 'ret20 x gap20_no_kospi', 'ret60 x volume60', 'ret60 x sens_gold', 'ret60 x gap1_no_kospi', 'ret60 x gap5_no_kospi', 'vol20 x volume60', 'vol20 x sens_usd_krw', 'vol20 x sens_ust_2y10y', 'vol20 x sens_kospi', 'vol20 x sens_sox', 'vol20 x gap1', 'volume60 x sens_ust_2y10y', 'volume60 x sens_kospi', 'volume60 x gap1_no_kospi', 'sens_usd_krw x sens_sox', 'sens_usd_krw x gap20', 'sens_dxy x sens_jpy_krw', 'sens_dxy x sens_ust_2y10y', 'sens_dxy x sens_gold', 'sens_dxy x sens_sox', 'sens_jpy_krw x gap5', 'sens_ust_10y x sens_copper', 'sens_ust_10y x gap1', 'sens_ust_2y10y x gap1', 'sens_wti x sens_sox', 'sens_wti x gap20', 'sens_gold x sens_copper', 'sens_gold x sens_sp500', 'sens_copper x sens_sp500', 'sens_copper x sens_sox', 'sens_kospi x sens_sox', 'sens_kospi x gap5_no_kospi', 'sens_kospi x gap20_no_kospi', 'sens_sox x gap20', 'gap5 x gap5_no_kospi', 'gap20 x gap1_no_kospi', 'sens_kospi x shock_kospi', 'sens_sox x shock_sox']",,
+N0-B,2,0.01,0.2,False,"['ret1 x sens_jpy_krw', 'ret1 x sens_copper', 'ret5 x ret60', 'ret5 x sens_sox', 'ret20 x vol20', 'ret20 x gap20_no_kospi', 'ret60 x vol20', 'ret60 x volume60', 'ret60 x sens_gold', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'vol20 x sens_usd_krw', 'vol20 x sens_kospi', 'vol20 x sens_sox', 'vol20 x gap1', 'volume60 x sens_dxy', 'volume60 x sens_ust_2y10y', 'volume60 x sens_kospi', 'volume60 x gap20', 'volume60 x gap1_no_kospi', 'sens_usd_krw x gap20_no_kospi', 'sens_dxy x sens_sox', 'sens_jpy_krw x gap5', 'sens_ust_10y x sens_sp500', 'sens_ust_10y x gap1', 'sens_ust_2y10y x sens_sp500', 'sens_ust_2y10y x gap1', 'sens_vix x sens_copper', 'sens_vix x sens_sox', 'sens_gold x sens_copper', 'sens_gold x sens_kospi', 'sens_gold x sens_sp500', 'sens_copper x sens_sp500', 'sens_kospi x sens_sox', 'sens_kospi x gap5_no_kospi', 'sens_kospi x gap20_no_kospi', 'sens_sp500 x gap1_no_kospi', 'sens_sox x gap20', 'gap5 x gap5_no_kospi', 'gap20 x gap1_no_kospi', 'sens_usd_krw x shock_usd_krw', 'sens_kospi x shock_kospi', 'sens_sox x shock_sox']",,
+N0-B,3,0.03,0.3,False,"['ret20 x vol20', 'ret20 x sens_kospi', 'ret60 x volume60', 'ret60 x sens_gold', 'ret60 x sens_kospi', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'vol20 x sens_kospi', 'vol20 x gap1', 'volume60 x sens_kospi', 'sens_dxy x gap5', 'sens_ust_10y x sens_sp500', 'sens_ust_2y10y x sens_vix', 'sens_ust_2y10y x sens_wti', 'sens_ust_2y10y x sens_sp500', 'sens_ust_2y10y x gap1', 'sens_kospi x sens_sox', 'sens_sp500 x gap1_no_kospi', 'gap5 x gap5_no_kospi', 'gap20 x gap1_no_kospi', 'sens_kospi x shock_kospi']",,
+N0-B,4,0.01,0.2,False,"['ret5 x ret60', 'ret20 x vol20', 'ret20 x sens_gold', 'ret20 x sens_kospi', 'ret20 x gap1_no_kospi', 'ret20 x gap20_no_kospi', 'ret60 x vol20', 'ret60 x volume60', 'ret60 x sens_gold', 'ret60 x sens_kospi', 'ret60 x gap1_no_kospi', 'ret60 x gap5_no_kospi', 'vol20 x volume60', 'vol20 x sens_jpy_krw', 'vol20 x sens_ust_10y', 'vol20 x sens_copper', 'vol20 x sens_kospi', 'vol20 x gap1', 'volume60 x sens_dxy', 'volume60 x sens_ust_2y10y', 'volume60 x sens_kospi', 'sens_usd_krw x gap1_no_kospi', 'sens_dxy x gap5', 'sens_dxy x gap20', 'sens_jpy_krw x sens_sox', 'sens_jpy_krw x gap1_no_kospi', 'sens_ust_10y x sens_sp500', 'sens_ust_10y x gap5', 'sens_ust_2y10y x sens_vix', 'sens_ust_2y10y x sens_sp500', 'sens_ust_2y10y x gap1', 'sens_vix x gap1_no_kospi', 'sens_wti x gap5', 'sens_gold x sens_sp500', 'sens_copper x gap1_no_kospi', 'sens_copper x gap20_no_kospi', 'sens_kospi x sens_sox', 'sens_kospi x gap5_no_kospi', 'sens_kospi x gap20_no_kospi', 'sens_sp500 x gap1_no_kospi', 'gap5 x gap5_no_kospi', 'gap20 x gap1_no_kospi', 'sens_usd_krw x shock_usd_krw', 'sens_ust_2y10y x shock_ust_2y10y', 'sens_kospi x shock_kospi']",,
+N0-B,5,3.0,0.3,False,"['ret1 x volume60', 'ret5 x ret60', 'ret5 x vol20', 'ret5 x sens_sox', 'ret20 x vol20', 'ret20 x gap20', 'ret20 x gap1_no_kospi', 'ret60 x volume60', 'ret60 x sens_kospi', 'ret60 x sens_sp500', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'vol20 x sens_usd_krw', 'vol20 x sens_kospi', 'vol20 x gap1', 'volume60 x sens_dxy', 'volume60 x sens_gold', 'volume60 x sens_copper', 'volume60 x sens_kospi', 'volume60 x gap1', 'volume60 x gap20', 'sens_dxy x gap5', 'sens_ust_2y10y x sens_vix', 'sens_ust_2y10y x gap1', 'sens_vix x gap1_no_kospi', 'sens_wti x gap5', 'sens_copper x gap1_no_kospi', 'gap1 x gap5', 'gap5 x gap5_no_kospi', 'sens_usd_krw x shock_usd_krw', 'sens_dxy x shock_dxy', 'sens_ust_2y10y x shock_ust_2y10y', 'sens_kospi x shock_kospi']",,
+N0-B,6,3.0,0.3,False,"['ret1 x volume60', 'ret1 x sens_jpy_krw', 'ret1 x sens_vix', 'ret1 x gap1', 'ret5 x ret60', 'ret5 x sens_sox', 'ret20 x vol20', 'ret20 x gap20', 'ret20 x gap1_no_kospi', 'ret60 x vol20', 'ret60 x volume60', 'ret60 x sens_kospi', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'vol20 x sens_kospi', 'vol20 x sens_sox', 'vol20 x gap1', 'vol20 x gap5_no_kospi', 'volume60 x sens_dxy', 'volume60 x sens_copper', 'volume60 x sens_kospi', 'volume60 x gap1', 'volume60 x gap5', 'sens_usd_krw x sens_gold', 'sens_dxy x gap5', 'sens_ust_2y10y x sens_vix', 'sens_wti x gap5', 'sens_copper x sens_sox', 'sens_copper x gap1_no_kospi', 'sens_kospi x gap5', 'gap5 x gap5_no_kospi', 'sens_usd_krw x shock_usd_krw', 'sens_dxy x shock_dxy', 'sens_ust_2y10y x shock_ust_2y10y', 'sens_kospi x shock_kospi']",,
+N0-B,7,10.0,0.2,False,"['ret1 x ret60', 'ret1 x vol20', 'ret1 x volume60', 'ret1 x sens_jpy_krw', 'ret1 x sens_vix', 'ret1 x gap1', 'ret1 x gap5', 'ret5 x ret60', 'ret5 x vol20', 'ret5 x sens_sox', 'ret5 x gap1', 'ret20 x vol20', 'ret20 x gap20', 'ret20 x gap1_no_kospi', 'ret60 x vol20', 'ret60 x volume60', 'ret60 x sens_kospi', 'ret60 x sens_sp500', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'vol20 x sens_copper', 'vol20 x sens_kospi', 'vol20 x gap1', 'vol20 x gap1_no_kospi', 'volume60 x sens_dxy', 'volume60 x sens_kospi', 'volume60 x gap5', 'sens_usd_krw x sens_gold', 'sens_usd_krw x gap1', 'sens_dxy x gap5', 'sens_jpy_krw x gap5', 'sens_ust_2y10y x sens_vix', 'sens_ust_2y10y x sens_sox', 'sens_wti x gap5', 'sens_wti x gap5_no_kospi', 'sens_copper x sens_sox', 'sens_copper x gap1_no_kospi', 'sens_kospi x gap1', 'sens_kospi x gap5', 'gap5 x gap1_no_kospi', 'gap5 x gap5_no_kospi', 'sens_usd_krw x shock_usd_krw', 'sens_dxy x shock_dxy', 'sens_ust_2y10y x shock_ust_2y10y', 'sens_kospi x shock_kospi']",,
+N0-B,8,30.0,0.45,False,"['ret1 x volume60', 'ret1 x sens_kospi', 'ret5 x vol20', 'ret5 x sens_kospi', 'ret20 x vol20', 'ret60 x vol20', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'vol20 x gap1', 'volume60 x sens_sp500', 'sens_copper x gap1_no_kospi', 'sens_kospi x gap1', 'sens_kospi x gap5', 'sens_sp500 x gap1_no_kospi', 'gap5 x gap1_no_kospi', 'gap5 x gap5_no_kospi', 'sens_usd_krw x shock_usd_krw']",,
+N0-B,9,30.0,0.45,False,"['ret1 x volume60', 'ret1 x sens_kospi', 'ret20 x vol20', 'ret60 x vol20', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'sens_kospi x gap1', 'sens_kospi x gap1_no_kospi', 'sens_sp500 x gap1_no_kospi', 'gap5 x gap1_no_kospi', 'gap5 x gap5_no_kospi']",,
+N0-B,10,0.01,0.3,False,"['ret1 x volume60', 'ret1 x sens_jpy_krw', 'ret1 x sens_vix', 'ret1 x sens_kospi', 'ret1 x sens_sp500', 'ret5 x ret60', 'ret5 x vol20', 'ret5 x volume60', 'ret5 x gap1', 'ret20 x vol20', 'ret60 x vol20', 'ret60 x volume60', 'ret60 x gap1', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'vol20 x sens_kospi', 'vol20 x sens_sox', 'volume60 x sens_dxy', 'volume60 x sens_kospi', 'volume60 x gap1', 'sens_usd_krw x sens_gold', 'sens_usd_krw x sens_copper', 'sens_usd_krw x gap5', 'sens_wti x gap1', 'sens_gold x gap1_no_kospi', 'sens_copper x sens_sox', 'sens_kospi x gap1', 'sens_kospi x gap5_no_kospi', 'sens_sp500 x gap1_no_kospi', 'gap1 x gap5', 'gap5 x gap1_no_kospi', 'gap5 x gap5_no_kospi', 'sens_dxy x shock_dxy']",,
+N0-B,11,0.1,0.45,False,"['ret1 x volume60', 'ret1 x sens_vix', 'ret5 x vol20', 'ret5 x volume60', 'ret20 x vol20', 'ret60 x vol20', 'ret60 x volume60', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'volume60 x sens_kospi', 'sens_vix x gap1_no_kospi', 'sens_kospi x gap1', 'sens_sp500 x gap1_no_kospi', 'gap5 x gap1_no_kospi']",,
+N0-B,12,0.01,0.3,False,"['ret1 x ret60', 'ret1 x volume60', 'ret1 x sens_vix', 'ret5 x vol20', 'ret5 x volume60', 'ret5 x sens_kospi', 'ret5 x gap1', 'ret5 x gap5', 'ret20 x vol20', 'ret20 x gap20', 'ret60 x vol20', 'ret60 x volume60', 'ret60 x sens_kospi', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'vol20 x sens_gold', 'vol20 x sens_kospi', 'volume60 x sens_dxy', 'volume60 x sens_kospi', 'volume60 x gap1', 'sens_usd_krw x sens_gold', 'sens_kospi x gap1', 'sens_kospi x gap5_no_kospi', 'sens_sp500 x gap1_no_kospi', 'gap5 x gap1_no_kospi', 'gap5 x gap5_no_kospi', 'sens_dxy x shock_dxy', 'sens_copper x shock_copper', 'sens_kospi x shock_kospi', 'sens_sp500 x shock_sp500']",,
+N0-B,13,30.0,0.2,False,"['ret1 x ret60', 'ret1 x volume60', 'ret1 x sens_vix', 'ret1 x sens_gold', 'ret1 x sens_sp500', 'ret5 x sens_vix', 'ret20 x vol20', 'ret20 x sens_dxy', 'ret60 x vol20', 'ret60 x volume60', 'ret60 x gap1_no_kospi', 'vol20 x volume60', 'vol20 x sens_dxy', 'vol20 x sens_sox', 'vol20 x gap1', 'volume60 x sens_dxy', 'volume60 x sens_ust_10y', 'volume60 x gap5', 'sens_usd_krw x sens_dxy', 'sens_usd_krw x gap1_no_kospi', 'sens_dxy x sens_gold', 'sens_dxy x sens_sp500', 'sens_dxy x gap5', 'sens_dxy x gap20', 'sens_jpy_krw x sens_ust_10y', 'sens_jpy_krw x sens_wti', 'sens_jpy_krw x sens_gold', 'sens_ust_10y x sens_wti', 'sens_ust_2y10y x sens_kospi', 'sens_ust_2y10y x sens_sp500', 'sens_vix x sens_wti', 'sens_wti x gap1', 'sens_wti x gap5', 'sens_gold x sens_sox', 'sens_copper x gap1_no_kospi', 'sens_kospi x gap1_no_kospi', 'gap1 x gap5', 'sens_usd_krw x shock_usd_krw', 'sens_copper x shock_copper', 'sens_sp500 x shock_sp500']",,
+N0-B,14,0.3,0.6,False,"['ret60 x gap1_no_kospi', 'vol20 x volume60', 'sens_kospi x gap1', 'sens_sp500 x gap1_no_kospi']",,
+N0-B,15,0.1,1.0,True,[],,
+N0-B,16,0.01,1.0,False,[],,
+N1,0,,,,,16.0,0.9204779863357544
+N1,1,,,,,6.0,0.7736402153968811
+N1,2,,,,,8.0,0.6119866371154785
+N1,3,,,,,21.0,0.8154875040054321
+N1,4,,,,,12.0,0.9005417823791504
+N1,5,,,,,21.0,0.6306424140930176
+N1,6,,,,,18.0,0.8489612936973572
+N1,7,,,,,7.0,0.9943628907203674
+N1,8,,,,,16.0,0.9746795892715454
+N1,9,,,,,8.0,0.8511753082275391
+N1,10,,,,,8.0,0.9906964302062988
+N1,11,,,,,7.0,0.9377502799034119
+N1,12,,,,,20.0,0.7868599891662598
+N1,13,,,,,4.0,0.791435956954956
+N1,14,,,,,4.0,0.8694257736206055
+N1,15,,,,,10.0,0.7744235992431641
+N1,16,,,,,10.0,0.890575110912323
+N2,0,,,,,11.0,0.9207491278648376
+N2,1,,,,,6.0,0.7743048667907715
+N2,2,,,,,17.0,0.6125806570053101
+N2,3,,,,,9.0,0.8147908449172974
+N2,4,,,,,12.0,0.9004700779914856
+N2,5,,,,,9.0,0.6307765245437622
+N2,6,,,,,3.0,0.849517285823822
+N2,7,,,,,7.0,0.9939634203910828
+N2,8,,,,,8.0,0.974371612071991
+N2,9,,,,,10.0,0.8511906266212463
+N2,10,,,,,8.0,0.9908120632171631
+N2,11,,,,,7.0,0.9373463988304138
+N2,12,,,,,5.0,0.7875694632530212
+N2,13,,,,,4.0,0.7904990315437317
+N2,14,,,,,1.0,0.8697158694267273
+N2,15,,,,,5.0,0.7740130424499512
+N2,16,,,,,5.0,0.891484260559082
+N3-A,0,,,,,7.0,0.9232766628265381
+N3-A,1,,,,,5.0,0.7751832008361816
+N3-A,2,,,,,7.0,0.612564742565155
+N3-A,3,,,,,11.0,0.8183212876319885
+N3-A,4,,,,,12.0,0.9009140729904175
+N3-A,5,,,,,9.0,0.6312676072120667
+N3-A,6,,,,,3.0,0.8495352268218994
+N3-A,7,,,,,12.0,0.9920074343681335
+N3-A,8,,,,,8.0,0.9751215577125549
+N3-A,9,,,,,4.0,0.8528274893760681
+N3-A,10,,,,,5.0,0.990166425704956
+N3-A,11,,,,,7.0,0.9387023448944092
+N3-A,12,,,,,11.0,0.7873767018318176
+N3-A,13,,,,,4.0,0.7896560430526733
+N3-A,14,,,,,4.0,0.870991587638855
+N3-A,15,,,,,2.0,0.7757031321525574
+N3-A,16,,,,,2.0,0.8909759521484375
+N3-B,0,,,,,5.0,0.9235237836837769
+N3-B,1,,,,,4.0,0.7755951285362244
+N3-B,2,,,,,7.0,0.6126672029495239
+N3-B,3,,,,,9.0,0.8174113631248474
+N3-B,4,,,,,12.0,0.9004292488098145
+N3-B,5,,,,,3.0,0.6314027309417725
+N3-B,6,,,,,3.0,0.8493377566337585
+N3-B,7,,,,,12.0,0.9920042753219604
+N3-B,8,,,,,8.0,0.9747781157493591
+N3-B,9,,,,,2.0,0.852417528629303
+N3-B,10,,,,,5.0,0.9905818700790405
+N3-B,11,,,,,7.0,0.937218189239502
+N3-B,12,,,,,14.0,0.7874589562416077
+N3-B,13,,,,,4.0,0.7879316210746765
+N3-B,14,,,,,6.0,0.8707339763641357
+N3-B,15,,,,,2.0,0.7749732732772827
+N3-B,16,,,,,2.0,0.8914523720741272
+MLP,0,,,,,7.0,0.9191359877586365
+MLP,1,,,,,4.0,0.7745243906974792
+MLP,2,,,,,7.0,0.612069845199585
+MLP,3,,,,,1.0,0.8172138333320618
+MLP,4,,,,,12.0,0.9006552696228027
+MLP,5,,,,,4.0,0.6306533217430115
+MLP,6,,,,,7.0,0.8487837910652161
+MLP,7,,,,,6.0,0.9925342202186584
+MLP,8,,,,,8.0,0.9741031527519226
+MLP,9,,,,,1.0,0.8517014980316162
+MLP,10,,,,,26.0,0.9874902367591858
+MLP,11,,,,,5.0,0.9372354745864868
+MLP,12,,,,,18.0,0.7869158387184143
+MLP,13,,,,,4.0,0.7892215251922607
+MLP,14,,,,,1.0,0.8699369430541992
+MLP,15,,,,,2.0,0.7743585109710693
+MLP,16,,,,,5.0,0.8904649019241333

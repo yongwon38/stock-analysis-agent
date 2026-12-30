@@ -1,0 +1,7 @@
+seed,cutoff,horizon,windows,step,rule_hash,small_pp,relation,tie_pp,min_stock_days,practical_boundary_pp,rationale,tests,draws,blocks,confidence,review_family,original_draws,review_small,first,last,signal_count,samsung_days,panel_pp,panel_count,wins,ties,losses
+0,2024-12-18,1,17,250,93d9277a30f2a0de44c2b10574bb886dfd8ae31c439405664b5be5ffd0ccf6b4,0.05,0.02,1e-05,250,0.005,"0.05 pp is about 5% of known Samsung R0 R2 and close to the old panel M6 gain.
+A 0.02 correlation corresponds to 0.04% explained variation for a centered one-factor regression;
+this is a screen, not a significance test. Require positive signs in both halves and without0.
+A 0.00001 pp tie absorbs float32 prediction rounding, well below reported 0.0001 pp precision.
+A corrected endpoint within 0.005 pp of zero is borderline (one tenth of practical floor).
+",13,100000,"[20, 60]",95,22,5000,20000,8,9,10,4220,0.04721160906933,99,12,2,3
