@@ -1,0 +1,3 @@
+parent,variant,window,fit,search,refit,test,fit_days,refit_days,columns,decay,patience,rms,seconds,best_epoch,validation_mse,old_epoch,max_abs,panel,sam
+N2,replay,0,139214,24339,163652,24828,1417,1667,24,0.0001,5,False,6.6413889000032,11,0.92074912786484,11,0,0,0
+N3-B,replay,0,139214,24339,163652,24828,1417,1667,36,0.0001,5,False,4.2702591000052,5,0.92352378368378,5,0,0,0

@@ -1,0 +1,56 @@
+# Frozen before any tests, replay, estimation or scoring. Prior phase 1, 1.5, 1.6
+# and the user's approximate N2/N3-B hindsight ceilings already known.
+base: configs/neural_fd_gl_chin.yaml
+cutoff: "2024-12-18"
+seed: 0
+horizon: 1
+windows: 17
+parents: [N2, N3-B]
+variants:
+  A: {rms: true}
+  B: {weight_decay: 0.001}
+  C: {patience: 10}
+replay: {window: 0, same_best_epoch: true, max_abs: 0.00001, max_abs_gain_pp: 0.0001}
+budget: {minutes: 120, tokens: 10000000, oom: stop}
+evaluation: |
+  Phase 1 rows, date-balanced panel z and Samsung raw above mean. Full,
+  first8, last9, without0, each window. Tie if abs(delta R2 pp) <= 0.000001
+  (below 4-decimal reporting precision). No Samsung use for selection.
+  Full scores primary, last9 stability; splits descriptive. Report all.
+calibration: |
+  For each of 8 raw networks use pooled 99-stock predictions only, target z,
+  equal weight per day, no intercept, clamp sum(y*f)/sum(f*f) to [0,1].
+  Prior days with day+1 < test start only. First or zero denominator: 1.
+  Full-period constant fitted to outcomes per group only for hindsight ceiling.
+inference:
+  blocks: [20, 60]
+  draws: 50000
+  alpha: 0.05
+  family: 14
+  comparisons: |
+    Per population four separate families: (i) six raw vs own raw parent and
+    six calibrated vs same calibrated parent (12, reserve 2); (ii) eight
+    calibrated vs own raw (8, reserve 6); (iii,iv) all 6 new raw and 8
+    calibrated vs M3 and R0 separately (14 each). 48 contrasts per group.
+    Full-period paired circular blocks, recompute denominator. Bonferroni 14
+    within each, not across families. Require both adjusted lower bounds >0
+    for strong improvement. No intervals for hindsight or descriptive splits.
+decision:
+  tie_pp: 0.000001
+  primary: raw
+  training: |
+    성공 if panel full >= +0.05 pp and last9 >= +0.02 vs own unadjusted
+    parent, otherwise 미달. Samsung >= -0.10 pp reported separately as 안전선 통과,
+    never selects a setting. Within 0.05 pp below M3 or better: 근접.
+    Per parent if all three full gains <0.02: 중단; else if no success: 보류;
+    else 후속 검토. No combinations, no choice by best score.
+  width: |
+    성공 if panel full >= +0.015 pp (half prior approximate smaller ceiling)
+    and first8 and last9 positive beyond tie vs own raw, else 미달.
+    Samsung >= +0.10 pp is 전달 후보 only. If both original gains <0.01
+    stop (중단); if either succeeds 후속 검토; otherwise 보류.
+  task3: |
+    진행 권고 only if at least one raw N3-B variant succeeds AND is within
+    0.05 pp of M3 or better AND beats its matched raw N2 variant on last9
+    beyond tie. Otherwise 중단. Requires competitive interactions before
+    investing in extra controls. No task 3 execution.

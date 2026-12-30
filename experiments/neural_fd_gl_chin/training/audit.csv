@@ -1,0 +1,2 @@
+scores,calibrations,windows,training_runs,curves,total_seconds,replay_seconds,seed,horizon,half_life,max_epochs,lr,batch_size,patience,search_days,family,draws,contrasts,tie
+756,136,17,102,1497,1077.1384428,10.911648000008,0,1,1250,50,0.001,2048,5,250,14,50000,48,1e-06
