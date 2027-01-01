@@ -1,0 +1,36 @@
+# N4, N5, N6 trained in full, without a gate between them (user, 2027-01-01: "N4·N5·N6 1일 예측 전체 학습 시작해줘").
+# Written before any real training of these models. Only their speed on shuffled labels was measured before.
+# Known before: every score of phase 1, of its diagnosis and of the training and width tests (M3, N2, N3-B, R0).
+base: configs/neural_fd_gl_chin.yaml      # settings of phase 1, unchanged: optimizer, patience, sizes, seed
+cutoff: "2024-12-18"                       # nothing later is read
+seed: 0
+horizon: 1
+windows: 17
+models:
+  N4: N3-B's own and product representations into a residual network (interactions of higher order)
+  N5: N4 + gate on every variable from the stock's volatility, its relative volume and the VIX shock
+  N6: N5 + the last 60 days of every variable read by one shared causal convolution network
+order: [N4, N5, N6]                        # all three are trained to the end whatever the earlier ones score
+replay: {model: N3-B, window: 0, max_abs: 0.00001}
+budget: {minutes: 150}                     # training seconds of all windows; above -> stop between windows and ask the user
+width: |
+  As in the training test. One factor per model and window from its own earlier forecasts of the 99 stocks with ended labels,
+  equal weight per day, clamp sum(y f) / sum(f f) to [0, 1]; window 0: factor 1. Samsung uses the factor of the 99 stocks.
+scoring: |
+  99 stocks: label in units of past volatility, clipped at 5, every day the same weight. Samsung: raw log return.
+  Share of the past mean's squared error that is saved, in percent. All days, first 8 and last 9 windows, without window 0, every window.
+inference:
+  blocks: [20, 60]
+  draws: 50000
+  alpha: 0.05
+  comparisons: |
+    per group 22: 3 models x (raw, width-corrected) x (N3-B in the same form, M3, R0), and N5 - N4, N6 - N5 in both forms.
+    Paired circular blocks of days. Bonferroni over the 22. "Certain" = adjusted lower bound above 0 for both block lengths.
+  family: 22
+decision:                                  # on the width-corrected forecasts; the raw ones are reported beside them
+  structure_helps: 99 stocks, against corrected N3-B, at least +0.05 pp on all days and +0.02 pp on the last 9 windows
+  beats_M3: 99 stocks, above M3 on all days, on the first 8 and on the last 9 windows; "certain" is stated apart
+  beats_R0_samsung: Samsung, above R0 on all days, on the first 8 and on the last 9 windows; "certain" is stated apart
+  step_helps: N5 against N4 and N6 against N5, the two thresholds of structure_helps
+  note: no choice of a model on Samsung, no change of a setting after the results. 2007 to 2024 was used by many earlier tests.
+thresholds: {all: 0.05, last9: 0.02}

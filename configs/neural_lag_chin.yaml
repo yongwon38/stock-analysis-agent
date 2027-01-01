@@ -1,0 +1,33 @@
+# Lag-summary CHIN network ("시차 요약 CHIN 신경망"). Written before any run of it (user, 2027-01-01: tune the penalty on made-up data; if it passes, train on the real data).
+# It uses the fixed lag basis of T-CHIN (SPEC-§2.1-07) only. It is NOT T-CHIN: no value basis, no gate, no shared horizons, no Student-t.
+base: configs/neural_fd_gl_chin.yaml       # optimizer, batch, patience 5, at most 50 epochs, seed 0: unchanged
+cutoff: "2024-12-18"                        # nothing later is read
+model: |
+  36 variables as in N3-B (24 of the stock, 12 shocks). Each gives today's value and 8 lag splines of its last 60 days.
+  Mean and sd of every summary from the training rows of the phase (50,000 of them, fixed draw), then clipped at 5. Before (memory/lag_basis.py) batch statistics were used:
+  a batch holds about 20 days, too few for the shocks.
+  forecast = b + linear(own summaries) + sum_r w_r (products own x own) + sum_r v_r (products own x shock), rank 8. A shock never enters alone.
+  penalty added to the loss = l_main |linear|^2 + l_product (|projections|^2 + |w|^2 + |v|^2)
+tune:                                       # made-up labels in the real inputs of window 8, signal 1 percent
+  draws: [10, 11]
+  signals: [none, smooth, pair]             # smooth: mean return x mean USD/KRW shock of days 5 to 19 ago; pair: USD/KRW sensitivity x USD/KRW shock of today
+  l_main: [0.01, 0.1, 1.0]
+  l_product: [0.0001, 0.001, 0.003, 0.01]
+  choose: among settings with mean(forecast^2) <= 0.005 without a signal on both draws, the largest mean recovery of smooth; ties -> larger penalties
+confirm:
+  draws: [20, 21, 22]
+  pass: without a signal mean(forecast^2) <= 0.005 on every draw AND mean recovery of smooth >= 0.25
+  beside: [pair, one_day, same, cross, triple]      # reported, no gate
+  fail: stop, no real data
+real:
+  rows: the 17 windows, 99 stocks, label without the market, 1 day, as N3-B to N6. One setting for all windows, the chosen one
+  width: as in configs/neural_fd_gl_chin_complex.yaml
+  comparisons: 8 per group - raw and width-corrected against N3-B and N6 in the same form, M3, R0. Bonferroni over 8
+  inference: {blocks: [20, 60], draws: 50000, alpha: 0.05, family: 8}
+  decision:                                 # on the width-corrected forecasts
+    structure_helps: 99 stocks, against corrected N3-B, at least +0.05 pp on all days and +0.02 pp on the last 9 windows
+    beats_M3: 99 stocks, above M3 on all days, first 8 and last 9 windows
+    beats_R0_samsung: Samsung, above R0 on all days, first 8 and last 9 windows
+    certain: adjusted lower bound above 0 for both block lengths, stated apart
+  thresholds: {all: 0.05, last9: 0.02}
+  next: shared 1, 5, 20 days is not blocked by these scores (user)

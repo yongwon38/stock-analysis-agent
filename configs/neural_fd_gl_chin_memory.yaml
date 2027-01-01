@@ -1,0 +1,18 @@
+# Can the part of N6 that reads 60 days be repaired? MADE-UP signals only, no real return is used. Written before any run (user, 2027-01-01).
+base: configs/neural_fd_gl_chin.yaml      # optimizer, patience, sizes, batch: unchanged
+seed: 0                                    # of the networks
+window: 8
+rho: 0.01                                  # size of the signal, share of the variance of the label; 5 percent of the noise is shared by the stocks of a day
+variants:
+  A: N6 as it is. Weight of the history at most 0.5, at the start 0.02
+  B: the same convolution network, weight of the history at most 1, at the start 0.95
+  C: weight as B; instead of the convolutions self-attention over the 60 days of each variable, one layer, 2 heads, width 16, position of the day learned
+  kept: each variable is read alone (no mixing of variables before the products), shared network, everything after the history as in N6
+signals:
+  one_day: the stock's return 7 days ago
+  same: its return 3 days ago x its return 10 days ago
+  cross: its return 3 days ago x the USD/KRW shock 5 days ago
+stage1: {draw: 0, signals: [one_day, same, cross]}
+stage2: {draw: 1, signals: [one_day, same, cross, triple, none]}     # only variants that pass stage 1; triple = the product of three variables of today
+pass: {recovery: 0.25, none: 0.005}        # recovery at least 0.25 on each signal; without a signal mean(forecast^2) at most 0.005
+note: every variant and every run is reported. Real data only after the user agrees.
